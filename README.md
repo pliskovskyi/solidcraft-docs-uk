@@ -1,6 +1,8 @@
 # SolidCraft — український переклад посібника
 
-> **Цей посібник є українським перекладом офіційної англомовної документації SolidCraft. Оригінал англійською: [https://docs.solidcraft.io/](https://docs.solidcraft.io/).**
+> **Цей посібник є українським перекладом офіційної англомовної документації SolidCraft. Оригінал англійською: [https://docs.solidcraft.io/
+
+Переклад виконано виробником філаменту для 3D-принтерів **[Techfil](https://techfil.com.ua/)** (дата перекладу: **28.12.2026**).](https://docs.solidcraft.io/).**
 
 **Читати онлайн:** [https://pliskovskyi.github.io/solidcraft-docs-uk/](https://pliskovskyi.github.io/solidcraft-docs-uk/)
 
