@@ -1,326 +1,363 @@
-# Troubleshooting: SolidCraft won't start
+<a id="troubleshooting-solidcraft-wont-start"></a>
 
-## 0.10.0 closes a few seconds after it starts (Windows)
+# Усунення несправностей: SolidCraft не запускається
 
-SolidCraft 0.10.0 crashes at startup on Windows PCs that draw with Direct3D 12 and the system
-shader compiler. That covers older Intel graphics, PCs without a graphics driver (the
-"Microsoft Basic Display Adapter"), virtual machines and Remote Desktop sessions. **Install
-0.10.1 or later**, which fixes it. Versions before 0.10.0 don't have this problem.
+<a id="0100-closes-a-few-seconds-after-it-starts-windows"></a>
 
-## Start in safe mode
+## 0.10.0 закривається за кілька секунд після запуску (Windows)
 
-Safe mode starts with default settings (your own settings stay as they are, for the next normal
-start), skips the "Recover unsaved design?" offer and draws with the software renderer, without
-anti-aliasing: the software renderer draws every sample on the processor. It still autosaves, and
-the next normal start offers what it kept.
+SolidCraft 0.10.0 аварійно завершує роботу під час запуску на ПК з Windows, які виводять графіку через Direct3D 12 і системний
+компілятор шейдерів. Це стосується старішої графіки Intel, ПК без графічного драйвера
+("Microsoft Basic Display Adapter"), віртуальних машин і сеансів Remote Desktop. **Установіть
+0.10.1 або новішу версію**, де це виправлено. Версії до 0.10.0 не мають цієї проблеми.
 
-- Windows: run `solidcraft.exe --safe-mode` from a terminal in the install folder, or add
-  ` --safe-mode` to the end of a shortcut's *Target*.
+<a id="start-in-safe-mode"></a>
+
+## Запуск у безпечному режимі
+
+Безпечний режим запускається з типовими налаштуваннями (ваші власні налаштування залишаються як є, для наступного звичайного
+запуску), пропускає пропозицію "Recover unsaved design?" і відображає через програмний рендерер, без
+згладжування: програмний рендерер обчислює кожен семпл на процесорі. Автозбереження все одно працює, а
+наступний звичайний запуск запропонує те, що було збережено.
+
+- Windows: запустіть `solidcraft.exe --safe-mode` з термінала в папці встановлення або додайте
+  ` --safe-mode` у кінець *Target* ярлика.
 - macOS: `open -a SolidCraft --args --safe-mode`
 - Linux: `solidcraft --safe-mode` (Flatpak: `flatpak run io.tangencylabs.solidcraft --safe-mode`)
 
-Setting `SOLIDCRAFT_SAFE_MODE=1` does the same. From 0.10.2, if two launches in a row stop
-before the window opens, the next one starts in safe mode by itself. `SOLIDCRAFT_RENDERER=cpu`
-uses only the software renderer and keeps your settings.
+Налаштування `SOLIDCRAFT_SAFE_MODE=1` робить те саме. Починаючи з 0.10.2, якщо два запуски поспіль зупиняються
+до відкриття вікна, наступний запуск автоматично відбувається в безпечному режимі. `SOLIDCRAFT_RENDERER=cpu`
+використовує лише програмний рендерер і зберігає ваші налаштування.
 
-## Safe graphics mode
+<a id="safe-graphics-mode"></a>
 
-If a launch stops before it is up, or the graphics device is lost (the driver was reset), the
-next launch starts in safe graphics mode: your graphics card and settings, but drawn the plain way
-early versions did. The graphics API is the one wgpu picks by itself (no Direct3D 12 first, no
-retries), with no anti-aliasing, ambient occlusion, blur behind panels, studio shading or GPU
-path tracer. The view says "Started in safe graphics mode"; **Try full graphics** goes back to
-full graphics at the next start and offers a restart.
+## Безпечний графічний режим
 
-The launch after a single failure tries full graphics again. If two full-graphics launches in a
-row fail, safe graphics mode stays on until you click **Try full graphics**, or until SolidCraft or
-a graphics driver is updated: a new version or driver tries full graphics again. The log says
-why a launch is in safe graphics mode. A full-graphics
-launch that runs a minute without losing its device clears the failures. To try it yourself, tick
-Preferences › Graphics › **Start in safe graphics mode**; it applies to the next launch only.
+Якщо запуск зупиняється до готовності або графічний пристрій втрачено (драйвер було скинуто),
+наступний запуск відбувається в безпечному графічному режимі: ваша відеокарта й налаштування, але відображення простим способом,
+як у ранніх версіях. Графічний API вибирає сам wgpu (без пріоритету Direct3D 12, без
+повторних спроб), без згладжування, ambient occlusion, розмиття за панелями, studio shading або GPU
+path tracer. У вигляді показано "Started in safe graphics mode"; **Try full graphics** повертає до
+повної графіки під час наступного запуску й пропонує перезапуск.
 
-## "Using software rendering because the graphics driver failed a start-up test"
+Запуск після одного збою знову пробує повну графіку. Якщо два запуски з повною графікою поспіль
+завершуються невдачею, безпечний графічний режим лишається ввімкненим, доки ви не натиснете **Try full graphics**, або доки SolidCraft чи
+графічний драйвер не буде оновлено: нова версія або драйвер знову пробує повну графіку. У журналі зазначено,
+чому запуск відбувається в безпечному графічному режимі. Запуск із повною графікою,
+який працює хвилину без втрати пристрою, очищає збої. Щоб спробувати це самостійно, установіть прапорець
+Preferences › Graphics › **Start in safe graphics mode**; це застосовується лише до наступного запуску.
 
-Before the window opens, SolidCraft tests the graphics driver in a separate, hidden process: it
-makes the same graphics device the window would use, draws a small picture and reads it back. If
-that process crashes, hangs for a few seconds or draws the wrong colour, the driver could have
-taken SolidCraft down with it, so this launch opens on the software renderer instead and says so
-over the view. **Try again** tests the driver again and restarts. A test that only ran out of
-time is tried again at the next launch; a second one in a row is kept like a crash.
+<a id="using-software-rendering-because-the-graphics-driver-failed-a-start-up-test"></a>
 
-The result is kept (in `gpu-probe.json` beside your settings) until SolidCraft or a graphics
-driver is updated, or a launch fails, so later launches don't wait for the test. The test uses
-your chosen graphics API. It doesn't run when there is nothing to test or it can't test what the
-window gets: in safe mode, with the software renderer chosen, with OpenGL chosen on Linux, and
-when `WGPU_BACKEND` names the API (that API is used as it is). `SOLIDCRAFT_GPU_PROBE=off` skips
-it and `SOLIDCRAFT_GPU_PROBE=always` runs it every launch.
+## "Використовується програмний рендеринг, бо графічний драйвер не пройшов перевірку під час запуску"
 
-The test has 6 seconds. Some drivers, often a laptop's discrete GPU waking up, are slower than that
-to start but work: the log then says the driver "did not finish its start-up test in 6 s". Give it
-longer with `SOLIDCRAFT_GPU_PROBE_TIMEOUT_MS`, in milliseconds from 500 to 60000 (on Windows,
-`setx SOLIDCRAFT_GPU_PROBE_TIMEOUT_MS 20000`, then start SolidCraft again), and press **Try again**
-so the kept result is tested again.
+Перед відкриттям вікна SolidCraft перевіряє графічний драйвер в окремому прихованому процесі: він
+створює той самий графічний пристрій, який використало б вікно, малює невелике зображення й зчитує його назад. Якщо
+цей процес аварійно завершується, зависає на кілька секунд або малює неправильний колір, драйвер міг би
+завершити роботу SolidCraft разом із собою, тому цей запуск натомість відкривається на програмному рендерері й повідомляє про це
+поверх вигляду. **Try again** знову перевіряє драйвер і перезапускає програму. Перевірку, у якої лише вийшов
+час, повторюють під час наступного запуску; друга така поспіль зберігається як збій.
 
-## A design won't open or hangs while opening
+Результат зберігається (у `gpu-probe.json` поруч із вашими налаштуваннями), доки SolidCraft або графічний
+драйвер не буде оновлено, або доки запуск не завершиться невдало, тож наступні запуски не чекають перевірки. Перевірка використовує
+вибраний вами графічний API. Вона не запускається, коли немає чого перевіряти або вона не може перевірити те, що
+отримує вікно: у безпечному режимі, коли вибрано програмний рендерер, коли на Linux вибрано OpenGL, і
+коли `WGPU_BACKEND` вказує API (цей API використовується як є). `SOLIDCRAFT_GPU_PROBE=off` пропускає
+її, а `SOLIDCRAFT_GPU_PROBE=always` запускає її під час кожного запуску.
 
-- **A design that stopped the app while it was being reopened is skipped once.** If SolidCraft
-  crashes or hangs while reopening the designs from the last session, the next start does not
-  reopen them: it says which design the last session stopped on and opens the start page
-  instead, so the app stays usable. Open the design yourself if you want it; the skip clears
-  itself either way.
-- **Open the previous save.** Every save keeps the version it replaced next to it as
-  `<file>.bak` (see [Files](files.md)). Copy it to a new name ending in `.sc`, for
-  example `bracket-previous.sc`, and open that. Work saved after the previous save is
-  not in it.
-- **Check the crash reports.** If SolidCraft crashed while the design was open, the newest report
-  in the `crashes` folder (see the table below) usually holds a `design.sc` with the
-  design as it was. `solidcraft-cli crashes` lists the reports.
-- **Unsaved designs** are in the `recovery` folder, not next to the file.
-- **Report it.** GitHub doesn't accept `.sc` (or `.solidcraft`) attachments, so zip the file
-  (`design.sc.zip`) and attach it to an issue, with the crash report if there is one.
+Перевірка має 6 секунд. Деяким драйверам, часто дискретному GPU ноутбука, що прокидається, потрібно більше часу
+для запуску, але вони працюють: тоді в журналі написано, що драйвер "did not finish its start-up test in 6 s". Дайте йому
+більше часу за допомогою `SOLIDCRAFT_GPU_PROBE_TIMEOUT_MS`, у мілісекундах від 500 до 60000 (у Windows,
+`setx SOLIDCRAFT_GPU_PROBE_TIMEOUT_MS 20000`, потім знову запустіть SolidCraft), і натисніть **Try again**,
+щоб збережений результат перевірився знову.
 
-## After an update, a large design rebuilds its features
+<a id="a-design-wont-open-or-hangs-while-opening"></a>
 
-A saved design usually holds the finished model next to its history, so it opens without
-rebuilding. Another version of SolidCraft has to rebuild the features in that history
-(fillets, joins and so on). Each feature takes its own time, which can add up to minutes in
-a design with hundreds of bodies.
+## Проєкт не відкривається або зависає під час відкриття
 
-- **Open it in the app and save it once.** The file then holds this version's model, and the
-  next open in the same version can use it. A very large model may not fit in the file; the
-  design is then saved without it, and may have to be rebuilt again.
-- **From 0.61.0, the app usually lets you work while it rebuilds.** It opens the model the
-  other version saved and rebuilds it in the background once the app is idle. If a body comes
-  out differently, SolidCraft keeps the saved one and tells you; Undo shows the rebuilt one.
-  A body you changed before the rebuild ended isn't kept: you see your edit, and SolidCraft
-  says so. To see it as it was saved, open the file again before you save over it. Later edits
-  of earlier features don't change a kept body, and SolidCraft says so. To see them, click
-  **Use Rebuilt Body** in the message,
-  or right-click the feature named after the body (**Body1 Saved Model**) in the History.
-  If it can't keep a body's saved shape, it shows that body as rebuilt and warns you.
-  A body of a linked component is shown as rebuilt, so it still follows its file. If it shows a
-  step that failed when the design was saved and works now, such as a Combine, the other bodies
-  that step changes or uses up are shown as rebuilt too, and SolidCraft says so. One that later
-  steps had worked on stays as it was saved.
-  When it can't work from the saved model, it shows it view only until the rebuild is done.
-  If there is no saved model it can read, you have to wait for the rebuild.
-- **`solidcraft-cli` and scripts wait for the rebuild.** Save the design with the new version
-  before you use it in a script.
-- **A signed design** doesn't open from a saved model: SolidCraft rebuilds it from its history.
+- **Проєкт, який зупинив застосунок під час повторного відкриття, пропускається один раз.** Якщо SolidCraft
+  аварійно завершує роботу або зависає під час повторного відкриття проєктів з останнього сеансу, наступний запуск не
+  відкриває їх повторно: він повідомляє, на якому проєкті зупинився останній сеанс, і відкриває початкову сторінку
+  натомість, щоб застосунок лишався придатним до роботи. Відкрийте проєкт самостійно, якщо він вам потрібен; пропуск очищається
+  в будь-якому разі.
+- **Відкрийте попереднє збереження.** Кожне збереження залишає версію, яку воно замінило, поруч із ним як
+  `<file>.bak` (див. [Файли](files.md)). Скопіюйте її до нового імені, що закінчується на `.sc`, наприклад
+  `bracket-previous.sc`, і відкрийте його. Роботи, збереженої після попереднього збереження,
+  у ньому немає.
+- **Перевірте звіти про збої.** Якщо SolidCraft аварійно завершив роботу, коли проєкт був відкритий, найновіший звіт
+  у папці `crashes` (див. таблицю нижче) зазвичай містить `design.sc` із
+  проєктом у тому стані, у якому він був. `solidcraft-cli crashes` перелічує звіти.
+- **Незбережені проєкти** містяться в папці `recovery`, а не поруч із файлом.
+- **Повідомте про це.** GitHub не приймає вкладення `.sc` (або `.solidcraft`), тому запакуйте файл у zip
+  (`design.sc.zip`) і додайте його до issue разом зі звітом про збій, якщо він є.
 
-## Reset the settings
+<a id="after-an-update-a-large-design-rebuilds-its-features"></a>
 
-SolidCraft keeps its settings and its data in the folders below. All installed versions share
-them. No version changes anything outside them: no system settings, drivers or registry
-entries. Quit SolidCraft, then **rename** (don't delete) the folders. SolidCraft starts with
-defaults and makes new ones. Rename them back to restore your settings, or send them to us
-with a bug report.
+## Після оновлення великий проєкт перебудовує свої елементи
 
-| System | Settings (`app.ron`, `graphics.json`) | Data (`recovery`, `crashes`, `control`, thumbnails) |
+Збережений проєкт зазвичай містить готову модель поруч зі своєю історією, тому відкривається без
+перебудови. Інша версія SolidCraft має перебудувати елементи в цій історії
+(скруглення, з’єднання тощо). Кожен елемент займає свій час, що може скластися в хвилини в
+проєкті із сотнями тіл.
+
+- **Відкрийте його в застосунку й один раз збережіть.** Після цього файл містить модель цієї версії, і
+  наступне відкриття в тій самій версії може використати її. Дуже велика модель може не поміститися у файл; тоді
+  проєкт зберігається без неї, і його, можливо, доведеться перебудовувати знову.
+- **Починаючи з 0.61.0, застосунок зазвичай дозволяє працювати під час перебудови.** Він відкриває модель, яку
+  зберегла інша версія, і перебудовує її у фоновому режимі, щойно застосунок простоює. Якщо тіло виходить
+  інакшим, SolidCraft зберігає збережене й повідомляє вам; Undo показує перебудоване.
+  Тіло, яке ви змінили до завершення перебудови, не зберігається: ви бачите свою правку, і SolidCraft
+  повідомляє про це. Щоб побачити його таким, яким воно було збережене, відкрийте файл знову, перш ніж перезаписувати його. Пізніші редагування
+  попередніх елементів не змінюють збережене тіло, і SolidCraft повідомляє про це. Щоб побачити їх, натисніть
+  **Use Rebuilt Body** у повідомленні,
+  або клацніть правою кнопкою миші елемент, названий за тілом (**Body1 Saved Model**), у History.
+  Якщо він не може зберегти збережену форму тіла, він показує це тіло перебудованим і попереджає вас.
+  Тіло зв’язаного компонента показується перебудованим, тож воно й далі відповідає своєму файлу. Якщо він показує
+  крок, який не вдався під час збереження проєкту, а тепер працює, наприклад Combine, інші тіла,
+  які цей крок змінює або використовує, також показуються перебудованими, і SolidCraft повідомляє про це. Те, над яким пізніші
+  кроки вже працювали, лишається таким, яким було збережене.
+  Коли він не може працювати зі збереженої моделі, він показує її лише для перегляду, доки перебудову не завершено.
+  Якщо немає збереженої моделі, яку він може прочитати, потрібно дочекатися перебудови.
+- **`solidcraft-cli` і скрипти чекають на перебудову.** Збережіть проєкт у новій версії,
+  перш ніж використовувати його в скрипті.
+- **Підписаний проєкт** не відкривається зі збереженої моделі: SolidCraft перебудовує його зі своєї історії.
+
+<a id="reset-the-settings"></a>
+
+## Скидання налаштувань
+
+SolidCraft зберігає свої налаштування й дані в папках нижче. Усі встановлені версії спільно використовують
+їх. Жодна версія не змінює нічого поза ними: ані системні налаштування, ані драйвери, ані записи реєстру.
+Закрийте SolidCraft, потім **перейменуйте** (не видаляйте) папки. SolidCraft запуститься з
+типовими налаштуваннями й створить нові. Перейменуйте їх назад, щоб відновити свої налаштування, або надішліть їх нам
+разом зі звітом про помилку.
+
+| Система | Налаштування (`app.ron`, `graphics.json`) | Дані (`recovery`, `crashes`, `control`, мініатюри) |
 |---|---|---|
 | Windows | `%APPDATA%\SolidCraft` | `%LOCALAPPDATA%\SolidCraft` |
-| macOS | `~/Library/Application Support/SolidCraft` | (the same folder) |
-| Linux | `~/.local/share/solidcraft` | (the same folder); thumbnails in `$XDG_CACHE_HOME/SolidCraft` or `/tmp/SolidCraft` |
-| Linux (Flatpak) | `~/.var/app/io.tangencylabs.solidcraft/data/solidcraft` | (the same folder) |
+| macOS | `~/Library/Application Support/SolidCraft` | (та сама папка) |
+| Linux | `~/.local/share/solidcraft` | (та сама папка); мініатюри в `$XDG_CACHE_HOME/SolidCraft` або `/tmp/SolidCraft` |
+| Linux (Flatpak) | `~/.var/app/io.tangencylabs.solidcraft/data/solidcraft` | (та сама папка) |
 
-On Windows, paste `%APPDATA%` or `%LOCALAPPDATA%` into the Explorer address bar to open the
-folder.
+У Windows вставте `%APPDATA%` або `%LOCALAPPDATA%` в адресний рядок Explorer, щоб відкрити
+папку.
 
-- The **`recovery`** folder holds autosaves of designs that were never saved. Rename the data
-  folder rather than deleting it, so you can still open those autosaves (`.sc` files, or `.solidcraft` from earlier releases)
-  with File > Open.
-- The **`crashes`** folder holds crash reports. Please attach the newest one to a bug report.
+- Папка **`recovery`** містить автозбереження проєктів, які ніколи не зберігалися. Перейменуйте папку даних,
+  а не видаляйте її, щоб ви все ще могли відкрити ці автозбереження (файли `.sc` або `.solidcraft` з попередніх випусків)
+  через File > Open.
+- Папка **`crashes`** містить звіти про збої. Будь ласка, додайте найновіший до звіту про помилку.
 
-From 0.10.2, SolidCraft also checks the settings files at start. A file it can't read is renamed
-to `app.ron.bad-<time>` or `graphics.json.bad-<time>`, and SolidCraft starts with defaults
-instead.
+Починаючи з 0.10.2, SolidCraft також перевіряє файли налаштувань під час запуску. Файл, який неможливо прочитати, перейменовується
+на `app.ron.bad-<time>` або `graphics.json.bad-<time>`, і SolidCraft натомість запускається з типовими налаштуваннями.
 
-## "No graphics adapter" or nothing happens at all
+<a id="no-graphics-adapter-or-nothing-happens-at-all"></a>
 
-SolidCraft needs Direct3D 12 or Vulkan on Windows, Metal on macOS, and Vulkan or OpenGL on
-Linux. Without a graphics driver it falls back to the system's software renderer (WARP on
-Windows, llvmpipe or lavapipe on Linux), which is slow but works. From 0.10.2, if no window can
-be opened at all, SolidCraft tries the software renderer once and otherwise shows a message
-saying what failed (earlier versions closed without a word).
+## «Немає графічного адаптера» або взагалі нічого не відбувається
 
-The 32-bit Windows app can't draw with Direct3D 12 on current Windows, so it starts on OpenGL
-instead. It runs the start-up test in safe mode and with the software renderer too. If OpenGL
-doesn't work either, a message says so and, on 64-bit Windows, links the 64-bit download, which
-is the one to install there.
+SolidCraft потребує Direct3D 12 або Vulkan на Windows, Metal на macOS, а також Vulkan або OpenGL на
+Linux. Без графічного драйвера він переходить на системний програмний рендерер (WARP на
+Windows, llvmpipe або lavapipe на Linux), який повільний, але працює. Починаючи з 0.10.2, якщо вікно взагалі не вдається
+відкрити, SolidCraft один раз пробує програмний рендерер, а інакше показує повідомлення
+про те, що не спрацювало (попередні версії закривалися без жодного повідомлення).
 
-On Windows, if the graphics API cannot create the window's renderer, SolidCraft tries the
-remaining APIs in order: Vulkan → Direct3D 12 → OpenGL, then software rendering. The status
-message and **Preferences › Graphics** say which API failed and why. The saved graphics
-preference stays unchanged. With an explicit `WGPU_BACKEND`, a failed start shows the error
-and exits without switching; change or remove that variable to try another API.
+32-бітна програма для Windows не може малювати через Direct3D 12 на поточних версіях Windows, тому запускається з OpenGL
+натомість. Вона також виконує стартовий тест у безпечному режимі та з програмним рендерером. Якщо OpenGL
+теж не працює, повідомлення про це скаже і, на 64-бітній Windows, дасть посилання на 64-бітне завантаження, яке
+там і потрібно встановити.
 
-Things to try:
+На Windows, якщо графічний API не може створити рендерер вікна, SolidCraft пробує
+решту API в такому порядку: Vulkan → Direct3D 12 → OpenGL, а потім програмний рендеринг. Повідомлення про стан
+і **Preferences › Graphics** показують, який API не спрацював і чому. Збережене графічне
+налаштування не змінюється. З явно заданим `WGPU_BACKEND` невдалий запуск показує помилку
+і завершується без перемикання; змініть або вилучіть цю змінну, щоб спробувати інший API.
 
-- Install the graphics driver from the GPU maker (Intel, AMD, NVIDIA) rather than Windows Update.
-- In a virtual machine, turn on 3D acceleration. Over Remote Desktop, try it on the machine itself.
-- Run `solidcraft --crash-log` to list recent crash reports, and attach the newest one to an
+Що спробувати:
+
+- Встановіть графічний драйвер від виробника GPU (Intel, AMD, NVIDIA), а не через Windows Update.
+- У віртуальній машині увімкніть 3D-прискорення. Через Remote Desktop спробуйте запустити на самій машині.
+- Запустіть `solidcraft --crash-log`, щоб переглянути список нещодавніх звітів про аварійне завершення, і додайте найновіший до
   issue.
-- On an Intel Mac, "Parent device is lost" at start can come from the Metal compiler failing on
-  wgpu's indirect-call validation shader (reported with Intel Iris graphics on macOS 12, and Intel
-  HD Graphics 5000 on macOS 11). SolidCraft 0.51 turned that validation off on Intel Macs by itself;
-  0.52.0 and later don't, so turn it off yourself by starting SolidCraft from Terminal:
+- На Intel Mac повідомлення "Parent device is lost" під час запуску може виникати через збій компілятора Metal на
+  валідаційному шейдері непрямих викликів wgpu (повідомлялося з графікою Intel Iris на macOS 12 та Intel
+  HD Graphics 5000 на macOS 11). SolidCraft 0.51 сам вимикав цю валідацію на Intel Macs;
+  0.52.0 і новіші цього не роблять, тож вимкніть її самостійно, запустивши SolidCraft із Terminal:
 
   ```sh
   WGPU_VALIDATION_INDIRECT_CALL=0 SOLIDCRAFT_GPU_PROBE=always /Applications/SolidCraft.app/Contents/MacOS/SolidCraft
   ```
 
-  `SOLIDCRAFT_GPU_PROBE=always` tests the graphics driver again instead of using a failed result
-  kept from an earlier launch. Opening SolidCraft from Finder or the Dock doesn't pass these
-  settings on, so use the command each time. If SolidCraft is installed somewhere else, such as
-  `~/Applications`, change the path in the command to match.
+  `SOLIDCRAFT_GPU_PROBE=always` знову перевіряє графічний драйвер замість використання невдалого результату,
+  збереженого з попереднього запуску. Відкриття SolidCraft із Finder або Dock не передає ці
+  налаштування, тому використовуйте команду щоразу. Якщо SolidCraft встановлено в іншому місці, наприклад
+  `~/Applications`, змініть шлях у команді відповідно.
 
-## "There was no valid format for the surface at all" on a 10-bit Linux display
+<a id="there-was-no-valid-format-for-the-surface-at-all-on-a-10-bit-linux-display"></a>
 
-Some Linux displays set to 10-bit colour offer Vulkan only one surface format,
-`A2R10G10B10_UNORM_PACK32`. wgpu 30, the graphics library SolidCraft uses, knows the other
-10-bit order (`A2B10G10R10`) but not this one, so it finds no format to draw in and SolidCraft
-can't open its window.
+## «Для поверхні взагалі не було дійсного формату» на 10-бітному дисплеї Linux
 
-This has not been tested yet. Setting the display to 8-bit colour may let SolidCraft start; try
-it at your own risk. To check which formats your display offers, run `vulkaninfo` and look for the
-`SurfaceFormat` entries.
+Деякі дисплеї Linux, налаштовані на 10-бітний колір, пропонують Vulkan лише один формат поверхні,
+`A2R10G10B10_UNORM_PACK32`. wgpu 30, графічна бібліотека, яку використовує SolidCraft, знає інший
+10-бітний порядок (`A2B10G10R10`), але не цей, тому не знаходить формату для малювання, і SolidCraft
+не може відкрити своє вікно.
 
-## The desktop stutters or freezes while SolidCraft builds bodies
+Це ще не було протестовано. Перемикання дисплея на 8-бітний колір може дати SolidCraft змогу запуститися; спробуйте
+це на власний ризик. Щоб перевірити, які формати пропонує ваш дисплей, запустіть `vulkaninfo` і знайдіть
+записи `SurfaceFormat`.
 
-Some graphics drivers hang on the shader SolidCraft uses to build bodies on the GPU, and the
-system then resets the GPU. SolidCraft already builds bodies on the CPU on the AMD FirePro
-D300/D500/D700 (Mac Pro 2013). On another GPU that does this, start SolidCraft with
-`SOLIDCRAFT_CPU_TESS=1` set to build bodies on the CPU, and open an issue with the GPU's name.
+<a id="the-desktop-stutters-or-freezes-while-solidcraft-builds-bodies"></a>
 
-## The interface looks blurry on Linux with display scaling
+## Робочий стіл сіпається або зависає, поки SolidCraft будує тіла
 
-On Linux, SolidCraft runs through XWayland whenever an X display is available, because file
-drag and drop from a file manager only works there (niri and Hyprland stay on native Wayland
-when Automatic is selected). A compositor that doesn't let X11 apps scale themselves draws an
-XWayland window at 100 % and stretches it to the monitor's scale, so text and icons look soft.
-That happens with fractional scaling (125 %, 140 %), and on GNOME 47 (RHEL and Rocky Linux 10)
-at any scale, 200 % included. The diagnostics in a bug report show it as about 1 physical pixel
-per point at a scale of 200 %. On Hyprland with `force_zero_scaling` and `GDK_SCALE` set, an
-XWayland UI can instead look ~2.5× oversized relative to the desktop (#10480).
+Деякі графічні драйвери зависають на шейдері, який SolidCraft використовує для побудови тіл на GPU, і
+система потім перезапускає GPU. SolidCraft уже будує тіла на CPU на AMD FirePro
+D300/D500/D700 (Mac Pro 2013). На іншому GPU з такою поведінкою запустіть SolidCraft із
+встановленим `SOLIDCRAFT_CPU_TESS=1`, щоб будувати тіла на CPU, і відкрийте issue з назвою GPU.
 
-Run SolidCraft on native Wayland instead: Preferences › Graphics › **Window system** ›
-Wayland, which applies at the next start (Automatic already picks Wayland on niri and Hyprland).
-Versions without that setting (0.21.0 and earlier) take `SOLIDCRAFT_WAYLAND=1` in the
-environment:
+<a id="the-interface-looks-blurry-on-linux-with-display-scaling"></a>
+
+## Інтерфейс виглядає розмитим на Linux із масштабуванням дисплея
+
+На Linux SolidCraft працює через XWayland щоразу, коли доступний X-дисплей, тому що перетягування
+файлів із файлового менеджера працює лише там (niri та Hyprland залишаються на нативному Wayland,
+коли вибрано Automatic). Композитор, який не дозволяє програмам X11 масштабувати себе самостійно, малює
+вікно XWayland на 100 % і розтягує його до масштабу монітора, тому текст і піктограми виглядають м’якими.
+Це трапляється з дробовим масштабуванням (125 %, 140 %), а на GNOME 47 (RHEL і Rocky Linux 10)
+за будь-якого масштабу, включно з 200 %. Діагностика у звіті про помилку показує це як приблизно 1 фізичний піксель
+на пункт за масштабу 200 %. На Hyprland з установленими `force_zero_scaling` і `GDK_SCALE`
+інтерфейс XWayland натомість може виглядати приблизно у 2.5× завеликим відносно робочого столу (#10480).
+
+Запустіть SolidCraft на нативному Wayland натомість: Preferences › Graphics › **Window system** ›
+Wayland, що застосовується під час наступного запуску (Automatic уже вибирає Wayland на niri та Hyprland).
+Версії без цього налаштування (0.21.0 і раніші) приймають `SOLIDCRAFT_WAYLAND=1` у
+середовищі:
 
 ```
 SOLIDCRAFT_WAYLAND=1 solidcraft
 ```
 
-On native Wayland, dropping files onto the window doesn't work; use File > Open or pass the file
-on the command line.
-[Wayland, XWayland, niri and Hyprland](https://github.com/tangency-labs/solidcraft/blob/main/docs/nix.md#wayland-xwayland-niri-and-hyprland)
-has the details.
+На нативному Wayland скидання файлів у вікно не працює; використовуйте File > Open або передайте файл
+у командному рядку.
+[Wayland, XWayland, niri та Hyprland](https://github.com/tangency-labs/solidcraft/blob/main/docs/nix.md#wayland-xwayland-niri-and-hyprland)
+містить подробиці.
 
-## Trackpad pinch does nothing on Linux
+<a id="trackpad-pinch-does-nothing-on-linux"></a>
 
-A Wayland compositor reports touchpad gestures only to native Wayland windows. Through
-XWayland there is no gesture protocol, so a pinch never reaches SolidCraft at all (two-finger
-scrolling still works there, because X11 reports it as a wheel). Run SolidCraft on native
-Wayland (see above) and pinch zooms the view at the cursor, as it already did on macOS and
-the browser.
+## Зведення пальцями на трекпаді нічого не робить на Linux
 
-## SolidCraft closes right away on Windows
+Композитор Wayland повідомляє жести тачпада лише нативним вікнам Wayland. Через
+XWayland немає протоколу жестів, тому зведення пальцями взагалі не доходить до SolidCraft (прокручування двома пальцями
+там усе ще працює, тому що X11 повідомляє його як колесо). Запустіть SolidCraft на нативному
+Wayland (див. вище), і зведення пальцями масштабуватиме вигляд у позиції курсора, як це вже працювало на macOS і
+в браузері.
 
-A graphics driver can crash the app while it starts, before SolidCraft can show anything (an
-old Intel Vulkan driver, `igvk64.dll`, did). Windows' Event Viewer names the driver under
+<a id="solidcraft-closes-right-away-on-windows"></a>
+
+## SolidCraft одразу закривається на Windows
+
+Графічний драйвер може аварійно завершити програму під час запуску, ще до того, як SolidCraft зможе щось показати (так робив
+старий драйвер Intel Vulkan, `igvk64.dll`). Event Viewer у Windows вказує драйвер у розділі
 *Windows Logs › Application* ("Faulting module name").
 
-SolidCraft lets wgpu, its graphics library, choose the graphics card. On Windows it starts
-Direct3D 12 alone, as Firefox does with the same library, so the Vulkan and OpenGL drivers are
-not loaded unless you choose them; on macOS it uses Metal, on Linux Vulkan, then OpenGL.
-Choosing the API in **Preferences > Graphics > Graphics API**, or setting `WGPU_BACKEND`,
-starts only that one.
+SolidCraft дозволяє wgpu, своїй графічній бібліотеці, вибирати графічну карту. На Windows він запускає
+лише Direct3D 12, як Firefox із тією самою бібліотекою, тому драйвери Vulkan і OpenGL
+не завантажуються, якщо ви їх не виберете; на macOS він використовує Metal, на Linux — Vulkan, потім OpenGL.
+Вибір API у **Preferences > Graphics > Graphics API** або встановлення `WGPU_BACKEND`
+запускає лише його.
 
-If the window can't open, SolidCraft starts once more on the software renderer, which doesn't
-depend on the graphics driver. After a launch that failed to come up or lost its graphics device,
-the next one starts in safe graphics mode on the software renderer.
+Якщо вікно не може відкритися, SolidCraft запускається ще раз із програмним рендерером, який не
+залежить від графічного драйвера. Після запуску, який не зміг відкритися або втратив графічний пристрій,
+наступний запускається в безпечному графічному режимі з програмним рендерером.
 
-Choose **Preferences > Graphics > Graphics API** to select an API for the next start.
-The page shows the current API separately from the saved choice. **Automatic** is
-Direct3D 12 on Windows. **Vulkan** enables GPU path tracing when the graphics device
-supports it. **Direct3D 12** and **OpenGL** remain available for compatibility.
+Виберіть **Preferences > Graphics > Graphics API**, щоб вибрати API для наступного запуску.
+Сторінка показує поточний API окремо від збереженого вибору. **Automatic** — це
+Direct3D 12 на Windows. **Vulkan** вмикає трасування шляхів на GPU, коли графічний пристрій
+його підтримує. **Direct3D 12** і **OpenGL** залишаються доступними для сумісності.
 
-Use **Restart now** to apply the saved choice. SolidCraft asks about unsaved designs
-before it closes and reopens saved designs after restarting. Canceling that save prompt
-keeps the app open; the selected API remains saved for the next start. Canceling
-Preferences restores the setting from when the dialog opened.
+Використайте **Restart now**, щоб застосувати збережений вибір. SolidCraft запитає про незбережені проєкти
+перед закриттям і знову відкриє збережені проєкти після перезапуску. Скасування цього запиту на збереження
+залишає програму відкритою; вибраний API залишається збереженим для наступного запуску. Скасування
+Preferences відновлює налаштування, яке було на момент відкриття діалогового вікна.
 
-A newly selected API gets one guarded startup attempt. If the app stops before its first
-frame is presented, the next normal launch restores the previous choice. A handled
-startup failure restores it before retrying. A failure to save the guard uses software
-rendering for that launch. The guard does not detect a blank image or a hang after the
-first frame; on Windows the hang check above handles a hang, and device-loss recovery
-still applies.
+Щойно вибраний API отримує одну захищену спробу запуску. Якщо програма зупиняється до показу першого
+кадру, наступний звичайний запуск відновлює попередній вибір. Оброблений
+збій запуску відновлює його перед повторною спробою. Збій збереження захисту використовує програмний
+рендеринг для цього запуску. Захист не виявляє порожнє зображення або зависання після
+першого кадру; на Windows перевірка зависання вище обробляє зависання, а відновлення після
+втрати пристрою все ще застосовується.
 
-Safe mode uses the software renderer without consuming a pending API choice. An explicit
-launch override still takes precedence and is shown in Graphics. Changing the API in
-Preferences does not require commands, environment variables or editing settings files.
+Безпечний режим використовує програмний рендерер, не витрачаючи очікуваний вибір API. Явне
+перевизначення запуску все ще має пріоритет і показується в Graphics. Зміна API в
+Preferences не потребує команд, змінних середовища або редагування файлів налаштувань.
 
-## GPU path tracing is unavailable in a Direct3D 12 session
+<a id="gpu-path-tracing-is-unavailable-in-a-direct3d-12-session"></a>
 
-On Windows, GPU path tracing needs a Vulkan session. SolidCraft does not load Vulkan
-behind a Direct3D 12 window, because initializing another installed driver can crash
-the process.
+## Трасування шляхів на GPU недоступне в сеансі Direct3D 12
 
-In Render, select **GPU path tracing**, then **Restart with Vulkan** in the backend
-message. Alternatively, choose **Vulkan** in **Preferences > Graphics > Graphics API**
-and use **Restart now**. Both use the saved setting and the startup recovery described
-above. CPU image methods remain available.
+На Windows трасування шляхів на GPU потребує сеансу Vulkan. SolidCraft не завантажує Vulkan
+позаду вікна Direct3D 12, тому що ініціалізація іншого встановленого драйвера може аварійно завершити
+процес.
 
-A successful Vulkan window does not guarantee that every GPU supports the path tracer.
-If shader setup or a device capability still fails, Render reports that reason.
-The API switch does not reduce shader compiler memory use.
+У Render виберіть **GPU path tracing**, потім **Restart with Vulkan** у повідомленні бекенда.
+Або виберіть **Vulkan** у **Preferences > Graphics > Graphics API**
+і використайте **Restart now**. Обидва варіанти використовують збережене налаштування й описане вище
+відновлення запуску. Методи зображення на CPU залишаються доступними.
 
-With OpenGL on Windows, SolidCraft presents the OpenGL surface inside a borderless child window
-so the application bar stays the window's title bar without older Intel drivers shifting the
-picture down by a system title bar's height. If the child surface cannot be created, the window
-falls back to the Windows title bar above SolidCraft's application bar.
+Успішне вікно Vulkan не гарантує, що кожен GPU підтримує трасувальник шляхів.
+Якщо налаштування шейдерів або можливість пристрою все ще дає збій, Render повідомляє цю причину.
+Перемикання API не зменшує використання пам’яті компілятором шейдерів.
 
-## SolidCraft restarted, saying the graphics device was reset
+З OpenGL на Windows SolidCraft показує поверхню OpenGL усередині дочірнього вікна без рамки,
+щоб панель програми залишалася рядком заголовка вікна без того, щоб старі драйвери Intel зміщували
+зображення вниз на висоту системного рядка заголовка. Якщо дочірню поверхню не вдається створити, вікно
+повертається до рядка заголовка Windows над панеллю програми SolidCraft.
 
-When the graphics driver stops responding, the system resets it (on Windows, "Display driver
-stopped responding and has recovered"), and the graphics device SolidCraft draws with is gone
-for good: the window can't draw anything more. On Linux that is when the driver reports the
-device lost (Vulkan's `VK_ERROR_DEVICE_LOST`), as after a GPU reset or, with some drivers, after
-waking from sleep. SolidCraft then closes, writes the unsaved changes of every open design for
-recovery, and starts again; the new window says what happened, with what the graphics driver
-reported, and offers the changes back. A design whose changes couldn't be written (no recovery
-folder, or the write failed) is named there instead. The old window
-closes on its own; SolidCraft doesn't wait for the driver to release it. If the device is reset
-again within ten minutes of that restart, the next start uses software rendering, which doesn't
-depend on the graphics driver. Updating the graphics driver from the GPU maker usually stops the
-resets. Laptops that lose the device on waking from sleep (often with an NVIDIA GPU that doesn't
-drive the screen) can keep SolidCraft on the integrated GPU instead: Preferences › Graphics.
+<a id="solidcraft-restarted-saying-the-graphics-device-was-reset"></a>
 
-## SolidCraft closed while the GPU path tracer was being set up
+## SolidCraft перезапустився, повідомивши, що графічний пристрій було скинуто
 
-Choosing **GPU path tracing** in the Render workspace first has the graphics driver compile the
-path tracer, which can take minutes. A few drivers crash while compiling it, and the crash takes
-SolidCraft with it; nothing inside SolidCraft can catch a crash inside the driver. SolidCraft
-remembers that setup (`gpu-path-setup.json` in the settings folder) and doesn't run it again by
-itself on that graphics adapter and driver: the Render workspace says what happened and offers
-**Try again**. CPU ray tracing still works. A driver update also tries the setup again, and so
-does deleting that file.
+Коли графічний драйвер перестає відповідати, система скидає його (у Windows: "Драйвер дисплея
+перестав відповідати та був відновлений"), і графічний пристрій, за допомогою якого SolidCraft виконує відтворення, зникає
+остаточно: вікно більше не може нічого відображати. У Linux це відбувається, коли драйвер повідомляє про
+втрату пристрою (Vulkan `VK_ERROR_DEVICE_LOST`), як після скидання GPU або, з деякими драйверами, після
+виходу зі сну. SolidCraft тоді закривається, записує незбережені зміни кожного відкритого проєкту для
+відновлення і запускається знову; нове вікно повідомляє, що сталося, що саме повідомив графічний драйвер,
+і пропонує повернути зміни. Проєкт, зміни якого не вдалося записати (немає папки відновлення
+або запис не вдався), натомість буде там названо. Старе вікно
+закривається саме; SolidCraft не чекає, доки драйвер його звільнить. Якщо пристрій буде скинуто
+знову протягом десяти хвилин після цього перезапуску, наступний запуск використовуватиме програмний рендеринг, який не
+залежить від графічного драйвера. Оновлення графічного драйвера від виробника GPU зазвичай припиняє
+скидання. Ноутбуки, які втрачають пристрій під час виходу зі сну (часто з NVIDIA GPU, що не
+керує екраном), можуть натомість залишати SolidCraft на інтегрованому GPU: Preferences › Graphics.
 
-## A design saved by 0.10 won't open in an older version
+<a id="solidcraft-closed-while-the-gpu-path-tracer-was-being-set-up"></a>
 
-Designs saved by a newer SolidCraft use a newer file format. Older versions may refuse them with
-"this design was saved by a newer SolidCraft" and don't change the file: open them with the current
-version. Recent versions open them with a notice, and a feature they can't read shows an error
-on the timeline; update to build it.
+## SolidCraft закрився під час налаштування трасувальника шляхів GPU
 
-## Save As says the file can't be found (Windows)
+Вибір **GPU path tracing** у робочій області Render спочатку змушує графічний драйвер скомпілювати
+трасувальник шляхів, що може тривати хвилини. Деякі драйвери аварійно завершуються під час його компіляції,
+і цей збій забирає із собою SolidCraft; ніщо всередині SolidCraft не може перехопити збій усередині драйвера. SolidCraft
+запам’ятовує це налаштування (`gpu-path-setup.json` у папці налаштувань) і не запускає його знову
+самостійно на цьому графічному адаптері та драйвері: робоча область Render повідомляє, що сталося, і пропонує
+**Try again**. Трасування променів на CPU й надалі працює. Оновлення драйвера також повторює спробу налаштування, і те
+саме робить видалення цього файлу.
 
-If saving into *Documents* (or *Pictures*, *Desktop* and other protected folders) fails with a
-"File not found" message from the Windows save dialog and nothing is saved, Windows Security's
-*Controlled folder access* is probably blocking SolidCraft. Windows usually also shows an
-"Unauthorized changes blocked" notification. Either save to a folder that isn't protected, or
-allow SolidCraft: *Windows Security › Virus & threat protection › Ransomware protection ›
-Controlled folder access › Allow an app through Controlled folder access*, then add
+<a id="a-design-saved-by-010-wont-open-in-an-older-version"></a>
+
+## Проєкт, збережений у 0.10, не відкривається в старішій версії
+
+Проєкти, збережені новішою версією SolidCraft, використовують новіший формат файлу. Старіші версії можуть відхиляти їх із повідомленням
+"цей проєкт було збережено новішою версією SolidCraft" і не змінюють файл: відкрийте їх у поточній
+версії. Останні версії відкривають їх із повідомленням, а елемент, який вони не можуть прочитати, показує помилку
+на стрічці історії; оновіть, щоб його побудувати.
+
+<a id="save-as-says-the-file-cant-be-found-windows"></a>
+
+## Save As повідомляє, що файл не знайдено (Windows)
+
+Якщо збереження в *Documents* (або *Pictures*, *Desktop* та інші захищені папки) завершується невдачею з
+повідомленням "Файл не знайдено" з діалогового вікна збереження Windows і нічого не зберігається, імовірно, Windows Security
+*Controlled folder access* блокує SolidCraft. Windows зазвичай також показує сповіщення
+"Несанкціоновані зміни заблоковано". Або збережіть у папку, яка не захищена, або
+дозвольте SolidCraft: *Windows Security › Virus & threat protection › Ransomware protection ›
+Controlled folder access › Allow an app through Controlled folder access*, потім додайте
 `solidcraft.exe`.

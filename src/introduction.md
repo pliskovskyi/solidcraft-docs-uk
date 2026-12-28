@@ -1,42 +1,40 @@
 > **Цей посібник є українським перекладом офіційної англомовної документації SolidCraft.**
-> Оригінал англійською: <https://docs.solidcraft.io/
+> Оригінал англійською: <https://docs.solidcraft.io/>.
 >
-> Переклад виконано виробником філаменту для 3D-принтерів **[Techfil](https://techfil.com.ua/)** (дата перекладу: **28.12.2026**).>.
->
-> Переклад ще не завершено: частина розділів поки що подана англійською мовою оригіналу.
+> Переклад виконано виробником філаменту для 3D-принтерів **[Techfil](https://techfil.com.ua/)** (дата перекладу: **28.12.2026**).
 
 # SolidCraft
 
-SolidCraft is an open-source parametric 3D CAD application written in pure Rust.
-Sketch on a plane, constrain and dimension the sketch, turn profiles
-into solids with features on a timeline, and change a parameter to watch the whole timeline
-rebuild.
+SolidCraft — це параметричний 3D CAD-застосунок із відкритим кодом, написаний на чистому Rust.
+Створюйте ескіз на площині, задавайте для ескізу обмеження й розміри, перетворюйте профілі
+на тверді тіла за допомогою елементів на стрічці історії та змінюйте параметр, щоб побачити, як уся стрічка історії
+перебудовується.
 
-![The sample plate in SolidCraft](generated/sample-plate.png)
+![Приклад пластини в SolidCraft](generated/sample-plate.png)
 
-It runs as:
+Він працює як:
 
-- a **desktop app** for Windows and Linux (egui + wgpu);
-- a **web app** in the browser (wasm, WebGPU or WebGL2), [try it here](app/);
-- a **headless CLI**, `solidcraft-cli`, that runs command scripts, measures and exports;
-- an **MCP server** that AI agents model with, headless or driving the running app.
+- **настільний застосунок** для Windows і Linux (egui + wgpu);
+- **вебзастосунок** у браузері (wasm, WebGPU або WebGL2), [спробуйте тут](app/);
+- **headless CLI** (без графічного інтерфейсу), `solidcraft-cli`, що виконує командні скрипти, вимірює та експортує;
+- **MCP-сервер**, за допомогою якого AI-агенти моделюють: у режимі headless або керуючи запущеним застосунком.
 
-Everything the user can do is a *command* with JSON parameters. The toolbar, the dialogs, scripts,
-the CLI, the control channel and MCP all run the same commands, so anything you can click you can
-also script, test or hand to an agent.
+Усе, що може зробити користувач, є *командою* з параметрами JSON. Панель інструментів, діалогові вікна, скрипти,
+CLI, канал керування та MCP виконують ті самі команди, тож усе, що можна зробити клацанням миші, можна
+також записати у скрипт, протестувати або доручити агенту.
 
-SolidCraft is early. Sketching, solid modelling, parameters, components with joints, sheet metal
-and a plastic-enclosure subset work; surfaces, drawings, CAM and simulation are deferred. The
-[roadmap](https://github.com/bherbruck/solidcraft/blob/main/ROADMAP.md) has the details, and
-the [feature list](dev/features.md) lists every command by area, and the
-[reference tests](dev/oracle.md) check modelling results against analytic and FreeCAD values.
+SolidCraft перебуває на ранній стадії. Ескізування, моделювання твердих тіл, параметри, компоненти зі з’єднаннями, листовий метал
+і базовий набір інструментів для пластикових корпусів уже працюють; поверхні, креслення, CAM і симуляцію відкладено. У
+[дорожній карті](https://github.com/bherbruck/solidcraft/blob/main/ROADMAP.md) наведено подробиці, а
+[список функцій](dev/features.md) перелічує кожну команду за областю, і
+[еталонні тести](dev/oracle.md) перевіряють результати моделювання за аналітичними значеннями та значеннями FreeCAD.
 
-This book has two halves: the **user guide** for people modelling with SolidCraft, and the
-**developer guide** for people working on it. The [command reference](reference/commands.md) is
-generated from the code on every build.
+Ця книга має дві частини: **посібник користувача** для тих, хто моделює в SolidCraft, і
+**посібник розробника** для тих, хто працює над ним. [Довідник команд](reference/commands.md)
+генерується з коду під час кожної збірки.
 
-SolidCraft is licensed MIT OR Apache-2.0. It is independent: behaviour is designed from public
-documentation, general CAD conventions and user feedback, and reference tests use analytic
-values and open-source tools. SolidCraft is not affiliated with Autodesk, Dassault Systèmes,
-PTC or any other CAD vendor; product names such as Fusion, SolidWorks and Onshape are trademarks of
-their respective owners, named only to describe compatibility.
+SolidCraft ліцензовано за MIT OR Apache-2.0. Він незалежний: поведінку спроєктовано на основі публічної
+документації, загальноприйнятих у CAD правил і відгуків користувачів, а еталонні тести використовують аналітичні
+значення та інструменти з відкритим кодом. SolidCraft не пов’язаний з Autodesk, Dassault Systèmes,
+PTC чи будь-яким іншим постачальником CAD; назви продуктів, як-от Fusion, SolidWorks і Onshape, є торговельними марками
+їхніх відповідних власників і згадані лише для опису сумісності.

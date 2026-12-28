@@ -1,10 +1,16 @@
+<a id="getting-started"></a>
+
 # Початок роботи
 
 SolidCraft працює на комп’ютері (Windows, macOS та Linux) або у веббраузері. Проєкти зберігаються як файли `.sc`.
 
+<a id="desktop"></a>
+
 ## Десктопна версія
 
 Завантажте інсталятор для вашої системи з [розділу Download у README](https://github.com/tangency-labs/solidcraft#download) або зі [сторінки релізів](https://github.com/tangency-labs/solidcraft/releases), а потім виконайте наведені нижче кроки для вашої операційної системи.
+
+<a id="the-start-page"></a>
 
 ### Початкова сторінка
 
@@ -22,6 +28,8 @@ SolidCraft відкривається на початковій сторінці
 <video src="../media/getting-started/sample.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Клік по плитці Sample Plate на початковій сторінці: зразок відкривається, і вигляд обертається, щоб оглянути його з усіх боків"></video>
 
 Далі [Огляд вікна](ui-tour.md) покаже, що і де знаходиться, а [Ескізування крок за кроком](sketching.md#step-by-step) допоможе розпочати створення власної деталі.
+
+<a id="installing-on-windows"></a>
 
 ### Встановлення на Windows
 
@@ -43,6 +51,8 @@ SolidCraft відкривається на початковій сторінці
 ### Linux AppImage
 
 Зробіть завантажений файл `.AppImage` виконуваним і відкрийте його. Під час першого запуску він додасть SolidCraft до меню вашого робочого столу. Якщо програма не запускається, перегляньте [довідник зі встановлення](install-reference.md#linux-appimage).
+
+<a id="linux-apt-repository"></a>
 
 ### APT-репозиторій для Linux
 
@@ -85,6 +95,8 @@ sudo snap install --dangerous ./solidcraft-linux-aarch64.snap
 
 Програми, встановлені через Snap, не оновлюються автоматично; деталі описані в [довіднику зі встановлення](install-reference.md#linux-snap).
 
+<a id="building-it-yourself"></a>
+
 ### Самостійна збірка
 
 Щоб зібрати SolidCraft із вихідного коду, встановіть [rustup](https://rustup.rs/), який завантажить версію Rust, закріплену в репозиторії (`rust-toolchain.toml`, 1.99.1), під час першого запуску `cargo` у ньому:
@@ -95,6 +107,8 @@ cargo run --release -p solidcraft -- --sample   # opens with a sample part
 ```
 
 Команда `solidcraft part.step` відкриває файл STEP, IGES, 3MF, STL або OBJ як новий проєкт, а `solidcraft design.sc` відкриває збережений проєкт. Збірки для Windows крос-компілюються з Linux за допомогою `cargo xwin build --release --target x86_64-pc-windows-msvc -p solidcraft`.
+
+<a id="web"></a>
 
 ## Вебверсія
 

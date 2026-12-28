@@ -1,226 +1,245 @@
 # 2D Timeline
 
-The 2D Timeline is an optional view of the timeline. It shows each feature in the row of the
-component it changes. Columns are timeline steps, from left to right in the order SolidCraft
-computes them. Rows are the root of the design and its components. In an assembly with many
-components, you can see which component owns each step and which steps depend on each other.
+2D Timeline — це необов’язковий вигляд стрічки історії. Він показує кожен елемент у рядку
+компонента, який цей елемент змінює. Стовпці — це кроки стрічки історії, зліва направо в порядку, у якому SolidCraft
+їх обчислює. Рядки — це корінь проєкту та його компоненти. У складанні з багатьма
+компонентами ви можете бачити, якому компоненту належить кожен крок і які кроки залежать один від одного.
 
-![The SolidCraft window with the 2D Timeline enabled](../generated/timeline-2d-overview.png)
+![Вікно SolidCraft з увімкненим 2D Timeline](../generated/timeline-2d-overview.png)
 
-## Turning on the 2D Timeline
+<a id="turning-on-the-2d-timeline"></a>
 
-The bottom timeline is the 1D strip when it is one row high and the 2D Timeline when it is taller, the
-way the History in a side column changes between its strip and its names as you widen it. You switch
-in the timeline itself:
+## Увімкнення 2D Timeline
 
-1. **The chevron**: At the right end of the timeline's header, a chevron points up in the 1D strip.
-   Click it to raise the row to the 2D Timeline's standard height; the chevron then points down, and a
-   click lowers the row back to the strip.
-2. **Dragging the top edge**: Drag the timeline's top edge up or down. The 2D Timeline is at least
-   two rows high. Heights between the strip and those two rows are skipped, and the row keeps the
-   view it has until you drag well past the middle of that gap. While a release would switch, the
-   preview names the switch, "Show 1D Timeline" or "Show 2D Timeline".
-3. **Control channel or agent tools**: Set `timeline_2d` through the control channel. The first
-   request on a connection also needs a `"token"` parameter:
+Нижня стрічка історії є 1D-смугою, коли має висоту в один рядок, і 2D Timeline, коли вона вища, так само,
+як History у бічному стовпці перемикається між своєю смугою та назвами, коли ви розширюєте його. Перемикання
+відбувається в самій стрічці історії:
+
+1. **Шеврон**: У правому кінці заголовка стрічки історії шеврон у 1D-смузі спрямований угору.
+   Клацніть його, щоб підняти рядок до стандартної висоти 2D Timeline; після цього шеврон буде спрямований униз, і
+   клацання опустить рядок назад до смуги.
+2. **Перетягування верхнього краю**: Перетягніть верхній край стрічки історії вгору або вниз. 2D Timeline має щонайменше
+   два рядки заввишки. Висоти між смугою і цими двома рядками пропускаються, а рядок зберігає
+   поточний вигляд, доки ви не перетягнете його далеко за середину цього проміжку. Коли відпускання призведе до перемикання,
+   попередній перегляд називає перемикання: "Show 1D Timeline" або "Show 2D Timeline".
+3. **Канал керування або інструменти агента**: Установіть `timeline_2d` через канал керування. Перший
+   запит у з’єднанні також потребує параметра `"token"`:
    ```json
    {"id": 1, "method": "ui.prefs", "params": {"timeline_2d": true}}
    ```
 
-The 2D Timeline shows only at the bottom of the window. With the history on the left, under the
-browser or in the browser, there is no chevron and the 1D list stays.
+2D Timeline показується лише внизу вікна. Коли History розташований ліворуч, під
+Browser або в Browser, шеврона немає, а 1D-список залишається.
 
-The 2D Timeline is the History panel itself, taller. Its header holds the title, the playback
-buttons (First, Back, Play, Forward, Last), the settings button and the chevron. SolidCraft remembers
-the height with the rest of your layout.
+2D Timeline — це сам panel History, лише вищий. Його заголовок містить назву, кнопки
+відтворення (First, Back, Play, Forward, Last), кнопку налаштувань і шеврон. SolidCraft запам’ятовує
+висоту разом з рештою вашого компонування.
 
-### Options
+<a id="options"></a>
 
-Click the settings button (the sliders) in the 2D Timeline's header for its options. A check mark
-shows what is on.
+### Параметри
 
-- **Alignment Dots**: the small dots in empty cells.
-- **Click a Row to Activate**: whether a click on a row's label activates its component.
-- **Unsuppress: Restore State** or **Unsuppress: All Features**: what unsuppressing a feature brings
-  back (see [Suppressing features](#suppressing-features)).
+Клацніть кнопку налаштувань (повзунки) у заголовку 2D Timeline, щоб відкрити його параметри. Позначка
+показує, що ввімкнено.
 
-The outline colours come from the theme: amber for prerequisites, blue for dependents.
+- **Alignment Dots**: малі крапки в порожніх клітинках.
+- **Click a Row to Activate**: чи клацання мітки рядка активує його компонент.
+- **Unsuppress: Restore State** або **Unsuppress: All Features**: що повертає скасування пригнічення елемента
+  (див. [Пригнічення елементів](#suppressing-features)).
 
-![The 2D Timeline's settings menu](../generated/timeline-2d-settings.png)
+Кольори контурів походять із теми: бурштиновий для передумов, синій для залежних елементів.
 
-### Changing the height
+![Меню налаштувань 2D Timeline](../generated/timeline-2d-settings.png)
 
-Drag the top edge of the 2D Timeline panel to change its height, as with any panel at the bottom.
+<a id="changing-the-height"></a>
 
-- **One row**: Drag the edge down as far as it goes. The 2D Timeline then shows one component row
-  (116 px) and a vertical scrollbar on the right. The 3D view keeps as much height as possible.
+### Зміна висоти
 
-![2D Timeline vertically resized to a single visible component track](../generated/timeline-2d-resize-1row.png)
+Перетягніть верхній край панелі 2D Timeline, щоб змінити її висоту, як і для будь-якої панелі внизу.
 
-- **All rows**: Drag the edge up until every component row shows. When the rows still don't fit,
-  drag an empty area of the rows to pan them (grab and pan). You can also drag with the middle
-  mouse button anywhere on the timeline, turn the mouse wheel, or use the vertical scrollbar on
-  the right.
+- **Один рядок**: Перетягніть край униз настільки, наскільки можливо. Після цього 2D Timeline показує один рядок компонента
+  (116 px) і вертикальну смугу прокручування праворуч. 3D-вигляд зберігає якомога більшу висоту.
 
-![2D Timeline vertically resized to fit all five component tracks](../generated/timeline-2d-overview.png)
+![2D Timeline зі зміненою вертикальною висотою до однієї видимої доріжки компонента](../generated/timeline-2d-resize-1row.png)
+
+- **Усі рядки**: Перетягніть край угору, доки не буде видно кожен рядок компонента. Якщо рядки все одно не вміщуються,
+  перетягніть порожню область рядків, щоб панорамувати їх (захопіть і панорамуйте). Ви також можете перетягувати середньою
+  кнопкою миші будь-де на стрічці історії, прокручувати колесо миші або використовувати вертикальну смугу прокручування
+  праворуч.
+
+![2D Timeline зі зміненою вертикальною висотою так, щоб умістити всі п’ять доріжок компонентів](../generated/timeline-2d-overview.png)
 
 ### Floating
 
-Choose **Floating** in the panel's `…` menu to lift the 2D Timeline off the bottom. It floats just
-above where it was docked, at the same width and height, so it doesn't cover the Browser. Choose
-**Bottom** in the same menu to dock it again, or **Pop out to window** to give it its own window.
-The 2D Timeline doesn't join another panel's tabs, because it needs the full width. Collapsed while
-floating, it shows its header where its bottom edge was, and expanding it grows it upward again.
+Виберіть **Floating** у меню `…` панелі, щоб від’єднати 2D Timeline від нижнього краю. Він плаває безпосередньо
+над місцем, де був пристикований, з тією самою шириною та висотою, тому не закриває Browser. Виберіть
+**Bottom** у тому самому меню, щоб пристикувати його знову, або **Pop out to window**, щоб надати йому власне вікно.
+2D Timeline не приєднується до вкладок іншої панелі, оскільки йому потрібна повна ширина. Згорнутий під час
+плавання, він показує свій заголовок там, де був його нижній край, а під час розгортання знову росте вгору.
 
-### Modeling and Assembly tracks
+<a id="modeling-and-assembly-tracks"></a>
 
-When the design has joints, the 2D Timeline has two parts side by side: **Modeling Features**
-(blue) and **Assembly & Joints** (purple). A vertical splitter separates them.
+### Доріжки Modeling і Assembly
 
-- **Both tracks**: This is the default. Drag the grip in the middle of the splitter to change how
-  much width each track gets.
+Коли проєкт має з’єднання, 2D Timeline має дві частини поруч: **Modeling Features**
+(синя) і **Assembly & Joints** (пурпурова). Вертикальний розділювач відокремлює їх.
 
-![Horizontally split track view showing Modeling Features and Assembly & Joints side-by-side](../generated/timeline-2d-corridor-selection.png)
+- **Обидві доріжки**: Це стандартний режим. Перетягніть захват посередині розділювача, щоб змінити,
+  скільки ширини отримує кожна доріжка.
 
-- **Modeling track only**: Click the lower, purple button on the splitter (`>|`). The Assembly track
-  closes into a narrow tab at the right, and the Modeling track takes the full width. The button
-  then shows `◫`; click it to show both tracks again.
+![Горизонтально розділений вигляд доріжок, що показує Modeling Features і Assembly & Joints поруч](../generated/timeline-2d-corridor-selection.png)
 
-![Fully expanded Modeling Features track view with Assembly contracted into the right dock tab](../generated/timeline-2d-view-modeling-full.png)
+- **Лише доріжка Modeling**: Клацніть нижню, пурпурову кнопку на розділювачі (`>|`). Доріжка Assembly
+  згортається у вузьку вкладку праворуч, а доріжка Modeling займає всю ширину. Після цього кнопка
+  показує `◫`; клацніть її, щоб знову показати обидві доріжки.
 
-- **Assembly track only**: Click the upper, blue button on the splitter (`|<`). The Modeling track
-  closes into a narrow tab at the left, and the Assembly track takes the full width. The button
-  then shows `◫`; click it to show both tracks again.
+![Повністю розгорнутий вигляд доріжки Modeling Features з Assembly, стисненою в праву вкладку стикування](../generated/timeline-2d-view-modeling-full.png)
 
-![Fully expanded Assembly & Joints track view with Modeling contracted into the left dock tab](../generated/timeline-2d-view-assembly-full.png)
+- **Лише доріжка Assembly**: Клацніть верхню, синю кнопку на розділювачі (`|<`). Доріжка Modeling
+  згортається у вузьку вкладку ліворуч, а доріжка Assembly займає всю ширину. Після цього кнопка
+  показує `◫`; клацніть її, щоб знову показати обидві доріжки.
 
-  A closed track's tab shows how many steps or joints it holds, with the track's name below. When
-  the 2D Timeline is too short for the full name, the tab shows a shorter one ("Modeling",
-  "Assembly"), or only the count; hover over the tab to see which track it is.
+![Повністю розгорнутий вигляд доріжки Assembly & Joints з Modeling, стисненою в ліву вкладку стикування](../generated/timeline-2d-view-assembly-full.png)
 
-- **Joints**: Each joint shows a chip in the row of each component it connects, with its type
-  under its step number. Its right-click menu has the joint's actions. When you select a joint, the
-  2D Timeline highlights the other joints that share a component row with it. This shows shared
-  rows only; it does not follow how the joints move each other.
+  Вкладка закритої доріжки показує, скільки кроків або з’єднань вона містить, із назвою доріжки нижче. Коли
+  2D Timeline занадто низький для повної назви, вкладка показує коротшу ("Modeling",
+  "Assembly") або лише кількість; наведіть вказівник на вкладку, щоб побачити, яка це доріжка.
 
-![Split Assembly & Joints track with active joint selection and kinematic dependencies](../generated/timeline-2d-assembly.png)
+- **Joints**: Кожне з’єднання показує чип у рядку кожного компонента, який воно з’єднує, із його типом
+  під номером кроку. Його меню правою кнопкою миші містить дії з’єднання. Коли ви вибираєте з’єднання,
+  2D Timeline підсвічує інші з’єднання, які мають із ним спільний рядок компонента. Це показує лише спільні
+  рядки; воно не відстежує, як з’єднання рухають одне одного.
 
-## Rows and columns
+![Розділена доріжка Assembly & Joints з активним вибором з’єднання та кінематичними залежностями](../generated/timeline-2d-assembly.png)
 
-- **Rows**: The top row is the root of the design. Each component follows in the order of the
-  browser, active or not. Each row starts with a round **activation** indicator (`○` inactive, `⊙`
-  active), as in the browser. While **Click a Row to Activate**
-  (`timeline_2d_component_activation`) is on, which is the default, a click on a row's label makes
-  that component active (`component.activate`). While it is off, the indicator only shows which
-  component is active.
-- **Active row**: The row of the active component has a light accent background. You can see at a
-  glance which component a new feature goes into.
-- **Columns**: Each column is one timeline step, in the order SolidCraft computes the steps. After a
-  reorder, this can differ from the order in which the features were made. An empty cell shows a
-  small dot (`·`), so you can follow a column across all rows.
-- **Features that change several components**: A feature that changes bodies in several components,
-  such as a `solid.combine` join or cut, or a joint, shows a chip in each of those rows. A dotted
-  vertical line connects the chips.
+<a id="rows-and-columns"></a>
 
-## The header
+## Рядки та стовпці
 
-The header has two rows:
+- **Рядки**: Верхній рядок — це корінь проєкту. Кожен компонент іде далі в порядку
+  Browser, активний він чи ні. Кожен рядок починається з круглого індикатора **activation** (`○` неактивний, `⊙`
+  активний), як у Browser. Поки **Click a Row to Activate**
+  (`timeline_2d_component_activation`) увімкнено, що є стандартним, клацання мітки рядка робить
+  цей компонент активним (`component.activate`). Коли це вимкнено, індикатор лише показує, який
+  компонент активний.
+- **Активний рядок**: Рядок активного компонента має світле акцентне тло. Ви можете з першого
+  погляду побачити, до якого компонента потрапить новий елемент.
+- **Стовпці**: Кожен стовпець — це один крок стрічки історії, у порядку, у якому SolidCraft обчислює кроки. Після
+  зміни порядку це може відрізнятися від порядку, у якому елементи були створені. Порожня клітинка показує
+  малу крапку (`·`), щоб ви могли простежити стовпець через усі рядки.
+- **Елементи, що змінюють кілька компонентів**: Елемент, який змінює тіла в кількох компонентах,
+  наприклад з’єднання або вирізання `solid.combine`, або з’єднання, показує чип у кожному з цих рядків. Пунктирна
+  вертикальна лінія з’єднує чипи.
 
-1. **Step row**:
-   - Shows the step numbers (`01`, `02`, `03`, ...), tick marks and status marks.
-   - Holds the **rollback marker**, a round pin. Drag the pin, or click a step number, to roll the
-     design back to just before that step. A click on a feature chip selects the feature and does
-     not roll back. In the Assembly & Joints track, a click on a joint step moves the assembly
-     marker. It does not roll back the design or change the joints.
-2. **Group row**:
-   - Shows a bracket and a name for each feature group.
-   - Shows the **movable corridor** (`[ ... ]`) while a feature is selected: the steps the feature
-     can move to.
+<a id="the-header"></a>
 
-## Dependencies and reordering
+## Заголовок
 
-A feature depends on the features it uses. An extrusion uses its sketch, and a fillet uses the body
-it rounds, so it must come after them. When you select a feature, the 2D Timeline shows these
-relations:
+Заголовок має два рядки:
 
-- **Selection**: A selected feature chip has a white outline.
-- **Prerequisites**: The steps the selected feature depends on, directly or through other steps,
-  have an amber outline. The feature cannot move before the last of them.
-- **Dependents**: The steps that depend on the selected feature have a blue outline. The feature
-  cannot move after the first of them.
-- **Movable corridor (`[ ... ]`)**: Green brackets in the group row and across the grid show the
-  steps the selected feature can move to without breaking the design.
-- **Checking the corridor**: A move can also break a feature through its shape alone, for example
-  a sketch that projects a face which a later cut puts a hole in. So when you select one feature,
-  SolidCraft tries each step of the corridor on a copy of the design, beside the window. While it
-  checks, a light runs along the cell dots from each end of the corridor towards the feature, and
-  each bracket then moves in to the last step where the move works. The result is kept until the
-  design changes. In the browser, the corridor is not checked; a drop that would break the design
-  is still refused.
-- **Reordering**: Drag a feature chip sideways within its corridor. The features between its old and
-  new step move one step the other way. A drop on the other side of the rollback marker also makes
-  the feature active or inactive to match where it lands, so its geometry can disappear or come
-  back. You cannot drag a feature into another component's row.
-- **Corridor at the rollback marker**: When a corridor bracket and the rollback marker are at the
-  same step boundary, the bracket moves 3 px into the corridor. Both stay visible, in the Modeling
-  and the Assembly track. Only the marker line reacts to the pointer.
+1. **Рядок кроків**:
+   - Показує номери кроків (`01`, `02`, `03`, ...), поділки та позначки стану.
+   - Містить **rollback marker**, круглу шпильку. Перетягніть шпильку або клацніть номер кроку, щоб відкотити
+     проєкт до стану безпосередньо перед цим кроком. Клацання чипа елемента вибирає елемент і
+     не виконує відкат. У доріжці Assembly & Joints клацання кроку з’єднання переміщує маркер складання.
+     Воно не відкочує проєкт і не змінює з’єднання.
+2. **Рядок груп**:
+   - Показує дужку та назву для кожної групи елементів.
+   - Показує **рухомий коридор** (`[ ... ]`), коли елемент вибрано: кроки, до яких елемент
+     можна перемістити.
 
-![Topological dependency highlighting and Movable Corridor selection](../generated/timeline-2d-corridor-selection.png)
+<a id="dependencies-and-reordering"></a>
 
-![Coincident rollback marker with Smart Inset inward bracket offset](../generated/timeline-2d-corridor-smart-inset.png)
+## Залежності та перевпорядкування
 
-## Groups and folding
+Елемент залежить від елементів, які він використовує. Видавлювання використовує свій ескіз, а скруглення використовує тіло,
+яке воно скруглює, тому воно має бути після них. Коли ви вибираєте елемент, 2D Timeline показує ці
+зв’язки:
 
-You can put features in named groups:
+- **Вибір**: Вибраний чип елемента має білий контур.
+- **Передумови**: Кроки, від яких вибраний елемент залежить безпосередньо або через інші кроки,
+  мають бурштиновий контур. Елемент не можна перемістити перед останнім із них.
+- **Залежні елементи**: Кроки, які залежать від вибраного елемента, мають синій контур. Елемент
+  не можна перемістити після першого з них.
+- **Рухомий коридор (`[ ... ]`)**: Зелені дужки в рядку групи та на сітці показують
+  кроки, на які можна перемістити вибраний елемент, не порушивши проєкт.
+- **Перевірка коридору**: Переміщення також може порушити елемент лише через його форму, наприклад
+  ескіз, що проєктує грань, у якій пізніший виріз робить отвір. Тому, коли ви вибираєте один елемент,
+  SolidCraft пробує кожен крок коридору на копії проєкту поруч із вікном. Під час
+  перевірки світло проходить уздовж точок комірок від кожного кінця коридору до елемента, а
+  кожна дужка потім зміщується до останнього кроку, де переміщення працює. Результат зберігається, доки
+  проєкт не зміниться. У Browser коридор не перевіряється; перетягування, яке порушило б проєкт,
+  усе одно відхиляється.
+- **Перевпорядкування**: Перетягніть чип елемента вбік у межах його коридору. Елементи між його старим і
+  новим кроком зміщуються на один крок в інший бік. Перетягування на інший бік маркера відкату також робить
+  елемент активним або неактивним відповідно до місця, куди він потрапляє, тому його геометрія може зникнути або
+  повернутися. Ви не можете перетягнути елемент у рядок іншого компонента.
+- **Коридор біля маркера відкату**: Коли дужка коридору та маркер відкату перебувають на одній
+  межі кроку, дужка зміщується на 3 px всередину коридору. Обидва залишаються видимими в доріжках Modeling
+  і Assembly. На вказівник реагує лише лінія маркера.
 
-1. **Select several features**:
-   - `Shift + Click` selects a range of features.
-   - `Cmd + Click` (macOS) or `Ctrl + Click` (Windows, Linux) adds a feature to the selection or
-     takes it out.
-2. **Make a group**: Right-click neighbouring features and choose **New Folder**, which earlier versions call **Group
+![Підсвічування топологічних залежностей і вибір рухомого коридору](../generated/timeline-2d-corridor-selection.png)
+
+![Мітка відкату, що збігається, зі зміщенням дужки Smart Inset всередину](../generated/timeline-2d-corridor-smart-inset.png)
+
+<a id="groups-and-folding"></a>
+
+## Групи та згортання
+
+Ви можете поміщати елементи в іменовані групи:
+
+1. **Виберіть кілька елементів**:
+   - `Shift + Click` вибирає діапазон елементів.
+   - `Cmd + Click` (macOS) або `Ctrl + Click` (Windows, Linux) додає елемент до вибору або
+     вилучає його.
+2. **Створіть групу**: Клацніть правою кнопкою миші сусідні елементи й виберіть **New Folder**, що в попередніх версіях називалося **Group
    Selection**.
-3. **Fold and open**:
-   - An open group shows a bracket with its name over its steps in the group row. When the name is
-     too long for the bracket, it ends in an ellipsis (`...`). Hover over it to see the full name
-     and the number of features.
-   - Click the group's bracket once to fold the group into a single **group card**. Don't
-     double-click it: the second click lands on the folded card and opens the group again.
-   - A group card has a header, the number of features in it (for example `4`), an arrow to open
-     it, and a background that spans all the rows its features are in.
-4. **Group menu**: Right-click a group card for **Open/Close Group**, **Rename Group**, **Delete Group
-   but expand content** (the features stay in the timeline) and **Delete Group and content**.
+3. **Згортання та відкриття**:
+   - Відкрита група показує дужку з її назвою над її кроками в рядку групи. Коли назва
+     задовга для дужки, вона закінчується трикрапкою (`...`). Наведіть на неї вказівник, щоб побачити повну назву
+     та кількість елементів.
+   - Клацніть дужку групи один раз, щоб згорнути групу в одну **картку групи**. Не
+     клацайте її двічі: другий клац потрапить на згорнуту картку й знову відкриє групу.
+   - Картка групи має заголовок, кількість елементів у ній (наприклад `4`), стрілку для відкриття
+     її, а також фон, що охоплює всі рядки, у яких містяться її елементи.
+4. **Меню групи**: Клацніть правою кнопкою миші картку групи для **Open/Close Group**, **Rename Group**, **Delete Group
+   but expand content** (елементи залишаються на стрічці історії) і **Delete Group and content**.
 
-![Open Feature Groups with Tier 2 banners spanning member columns](../generated/timeline-2d-group.png)
+![Відкриті групи елементів із банерами рівня 2, що охоплюють стовпці учасників](../generated/timeline-2d-group.png)
 
-![Folded Virtual Group Cards spanning tracks with integrated header caps and member count badges](../generated/timeline-2d-dock-closeup.png)
+![Згорнуті віртуальні картки груп, що охоплюють доріжки, з інтегрованими верхніми заголовками та значками кількості учасників](../generated/timeline-2d-dock-closeup.png)
 
-## Suppressing features
+<a id="suppressing-features"></a>
 
-A suppressed feature stays in the timeline, but SolidCraft does not compute it.
+## Пригнічення елементів
 
-- **How it looks**: A suppressed chip has a dashed outline and a crossed-out eye
-  (`crates/look/icons/design/svg/flat/suppress.svg`) at 50% opacity over its icon, so you can still
-  see which feature it is.
-- **Dependents follow**: When you suppress a feature, the features that depend on it are suppressed
-  too, because they need its geometry.
-- **Unsuppressing**: When you unsuppress a feature, its suppressed prerequisites come back too. What
-  happens to its dependents depends on the unsuppress option behind the settings button:
-  - **Restore State** (default): Only the dependents that its suppression suppressed come back. A
-    dependent you had suppressed on its own in the 2D Timeline before stays suppressed. The 2D
-    Timeline remembers this only while the design is open, and only for suppressions made in the
-    2D Timeline. Undo and redo of such a suppression can also make it forget.
+Пригнічений елемент залишається на стрічці історії, але SolidCraft не обчислює його.
 
-    The prerequisites that come back can bring back other features too. Say B and C both depend on
-    A, and suppressing A suppressed all three. Unsuppressing B brings back A, its prerequisite.
-    C then comes back with A, although C does not depend on B.
-  - **All Features**: All dependents come back, also those you had suppressed on their own.
+- **Як це виглядає**: Пригнічений чип має пунктирний контур і перекреслене око
+  (`crates/look/icons/design/svg/flat/suppress.svg`) з непрозорістю 50% поверх своєї піктограми, тож ви все ще
+  бачите, який це елемент.
+- **Залежні елементи наслідують стан**: Коли ви пригнічуєте елемент, елементи, що залежать від нього, також пригнічуються,
+  бо їм потрібна його геометрія.
+- **Скасування пригнічення**: Коли ви скасовуєте пригнічення елемента, його пригнічені передумови теж повертаються. Те, що
+  станеться з його залежними елементами, залежить від параметра скасування пригнічення за кнопкою налаштувань:
+  - **Restore State** (типово): Повертаються лише ті залежні елементи, які було пригнічено через його пригнічення. Залежний
+    елемент, який ви пригнітили окремо в 2D Timeline раніше, залишається пригніченим. 2D
+    Timeline пам’ятає це лише поки проєкт відкритий і лише для пригнічень, зроблених у
+    2D Timeline. Скасування й повторення такого пригнічення також можуть змусити це забути.
 
-## Rollback and inactive steps
+    Передумови, що повертаються, можуть повернути й інші елементи. Припустімо, B і C обидва залежать від
+    A, і пригнічення A пригнітило всі три. Скасування пригнічення B повертає A, його передумову.
+    Тоді C повертається разом з A, хоча C не залежить від B.
+  - **All Features**: Повертаються всі залежні елементи, також ті, які ви пригнітили окремо.
 
-The blue rollback marker divides the timeline:
+<a id="rollback-and-inactive-steps"></a>
 
-- SolidCraft computes the unsuppressed steps to the left of the marker. It does not compute the
-  suppressed ones.
-- Steps to the right of the marker are inactive. Their chips are grey, at full opacity and with the
-  same brightness, so the icons and labels stay readable and look different from active steps.
+## Відкат і неактивні кроки
 
-![Timeline dock with folded virtual group cards, combine connector, and inactive steps](../generated/timeline-2d-dock-closeup.png)
+Синій маркер відкату ділить стрічку історії:
+
+- SolidCraft обчислює непригнічені кроки ліворуч від маркера. Пригнічені кроки він не обчислює.
+- Кроки праворуч від маркера неактивні. Їхні чипи сірі, з повною непрозорістю та з такою самою
+  яскравістю, тож піктограми й підписи залишаються читабельними та виглядають інакше, ніж активні кроки.
+
+![Док стрічки історії зі згорнутими віртуальними картками груп, з’єднувачем комбінування та неактивними кроками](../generated/timeline-2d-dock-closeup.png)

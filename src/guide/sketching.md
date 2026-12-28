@@ -1,1026 +1,1048 @@
-# Sketching and constraints
+<a id="sketching-and-constraints"></a>
 
-A sketch lies on a plane: an origin plane, a construction plane or a planar face. Start one with
-**Create Sketch** (`sketch.create`) and click a plane, or pick a face first. Right-clicking a
-plane, in the view or on its browser row, offers **Create Sketch** on that plane too.
-While Create Sketch waits for its plane, the origin planes are shown, and the plane under the
-pointer (in the view, or its row in the browser) lights up and takes the grid, so you see which
-plane the sketch will lie on before you click.
-**Finish Sketch** returns to the model. **Cancel Sketch** (`sketch.cancel`) returns without
-keeping what changed since the sketch was created or opened for editing: a new sketch is removed,
-an edited one goes back to how it was, as one step that Undo brings back.
+# Ескізування та обмеження
 
-## Step by step
+Ескіз лежить на площині: площині початку координат, допоміжній площині або плоскій грані. Почніть його за допомогою
+**Create Sketch** (`sketch.create`) і клацніть площину або спершу виберіть грань. Клацання правою кнопкою миші на
+площині, у вікні перегляду або в її рядку Browser, також пропонує **Create Sketch** на цій площині.
+Поки Create Sketch очікує на вибір площини, показано площини початку координат, а площина під
+вказівником (у вікні перегляду або її рядок у Browser) підсвічується й отримує сітку, щоб ви бачили, на якій
+площині лежатиме ескіз, перш ніж клацнути.
+**Finish Sketch** повертає до моделі. **Cancel Sketch** (`sketch.cancel`) повертає без
+збереження змін, зроблених після створення ескізу або відкриття його для редагування: новий ескіз видаляється,
+а відредагований повертається до попереднього стану як один крок, який Undo відновлює.
 
-A first sketch: a 60 × 40 mm outline with a 12 mm hole in it, on the Top plane.
+<a id="step-by-step"></a>
 
-**1. Start the sketch.** Click **New Sketch**. Each origin plane lights up as the pointer passes
-over it; click the flat one (Top, XY). The sketch opens with the view facing it.
+## Покроково
 
-<video src="../media/sketching/create.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Clicking New Sketch, hovering two origin planes so each lights up, then clicking the Top plane: the view turns to face the new sketch"></video>
+Перший ескіз: контур 60 × 40 мм з отвором 12 мм у ньому, на площині Top.
 
-**2. Draw.** Pick **Rectangle**, click the origin for the first corner and type the sides: 60,
-Tab, 40. Click (or press Enter) to place it. Then pick **Circle**, click a centre inside the
-rectangle, type 12 for the diameter and click. Each value you type becomes a dimension.
+**1. Почніть ескіз.** Клацніть **New Sketch**. Кожна площина початку координат підсвічується, коли вказівник проходить
+над нею; клацніть пласку (Top, XY). Ескіз відкриється з виглядом, спрямованим на нього.
 
-<video src="../media/sketching/draw.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Drawing a rectangle from the origin with 60 and 40 typed into its value boxes, then a circle inside it with a 12 mm diameter typed"></video>
+<video src="../media/sketching/create.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Клацання New Sketch, наведення на дві площини початку координат, щоб кожна підсвітилася, а потім клацання площини Top: вигляд повертається обличчям до нового ескізу"></video>
 
-**3. Dimension.** The rectangle is pinned by the origin and its two sides, but the circle can
-still move. Pick **Dimension**, click the circle's centre, then the left side, click where the
-dimension goes and type 20. Do the same from the bottom side. With nothing left free, the sketch
-is fully constrained and its curves turn white.
+**2. Накресліть.** Виберіть **Rectangle**, клацніть початок координат для першого кута й введіть сторони: 60,
+Tab, 40. Клацніть (або натисніть Enter), щоб розмістити його. Потім виберіть **Circle**, клацніть центр усередині
+прямокутника, введіть 12 для діаметра й клацніть. Кожне введене вами значення стає розміром.
 
-<video src="../media/sketching/dimension.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Dimensioning the circle's centre 20 mm from the left side and 20 mm from the bottom side; the sketch becomes fully constrained"></video>
+<video src="../media/sketching/draw.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Креслення прямокутника від початку координат із 60 і 40, введеними в його поля значень, а потім кола всередині нього з введеним діаметром 12 мм"></video>
 
-**4. Finish.** Click **Finish Sketch** to go back to the model; the shaded region is a profile
-that Extrude can use ([Solid features](features.md)).
+**3. Нанесіть розміри.** Прямокутник зафіксовано початком координат і двома його сторонами, але коло
+ще може рухатися. Виберіть **Dimension**, клацніть центр кола, потім ліву сторону, клацніть місце
+для розміру й введіть 20. Зробіть те саме від нижньої сторони. Коли не залишиться нічого вільного, ескіз
+повністю обмежений, а його криві стануть білими.
 
-<img class="dark-ui" src="../media/sketching/parts.png" alt="The finished sketch, numbered 1 to 5">
-<img class="light-ui" src="../media/sketching/parts.light.png" alt="The finished sketch, numbered 1 to 5">
+<video src="../media/sketching/dimension.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Задання розміру від центра кола на 20 мм від лівої сторони та на 20 мм від нижньої сторони; ескіз стає повністю обмеженим"></video>
 
-**1** Sketch tools · **2** A constraint (this side is vertical) · **3** A dimension ·
-**4** The sketch's state · **5** Finish Sketch
+**4. Завершіть.** Клацніть **Finish Sketch**, щоб повернутися до моделі; заштрихована область є профілем,
+який може використати Extrude ([Елементи твердого тіла](features.md)).
 
-**Two more tools.** **Offset** (O) draws a copy of curves at a distance: click one side of the
-rectangle and the whole outline comes along (**Chain**), type 4 and press Enter for a wall 4 mm
-inside it. The distance is a dimension like any other.
+<img class="dark-ui" src="../media/sketching/parts.png" alt="Завершений ескіз, пронумерований від 1 до 5">
+<img class="light-ui" src="../media/sketching/parts.light.png" alt="Завершений ескіз, пронумерований від 1 до 5">
 
-<video src="../media/sketching/offset.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Offsetting the rectangle's outline 4 mm inward with one click on its bottom side"></video>
+**1** Інструменти ескізу · **2** Обмеження (ця сторона вертикальна) · **3** Розмір ·
+**4** Стан ескізу · **5** Finish Sketch
 
-**Trim** (T) removes the piece you click. **Break** splits off the same piece and keeps it.
-On a line, arc, circle or spline, each tool looks along the curve for the nearest crossing
-or constrained sketch point on either side. To mark a cut yourself, place a point on the
-curve with the point-on-curve snap.
+**Ще два інструменти.** **Offset** (O) креслить копію кривих на відстані: клацніть одну сторону
+прямокутника, і весь контур піде разом із нею (**Chain**), введіть 4 і натисніть Enter для стінки 4 мм
+усередині нього. Відстань є розміром, як і будь-який інший.
 
-To trim a notch, draw a circle across the rectangle's top side. Click the piece of the side
-inside the circle, then click the half of the circle outside the rectangle.
+<video src="../media/sketching/offset.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Зміщення контуру прямокутника на 4 мм усередину одним клацанням на його нижній стороні"></video>
 
-<video src="../media/sketching/trim.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Trimming a notch: removing the piece of the top side inside a circle, then the circle's upper half"></video>
+**Trim** (T) видаляє фрагмент, який ви клацнете. **Break** відокремлює той самий фрагмент і зберігає його.
+На лінії, дузі, колі або сплайні кожен інструмент шукає вздовж кривої найближчий перетин
+або обмежену точку ескізу з будь-якого боку. Щоб самостійно позначити місце розрізу, розмістіть точку на
+кривій за допомогою прив’язки point-on-curve.
 
-## Working in a sketch
+Щоб обрізати виріз, накресліть коло через верхню сторону прямокутника. Клацніть фрагмент сторони
+всередині кола, потім клацніть половину кола зовні прямокутника.
 
-Opening a sketch turns the view to face it; to keep the view as it is and face the sketch only with **Look At**, turn off Preferences › Sketch › **Turn to face a sketch when it opens**. When the sketch ends, the view stays where it is by default. Preferences › Sketch › **When a sketch ends** changes that: **Return to the previous view** goes back to the view from before the sketch, and **Return unless rotated** goes back only when you panned or zoomed the sketch view but didn't turn it.
+<video src="../media/sketching/trim.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Обрізання вирізу: видалення фрагмента верхньої сторони всередині кола, потім верхньої половини кола"></video>
 
-In an assembly a new sketch belongs to the active component and is listed in its Sketches
-folder. Turn on Preferences › Sketch › **Sketching on a part's face makes that part active** to
-keep sketches with the part they are drawn on: a sketch started on a face of another component's
-body first activates that component, at the placement you picked, and is made there, as if you had
-activated the part yourself. The part stays active afterwards, so an extrude or cut made from the
-sketch lands in the same part; activate the design or another part again as usual. Off (the
-default), the sketch belongs to the active component. In scripts the same is
-`sketch.create {"plane": {"face": …}, "activate_part": true}`; the reply's `activated` names the
-component and placement it activated.
+<a id="working-in-a-sketch"></a>
 
-In scripts, `XY`, `XZ`, `YZ` and their `Top`, `Front`, `Right` aliases name origin planes.
-Preferences › Interface › **Origin plane names** shows them as Top, Front and Right in the
-browser, dialogs and lists; scripts and saved designs keep XY, XZ and YZ.
-These names are reserved: a construction plane cannot be created with or renamed to one
-(case-insensitive). If an older design already has a construction plane with such a name, a
-string argument naming it is ambiguous and is rejected; use the other alias (`XY` for `Top`)
-for the origin plane, the construction feature's numeric ID to select it, or an explicit
-`{origin: [x,y,z], normal: [x,y,z]}` plane. Existing saved references retain their meaning;
-opening a design does not reinterpret old sketches.
+## Робота в ескізі
 
-An explicit plane's `origin` takes numbers or length expressions over the design's parameters:
+Відкриття ескізу повертає вигляд так, щоб дивитися на нього прямо; щоб зберегти поточний вигляд і дивитися на ескіз прямо лише через **Look At**, вимкніть Preferences › Sketch › **Turn to face a sketch when it opens**. Коли ескіз завершується, вигляд типово залишається там, де був. Preferences › Sketch › **When a sketch ends** змінює це: **Return to the previous view** повертає до вигляду, що був до ескізу, а **Return unless rotated** повертає лише тоді, коли ви панорамували або масштабували вигляд ескізу, але не повертали його.
+
+У складанні новий ескіз належить активному компоненту й відображається в його папці Sketches
+folder. Увімкніть Preferences › Sketch › **Sketching on a part's face makes that part active**, щоб
+зберігати ескізи з деталлю, на якій їх намальовано: ескіз, розпочатий на грані тіла іншого компонента,
+спершу активує цей компонент у вибраному вами розміщенні та створюється там, ніби ви самі
+активували деталь. Після цього деталь залишається активною, тож видавлювання або виріз, створені з
+ескізу, потрапляють у ту саму деталь; активуйте проєкт або іншу деталь знову, як зазвичай. У стані Off (типово)
+ескіз належить активному компоненту. У скриптах це саме
+`sketch.create {"plane": {"face": …}, "activate_part": true}`; у відповіді `activated` називає
+компонент і розміщення, які було активовано.
+
+У скриптах `XY`, `XZ`, `YZ` та їхні псевдоніми `Top`, `Front`, `Right` називають площини початку координат.
+Preferences › Interface › **Origin plane names** показує їх як Top, Front і Right у
+Browser, діалогових вікнах і списках; скрипти та збережені проєкти зберігають XY, XZ і YZ.
+Ці назви зарезервовано: допоміжну площину не можна створити з такою назвою або перейменувати на неї
+(без урахування регістру). Якщо старіший проєкт уже має допоміжну площину з такою назвою,
+рядковий аргумент, що її називає, є неоднозначним і відхиляється; використовуйте інший псевдонім (`XY` для `Top`)
+для площини початку координат, числовий ID допоміжного елемента, щоб вибрати його, або явну
+площину `{origin: [x,y,z], normal: [x,y,z]}`. Наявні збережені посилання зберігають своє значення;
+відкриття проєкту не переінтерпретовує старі ескізи.
+
+`origin` явної площини приймає числа або вирази довжини з параметрами проєкту:
 `sketch.create {"plane": {"origin": [0, "station + 2 mm", 0], "x_dir": [1, 0, 0], "y_dir": [0, 0, 1]}}`.
-An origin whose expressions name parameters is kept, so the sketch moves when they change.
+Початок координат, вирази якого називають параметри, зберігається, тож ескіз переміщується, коли вони змінюються.
 
-**Plane Through Axis And Point** (Model > Construct) creates a plane containing an
-origin or construction axis, straight model edge or sketch line, and a point off that
-line. Pick the axis first, then a vertex, sketch point or construction point. A point
-on the axis leaves infinitely many possible planes, so choose an off-axis point.
-The plane follows its references when they change and can support a new sketch.
-Scripts use `construct.plane.axis_point`, for example:
+**Plane Through Axis And Point** (Model > Construct) створює площину, що містить
+вісь початку координат або допоміжну вісь, пряме ребро моделі чи лінію ескізу, а також точку поза цією
+лінією. Спочатку виберіть вісь, потім вершину, точку ескізу або допоміжну точку. Точка
+на осі залишає нескінченно багато можливих площин, тому виберіть точку поза віссю.
+Площина стежить за своїми посиланнями, коли вони змінюються, і може підтримувати новий ескіз.
+Скрипти використовують `construct.plane.axis_point`, наприклад:
 
 ```json
 {"axis":{"axis":"Z"},"point":{"point":[10,20,30]},"name":"Fence"}
 ```
 
-Curves adapt to the current zoom and display scale. Picking and highlighting use the same
-visible boundary, including small circles at Fit and sketches in rotated components.
-Profile shading follows those curves while preserving holes. Zooming changes the display
-without changing sketch geometry, dimensions, or undo history.
-On short windows or enlarged displays, the Sketch Palette's options scroll while its
-constraint status and **Finish Sketch** button remain visible.
+Криві адаптуються до поточного масштабу та масштабу відображення. Вибір і підсвічування використовують ту саму
+видиму межу, включно з малими колами в Fit і ескізами в повернутих компонентах.
+Затінення профілів відповідає цим кривим, зберігаючи отвори. Масштабування змінює відображення,
+не змінюючи геометрію ескізу, розміри або історію скасування.
+На низьких вікнах або збільшених дисплеях параметри Sketch Palette прокручуються, тоді як її
+статус обмежень і кнопка **Finish Sketch** залишаються видимими.
 
-Hover over a circle or arc centre, or the midpoint of a straight sketch edge, then move
-horizontally or vertically to see a dotted alignment guide. The guide connects that reference
-to the cursor's projection on the sketch axis, within the viewport; it disappears when you
-move away from the axis. SolidCraft keeps the two most recent of these references and can
-draw both guides. One guide on its own does not move the cursor. While a drawing tool (Line,
-Rectangle, Circle, Arc, Polygon, Slot, Point…) waits for a point, any sketch point is a
-reference too: the end of a line or arc, a rectangle's corner, or a free point. Preferences ›
-Sketch › **Alignment guides from end points and corners while drawing** turns that off and
-keeps only centres and midpoints. Preferences › Sketch › **Auto snap to recent
-centers and midpoints** is off until you turn it on. With it on, a drawing tool snaps the
-cursor where the horizontal through one reference meets the vertical through the other. On a
-rectangle, the top midpoint and a side midpoint then meet at the rectangle's centre, so that
-point can be placed without a construction line. Holding Shift for midpoint-only snapping
-skips the crossing. This works while editing and before a drawing tool's first click.
-Placing the point adds no geometry or constraint of its own. Esc, leaving the viewport, or
-ending the sketch clears the references. **Center and midpoint alignment guides** turns the
-guides off, which also leaves the cursor unmoved; the configured snap-suppression modifier
-does the same for that gesture.
+Наведіть на центр кола або дуги, або на середину прямого ребра ескізу, потім перемістіть
+горизонтально або вертикально, щоб побачити пунктирну напрямну вирівнювання. Напрямна з’єднує це посилання
+з проєкцією курсора на вісь ескізу в межах вікна перегляду; вона зникає, коли ви
+відходите від осі. SolidCraft зберігає два найновіші з цих посилань і може
+показувати обидві напрямні. Одна напрямна сама по собі не переміщує курсор. Поки інструмент креслення (Line,
+Rectangle, Circle, Arc, Polygon, Slot, Point…) очікує точку, будь-яка точка ескізу також є
+посиланням: кінець лінії або дуги, кут прямокутника чи вільна точка. Preferences ›
+Sketch › **Alignment guides from end points and corners while drawing** вимикає це й
+залишає лише центри та середини. Preferences › Sketch › **Auto snap to recent
+centers and midpoints** вимкнено, доки ви не увімкнете це. Коли це увімкнено, інструмент креслення прив’язує
+курсор там, де горизонталь через одне посилання перетинає вертикаль через інше. На
+прямокутнику верхня середина й середина боку тоді перетинаються в центрі прямокутника, тож цю
+точку можна розмістити без допоміжної лінії. Утримання Shift для прив’язки лише до середини
+пропускає перетин. Це працює під час редагування і до першого клацання інструмента креслення.
+Розміщення точки не додає власної геометрії або обмеження. Esc, вихід із вікна перегляду або
+завершення ескізу очищає посилання. **Center and midpoint alignment guides** вимикає
+напрямні, що також залишає курсор нерухомим; налаштований модифікатор пригнічення прив’язки
+робить те саме для цього жесту.
 
-### Choosing the snap
+<a id="choosing-the-snap"></a>
 
-Where several curves and points lie close together, a drawing tool snaps to one of them by
-itself. To choose another, press `]`: the snap moves to the next element near the cursor, going
-outwards from the nearest, and lights it up. `[` goes back. The elements are the sketch's points,
-the crossings of two curves, the midpoints of lines and the curves themselves.
+### Вибір прив’язки
 
-The snap you stop at is held. On a line, circle, arc or spline, the point slides along that curve
-as you move, and nothing else takes it. On a point, crossing or midpoint it stays there. Click to
-place the point with the usual constraint. Esc lets go of the snap and keeps the tool, and so does
-moving well away. The keys work in every 2D sketch tool that places points, also while the value
-boxes show, until you type a value: then the box takes them as typing. They are **Next Snap** and **Previous Snap** in Preferences › Keyboard Shortcuts, where
-you can give them other keys: on some keyboard layouts the brackets need AltGr. A letter, a digit,
-`.`, `,` or `-` types into a value box that has the keyboard, so there it doesn't step the snap.
+Там, де кілька кривих і точок розташовані близько одна до одної, інструмент креслення сам
+прив’язується до однієї з них. Щоб вибрати іншу, натисніть `]`: прив’язка переходить до наступного елемента біля курсора,
+рухаючись назовні від найближчого, і підсвічує його. `[` повертає назад. Елементи — це точки ескізу,
+перетини двох кривих, середини ліній і самі криві.
 
-## Geometry
+Прив’язка, на якій ви зупинилися, утримується. На лінії, колі, дузі або сплайні точка ковзає вздовж цієї кривої
+під час руху, і ніщо інше її не перехоплює. На точці, перетині або середині вона залишається там. Клацніть, щоб
+розмістити точку зі звичайним обмеженням. Esc відпускає прив’язку й залишає інструмент, так само як і
+значне віддалення курсора. Клавіші працюють у кожному 2D-інструменті ескізу, що розміщує точки, також поки
+показані поля значень, доки ви не введете значення: тоді поле сприймає їх як введення. Це **Next Snap** і **Previous Snap** у Preferences › Keyboard Shortcuts, де
+ви можете призначити їм інші клавіші: на деяких розкладках клавіатури для дужок потрібен AltGr. Літера, цифра,
+`.`, `,` або `-` вводиться в поле значення, яке має фокус клавіатури, тож там це не перемикає прив’язку.
 
-**Point** is available directly on the default Sketch **CREATE** toolbar. Click it, then
-click in the sketch to place a point. Existing toolbar customizations are kept; use
-**Reset Toolbar** from the toolbar's context menu to restore the default buttons.
+<a id="geometry"></a>
 
-Lines and polylines (L), rectangles (two-point R, three-point, centre), circles (centre C,
-two-point, three-point, tangent), arcs (three-point, centre, tangent), polygons, slots, ellipses,
-fit-point and control-point splines, conics, points and text. **Construction** (X) turns curves
-into reference geometry that doesn't form profiles. It switches selected points too: a
-construction point is drawn as an open square and a Hole from the whole sketch leaves it out.
-A Hole already made keeps its sites. Preferences › Sketch › *X switches selected points to construction* (on by default) controls this: off, points are left out and X with only points selected switches the drawing mode, as it always has. Modify tools include trim (T), extend, break,
-fillet, chamfer, offset (O), mirror, patterns, move/copy and scale. With trim on, click a
-piece to remove it, or press and drag a path across several pieces: the ones it crosses light up
-and all go when you let go, in one undo step (`sketch.trim.path`). Removing a whole curve
-that an offset of lines and arcs was made from releases that offset: the copy stays where it is, and
-keeps a distance dimension only to the source curves that remain. Fillet also rounds a corner
-where a conic or a non-periodic control-point spline meets a line, an arc, a conic or another
-such spline: the curve is cut back exactly to the
-tangent point and keeps its id. A spline keeps its degree and its knots past the cut. Such a
-corner cannot stay as a virtual sharp corner, so a corner that a dimension measures to is refused
-there, and so is a constraint that holds something on the cut curve. Fit-point splines are not
-supported yet. Chamfer cuts a corner with an arc, a conic or a spline side the same way: each
-side is cut back exactly, on its own curve, to its point at the chamfer distance from the corner,
-and a line joins the two cut ends. Fillet and chamfer take
-several corners at once: pick the corners, set the size once, and every corner is rounded or
-cut alike in one undo step. A fillet radius that needs the whole length of a line removes that
-line, as when both ends of a slot are rounded. A message names the line and offers **Undo**,
-because a smaller radius later does not bring the line back. Where the line ended at a corner, a
-construction line takes its place, and points held on the line stay held on it, unless holding them
-would stop the sketch from solving or move its geometry. The message names the kinds of constraint
-that were removed with the line.
+## Геометрія
 
-Line draws a chain: each click adds a segment from the last point, and a right-click or Esc
-ends the chain. A click on the chain's first point closes the outline and ends the chain; the
-Line tool stays on, and the next click starts a new chain. To draw one separate line with a press, a drag and the release instead, turn on
-**Preferences › Sketch › Press and drag draws one line**: the line runs from where you press to
-where you let go, snapping and lining up as clicks do, and ends there; clicks still draw a
-chain, and a drag shorter than about 24 points is still a click.
+**Point** доступний безпосередньо на стандартній панелі інструментів Sketch **CREATE**. Клацніть його, потім
+клацніть в ескізі, щоб розмістити точку. Наявні налаштування панелі інструментів зберігаються; скористайтеся
+**Reset Toolbar** у контекстному меню панелі інструментів, щоб відновити стандартні кнопки.
 
-To round corners without changing tool, turn on **Preferences › Sketch › Rest on a line's last
-point to switch to a tangent arc**. With a segment drawn, move the pointer away from the chain's
-last point, bring it back and hold it still for about a third of a second: a label next to the
-pointer says Tangent Arc, and the next click ends an arc tangent to the last segment. The same
-gesture goes back to lines. Arcs and lines join into one chain, each click is one undo step, and a
-right-click or Esc ends the chain as usual.
+Лінії та полілінії (L), прямокутники (за двома точками R, за трьома точками, за центром), кола (за центром C,
+за двома точками, за трьома точками, дотичне), дуги (за трьома точками, за центром, дотична), багатокутники, пази, еліпси,
+сплайни за точками апроксимації та за контрольними точками, коніки, точки й текст. **Construction** (X) перетворює криві
+на допоміжну геометрію, яка не утворює профілів. Це перемикає і вибрані точки: 
+допоміжна точка відображається як порожній квадрат, а Hole з усього ескізу її пропускає.
+Вже створений Hole зберігає свої місця. Preferences › Sketch › *X switches selected points to construction* (увімкнено за замовчуванням) керує цим: якщо вимкнено, точки пропускаються, а X, коли вибрано лише точки, перемикає режим креслення, як і раніше. Інструменти змінення включають обрізання (T), подовження, розрив,
+скруглення, фаску, зміщення (O), дзеркальне відображення, масиви, переміщення/копіювання та масштабування. Коли ввімкнено обрізання, клацніть
+фрагмент, щоб видалити його, або натисніть і перетягніть траєкторію через кілька фрагментів: ті, які вона перетинає, підсвічуються
+і всі зникають, коли ви відпускаєте, за один крок скасування (`sketch.trim.path`). Видалення цілої кривої,
+від якої було створено зміщення ліній і дуг, звільняє це зміщення: копія залишається там, де була, і
+зберігає розмір відстані лише до вихідних кривих, що залишилися. Скруглення також округляє кут,
+де коніка або неперіодичний сплайн за контрольними точками стикається з лінією, дугою, конікою чи іншим
+таким сплайном: криву обрізають точно до
+точки дотику, і вона зберігає свій id. Сплайн зберігає свій степінь і свої вузли після обрізання. Такий
+кут не може залишатися віртуальним гострим кутом, тому кут, до якого прив’язаний розмір, там відхиляється,
+як і обмеження, що утримує щось на обрізаній кривій. Сплайни за точками апроксимації ще не
+підтримуються. Фаска обрізає кут зі стороною-дугою, конікою або сплайном так само: кожну
+сторону обрізають точно, на її власній кривій, до точки на відстані фаски від кута,
+а лінія з’єднує два обрізані кінці. Скруглення і фаска можуть обробляти
+кілька кутів одночасно: виберіть кути, один раз задайте розмір, і кожен кут буде однаково округлено або
+обрізано за один крок скасування. Радіус скруглення, якому потрібна вся довжина лінії, видаляє цю
+лінію, як коли округлюються обидва кінці паза. Повідомлення називає лінію та пропонує **Undo**,
+бо менший радіус пізніше не поверне лінію. Там, де лінія закінчувалася в куті, її місце
+займає допоміжна лінія, і точки, утримувані на лінії, залишаються утримуваними на ній, якщо їх утримання
+не заважає розв’язанню ескізу або не переміщує його геометрію. Повідомлення називає типи обмежень,
+які були видалені разом із лінією.
 
-To start an arc square to the last line as well, turn on **Arc start follows the pointer** under
-Feature Options in the Sketch Palette while the Line tool runs. A **Draw** row appears there: with
-a segment drawn, choose **Arc**, then move the pointer off the chain's last point.
-Moving on straight ahead, or up to 45 degrees to either side of that, makes the arc tangent to the
-line. Moving off further to one side, or backwards, makes it leave the line square, on that side,
-with a Perpendicular constraint. The choice holds however far you go on. To choose again, move back onto the point and leave it another way. If the pointer has not
-been on the point since you chose Arc, the preview changes with the side the pointer is on, and a
-click draws the arc it shows. Click where the arc ends.
+Line креслить ланцюжок: кожне клацання додає сегмент від останньої точки, а клацання правою кнопкою миші або Esc
+завершує ланцюжок. Клацання на першій точці ланцюжка замикає контур і завершує ланцюжок; інструмент
+Line залишається активним, і наступне клацання починає новий ланцюжок. Щоб натомість накреслити одну окрему лінію натисканням, перетягуванням і відпусканням, увімкніть
+**Preferences › Sketch › Press and drag draws one line**: лінія проходить від місця натискання до
+місця відпускання, з прив’язкою та вирівнюванням, як під час клацань, і там завершується; клацання все ще креслять
+ланцюжок, а перетягування коротше приблизно ніж 24 points все ще вважається клацанням.
 
-The tool then goes on with arcs until you choose **Line** in the Draw row. An arc that follows an
-arc is always tangent to it. Turning the option off also goes back to lines. Undo takes back one arc
-and stays on arcs. Esc, a right-click or a click on the chain's first point ends the chain, and the
-next chain starts with lines. While you drag an arc, Esc only drops that arc, and the chain goes on. To switch without the palette, give **Switch Line and Arc** a key in
-File › Keyboard Shortcuts: a function key, or a combination with Ctrl/Cmd or Alt/Option. A single
-character is typed into the value box beside the pointer instead.
+Щоб округляти кути без зміни інструмента, увімкніть **Preferences › Sketch › Rest on a line's last
+point to switch to a tangent arc**. Коли сегмент накреслено, відведіть вказівник від
+останньої точки ланцюжка, поверніть його назад і потримайте нерухомо приблизно третину секунди: мітка поруч із
+вказівником покаже Tangent Arc, і наступне клацання завершить дугу, дотичну до останнього сегмента. Той самий
+жест повертає до ліній. Дуги й лінії об’єднуються в один ланцюжок, кожне клацання — один крок скасування, а
+клацання правою кнопкою миші або Esc завершує ланцюжок, як зазвичай.
 
-For a single arc, press on the chain's last point and drag: the arc ends where you let go, and a
-tool that was drawing lines is back on lines. With the option on, the way you drag off the point
-chooses its start too.
+Щоб почати дугу також під прямим кутом до останньої лінії, увімкніть **Arc start follows the pointer** у
+Feature Options у Sketch Palette, поки працює інструмент Line. Там з’явиться рядок **Draw**: коли
+сегмент накреслено, виберіть **Arc**, потім відведіть вказівник від останньої точки ланцюжка.
+Рух прямо вперед або до 45 градусів у будь-який бік робить дугу дотичною до
+лінії. Рух далі вбік або назад змушує її виходити з лінії під прямим кутом, з цього боку,
+з обмеженням Perpendicular. Вибір зберігається незалежно від того, як далеко ви підете далі. Щоб вибрати знову, поверніться до точки й вийдіть з неї іншим способом. Якщо вказівник не
+був на точці після вибору Arc, попередній перегляд змінюється залежно від боку, на якому перебуває вказівник, і
+клацання креслить показану дугу. Клацніть там, де дуга закінчується.
 
-Tools with several variants (line and midpoint line; two-point, three-point, centre and rounded
-rectangle; the circle, arc, slot, polygon and spline variants) share one toolbar button with a
-drop-down. The button and the family's shortcut start the variant you picked last, so a
-shortcut such as L can start a Midpoint Line; pick the variant you want from the drop-down to
-change it ([Keyboard shortcuts](shortcuts.md)).
+Після цього інструмент продовжує креслити дуги, доки ви не виберете **Line** у рядку Draw. Дуга, що йде після
+дуги, завжди є дотичною до неї. Вимкнення опції також повертає до ліній. Undo відкочує одну дугу
+й залишає режим дуг. Esc, клацання правою кнопкою миші або клацання на першій точці ланцюжка завершує ланцюжок, а
+наступний ланцюжок починається з ліній. Поки ви перетягуєте дугу, Esc лише скидає цю дугу,
+і ланцюжок продовжується. Щоб перемикатися без палітри, призначте **Switch Line and Arc** клавішу в
+File › Keyboard Shortcuts: функціональну клавішу або комбінацію з Ctrl/Cmd чи Alt/Option. Одиночний
+символ натомість вводиться в поле значення поруч із вказівником.
 
-While you draw a spline in a flat sketch, a second click on the point just placed is ignored.
+Для одиночної дуги натисніть на останню точку ланцюжка й перетягніть: дуга закінчиться там, де ви відпустите, а
+інструмент, що креслив лінії, повернеться до ліній. Коли опція ввімкнена, спосіб, у який ви перетягуєте від точки,
+також вибирає її початок.
 
-Once a shape's first point is down, value boxes (a line's length and angle, a rectangle's width
-and height, a circle's diameter, an ellipse's major and minor radius…) follow the cursor. Typing goes into the first box, Tab moves to
-the next and Enter places the shape; each typed value becomes a dimension. A value is an
-expression (`25`, `1 in`, `d1 * 2`), or `width = 20` (also `#width = 20`), which also adds the
-user parameter `width` and dimensions with it, as when [placing a dimension](parameters.md). A
-box that does not become a dimension (a polygon's sides, a rounded rectangle's corner radius)
-takes a value only.
+Інструменти з кількома варіантами (лінія і лінія через середину; прямокутник за двома точками, за трьома точками, за центром і округлений
+прямокутник; варіанти кола, дуги, паза, багатокутника і сплайна) мають одну спільну кнопку панелі інструментів із
+розкривним списком. Кнопка й сполучення клавіш сімейства запускають варіант, який ви вибрали останнім, тож
+сполучення клавіш на кшталт L може запустити Midpoint Line; виберіть потрібний варіант у розкривному списку, щоб
+змінити його ([сполучення клавіш](shortcuts.md)).
 
-To move or resize [imported SVG or DXF curves](files.md), edit their sketch and box-select
-the curves. Choose **Sketch tab → Modify → Move/Copy Sketch Entities** (`sketch.move`) to
-move or copy them, or **Sketch Scale** (`sketch.scale`) in the same panel to resize them.
-The Model tab's Move/Copy moves bodies. In scripts, `sketch.insert_svg` and
-`sketch.insert_dxf` also accept `at: [x, y]` and `scale` to position and size curves during import.
+Поки ви креслите сплайн у плоскому ескізі, друге клацання на щойно розміщеній точці ігнорується.
 
-A DXF from a 3D scanner or a survey has points at different heights. The Insert DXF window
-flattens it onto the sketch plane unless you tick **Keep Z (3D sketch)**. Then lines, points and
-polylines keep their Z and come in as 3D lines in a 3D sketch, one sketch per layer. Arcs, circles
-and polyline bulges come in as 3D arcs. The file's units apply. **Place by: Middle** puts the middle of the drawing at the origin in X and Y, and **File
-origin** keeps the file's own X and Y; both keep the file's heights. The **Z** box (`at_z` in
-scripts, in millimetres) moves the placed heights up or down, as X and Y move them across, so a
-floor surveyed at -1978 comes in at 0 with Z set to 1978.
-Splines, text and block inserts are left out, and the reply counts them. Insert as group and Simplify do not
-apply. In scripts, pass `three_d: true` to `sketch.insert_dxf`. Three more keys apply then:
-`layers` reads only the named layers, `by_layer: false` puts everything in one sketch, and
-`flatten: 2` snaps each closed loop that lies within 2 mm of a plane (measured after the drawing is
-placed) onto that plane. Measured corners are never exactly flat, so without `flatten` SolidCraft
-finds none of them as planar 3D loops; with it, it finds the loops that are flat enough.
+Коли першу точку фігури вже розміщено, поля значень (довжина й кут лінії, ширина
+і висота прямокутника, діаметр кола, великий і малий радіус еліпса…) слідують за курсором. Введення потрапляє в перше поле, Tab переходить до
+наступного, а Enter розміщує фігуру; кожне введене значення стає розміром. Значення — це
+вираз (`25`, `1 in`, `d1 * 2`) або `width = 20` (також `#width = 20`), який також додає
+користувацький параметр `width` і розміри з ним, як під час [розміщення розміру](parameters.md). Поле,
+яке не стає розміром (кількість сторін багатокутника, радіус кута округленого прямокутника),
+лише приймає значення.
 
-The Sketch Palette's **Sketch Grid** option, under **More**, hides the open sketch's grid. New
-sketches start with the choice you made last, in other designs and after a restart too. A sketch
-you already have keeps its own choice. Outside a sketch, **Grid** in the view bar's **Display**
-menu decides: with it off, selecting a plane shows no grid either.
+Щоб перемістити або змінити розмір [імпортованих кривих SVG або DXF](files.md), відредагуйте їхній ескіз і виділіть рамкою
+криві. Виберіть **Sketch tab → Modify → Move/Copy Sketch Entities** (`sketch.move`), щоб
+перемістити або скопіювати їх, або **Sketch Scale** (`sketch.scale`) у тій самій панелі, щоб змінити їхній розмір.
+Move/Copy на Model tab переміщує тіла. У скриптах `sketch.insert_svg` і
+`sketch.insert_dxf` також приймають `at: [x, y]` і `scale`, щоб задати положення й розмір кривих під час імпорту.
 
-The Sketch Palette's **Construction Geometries** option hides construction curves while you
-work. A hidden construction curve cannot be picked by a click or by a box. Nothing invisible
-is selectable. The option belongs to one sketch and is saved with the design. Centerlines are
-a line type of their own and keep showing. Projected geometry that carries the construction
-line type, such as the trace of a plane, answers to **Projected Geometries** instead. The
-option changes display only. Construction curves were already outside every profile.
+DXF із 3D-сканера або топографічної зйомки має точки на різних висотах. Вікно Insert DXF
+сплющує його на площину ескізу, якщо ви не встановите прапорець **Keep Z (3D sketch)**. Тоді лінії, точки й
+полілінії зберігають свій Z і імпортуються як 3D-лінії в 3D-ескізі, по одному ескізу на шар. Дуги, кола
+й опуклості поліліній імпортуються як 3D-дуги. Застосовуються одиниці файлу. **Place by: Middle** розміщує середину креслення в початку координат за X і Y, а **File
+origin** зберігає власні X і Y файлу; обидва варіанти зберігають висоти файлу. Поле **Z** (`at_z` у
+скриптах, у міліметрах) переміщує розміщені висоти вгору або вниз, так само як X і Y переміщують їх убік, тож
+підлога, знята на -1978, імпортується на 0, якщо Z задано як 1978.
+Сплайни, текст і вставки блоків пропускаються, і відповідь підраховує їх. Insert as group і Simplify не
+застосовуються. У скриптах передайте `three_d: true` до `sketch.insert_dxf`. Тоді застосовуються ще три ключі:
+`layers` читає лише названі шари, `by_layer: false` розміщує все в одному ескізі, а
+`flatten: 2` прив’язує кожен замкнений контур, що лежить у межах 2 mm від площини (виміряно після того, як креслення
+розміщено), до цієї площини. Виміряні кути ніколи не є точно плоскими, тому без `flatten` SolidCraft
+не знаходить жодного з них як планарні 3D-контури; з ним він знаходить контури, достатньо плоскі.
 
-The **Construction Line** drop-down in Sketch **CREATE** draws infinite reference lines
-directly. It contains two-point, horizontal, vertical, angle, parallel, perpendicular, tangent
-through an external point, tangent at a curve point, common tangent, and angle-bisector tools.
-These lines remain construction geometry regardless of the Sketch Palette's drawing line type.
-Turn off **Extended construction line tools** in Preferences > Sketch to restore the earlier menu.
+Опція **Sketch Grid** у Sketch Palette, у розділі **More**, приховує сітку відкритого ескізу. Нові
+ескізи починаються з вибору, який ви зробили востаннє, також в інших проєктах і після перезапуску. Ескіз,
+який у вас уже є, зберігає власний вибір. Поза ескізом вирішує **Grid** у меню **Display**
+панелі перегляду: коли його вимкнено, під час вибору площини сітка також не показується.
 
-For horizontal or vertical lines, click the point to pass through. For a line at an angle,
-click its point, then type the angle from sketch X in the inline box and press Enter, or click
-the direction. Angle expressions can refer to parameters and follow their later changes.
-Parallel and perpendicular lines ask for a straight sketch line, then a point;
-the reference stays picked so you can place several lines. Right-click clears the current
-points and references; Escape ends the tool.
+Опція **Construction Geometries** у Sketch Palette приховує допоміжні криві, поки ви
+працюєте. Приховану допоміжну криву не можна вибрати клацанням або рамкою. Нічого невидимого
+вибрати не можна. Опція належить одному ескізу й зберігається з проєктом. Осьові лінії —
+це окремий тип ліній, і вони продовжують відображатися. Проєктована геометрія, яка має тип
+допоміжної лінії, наприклад слід площини, натомість підпорядковується **Projected Geometries**. Опція
+змінює лише відображення. Допоміжні криві й раніше були поза кожним профілем.
 
-The horizontal, vertical, parallel and perpendicular tools show a **Length** box beside the
-pointer, which stays empty (infinite) until you type a digit: letters still start other tools.
-With a length, the first click sets the start and a second click the side the segment runs to;
-the angle tool has the Length box beside its Angle box. The segment gets a length dimension
-that follows the typed expression. An empty box keeps the infinite line. The
-**Construction | Normal** switch under the Length box makes such a segment a normal sketch line,
-ready to close a profile; it starts at Construction, is greyed out while the line is infinite
-(an infinite line is always construction), and leaves the Sketch Palette's line type alone.
+Розкривний список **Construction Line** у Sketch **CREATE** безпосередньо креслить нескінченні
+допоміжні лінії. Він містить інструменти за двома точками, горизонтальні, вертикальні, кутові, паралельні, перпендикулярні, дотичні
+через зовнішню точку, дотичні в точці кривої, спільні дотичні та бісектриси кута.
+Ці лінії залишаються допоміжною геометрією незалежно від типу лінії креслення в Sketch Palette.
+Вимкніть **Extended construction line tools** у Preferences > Sketch, щоб відновити попереднє меню.
 
-A command call can cut a horizontal, vertical, angle, parallel or perpendicular construction
-line to a length instead: `length` makes a segment from the point `at`, running towards `near`,
-and adds a length dimension that follows its expression (#10258). With `construction: false` that
-segment is a normal sketch line, ready to close a profile.
+Для горизонтальних або вертикальних ліній клацніть точку, через яку вони мають проходити. Для лінії під кутом
+клацніть її точку, потім введіть кут від X ескіза у вбудованому полі й натисніть Enter, або клацніть
+напрямок. Вирази кутів можуть посилатися на параметри й відстежувати їхні подальші зміни.
+Паралельні та перпендикулярні лінії запитують пряму лінію ескіза, а потім точку;
+опорний об’єкт залишається вибраним, щоб ви могли розмістити кілька ліній. Клацання правою кнопкою миші очищає поточні
+точки та опорні об’єкти; Escape завершує інструмент.
 
-Tangents through an external point take a circle or circular arc, the external point, and a
-click choosing the desired preview. A common tangent takes two circles/arcs and a click choosing
-the solution. Contacts outside an arc's drawn sweep are excluded. A tangent at a curve point
-takes a circle/arc and a contact point, or an endpoint of an open spline or conic. Interior
-free-form contacts and ellipse tangents are not supported by these tools yet. A bisector takes
-two intersecting straight lines; click near the desired one of the two preview lines. Parallel
-or coincident references have no unique angle bisector and are refused.
+Горизонтальні, вертикальні, паралельні та перпендикулярні інструменти показують поле **Length** поруч із
+вказівником; воно залишається порожнім (нескінченним), доки ви не введете цифру: літери й далі запускають інші інструменти.
+За наявності довжини перше клацання задає початок, а друге — сторону, у яку йде сегмент;
+інструмент кута має поле Length поруч зі своїм полем Angle. Сегмент отримує розмір довжини,
+який відстежує введений вираз. Порожнє поле зберігає нескінченну лінію. Перемикач
+**Construction | Normal** під полем Length робить такий сегмент звичайною лінією ескіза,
+готовою замкнути профіль; він починає з Construction, неактивний, поки лінія нескінченна
+(нескінченна лінія завжди є допоміжною), і не змінює тип лінії в Sketch Palette.
 
-Each placement is one undo step. Direction, parallel, perpendicular, tangency and bisector
-relations are kept as ordinary sketch constraints; the reference geometry follows later edits
-within those constraints. Programmatic callers can use `sketch.construction_line` with `mode`,
-or one of its named variants. `near` chooses the closest solution; `solution` chooses its
-zero-based index. For example:
+Виклик команди натомість може обрізати горизонтальну, вертикальну, кутову, паралельну або перпендикулярну допоміжну
+лінію до довжини: `length` створює сегмент від точки `at`, що йде в напрямку `near`,
+і додає розмір довжини, який відстежує його вираз (#10258). З `construction: false` цей
+сегмент є звичайною лінією ескіза, готовою замкнути профіль.
+
+Дотичні через зовнішню точку приймають коло або кругову дугу, зовнішню точку та
+клацання для вибору потрібного попереднього перегляду. Спільна дотична приймає два кола/дуги та клацання для вибору
+розв’язку. Контакти поза накресленим розмахом дуги виключаються. Дотична в точці кривої
+приймає коло/дугу та точку контакту або кінцеву точку відкритого сплайна чи коніки. Внутрішні
+довільні контакти та дотичні до еліпса цими інструментами ще не підтримуються. Бісектриса приймає
+дві прямі лінії, що перетинаються; клацніть біля потрібної з двох ліній попереднього перегляду. Паралельні
+або збіжні опорні об’єкти не мають єдиної бісектриси кута й відхиляються.
+
+Кожне розміщення є одним кроком скасування. Відношення напрямку, паралельності, перпендикулярності, дотичності та бісектриси
+зберігаються як звичайні обмеження ескіза; опорна геометрія відстежує подальші редагування
+в межах цих обмежень. Програмні виклики можуть використовувати `sketch.construction_line` з `mode`,
+або один із його іменованих варіантів. `near` вибирає найближчий розв’язок; `solution` вибирає його
+індекс від нуля. Наприклад:
 
 ```json
 {"command":"sketch.construction_line.parallel","params":{"curve":"l1","at":[20,10]}}
 ```
 
-Polygon tools show their edge outline while positioning the second point, so the orientation
-can be checked before placement. Inscribed and circumscribed polygons retain their support
-circle and update the outline when the inline **Sides** value changes. A polygon drawn **By side**
-has a **Length** box for the side from the first click and the same **Sides** box; a typed length
-becomes a dimension of that side, and the other sides stay equal to it.
+Інструменти багатокутників показують контур ребер під час позиціонування другої точки, тож орієнтацію
+можна перевірити перед розміщенням. Вписані й описані багатокутники зберігають своє опорне
+коло й оновлюють контур, коли змінюється вбудоване значення **Sides**. Багатокутник, накреслений **By side**,
+має поле **Length** для сторони від першого клацання й те саме поле **Sides**; введена довжина
+стає розміром цієї сторони, а інші сторони залишаються рівними їй.
 
-**Text** is set in the built-in font (Liberation Sans) unless it is given another: `sketch.text` and
-`sketch.edit_text` take a `font`, the family or full name of an installed font ("DejaVu Sans") or the path
-of a `.ttf` / `.otf` file, and the **Edit Text** dialog has a **Font** field for it. An unknown font is an
-error, and the font is kept with the text in the design, so the text stays editable in it. `SOLIDCRAFT_FONT_DIRS`
-adds folders to the ones searched for installed fonts. On Linux, SolidCraft also finds fonts
-registered with Fontconfig when its `fc-list` tool is available. On Windows, SolidCraft reads installed
-font files from the current user's and machine's `Software\Microsoft\Windows NT\CurrentVersion\Fonts`
-registry keys, including absolute file paths outside the standard Windows and per-user Fonts
-folders. Restart SolidCraft after installing fonts to refresh the cached list. A text's `height`, its
-`angle`, each coordinate of its `at`, its `letter_spacing` and its `line_spacing` (a factor) can be
-expressions of the design's parameters, given as strings (`"height": "plate_height / 10"`,
-`"at": ["plate_width / 2", 5]`, `"line_spacing": "leading"`), in the commands and in the **Edit Text**
-dialog's fields: the text keeps the expression and follows the parameters when they change, and
-saves it with the design. A number takes the place of an expression, and so does moving the text or dragging its
-handles (what moves becomes a number; turning a text leaves its height as it was). A value typed as
-`name = value` (`"letter_spacing": "gap = 2 mm"`) adds that parameter and the text follows it. Any other string
-that names no parameter is the number it comes to. The same two commands refuse a `text` that is not a string, an `at` that is
-not two numbers or expressions, a `height` or `angle` that is neither (or a `height` that is not positive) and an
-expression that cannot be worked out with a message, instead of drawing the text with a default; left out, they
-keep their defaults.
+**Text** задається вбудованим шрифтом (Liberation Sans), якщо йому не задано інший: `sketch.text` і
+`sketch.edit_text` приймають `font`, сімейство або повну назву встановленого шрифту ("DejaVu Sans") чи шлях
+до файлу `.ttf` / `.otf`, а діалогове вікно **Edit Text** має для цього поле **Font**. Невідомий шрифт є
+помилкою, і шрифт зберігається з текстом у проєкті, тож текст залишається редагованим у ньому. `SOLIDCRAFT_FONT_DIRS`
+додає папки до тих, у яких шукаються встановлені шрифти. У Linux SolidCraft також знаходить шрифти,
+зареєстровані у Fontconfig, коли доступний його інструмент `fc-list`. У Windows SolidCraft читає встановлені
+файли шрифтів із ключів реєстру поточного користувача й комп’ютера `Software\Microsoft\Windows NT\CurrentVersion\Fonts`,
+зокрема абсолютні шляхи до файлів поза стандартними папками Windows і папками Fonts окремих користувачів.
+Перезапустіть SolidCraft після встановлення шрифтів, щоб оновити кешований список. `height` тексту, його
+`angle`, кожна координата його `at`, його `letter_spacing` і його `line_spacing` (коефіцієнт) можуть бути
+виразами параметрів проєкту, заданими як рядки (`"height": "plate_height / 10"`,
+`"at": ["plate_width / 2", 5]`, `"line_spacing": "leading"`), у командах і в полях діалогового вікна **Edit Text**:
+текст зберігає вираз і відстежує параметри, коли вони змінюються, та зберігає його з проєктом.
+Число займає місце виразу, так само як і переміщення тексту або перетягування його
+маркерів (те, що переміщується, стає числом; поворот тексту залишає його висоту такою, як була). Значення, введене як
+`name = value` (`"letter_spacing": "gap = 2 mm"`), додає цей параметр, і текст відстежує його. Будь-який інший рядок,
+який не називає параметр, є числом, до якого він обчислюється. Ті самі дві команди відхиляють `text`, який не є рядком, `at`, який
+не є двома числами або виразами, `height` чи `angle`, які не є ні тим, ні іншим (або `height`, який не є додатним), і
+вираз, який не можна обчислити, з повідомленням, замість того щоб креслити текст зі значенням за замовчуванням; якщо їх не вказано, вони
+зберігають свої значення за замовчуванням.
 
-To share a font across labels, create a text parameter called `LabelFont` and set its value to
-an installed font family such as `Liberation Sans`. Choose `=LabelFont` in **Edit Text** under
-**Font** for each label, or use `"font": "=LabelFont"` in `sketch.text` or `sketch.edit_text`.
-Changing the parameter updates the linked labels and keeps their individual sizes and styles.
-Choosing an unavailable family or a file path gives an error; rebuilding a design on a
-computer without that family keeps the outlines with a warning, while an empty value, a file
-path or a missing parameter gives an error. Choose a font directly to stop following the
-parameter. A name such as `=Fonts.ttf` refers to a parameter in the `Fonts` group. Use
-`./=Fonts.ttf` for a file with that name.
+Щоб спільно використовувати шрифт для кількох написів, створіть текстовий параметр із назвою `LabelFont` і задайте його значенням
+встановлене сімейство шрифтів, наприклад `Liberation Sans`. Виберіть `=LabelFont` у **Edit Text** під
+**Font** для кожного напису або використайте `"font": "=LabelFont"` у `sketch.text` чи `sketch.edit_text`.
+Зміна параметра оновлює зв’язані написи й зберігає їхні індивідуальні розміри та стилі.
+Вибір недоступного сімейства або шляху до файлу дає помилку; перебудова проєкту на
+комп’ютері без цього сімейства зберігає контури з попередженням, тоді як порожнє значення, шлях до файлу
+або відсутній параметр дає помилку. Виберіть шрифт безпосередньо, щоб припинити відстеження
+параметра. Назва на кшталт `=Fonts.ttf` посилається на параметр у групі `Fonts`. Використовуйте
+`./=Fonts.ttf` для файлу з такою назвою.
 
-Right-click a letter's filled interior or outline and choose **Edit Text**. You can also
-start **Edit Text** first and click the letter. All outlines belonging to that text are
-highlighted while the dialog is open. A profile bounded by multiple text sources or other
-geometry cannot identify one text: use **Select Other** to choose its outline instead.
-Change the text, font, baseline X/Y, height or angle, then confirm with **OK**; **Cancel**
-keeps the original text. Position and height use the document's units. The four fields take
-expressions: one that names a parameter (`plate_width / 2`) stays an expression, is shown as typed
-when the dialog is opened again, and keeps the text following the parameter.
+Клацніть правою кнопкою миші залиту внутрішню область або контур літери й виберіть **Edit Text**. Ви також можете
+спочатку запустити **Edit Text**, а потім клацнути літеру. Усі контури, що належать цьому тексту,
+підсвічуються, поки діалогове вікно відкрите. Профіль, обмежений кількома джерелами тексту або іншою
+геометрією, не може ідентифікувати один текст: використовуйте **Select Other**, щоб натомість вибрати його контур.
+Змініть текст, шрифт, базову лінію X/Y, висоту або кут, потім підтвердьте **OK**; **Cancel**
+зберігає початковий текст. Положення й висота використовують одиниці документа. Чотири поля приймають
+вирази: вираз, який називає параметр (`plate_width / 2`), залишається виразом, показується так, як був введений,
+коли діалогове вікно відкривається знову, і зберігає відстеження параметра текстом.
 
-The **Text** tool starts each new text with the font and height of the one placed before it, until
-SolidCraft closes. To place several, choose **Apply** instead of **Done**: the text is kept, the dialog
-stays open with its settings, and the next click in the sketch places another text with the words
-selected, ready to be typed over. **Esc** ends the run and keeps the texts already applied.
+Інструмент **Text** починає кожен новий текст зі шрифтом і висотою попередньо розміщеного, доки
+SolidCraft не закриється. Щоб розмістити кілька, виберіть **Apply** замість **Done**: текст зберігається, діалогове вікно
+залишається відкритим зі своїми налаштуваннями, а наступне клацання в ескізі розміщує ще один текст із вибраними
+словами, готовими до заміни введенням. **Esc** завершує сеанс і зберігає вже застосовані тексти.
 
-To work on the letters' shapes themselves, right-click the text and choose **Explode Text**
-(`sketch.break_link` with the text's `link`). Its outlines stay where they are as ordinary
-lines, arcs and curves that can be picked, trimmed, dimensioned and extruded one by one; the
-text itself is gone, so it can no longer be edited as text or follow parameters. Undo brings it back.
+Щоб працювати безпосередньо з формами літер, клацніть текст правою кнопкою миші й виберіть **Explode Text**
+(`sketch.break_link` з `link` тексту). Його контури залишаються там, де були, як звичайні
+лінії, дуги та криві, які можна вибирати, обрізати, задавати розмірами й видавлювати одну за одною; сам
+текст зникає, тому його більше не можна редагувати як текст або прив’язувати до параметрів. Скасування повертає його.
 
-A text can follow a curve of its sketch (its **Path**). That curve becomes construction: the
-letters stand on it and their descenders cross it, so as a normal curve it would cut them into
-pieces, and picking the text would pick those pieces. Taking the text off the curve leaves it
-construction; **Normal/Construction** turns it back.
+Текст може слідувати кривій свого ескіза (його **Path**). Ця крива стає допоміжною: 
+літери стоять на ній, а їхні нижні виносні елементи перетинають її, тож як звичайна крива вона розрізала б їх на
+частини, а вибір тексту вибирав би ці частини. Зняття тексту з кривої залишає її
+допоміжною; **Normal/Construction** повертає її назад.
 
-Drag a text outline to move all its letters together. Let go to finish in one undo step,
-or press **Esc** during the drag to restore the original text. The text stays editable.
-For an exact displacement, select an outline and choose **Move/Copy** from its context menu.
-Enter **Distance X**, **Distance Y** and an optional **Angle** about the text's baseline;
-lengths accept document units or explicit units such as `1 in`. Enable **Create Copy** to
-leave the original in place and create a separately editable text. **Cancel** leaves the
-design unchanged. Projected geometry remains protected from ordinary dragging.
+Перетягніть контур тексту, щоб перемістити всі його літери разом. Відпустіть, щоб завершити одним кроком скасування,
+або натисніть **Esc** під час перетягування, щоб відновити початковий текст. Текст залишається редагованим.
+Для точного зміщення виберіть контур і виберіть **Move/Copy** з його контекстного меню.
+Введіть **Distance X**, **Distance Y** і необов’язковий **Angle** відносно базової лінії тексту;
+довжини приймають одиниці документа або явні одиниці, як-от `1 in`. Увімкніть **Create Copy**, щоб
+залишити оригінал на місці й створити окремо редагований текст. **Cancel** залишає
+проєкт без змін. Спроєктована геометрія залишається захищеною від звичайного перетягування.
 
 
-**Project** (P) and **Intersect** bring model edges into the sketch as linked geometry that
-follows later changes. Sketching on a face projects its edges automatically.
-A projected edge stays the edge that was picked, wherever a later change moves it; when that
-edge no longer exists, the sketch fails and names the projection it lost (see below).
-For Project, select visible source curves or points from another sketch, model edges,
-faces, vertices or bodies, or axes and planes, then press P. The entire supported selection
-is projected in one undo step. A rejected projection keeps the selection for correction;
-an empty or mixed selection starts the ordinary picking tool. External sketch selections
-retain their source sketch, even when the active sketch uses the same point or curve names.
+**Project** (P) і **Intersect** переносять ребра моделі в ескіз як зв’язану геометрію, що
+відстежує подальші зміни. Створення ескіза на грані автоматично проєктує її ребра.
+Спроєктоване ребро залишається тим ребром, яке було вибрано, куди б його не перемістила подальша зміна; коли цього
+ребра більше не існує, ескіз дає збій і називає проєкцію, яку він втратив (див. нижче).
+Для Project виберіть видимі вихідні криві або точки з іншого ескіза, ребра моделі,
+грані, вершини або тіла, чи осі та площини, потім натисніть P. Увесь підтримуваний вибір
+проєктується за один крок скасування. Відхилена проєкція зберігає вибір для виправлення;
+порожній або змішаний вибір запускає звичайний інструмент вибору. Вибори із зовнішніх ескізів
+зберігають свій вихідний ескіз, навіть коли активний ескіз використовує ті самі назви точок або кривих.
 
-A projection kept by the name of a face or edge that no longer has that name (a change before
-the sketch removed it or made it again) fails the sketch, and the features built on it fail too.
-The sketch's message names each such projection by its source, its curves and the features
-that made what it projected: `Outline: projected face of Block (curves l5, l6, l7, l8; made by
-Extrude1) is lost; delete the projection or project it again`. Look at those features for the
-change that removed it. When several are lost it gives their number and lists the first three. In its editor
-the sketch shows its last geometry, the lost projections in the lost colour; deleting a lost
-projection's curves there removes it. **Redefine Sketch Plane** still moves the sketch to
-another plane, where it fails for the same projections, and so it does when the sketch's own
-plane was lost as well: it then names the projections it lost. Shown in the browser or at the
-timeline marker, the sketch draws its last geometry too; its profiles and edges can't be picked
-or used by a new feature until it builds again.
+Проєкція, прив’язана до імені грані чи ребра, яке більше не має цього імені (зміна перед
+ескізом видалила його або створила заново), спричиняє збій ескізу, і побудовані на ньому елементи також зазнають збою.
+Повідомлення ескізу називає кожну таку проєкцію за її джерелом, її кривими та елементами,
+які створили спроєктоване: `Outline: projected face of Block (curves l5, l6, l7, l8; made by
+Extrude1) is lost; delete the projection or project it again`. Перевірте ці елементи на наявність
+зміни, яка її видалила. Якщо втрачено кілька проєкцій, воно вказує їхню кількість і перелічує перші три. У своєму редакторі
+ескіз показує свою останню геометрію, а втрачені проєкції — у кольорі втрачених елементів; видалення кривих
+втраченої проєкції там вилучає її. **Redefine Sketch Plane** все одно переміщує ескіз на
+іншу площину, де він зазнає збою через ті самі проєкції, і так само відбувається, коли власну
+площину ескізу також було втрачено: тоді він називає проєкції, які втратив. Відображений у Browser або біля
+маркера стрічки історії, ескіз також малює свою останню геометрію; його профілі та ребра не можна вибрати
+чи використати для нового елемента, доки він не перебудується знову.
 
-Picking a face projects every loop of its boundary, holes included; picking an edge projects
-that edge only. Projected curves and points are drawn in the projected colour (lost ones in
-the lost colour), and dashed when switched to construction with **Normal/Construction**: then
-they bound no profile but stay linked and keep following their source.
+Вибір грані проєктує кожен контур її межі, включно з отворами; вибір ребра проєктує
+лише це ребро. Спроєктовані криві та точки відображаються кольором проєкцій (втрачені —
+кольором втрачених елементів), а пунктиром — коли їх переведено у допоміжні за допомогою **Normal/Construction**: у цьому
+разі вони не обмежують профіль, але залишаються зв’язаними та продовжують слідувати за своїм джерелом.
 
-**Constraining to the model.** Projected geometry is fixed where its source puts it, so
-constrain and dimension the sketch's own geometry to it. The constraint tools and Dimension
-take a model edge or vertex directly, and another sketch's curve too: the click projects it
-into the sketch first (the status line says so) and uses the projection. Projected points
-carry their projection or lost colours, Break Link sits with the projection's actions, and
-projections are listed under their sketch in the browser; the history lists them too with "Show sketch contents" in its ⋯ menu.
-A consistent constraint only between projections is kept and reported as redundant, as on
-other fixed geometry. Commands can request `if_redundant: "refuse"` to refuse it instead.
-A conflicting constraint is always refused. A dimension on projected geometry alone can
-only be driven, and Fix says projected geometry is fixed already. When a source changes shape
-(a fillet or chamfer added before the sketch), the projection is made again and its curves and
-points keep their ids wherever the new geometry continues the old (a shortened edge on the same
-line, a hole of the same size), so the constraints and dimensions on them stay; those on
-geometry that is gone, such as a corner cut away, are removed and the sketch's warning names
-them.
+**Накладання обмежень до моделі.** Спроєктована геометрія зафіксована там, куди її розміщує джерело, тому
+накладайте обмеження та розміри власної геометрії ескізу відносно неї. Інструменти обмежень і Dimension
+безпосередньо приймають ребро чи вершину моделі, а також криву іншого ескізу: клацання спочатку проєктує її
+в ескіз (про що повідомляє рядок стану) і використовує проєкцію. Спроєктовані точки
+мають колір проєкції або втрачених елементів, дія Break Link розташована серед дій проєкції, а
+проєкції перелічені під своїм ескізом у Browser; History також перелічує їх за наявності «Show sketch contents» у своєму меню ⋯.
+Узгоджене обмеження лише між проєкціями зберігається та позначається як надлишкове, як і на
+іншій зафіксованій геометрії. Команди можуть запитувати `if_redundant: "refuse"`, щоб натомість відхилити його.
+Конфліктне обмеження завжди відхиляється. Розмір суто на спроєктованій геометрії може
+бути лише керованим, а Fix повідомляє, що спроєктовану геометрію вже зафіксовано. Коли джерело змінює форму
+(скруглення або фаска, додані перед ескізом), проєкція створюється заново, а її криві та
+точки зберігають свої ідентифікатори скрізь, де нова геометрія продовжує стару (вкорочене ребро на тій самій
+прямій, отвір того самого розміру), тому обмеження та розміри на них залишаються; ті ж, що належали до
+зниклої геометрії, як-от зрізаний кут, видаляються, і попередження ескізу називає
+їх.
 
-**Projecting from another part.** Geometry picked on another component is read from the exact
-placement it was picked on: an edge of the second copy of a part (`A:2`) follows `A:2` when
-it is moved or turned, and moving `A:1` changes nothing. The projection is worked out in the
-placement of the sketch's own component it was made in (the active one when the sketch's
-component is active), so moving the sketch's component moves it the other way, moving both
-together leaves it as it is, and a sketch made in a second copy of its component (`B:2`)
-keeps that view when the design is saved and opened again. Scripts give the placement as an
-occurrence path: `sketch.project {refs: [{edge: [x,y,z], body: "Plate", path: [occurrence
-ids]}]}` (the browser's instance names, such as `Plate (A:2)`, work too). With `strict_occurrence_references: true`, a sketch cannot project another copy of its own
-component or a part inside that copy. A sketch of a part placed more than once then needs
-an explicit `path`. The input defaults to false on `sketch.project`, `sketch.intersect` and
-`sketch.include_3d`: ambiguous sketches and other placements of the receiving component
-keep main's ordinary links. Own-sketch and later-timeline references remain refused.
-Picking in the app sends the strict input and the displayed copy's path; command
-callers can choose it explicitly. Whatever the sketch is constrained to and the features
-built on it are rebuilt with it.
+**Проєктування з іншої деталі.** Геометрія, вибрана на іншому компоненті, зчитується з точного
+розташування, на якому її було вибрано: ребро другої копії деталі (`A:2`) слідує за `A:2`, коли
+її переміщують або повертають, а переміщення `A:1` нічого не змінює. Проєкція обчислюється в
+розташуванні власного компонента ескізу, в якому її було створено (активного, коли
+активний компонент ескізу), тому переміщення компонента ескізу зміщує її у протилежний бік, переміщення обох
+разом залишає її як є, а ескіз, створений у другій копії свого компонента (`B:2`),
+зберігає цей вигляд після збереження та повторного відкриття проєкту. Скрипти задають розташування як
+шлях входження: `sketch.project {refs: [{edge: [x,y,z], body: "Plate", path: [occurrence
+ids]}]}` (імена екземплярів у Browser, такі як `Plate (A:2)`, також працюють). Якщо задано `strict_occurrence_references: true`, ескіз не може проєктувати іншу копію власного
+компонента або деталь усередині цієї копії. У такому разі ескіз деталі, розміщеної більше одного разу, потребує
+явного `path`. Цей вхідний параметр за замовчуванням має значення false у `sketch.project`, `sketch.intersect` та
+`sketch.include_3d`: неоднозначні ескізи та інші розташування компонента-отримувача
+зберігають звичайні зв’язки main. Посилання на власний ескіз та на пізніші елементи стрічки історії залишаються відхиленими.
+Вибір у застосунку передає строгий параметр і шлях відображеної копії; викликачі
+команд можуть вибрати його явно. Усе, до чого ескіз прив’язаний обмеженнями, і побудовані
+на ньому елементи перебудовуються разом із ним.
 
-A curve or point of another component's sketch is the exception when that component is placed
-once: the projection keeps the place it had relative to the sketch's component when it was
-made, so joint motion carries the two parts together. A sketch of a component placed more than
-once is read from the placement its `path` names, as body geometry is.
+Крива або точка ескізу іншого компонента є винятком, якщо цей компонент розміщено
+один раз: проєкція зберігає положення, яке вона мала відносно компонента ескізу під час
+створення, тому рух з’єднання переміщує обидві деталі разом. Ескіз компонента, розміщеного більше
+одного разу, зчитується з розташування, вказаного в його `path`, як і геометрія тіла.
 
-Body geometry from a part placed only once keeps following uncaptured moves while its
-projection is refreshed, as before. Projections from repeated placements follow captured
-positions: a move kept pending (`occurrence.move` with `capture: false`) is not followed until
-it is captured. Each projection is listed
-under its sketch in the browser and history, with the placement it reads and its state (lost,
-frozen, pending). Its eye hides it without changing the sketch (it still bounds profiles), and
-its menu offers:
+Геометрія тіла деталі, розміщеної лише один раз, продовжує слідувати за незафіксованими переміщеннями під час
+оновлення її проєкції, як і раніше. Проєкції від повторних розміщень слідують за зафіксованими
+положеннями: рух, що залишається очікуваним (`occurrence.move` з `capture: false`), не відстежується, доки
+його не буде зафіксовано. Кожна проєкція перелічена
+під своїм ескізом у Browser та History із зазначенням розташування, з якого вона зчитується, та її стану (lost,
+frozen, pending). Її значок ока приховує її без внесення змін до ескізу (вона все одно обмежує профілі), а
+її меню пропонує:
 
-- **Update References** (`sketch.update_references {sketch?, capture?, files?, reproject?}`) reads every
-  projection where its source is now, solves and stores the sketch and rebuilds what follows,
-  reporting each projection changed, unchanged, frozen or lost and any feature that failed.
-  `capture: true` first captures the pending moves of the placements it reads; `files: true`
-  first runs **Update Links** for each linked design, and reports a design whose file cannot
-  be read as unavailable while its bodies stay usable.
-- **Freeze Link** (`sketch.freeze_link`) keeps the projection as it is until **Resume Link**
+- **Update References** (`sketch.update_references {sketch?, capture?, files?, reproject?}`) зчитує кожну
+  проєкцію там, де її джерело перебуває зараз, розв’язує та зберігає ескіз і перебудовує все подальше,
+  повідомляючи про кожну проєкцію як змінену, незмінну, заморожену чи втрачену та про будь-який елемент, що зазнав збою.
+  `capture: true` спочатку фіксує очікувані рухи розташувань, які він зчитує; `files: true`
+  спочатку запускає **Update Links** для кожного зв’язаного проєкту та повідомляє про проєкт, файл якого не вдалося
+  прочитати, як про недоступний, тоді як його тіла залишаються придатними для використання.
+- **Freeze Link** (`sketch.freeze_link`) залишає проєкцію як є до **Resume Link**
   (`sketch.resume_link`).
-- **Remove Projection** (`sketch.remove_link`) deletes the projection's curves and points and
-  the constraints on them; **Break Link** keeps them as ordinary geometry instead. Deleting
-  some of a projected face's curves breaks the remaining link by default. With
-  `preserve_projection_link: true`, Delete keeps identifiable remaining edges linked.
-  Both `sketch.delete` and `selection.delete` take this input, including dry runs.
-  Deleting in the app sends true. The projection remembers the
-  source edges they came from by name, so exactly those stay deleted when it is updated, the
-  part moves or the face is resized. Where the deleted curves can't be told apart that way (part
-  of a source edge, one of edges told apart only by number such as half a hole, or a projection
-  not made of a face's edges: a silhouette, a section, a mesh body's face), the curves left are
-  broken off where they are, as Break Link does, and keep their construction setting; the
-  command's `broken_links` says which and why. If a deleted member's source edge no longer exists,
-  the projection is reported lost and keeps its last geometry until it is repaired or removed.
+- **Remove Projection** (`sketch.remove_link`) видаляє криві та точки проєкції та
+  обмеження на них; **Break Link** натомість залишає їх як звичайну геометрію. Видалення
+  частини кривих спроєктованої грані за замовчуванням розриває решту зв’язку. З
+  `preserve_projection_link: true` Delete залишає ідентифіковані ребра, що залишилися, зв’язаними.
+  І `sketch.delete`, і `selection.delete` приймають цей параметр, зокрема під час пробних запусків.
+  Видалення в застосунку передає true. Проєкція пам’ятає
+  вихідні ребра, від яких вони походять, за іменами, тому саме вони залишаються видаленими під час її оновлення,
+  переміщення деталі чи зміни розміру грані. Якщо видалені криві не вдається розрізнити таким чином (частина
+  вихідного ребра, одне з ребер, які розрізняються лише за номером, наприклад половина отвору, або проєкція,
+  створена не з ребер грані: силует, переріз, грань тіла сітки), залишені криві
+  відриваються там, де вони є, як це робить Break Link, і зберігають свій статус допоміжних;
+  значення `broken_links` команди повідомляє, які саме та чому. Якщо вихідне ребро видаленого елемента більше не існує,
+  проєкція позначається як втрачена і зберігає свою останню геометрію, доки її не буде виправлено або вилучено.
 
-A projection whose source is gone keeps the last geometry it was stored with (Update
-References stores it) and says it is lost; it is never moved onto another copy of the part
-or a nearby edge. **Repair Link…** in a lost projection's menu (while its sketch is edited)
-starts a pick: the edge, face or vertex clicked next becomes its source
-(`sketch.repair_link {link, ref}`), keeping its curve ids and the constraints on them when the
-new geometry has the same shape. `sketch.references` lists every projection with its source,
-placements and status; `stale` means the model already shows the projection where its source
-is now and only the stored sketch is behind (editing the sketch or Update References stores it).
-Each entry also says `stale` (what it stores differs from what its source gives now, a frozen
-projection too, which `status` reports as `frozen`), `lost`, `missing_edges` (the source edges,
-by persistent name, its curves were projected from that are gone) and `stale_curves` (the curves
-whose edge is gone or whose geometry differs from the source now). `sketch.update_references
-{reproject: true}` also reads the frozen projections once: their stale and orphaned curves
-are brought up to date, the healthy ones keep their ids and the constraints on them, and the
-projections stay frozen.
+Проєкція, джерело якої зникло, зберігає останню геометрію, з якою її було збережено (Update
+References зберігає її), і повідомляє, що вона втрачена; вона ніколи не переміщується на іншу копію деталі
+або на сусіднє ребро. Пункт **Repair Link…** у меню втраченої проєкції (під час редагування її ескізу)
+запускає вибір: ребро, грань або вершина, вибрані наступним клацанням, стають її джерелом
+(`sketch.repair_link {link, ref}`), зберігаючи ідентифікатори кривих і обмеження на них, якщо
+нова геометрія має ту саму форму. `sketch.references` перелічує кожну проєкцію з її джерелом,
+розташуваннями та станом; `stale` означає, що модель уже показує проєкцію там, де її джерело
+перебуває зараз, і лише збережений ескіз відстає (редагування ескізу або Update References зберігає його).
+Кожен запис також містить `stale` (те, що в ньому збережено, відрізняється від того, що надає джерело зараз, включно із замороженою
+проєкцією, про яку `status` повідомляє як про `frozen`), `lost`, `missing_edges` (вихідні ребра за
+постійним іменем, з яких було спроєктовано криві, що тепер зникли) та `stale_curves` (криві,
+чиє ребро зникло або геометрія яких зараз відрізняється від джерела). `sketch.update_references
+{reproject: true}` також одноразово зчитує заморожені проєкції: їхні застарілі та втрачені криві
+оновлюються, непошкоджені зберігають свої ідентифікатори та обмеження на них, а
+проєкції залишаються замороженими.
 
-A sketch on a construction plane built from the model (through a sketch line, through three
-points, midway between two faces…) projects, intersects, includes and holds text like a sketch
-on any other plane, and its links follow when a parameter moves that plane.
+Ескіз на допоміжній площині, побудованій на основі моделі (через лінію ескізу, через три
+точки, посередині між двома гранями…), проєктує, перетинає, включає та містить текст так само, як ескіз
+на будь-якій іншій площині, а його зв’язки слідують за нею, коли параметр переміщує цю площину.
 
-Run from a script or the control channel, every command that adds sketch geometry returns the
-ids of what it added (`created: {points, curves, constraints, dimensions}`). Ids are stable and
-never reused within a sketch, even after a delete, so a script can dimension or constrain the new
-geometry right away.
+Під час виконання зі скрипту або каналу керування кожна команда, яка додає геометрію ескізу, повертає
+ідентифікатори доданих об’єктів (`created: {points, curves, constraints, dimensions}`). Ідентифікатори є стабільними і
+ніколи не використовуються повторно в межах ескізу, навіть після видалення, тому скрипт може накладати розміри або обмеження на нову
+геометрію відразу.
 
-Extend finds intersections with exact ellipses, rational conics and spline spans. It keeps the
-original line or circular support and extends only beyond the selected endpoint; conflicting
-constraints or an ambiguous overlap leave the sketch unchanged.
-A line end that is only held on a curve (coincident to it) lets go of it, so the line itself is lengthened. An end that is fixed, or coincident with a point that no curve uses, also lets the line run on: the point stays where it was. If the end cannot be moved there (a dimension holds the line's length, say), it stays on the curve and a second line is added from it.
-An end that is the same point as another curve, or coincident with another curve's end,
-moves to the boundary when that point can move with it. When the point has to stay, the
-line takes a new end and the old point stays. When a dimension or another constraint on
-that line stops it from lengthening, Extend names that constraint and leaves the sketch
-unchanged.
-A conic grows along the conic itself, out to the first curve in its way: its end and apex
-move onto the longer piece of the same conic, and it keeps its id. When something else holds
-that end or the apex, or the longer piece would curve past half an ellipse, a new conic of the
-same curve is added from the end instead.
-To extend two lines or arcs until they meet, hold Shift and click the first curve, then Shift-click the second: both grow to where they cross and are joined there, in one undo step.
+Extend знаходить перетини з точними еліпсами, раціональними конічними кривими та ділянками сплайнів. Він зберігає
+початкову лінійну або колову основу та подовжує лише за межі вибраної кінцевої точки; конфліктні
+обмеження або неоднозначне перекриття залишають ескіз без змін.
+Кінець відрізка, який утримується лише на кривій (збігається з нею), звільняється від неї, завдяки чому сам відрізок подовжується. Кінець, який зафіксовано або який збігається з точкою, що не використовується жодною кривою, також дозволяє продовжити відрізок: точка залишається там, де була. Якщо кінець неможливо туди перемістити (скажімо, розмір фіксує довжину відрізка), він залишається на кривій, і від нього додається другий відрізок.
+Кінець, який є тією самою точкою, що й інша крива, або збігається з кінцем іншої кривої,
+переміщується до межі, якщо ця точка може переміщатися разом із ним. Коли точка має залишатися,
+відрізок отримує новий кінець, а стара точка залишається. Коли розмір чи інше обмеження на
+цьому відрізку заважає його подовженню, Extend називає це обмеження і залишає ескіз
+без змін.
+Конічний переріз продовжується вздовж самого конічного перерізу аж до першої кривої на своєму шляху: його кінець і вершина
+переміщуються на довшу ділянку того самого конічного перерізу, і він зберігає свій ідентифікатор. Коли щось інше утримує
+цей кінець або вершину, або якщо довша ділянка вигинатиметься за межі половини еліпса, замість цього від кінця
+додається новий конічний переріз тієї самої кривої.
+Щоб подовжити два відрізки або дуги до їхнього перетину, утримуйте Shift і клацніть першу криву, а потім клацніть другу з утримуванням Shift: обидві подовжаться до місця перетину і з’єднаються там за один крок скасування.
 
-Closed convex chains of tangent lines and circular arcs support inward offsets that consume
-a rounded corner. When the offset passes the corner radius, the neighbouring straight
-supports meet at a sharp corner. The surviving lines and endpoint IDs stay stable; the
-retired arcs return under their original IDs if a later edit restores their radius.
-Whole-boundary profile selections follow this transition through save and reopen, so an
-extruded lip can remain associative. Existing eligible closed analytic offsets upgrade
-without changing their saved geometry or IDs.
+Замкнені опуклі ланцюги дотичних ліній і дуг кіл підтримують внутрішні зміщення, які поглинають
+заокруглений кут. Коли зміщення перевищує радіус кута, сусідні прямолінійні
+опори сходяться в гострому куті. Лінії, що лишилися, та ID кінцевих точок залишаються стабільними; 
+виведені дуги повертаються зі своїми початковими ID, якщо пізніше редагування відновить їхній радіус.
+Вибори профілю всієї межі проходять через цей перехід під час збереження й повторного відкриття, тож
+видавлена кромка може залишатися асоціативною. Наявні придатні замкнені аналітичні зміщення оновлюються
+без зміни збереженої геометрії чи ID.
 
-This transition requires a closed convex boundary with tangent junctions and a certified
-nonempty region. An extinguished arc referenced individually by a constraint or another
-offset cannot retire. Creating another offset from an already sharp retired boundary also
-requires breaking its association first. Mixed free-form chains keep their existing
-behavior. Break Offset Association freezes the current boundary, including
-private arc centres and construction flags, for independent editing.
+Для цього переходу потрібна замкнена опукла межа з дотичними стиками та підтвердженою
+непорожньою областю. Погашена дуга, на яку окремо посилається обмеження або інше
+зміщення, не може бути виведена. Створення іншого зміщення з уже гострої межі з виведеними дугами також
+потребує спершу розірвати її асоціацію. Змішані довільні ланцюги зберігають свою наявну
+поведінку. Break Offset Association фіксує поточну межу, включно з
+приватними центрами дуг і прапорцями допоміжної геометрії, для незалежного редагування.
 
-Other chains of lines and arcs, such as an L with a small fillet in its inside corner or an
-open chain, get a sharp corner too where the offset uses up a fillet. There the arc is left
-out for good: the corner follows a new distance, but a distance that would leave the arc
-room again is refused, and the offset has to be deleted and made again.
+Інші ланцюги ліній і дуг, як-от L із малим скругленням у внутрішньому куті або
+відкритий ланцюг, також отримують гострий кут там, де зміщення вичерпує скруглення. Там дугу
+вилучають назавжди: кут слідує за новою відстанню, але відстань, яка знову залишила б
+місце для дуги, відхиляється, і зміщення потрібно видалити й створити заново.
 
-An offset's distance dimension can be made driven, as any other dimension
-(`sketch.toggle_driven`). The offset curves then stay one offset of their sources, at one
-distance for the whole offset, and other constraints set that distance: a dimension to
-another line, or a tangency. The dimension shows the distance they set. This works for
-offsets of lines, arcs and circles. A rounded convex outline whose corners can retire, and an
-offset of a spline, ellipse or conic, keep a driving distance.
+Розмір відстані зміщення можна зробити залежним, як і будь-який інший розмір
+(`sketch.toggle_driven`). Криві зміщення тоді залишаються зміщенням своїх джерел, на одній
+відстані для всього зміщення, а інші обмеження задають цю відстань: розмір до
+іншої лінії або дотичність. Розмір показує відстань, яку вони задають. Це працює для
+зміщень ліній, дуг і кіл. Заокруглений опуклий контур, кути якого можуть виводитися, і
+зміщення сплайна, еліпса чи коніки зберігають керувальну відстань.
 
-A dimension placed on one of an offset's own curves drives the offset's sources: the side of
-an offset rectangle dimensioned to a new length resizes the source rectangle to keep the
-offset's distance, as if the source side were dimensioned to that length plus twice the
-offset distance. This works where the offset's curves can be held one offset of their
-sources while the sketch solves — lines, arcs, and chains of them. An offset of a lone
-circle, a rounded convex outline or a spline keeps its curves derived from the source, so a
-dimension on those measures only: it is refused as driving or placed as a reference.
+Розмір, розміщений на одній із власних кривих зміщення, керує джерелами зміщення: сторона
+зміщеного прямокутника, розмір якої задано новою довжиною, змінює розмір вихідного прямокутника, щоб зберегти
+відстань зміщення, ніби розмір вихідної сторони задано як ця довжина плюс подвоєна
+відстань зміщення. Це працює там, де криві зміщення можуть утримуватися як зміщення своїх
+джерел під час розв’язання ескізу — лінії, дуги та їхні ланцюги. Зміщення окремого
+кола, заокругленого опуклого контуру або сплайна зберігає свої криві похідними від джерела, тому
+розмір на них лише вимірює: його відхиляють як керувальний або розміщують як довідковий.
 
-Offsets of smooth ellipses, conics and splines follow their source after dimension changes,
-dragging and reopening a design. Their stored cubic spline has a whole-span normal-distance
-error bound of 0.002 mm. Singular tangents, curvature cusps, possible self-intersections and
-excessive subdivisions are refused. Offset these curves individually: mixed chain junctions
-currently require separate geometry. `sketch.offset.break` releases an offset for independent
-editing, and undo restores its association. Older independently sampled offsets remain independent.
-The fit points of such an offset stay hidden, except the two ends of an open one: lines and
-arcs snap to them and stay coincident with them as the offset follows its source, so the gap
-between a spline and its offset can be closed into a profile.
-Smooth open and newly created smooth closed offsets can be offset again, including bounded
-refinement after a source edit. New closed outputs use a periodic cubic fit with continuous
-tangent and curvature at the seam. Break Offset Association preserves that interpolation,
-and its closing point remains joined when dragged. Deleting an output also removes its
-unused private fit points; deleting a source with a retained dependent is refused.
+Зміщення гладких еліпсів, конік і сплайнів слідують за своїм джерелом після зміни розмірів,
+перетягування та повторного відкриття проєкту. Їхній збережений кубічний сплайн має межу похибки нормальної відстані
+на всьому інтервалі 0.002 mm. Сингулярні дотичні, злами кривини, можливі самоперетини та
+надмірні поділи відхиляються. Зміщуйте ці криві окремо: стики змішаних ланцюгів
+зараз потребують окремої геометрії. `sketch.offset.break` звільняє зміщення для незалежного
+редагування, а скасування відновлює його асоціацію. Старі незалежно дискретизовані зміщення залишаються незалежними.
+Точки підгонки такого зміщення залишаються прихованими, крім двох кінців відкритого зміщення: лінії та
+дуги прив’язуються до них і залишаються збіжними з ними, поки зміщення слідує за своїм джерелом, тож проміжок
+між сплайном і його зміщенням можна замкнути в профіль.
+Гладкі відкриті та новостворені гладкі замкнені зміщення можна зміщувати знову, включно з обмеженим
+уточненням після редагування джерела. Нові замкнені результати використовують періодичну кубічну апроксимацію з неперервними
+дотичною та кривиною на шві. Break Offset Association зберігає цю інтерполяцію,
+а її замикаюча точка залишається з’єднаною під час перетягування. Видалення результату також видаляє його
+невикористані приватні точки підгонки; видалення джерела зі збереженим залежним елементом відхиляється.
 
-For explicit closed fit splines, `sketch.spline.fit_point` accepts `periodic: true` and at
-least three distinct cyclic samples. It closes the loop automatically. Existing calls and
-older saved closed splines retain natural interpolation; older associative closed offsets
-also retain their saved natural fit. A legacy seam without a unique normal still refuses
-another offset. Periodic intent is stored on each curve and survives save, reopen and Break.
-While drawing a fit spline, click its starting point after three distinct samples to close
-it smoothly. Right-click finishes an ordinary natural fit. Offset accepts both ellipse
-handles and dense fitted curves; the second click sets the side and distance from the curve.
+Для явних замкнених сплайнів за точками `sketch.spline.fit_point` приймає `periodic: true` і
+щонайменше три різні циклічні зразки. Він замикає петлю автоматично. Наявні виклики та
+старіші збережені замкнені сплайни зберігають природну інтерполяцію; старіші асоціативні замкнені зміщення
+також зберігають свою збережену природну апроксимацію. Застарілий шов без унікальної нормалі й надалі відхиляє
+інше зміщення. Періодичний намір зберігається на кожній кривій і переживає збереження, повторне відкриття та Break.
+Під час малювання сплайна за точками клацніть його початкову точку після трьох різних зразків, щоб замкнути
+його гладко. Клацання правою кнопкою миші завершує звичайну природну апроксимацію. Offset приймає як маркери еліпса,
+так і щільні апроксимовані криві; друге клацання задає бік і відстань від кривої.
 
-**Control Point Spline** draws a cubic unless you give it another degree. While the tool runs,
-the sketch palette's **Feature Options** has a **Degree** row: type a whole number from 1 to 9, or
-use its arrows. The preview follows it, also for a spline already being drawn, and the degree stays
-for the next spline until you change it. A spline with fewer than degree + 1 control points takes
-the highest degree its points allow. Clicking the first control point again closes the spline
-into a loop once it has degree + 1 points; a closed spline takes degree 3 to 9, so at degree 1 or 2
-it does not close. In a 3D sketch, a spline that leaves the plane is a 3D control point spline,
-which is always a cubic. In a script, `sketch.spline.control_point` takes the same `degree`
-(default 3).
+**Control Point Spline** малює кубічний сплайн, якщо ви не задасте інший ступінь. Поки інструмент працює,
+палітра ескізу **Feature Options** має рядок **Degree**: введіть ціле число від 1 до 9 або
+скористайтеся його стрілками. Попередній перегляд слідує за ним, також для сплайна, який уже малюється, а ступінь зберігається
+для наступного сплайна, доки ви його не зміните. Сплайн із меншою кількістю контрольних точок, ніж ступінь + 1, бере
+найвищий ступінь, який дозволяють його точки. Повторне клацання першої контрольної точки замикає сплайн
+у петлю, щойно він має ступінь + 1 точок; замкнений сплайн бере ступінь від 3 до 9, тому зі ступенем 1 або 2
+він не замикається. У 3D-ескізі сплайн, що виходить із площини, є 3D-сплайном за контрольними точками,
+який завжди кубічний. У скрипті `sketch.spline.control_point` приймає той самий `degree`
+(за замовчуванням 3).
 
-**Fit Spline Within Tolerance** turns a contour of many points into one smooth spline: give
-the points (2 to 10000, plain coordinates, in order along the contour) and a tolerance
-(default 0.01 mm), and it fits the spline through as few of the points as keep every point
-within it, reporting the deviation it reached (`sketch.spline.fit_tolerance` from scripts and
-agents). Use it for a contour that comes from a computation — a traced outline, a scanned
-section or a generated shape — which is past the 500 points a fit point spline takes. When
-even 500 spline points cannot reach the tolerance it refuses, naming the deviation reached:
-the points may be too rough for a smooth spline, or the tolerance too tight.
+**Fit Spline Within Tolerance** перетворює контур із багатьох точок на один гладкий сплайн: задайте
+точки (від 2 до 10000, звичайні координати, у порядку вздовж контуру) і допуск
+(за замовчуванням 0.01 mm), і він підігнáє сплайн через якомога меншу кількість точок, що утримує кожну точку
+в межах допуску, повідомляючи досягнуте відхилення (`sketch.spline.fit_tolerance` зі скриптів і
+агентів). Використовуйте його для контуру, що походить з обчислення — обведеного контуру, сканованого
+перерізу або згенерованої форми — який перевищує 500 точок, прийнятих сплайном за точками. Коли
+навіть 500 точок сплайна не можуть досягти допуску, він відхиляється, називаючи досягнуте відхилення:
+точки можуть бути надто нерівними для гладкого сплайна або допуск надто жорстким.
 
-**Equation Curve** draws a curve from formulas instead of clicks: x(t) and y(t) over a range of
-t, or y = f(x) over a range of x, using the design's parameters. [Equation curves](equation-curves.md)
-walks through it step by step, with pictures and examples (a line, a parabola, a wave, a circle,
-a spiral, a gear tooth's involute). Right-click the curve and choose **Edit Equation Curve** to
-change the formulas (`sketch.equation_curve` and `sketch.equation_curve.edit` from scripts and agents).
+**Equation Curve** малює криву з формул замість клацань: x(t) і y(t) у діапазоні
+t, або y = f(x) у діапазоні x, використовуючи параметри проєкту. [Криві за рівняннями](equation-curves.md)
+пояснює це крок за кроком, із зображеннями та прикладами (лінія, парабола, хвиля, коло,
+спіраль, евольвента зубця шестерні). Клацніть криву правою кнопкою миші та виберіть **Edit Equation Curve**, щоб
+змінити формули (`sketch.equation_curve` і `sketch.equation_curve.edit` зі скриптів і агентів).
 
-While drawing in a planar sketch, **Construction** (X) changes the line type without
-ending the tool or losing picked points and inline values. The preview and hover feedback
-keep construction dashes and centerline dash-dot patterns visible. With curves selected,
-Construction changes those curves as before.
+Під час малювання в площинному ескізі **Construction** (X) змінює тип лінії без
+завершення інструмента або втрати вибраних точок і вбудованих значень. Попередній перегляд і відгук при наведенні
+зберігають видимими штрихи допоміжної геометрії та штрихпунктирні шаблони осьової лінії. Коли криві вибрані,
+Construction змінює ці криві, як і раніше.
 
-The pointer snaps to existing sketch points, to a line's midpoint, and to **where two
-curves cross** (two lines, a line and a circle or arc, or two circles or arcs). The snap
-hint shows **X**. The new point stays on both curves when either one moves. Hold **Shift**
-to prefer a line midpoint instead; hold Ctrl/Cmd or Alt/Option (the default suppress chord)
-to stop snapping for that gesture. Scripts pass `"x:<curve>+<curve>:x,y"` as a point
-argument, the same way `"mid:<line>"` and `"on:<curve>:x,y"` work.
+Вказівник прив’язується до наявних точок ескізу, до середини лінії та до **місця, де дві
+криві перетинаються** (дві лінії, лінія та коло або дуга, чи два кола або дуги). Підказка
+прив’язки показує **X**. Нова точка залишається на обох кривих, коли будь-яка з них рухається. Утримуйте **Shift**,
+щоб віддати перевагу середині лінії; утримуйте Ctrl/Cmd або Alt/Option (типове сполучення для пригнічення),
+щоб зупинити прив’язку для цієї дії. Скрипти передають `"x:<curve>+<curve>:x,y"` як аргумент
+точки, так само як працюють `"mid:<line>"` і `"on:<curve>:x,y"`.
 
-With Preferences › Sketch › **Line up with other sketch points while drawing** turned on (it's
-off by default), the pointer also **lines up** while drawing with the sketch's points on screen:
-line ends, centres, standalone points and the origin, and the shape's own earlier points. It also
-lines up with the midpoint of a line you just hovered, whose dotted guide is showing. It
-lines up on both axes at once, level with one point and plumb with another, so a rectangle drawn
-beside another can take its height from one and its width from a point below. A line kept
-horizontal or vertical from its start can still end under or beside another point. A dotted guide
-runs from each point it lines up with, and the snap hint shows **H**, **V** or **H+V**. The click
-keeps the alignment: the new point gets a Horizontal or Vertical constraint with each sketch
-point it lined up with, in the shape's undo step, unless the sketch already sets it. With the
-preference off, drawing lines up only with the previous point, one axis at a time.
+Коли в Preferences › Sketch › **Line up with other sketch points while drawing** увімкнено (за замовчуванням
+вимкнено), вказівник також **вирівнюється** під час малювання з точками ескізу на екрані:
+кінцями ліній, центрами, окремими точками та початком координат, а також із власними попередніми точками фігури. Він також
+вирівнюється із серединою лінії, на яку ви щойно навели вказівник і пунктирна напрямна якої показується. Він
+вирівнюється за обома осями одночасно, на одному рівні з однією точкою і по вертикалі з іншою, тож прямокутник, намальований
+поруч з іншим, може взяти висоту з однієї, а ширину з точки нижче. Лінія, яку утримують
+горизонтальною або вертикальною від її початку, усе ще може закінчуватися під іншою точкою або поруч із нею. Пунктирна напрямна
+йде від кожної точки, з якою відбувається вирівнювання, а підказка прив’язки показує **H**, **V** або **H+V**. Клацання
+зберігає вирівнювання: нова точка отримує обмеження Horizontal або Vertical з кожною точкою ескізу,
+з якою вона вирівнялася, у кроці скасування фігури, якщо ескіз уже не задає його. Коли
+параметр вимкнено, малювання вирівнюється лише з попередньою точкою, по одній осі за раз.
 
-### Move and copy about world axes
+<a id="move-and-copy-about-world-axes"></a>
 
-Open **Move/Copy Sketch Entities** (M) and select the curves or points to move. Enable
-the **3D manipulator** to use world X, Y and Z. Drag an arrow to move along its axis or
-a ring to rotate about it. The dialog accepts distances and angles for each axis.
-Enable **Create Copy** to move a copy and retain the source geometry.
+### Переміщення й копіювання відносно світових осей
 
-Enable **Move anchor** to change where the arrows and rings sit without moving the
-selected geometry or changing its preview. Place the anchor on a line with a click,
-drag it along an axis, or enter its coordinates. With sketch **Snap** on, it can snap
-to line ends, midpoints and grid spacing along a line. Turn **Move anchor** off to move
-or rotate the geometry about the new anchor.
+Відкрийте **Move/Copy Sketch Entities** (M) і виберіть криві або точки для переміщення. Увімкніть
+**3D manipulator**, щоб використовувати світові X, Y і Z. Перетягніть стрілку, щоб перемістити вздовж її осі, або
+кільце, щоб обертати навколо неї. Діалогове вікно приймає відстані й кути для кожної осі.
+Увімкніть **Create Copy**, щоб перемістити копію й зберегти початкову геометрію.
 
-Moving supported planar geometry out of its sketch plane turns it into 3D curves.
-Complete circles and arc segments keep their exact geometry. Planar constraints and
-filled profiles no longer apply to geometry that leaves the plane. A spatial copy
-keeps those constraints and profiles on the original. **Cancel** discards the preview.
+Увімкніть **Move anchor**, щоб змінити місце стрілок і кілець, не переміщуючи
+вибрану геометрію й не змінюючи її попередній перегляд. Розмістіть прив’язку на лінії клацанням,
+перетягніть її вздовж осі або введіть її координати. Коли в ескізі ввімкнено **Snap**, вона може прив’язуватися
+до кінців лінії, середніх точок і кроку сітки вздовж лінії. Вимкніть **Move anchor**, щоб перемістити
+або обернути геометрію навколо нової прив’язки.
 
-Scripts call `sketch.move` with `spatial.translate` and `spatial.center` in world
-millimetres and `spatial.rotation` in degrees about X, then Y, then Z. Use the
-`spatial` form on its own, without the sketch-relative `translate`, `z`, `angle`
-or `center` fields.
+Переміщення підтримуваної планарної геометрії з її площини ескізу перетворює її на 3D-криві.
+Повні кола й сегменти дуг зберігають свою точну геометрію. Планарні обмеження та
+заповнені профілі більше не застосовуються до геометрії, що залишає площину. Просторова копія
+зберігає ці обмеження та профілі на оригіналі. **Cancel** відкидає попередній перегляд.
+
+Скрипти викликають `sketch.move` з `spatial.translate` і `spatial.center` у світових
+міліметрах і `spatial.rotation` у градусах навколо X, потім Y, потім Z. Використовуйте
+форму `spatial` окремо, без відносних до ескізу полів `translate`, `z`, `angle`
+або `center`.
 
 ```json
 {"command":"sketch.move","params":{"entities":["l1"],"copy":true,"spatial":{"translate":[0,0,10],"rotation":[0,45,0],"center":[0,0,0]}}}
 ```
 
-### Drawing in 3D
+<a id="drawing-in-3d"></a>
 
-Enable **3D Sketch** in the Sketch Palette to draw lines, arcs, splines and points off the plane.
-An [equation curve](equation-curves.md) takes a third rule, **z(t)**, there too.
+### Креслення в 3D
 
-A 3D sketch has two kinds of spline. **3D Spline** passes through every point you click.
-**3D Control Point Spline** starts on the first point you click and ends on the last; the points
-between are control points that pull the curve towards them without lying on it. A dashed
-polygon joins the control points. Drag a control point to reshape the curve, as you drag a fit
-point: the curve stays smooth along its whole length. The Control Point Spline tool on the Sketch
-tab draws the same curve when a click leaves the sketch plane. Pipe, Sweep and Loft follow either
-kind of spline as a path or a rail.
+Увімкніть **3D Sketch** у Sketch Palette, щоб креслити лінії, дуги, сплайни й точки поза площиною.
+[Крива за рівнянням](equation-curves.md) також приймає там третє правило, **z(t)**.
 
-**3D Sketch**, in the menu of the Model tab's Sketch panel, starts such a sketch in one step: it
-asks for no plane, turns 3D Sketch on and starts 3D Line, and the view stays as it is. In that
-sketch **Line**, on the Sketch tab, in a menu or on its key, starts 3D Line again. The sketch
-rests on the XY origin plane of the active component. With a 3D tool, a click in empty space lands
-on the XY, YZ or ZX plane that faces the view, through the last point placed: turn the view to a
-side to draw on that side. The label beside the cursor names the plane. (A sketch on a plane you
-picked, with 3D Sketch turned on afterwards, keeps that plane for such clicks.) To land elsewhere,
-press Tab in 3D Line for another plane (see below), snap to a vertex, edge or face of the model or
-to a point already drawn in 3D, or finish the line, click one of its points and drag the X, Y or Z
-arrow.
+3D-ескіз має два види сплайна. **3D Spline** проходить через кожну точку, яку ви клацаєте.
+**3D Control Point Spline** починається в першій точці, яку ви клацаєте, і закінчується в останній; точки
+між ними є керівними точками, що тягнуть криву до себе, не лежачи на ній. Пунктирний
+багатокутник з’єднує керівні точки. Перетягніть керівну точку, щоб змінити форму кривої, як ви перетягуєте точку апроксимації:
+крива залишається гладкою по всій довжині. Інструмент Control Point Spline на вкладці Sketch
+креслить ту саму криву, коли клацання виходить за площину ескізу. Pipe, Sweep і Loft слідують за будь-яким
+видом сплайна як за траєкторією або напрямною.
 
-**3D Line** draws in a plane. A click that snaps to nothing lands on that plane, at any angle,
-as a line does in a flat sketch. In a sketch started with 3D Sketch it is the plane facing the
-view, as above, until you press Tab; on a plane you picked it starts parallel to that plane. It
-passes through the last point you clicked, or through the sketch origin before the first. Press Tab to
-step it through XY, YZ and ZX: draw the segments that lie in one plane, press Tab where the path
-turns into the next, and carry on. They are the active component's planes, so in a component you
-turned they turn with it. The status bar and a label beside the cursor name the plane.
-Once you have pressed Tab the plane stays as it is after each point and while you orbit, pan or
-zoom, until you press Tab again or start the tool again. In a flat sketch, and in every other tool, Tab does what it did before.
+**3D Sketch** у меню панелі Sketch вкладки Model запускає такий ескіз за один крок: він
+не запитує площину, вмикає 3D Sketch і запускає 3D Line, а вигляд залишається як є. У цьому
+ескізі **Line** на вкладці Sketch, у меню або за своєю клавішею знову запускає 3D Line. Ескіз
+лежить на площині XY початку координат активного компонента. З 3D-інструментом клацання в порожньому просторі потрапляє
+на площину XY, YZ або ZX, що звернена до вигляду й проходить через останню розміщену точку: поверніть вигляд
+убік, щоб креслити на цьому боці. Мітка біля курсора називає площину. (Ескіз на вибраній вами площині,
+з увімкненим після цього 3D Sketch, зберігає цю площину для таких клацань.) Щоб потрапити в інше місце,
+натисніть Tab у 3D Line для іншої площини (див. нижче), прив’яжіться до вершини, ребра або грані моделі чи
+до точки, уже накресленої в 3D, або завершіть лінію, клацніть одну з її точок і перетягніть стрілку X, Y або Z.
 
-**Fillet** rounds the corner where two 3D lines share an end point, for the bends of a tube or
-pipe path: pick the two lines and give the radius. Both lines are shortened and a 3D arc in
-their plane joins them, tangent to both. The radius is a dimension with its own parameter, so
-you can change it later. A constraint that held the sharp corner (a fixed point, a dimension to
-it, a third curve joined there) holds a 3D point that stays at the corner on both lines. Fillet
-takes no other 3D curve, and Chamfer takes none. Scripts call `sketch.fillet` with the two lines
-as `a` and `b`.
+**3D Line** креслить у площині. Клацання, що ні до чого не прив’язується, потрапляє на цю площину під будь-яким кутом,
+як лінія у плоскому ескізі. В ескізі, запущеному з 3D Sketch, це площина, звернена до
+вигляду, як описано вище, доки ви не натиснете Tab; на вибраній вами площині вона починається паралельно до цієї площини. Вона
+проходить через останню точку, яку ви клацнули, або через початок координат ескізу перед першою. Натискайте Tab, щоб
+перемикати її між XY, YZ і ZX: накресліть сегменти, що лежать в одній площині, натисніть Tab там, де траєкторія
+переходить у наступну, і продовжуйте. Це площини активного компонента, тому в повернутому вами компоненті
+вони повертаються разом із ним. Рядок стану й мітка біля курсора називають площину.
+Після натискання Tab площина залишається такою після кожної точки й під час обертання вигляду, панорамування або
+масштабування, доки ви знову не натиснете Tab або не запустите інструмент знову. У плоскому ескізі та в будь-якому іншому інструменті Tab робить те саме, що й раніше.
 
-**3D Blend Curve**, in the same menu, joins an end of one 3D curve to an end of another with a
-smooth curve that is tangent to both. Click near an end of the first curve, then near an end of
-the second; the curve the second click would make shows before you click. The ends can belong
-to a 3D line, arc or spline, or to a model edge that **Include 3D Geometry** brought into the
-sketch. The result is a 3D control point spline of four control points, joined to both ends, so
-its ends go with the curves' ends, but its inner control points stay where they were made: after
-you move a joined end or change the direction of one of the curves, delete the blend and make it
-again, or make it from a script with `continuity`. Scripts call `sketch.blend_curve3d` with the
-two ends as `a` and `b`, each a curve's id and `.start` or `.end`, such as `w1.end`. With
-`continuity` set to `g1`, `g2`, `g3` or `g4` the blend follows its curves: when one of them moves
-or turns it is made again from them, as long as its ends stay on theirs, and its inner control
-points are theirs to set. A constraint on one of them, or on the blend as a curve (a tangency,
-say), takes the blend over for good: it keeps its shape from then on. Above `g1` it is one curve
-of degree 5, 7 or 9 that also matches each curve's curvature where it meets it (an arc's 1/R
-towards its centre), then the curvature's rate and the twist out of its plane (torsion), then one
-more derivative: for rails and boundary curves of smooth surfaces.
+**Fillet** заокруглює кут, де дві 3D-лінії мають спільну кінцеву точку, для згинів траєкторії труби або
+каналу: виберіть дві лінії та задайте радіус. Обидві лінії вкорочуються, а 3D-дуга в
+їхній площині з’єднує їх, дотично до обох. Радіус є розміром із власним параметром, тож
+ви можете змінити його пізніше. Обмеження, яке утримувало гострий кут (фіксована точка, розмір до
+неї, третя крива, приєднана там), утримує 3D-точку, що залишається в куті на обох лініях. Fillet
+не приймає жодної іншої 3D-кривої, а Chamfer не приймає жодної. Скрипти викликають `sketch.fillet` із двома лініями
+як `a` і `b`.
 
-Enable **Select 3D sketch curve points** in **Preferences > Sketch** to show and select drawn
-3D curve points as construction references after finishing the sketch. This option is off by default.
-For example, choose **Offset Plane**, select its base plane, then select a spline point in
-the **Through point** field. The plane follows that point when the curve is edited. Interior
-points work as well as endpoints, and references use their full 3D positions. Hole placement
-continues to use planar sketch points; drawn 3D curve points are not Hole targets.
-While placing these points, you can snap to points on other visible sketches. For a bridge
-line, start Line and click an endpoint on each source sketch; each endpoint uses its source
-plane, even when that plane differs from the active sketch. These snaps capture positions;
-they do not create associative links to the source points.
-New 3D geometry follows its sketch's component placement, including the selected occurrence
-and pending position changes. Click a drawn fit point to show its move triad; its arrows move
-along world X, Y and Z. With a drawn 3D curve picked, **Move/Copy Sketch Entities** shows its
-triad at the centre of the curve's bounding box (the middle of a line). Scripts also supply world coordinates to `sketch.line3d`,
-`sketch.arc3d`, `sketch.spline3d`, `sketch.spline3d.control_point`, `sketch.point3d` and
-`sketch.move3d`. Activate the desired occurrence before
-editing an explicit sketch belonging to a component with multiple placements.
+**3D Blend Curve** у тому самому меню з’єднує кінець однієї 3D-кривої з кінцем іншої
+гладкою кривою, дотичною до обох. Клацніть біля кінця першої кривої, потім біля кінця
+другої; крива, яку створило б друге клацання, показується перед клацанням. Кінці можуть належати
+до 3D-лінії, дуги або сплайна, або до ребра моделі, яке **Include 3D Geometry** внесло до
+ескізу. Результат — 3D-сплайн із керівними точками з чотирьох керівних точок, приєднаний до обох кінців, тому
+його кінці рухаються з кінцями кривих, але його внутрішні керівні точки залишаються там, де були створені: після
+переміщення приєднаного кінця або зміни напряму однієї з кривих видаліть перехід і створіть його
+знову або створіть його зі скрипта з `continuity`. Скрипти викликають `sketch.blend_curve3d` із
+двома кінцями як `a` і `b`, кожен — id кривої та `.start` або `.end`, наприклад `w1.end`. Якщо
+`continuity` встановлено на `g1`, `g2`, `g3` або `g4`, перехід слідує за своїми кривими: коли одна з них переміщується
+або повертається, він створюється з них знову, доки його кінці залишаються на їхніх кінцях, а його внутрішні керівні
+точки вони задають самі. Обмеження на одну з них або на перехід як криву (наприклад, дотичність)
+назавжди перебирає керування переходом: відтоді він зберігає свою форму. Вище за `g1` це одна крива
+ступеня 5, 7 або 9, яка також узгоджує кривину кожної кривої в місці стику (1/R дуги
+у напрямку до її центра), потім швидкість зміни кривини й закручування поза її площиною (кручення), потім ще
+одну похідну: для напрямних і граничних кривих гладких поверхонь.
 
-Older drawn or detached 3D wires keep their saved world positions. Included and surface-linked
-wires with an explicit component marker keep that meaning after the link is broken. Old files
-whose links became lost after an incorrectly scoped cross-component refresh may require a
-fresh link once the source is available; their stored point values are preserved on opening.
+Увімкніть **Select 3D sketch curve points** у **Preferences > Sketch**, щоб показувати й вибирати накреслені
+точки 3D-кривих як допоміжні опорні елементи після завершення ескізу. Цей параметр за замовчуванням вимкнено.
+Наприклад, виберіть **Offset Plane**, виберіть його базову площину, потім виберіть точку сплайна в
+полі **Through point**. Площина слідує за цією точкою, коли криву редагують. Внутрішні
+точки працюють так само, як кінцеві, а прив’язки використовують їхні повні 3D-положення. Розміщення Hole
+і далі використовує планарні точки ескізу; накреслені точки 3D-кривих не є цілями Hole.
+Під час розміщення цих точок ви можете прив’язуватися до точок на інших видимих ескізах. Для сполучної
+лінії запустіть Line і клацніть кінцеву точку на кожному вихідному ескізі; кожна кінцева точка використовує свою вихідну
+площину, навіть коли ця площина відрізняється від активного ескізу. Ці прив’язки фіксують положення;
+вони не створюють асоціативних зв’язків із вихідними точками.
+Нова 3D-геометрія слідує за розміщенням компонента свого ескізу, включно з вибраним екземпляром
+і очікуваними змінами положення. Клацніть накреслену точку апроксимації, щоб показати її тріаду переміщення; її стрілки переміщують
+уздовж світових X, Y і Z. Коли вибрано накреслену 3D-криву, **Move/Copy Sketch Entities** показує її
+тріаду в центрі обмежувального прямокутного паралелепіпеда кривої (середина лінії). Скрипти також подають світові координати до `sketch.line3d`,
+`sketch.arc3d`, `sketch.spline3d`, `sketch.spline3d.control_point`, `sketch.point3d` і
+`sketch.move3d`. Активуйте потрібний екземпляр перед
+редагуванням явного ескізу, що належить компоненту з кількома розміщеннями.
 
-## Constraints and dimensions
+Старі накреслені або від’єднані 3D-каркаси зберігають свої збережені світові положення. Включені й пов’язані з поверхнею
+каркаси з явною позначкою компонента зберігають це значення після розриву зв’язку. Старі файли,
+чиї зв’язки було втрачено після міжкомпонентного оновлення з неправильною областю дії, можуть потребувати
+нового зв’язку, щойно джерело стане доступним; їхні збережені значення точок зберігаються під час відкриття.
 
-**Horizontal/Vertical** accepts a click on a line or clicks on two distinct sketch points,
-including the origin, endpoints and circle centres. For two points, it chooses horizontal
-or vertical alignment from their current positions. With a point already picked, a click on a
-line's midpoint takes that midpoint, the way the line's ends are taken. Hold **Shift** near a
-line's midpoint to highlight and select it as either point. The midpoint follows both endpoints
-as the line moves, resizes or rotates. Two line midpoints can also be aligned. Hovering and the
-first pick are only previews; Esc cancels them without changing the sketch. Accepting the second
-pick reuses or creates a sketch point with an ordinary Midpoint constraint, then adds the H/V
-constraint in one undo step. Both constraints can be selected and deleted independently; deleting
-either keeps the point. After a fillet or chamfer, its Midpoint constraint refers to the original
-full side, retained as construction geometry, just like a manually constrained midpoint.
+<a id="constraints-and-dimensions"></a>
 
-Before starting a tool, select two to 200 points to align them together. To select a line's
-midpoint, hover over its middle until **MID** appears, then click. Shift-click to add more
-midpoints or ordinary points. Choose **Horizontal Constraint** or **Vertical Constraint** from
-the right-click menu. Every selected point shares the same height or the same x coordinate.
-For N independent points, each direction removes N−1 degrees of freedom in one undo step.
-Applying both directions places all the points together while keeping them distinct.
-Midpoints stay attached to their edges. A conflicting or refused redundant relation cancels
-the whole operation.
+## Обмеження та розміри
 
-**Horizontal** and **Vertical**, in the Constrain drop-down, take the same picks but always go the
-way they say, whichever way the line or the points run now; a line running the other way is turned
-keeping its length. While either is on, a thin dashed guide runs along its direction through the
-cursor. Scripts call them as `sketch.constraint.horizontal` and `sketch.constraint.vertical`, with
-`line` or `points` and no `mode`.
+**Horizontal/Vertical** приймає клацання на лінії або клацання на двох різних точках ескізу,
+зокрема на початку координат, кінцевих точках і центрах кіл. Для двох точок вона вибирає горизонтальне
+або вертикальне вирівнювання за їхніми поточними положеннями. Якщо точку вже вибрано, клацання на
+середині лінії бере цю середину так само, як беруться кінці лінії. Утримуйте **Shift** біля
+середини лінії, щоб підсвітити й вибрати її як одну з точок. Середина рухається разом з обома кінцевими точками,
+коли лінія переміщується, змінює розмір або обертається. Дві середини ліній також можна вирівняти. Наведення й
+перший вибір — це лише попередній перегляд; Esc скасовує їх без зміни ескізу. Прийняття другого
+вибору повторно використовує або створює точку ескізу зі звичайним обмеженням Midpoint, а потім додає обмеження H/V
+за один крок скасування. Обидва обмеження можна вибирати й видаляти незалежно; видалення
+будь-якого з них зберігає точку. Після fillet або chamfer його обмеження Midpoint посилається на початкову
+повну сторону, збережену як допоміжна геометрія, так само як середина, обмежена вручну.
 
-Scripts use the same command, with a midpoint reference in the `points` array:
+Перед запуском інструмента виберіть від двох до 200 точок, щоб вирівняти їх разом. Щоб вибрати
+середину лінії, наведіть курсор на її середину, доки не з’явиться **MID**, а потім клацніть. Shift-клацанням додавайте інші
+середини або звичайні точки. Виберіть **Horizontal Constraint** або **Vertical Constraint** з
+меню правої кнопки миші. Усі вибрані точки матимуть однакову висоту або однакову координату x.
+Для N незалежних точок кожен напрям прибирає N−1 ступенів свободи за один крок скасування.
+Застосування обох напрямів розміщує всі точки разом, водночас зберігаючи їх окремими.
+Середини залишаються приєднаними до своїх ребер. Конфліктний або відхилений надлишковий зв’язок скасовує
+усю операцію.
+
+**Horizontal** і **Vertical** у випадному списку Constrain приймають ті самі вибори, але завжди діють
+так, як названі, незалежно від того, як зараз розташовані лінія або точки; лінія, спрямована інакше, повертається
+зі збереженням довжини. Поки будь-який із них увімкнено, тонка пунктирна напрямна проходить у його напрямі через
+курсор. Скрипти викликають їх як `sketch.constraint.horizontal` і `sketch.constraint.vertical`, з
+`line` або `points` і без `mode`.
+
+Скрипти використовують ту саму команду з посиланням на середину в масиві `points`:
 
 ```json
 {"command":"sketch.constraint.horizontal_vertical","params":{"points":[{"midpoint":"l1"},"c1.center"],"mode":"vertical"}}
 ```
 
-`points` accepts 2 to 200 distinct references. Each point after the first is aligned with the first.
-`mode` can be `horizontal` or `vertical`; omitting it chooses from the first two points' current
-positions and uses that direction for the whole list.
+`points` приймає від 2 до 200 різних посилань. Кожна точка після першої вирівнюється за першою.
+`mode` може бути `horizontal` або `vertical`; якщо його пропущено, напрям вибирається за поточними
+положеннями перших двох точок і використовується для всього списку.
 
-The solver is SolidCraft's own (damped Gauss–Newton with degree-of-freedom analysis). Constraints:
+Розв’язувач — власний розв’язувач SolidCraft (демпфований Gauss–Newton з аналізом ступенів свободи). Обмеження:
 coincident, horizontal/vertical, parallel, perpendicular, tangent, equal, concentric, collinear,
-midpoint, symmetry, fix, curvature (G2) and polygon. **Sketch Dimension** (D) adds linear,
-aligned, horizontal, vertical, point-to-line, line-to-circle, point-to-circle, circle-to-circle,
-radius, diameter, arc length and angle dimensions. For an arc's length, click the arc and then one of its end points.
-An ellipse is drawn with its major and minor axes as construction lines through its centre
-(Preferences › Sketch › Draw ellipses with their axes; turned off, the ellipse is drawn alone,
-and D on an ellipse gives its minor radius wherever the value is pulled, as before).
-As with a Center Rectangle's diagonals, trim, extend and break stop at them, and they stay when the
-ellipse is deleted.
-Click the ellipse and pull the value across its major axis for the major half-axis, or out past an
-end of the major axis for the minor half-axis, also on an ellipse whose axis lines were deleted;
-once one half-axis has a dimension, the next click on the ellipse gives the other;
-click an axis line for the whole axis. Each is a parameter
-(`d1`, `d2`, …), so it can hold an expression.
+midpoint, symmetry, fix, curvature (G2) і polygon. **Sketch Dimension** (D) додає лінійні,
+вирівняні, горизонтальні, вертикальні розміри, розміри від точки до лінії, від лінії до кола, від точки до кола, від кола до кола,
+радіус, діаметр, довжину дуги та кутові розміри. Для довжини дуги клацніть дугу, а потім одну з її кінцевих точок.
+Еліпс креслиться з його великою та малою осями як допоміжними лініями через його центр
+(Preferences › Sketch › Draw ellipses with their axes; якщо вимкнено, еліпс креслиться сам,
+а D на еліпсі дає його малий радіус там, куди витягнуто значення, як і раніше).
+Як і з діагоналями Center Rectangle, trim, extend і break зупиняються на них, і вони залишаються, коли
+еліпс видаляють.
+Клацніть еліпс і перетягніть значення через його велику вісь для великої півосі або за межі
+кінця великої осі для малої півосі, також на еліпсі, осьові лінії якого було видалено;
+коли одна піввісь уже має розмір, наступне клацання на еліпсі дає іншу;
+клацніть осьову лінію для всієї осі. Кожен із них є параметром
+(`d1`, `d2`, …), тож може містити вираз.
 
-**Concentric** accepts two circles or arcs, or a circle or arc and a sketch point (including the
-origin). Preselect the pair and choose Concentric, or start the tool and pick both, in either order.
+**Concentric** приймає два кола або дуги, або коло чи дугу й точку ескізу (зокрема
+початок координат). Попередньо виберіть пару й виберіть Concentric або запустіть інструмент і виберіть обидва, у будь-якому порядку.
 
-Press D, click what you want to measure and type the value: as soon as the click settles the
-dimension (one line, circle or arc, or the second point or line of a distance or angle), its
-value box takes the keyboard with the measured value selected, so typing replaces it. Numbers,
-units (`1 in`), expressions (`2*width`) and parameter names all work; letters go into the box,
-not to tool shortcuts. `width = 40` (or `#width = 40`) defines the user parameter `width` and dimensions with it,
-in one step. While you type, the dimension text follows the cursor, and Enter places
-it there (or in its default place if you haven't moved the cursor) as one undo step. Esc
-cancels the dimension.
+Натисніть D, клацніть те, що хочете виміряти, і введіть значення: щойно клацання задасть
+розмір (одна лінія, коло чи дуга, або друга точка чи лінія відстані або кута), його
+поле значення перехоплює клавіатуру з вибраним виміряним значенням, тож введення замінює його. Числа,
+одиниці (`1 in`), вирази (`2*width`) і назви параметрів — усе працює; літери потрапляють у поле,
+а не в сполучення клавіш інструментів. `width = 40` (або `#width = 40`) визначає користувацький параметр `width` і розмір з ним
+за один крок. Поки ви вводите, текст розміру рухається за курсором, а Enter розміщує
+його там (або в його стандартному місці, якщо ви не рухали курсор) як один крок скасування. Esc
+скасовує розмір.
 
-The first length dimension of a sketch with nothing sized yet scales the drawing it measures
-to its value, so the shape stays as drawn; separate shapes that nothing joins keep their
-size. To have the first dimension size only what it measures, turn off **The first dimension
-scales the drawing** in Preferences › Sketch.
+Перший розмір довжини в ескізі, де ще нічого не задано за розміром, масштабує креслення, яке він вимірює,
+до свого значення, тож форма залишається такою, як намальована; окремі форми, які ніщо не з’єднує, зберігають свій
+розмір. Щоб перший розмір задавав розмір лише тому, що він вимірює, вимкніть **The first dimension
+scales the drawing** у Preferences › Sketch.
 
-You can still place the text first. Before you type, a click on empty sketch space puts the
-text there and keeps the value box focused; a click on another point or line makes the
-dimension a distance or angle instead; Tab leaves the picks waiting for a click to place the
-text.
+Ви все ще можете спочатку розмістити текст. Перед введенням клацання в порожньому просторі ескізу ставить
+текст туди й залишає поле значення у фокусі; клацання на іншій точці або лінії натомість робить
+розмір відстанню або кутом; Tab залишає вибрані об’єкти в очікуванні клацання для розміщення
+тексту.
 
-To change a dimension you already have, double-click it, or, with Sketch Dimension on and
-nothing picked yet, click it once: its value box opens with the value selected, Enter applies,
-and the tool stays on for the next dimension. The dimension's text always takes the click; its
-lines take it only away from sketch points and curves, which still start a new dimension.
+Щоб змінити вже наявний розмір, двічі клацніть його або, коли Sketch Dimension увімкнено й
+ще нічого не вибрано, клацніть його один раз: його поле значення відкриється з вибраним значенням, Enter застосує,
+а інструмент залишиться увімкненим для наступного розміру. Текст розміру завжди приймає клацання; його
+лінії приймають його лише подалі від точок і кривих ескізу, які все ще починають новий розмір.
 
-To type values in a small window instead, set **Preferences › Sketch › Dimension values** to
-**In a window**. The Dimension tool then places the text first: click what you want to
-measure, then where the text goes, and the window opens there (double-clicking a dimension
-opens it too). Its field takes the same numbers, units, expressions and parameter names as the
-box, and the sketch shows the value as you type. Its field opens with the value selected, so the
-first key you type replaces it; click in the field to put the caret where you want it. The arrows
-beside the field, Up and Down, and the mouse wheel over the field step a number by **Window
-steps** (1 mm and 1° unless you change them; Shift steps ten times as far, Alt a tenth), keeping
-the unit it is written in. The check (or Enter) applies the value as one undo step and the tool
-stays on for the next dimension; the cross (or Esc) drops this dimension only, and Esc with no
-window open puts the tool down.
+Щоб натомість вводити значення в невеликому вікні, установіть **Preferences › Sketch › Dimension values** на
+**In a window**. Тоді інструмент Dimension спочатку розміщує текст: клацніть те, що хочете
+виміряти, потім місце для тексту, і вікно відкриється там (подвійне клацання розміру
+також відкриває його). Його поле приймає ті самі числа, одиниці, вирази й назви параметрів, що й
+поле, а ескіз показує значення під час введення. Його поле відкривається з вибраним значенням, тож
+перша клавіша, яку ви натиснете, замінює його; клацніть у полі, щоб поставити курсор туди, куди потрібно. Стрілки
+біля поля, Up і Down, а також колесо миші над полем змінюють число з кроком **Window
+steps** (1 mm і 1°, якщо ви їх не зміните; Shift дає крок удесятеро більший, Alt — одну десяту), зберігаючи
+одиницю, у якій воно записане. Прапорець (або Enter) застосовує значення як один крок скасування, і інструмент
+залишається увімкненим для наступного розміру; хрестик (або Esc) відкидає лише цей розмір, а Esc без
+відкритого вікна вимикає інструмент.
 
-To have shapes dimensioned as you draw them, turn on **Dimension new shapes** in Preferences ›
-Sketch (it is off by default). Each line, rectangle, circle, arc, slot, polygon or ellipse you draw
-then gets all its dimensions at the sizes you drew: a line its length and angle, a rectangle its
-width and height, a circle its diameter, an ellipse its major and minor radius, and so on. Values you type in the drawing boxes win, and a size
-the sketch already sets (the angle of a line that snapped horizontal) is left out. The shape and
-its dimensions are one undo step. In scripts, `sketch.draw.dimensioned` takes `"as_drawn": true`.
+Щоб форми отримували розміри під час креслення, увімкніть **Dimension new shapes** у Preferences ›
+Sketch (вимкнено за замовчуванням). Тоді кожна лінія, прямокутник, коло, дуга, паз, багатокутник або еліпс, які ви креслите,
+отримує всі свої розміри з тими розмірами, як ви намалювали: лінія — довжину й кут, прямокутник —
+ширину й висоту, коло — діаметр, еліпс — великий і малий радіуси тощо. Значення, які ви вводите в полях креслення, мають пріоритет, а розмір,
+який ескіз уже задає (кут лінії, що прив’язалася горизонтально), пропускається. Форма та
+її розміри — це один крок скасування. У скриптах `sketch.draw.dimensioned` приймає `"as_drawn": true`.
 
-Tick **Also place them from the origin (fully constrained)** as well, and each new shape is also
-dimensioned from the sketch origin until nothing of it is left free: a horizontal and a vertical
-distance to its centre or first point, and one more where the shape could still turn (a polygon,
-a rectangle drawn at an angle). A shape already attached to the origin or to geometry that is
-placed gets none, and a point on an axis is put on that axis rather than given a 0 distance.
-In scripts: `"locate": true`.
+Також установіть **Also place them from the origin (fully constrained)**, і кожна нова форма також
+отримує розміри від початку координат ескізу, доки в ній не залишиться нічого вільного: горизонтальна й вертикальна
+відстань до її центра або першої точки, а також ще одна там, де форма все ще могла б повертатися (багатокутник,
+прямокутник, накреслений під кутом). Форма, уже приєднана до початку координат або до розміщеної геометрії,
+не отримує жодного, а точка на осі поміщається на цю вісь, а не отримує відстань 0.
+У скриптах: `"locate": true`.
 
-Between two points, or on a line, that don't line up with an axis, where you place the
-dimension picks what it measures: across from them, the distance between them; above or below
-them, the horizontal distance; beside them, the vertical distance.
+Між двома точками або на лінії, які не вирівняні з віссю, місце, де ви розміщуєте
+розмір, визначає, що він вимірює: навпроти них — відстань між ними; вище або нижче
+них — горизонтальну відстань; збоку від них — вертикальну відстань.
 
-A line and a circle or arc (click the line, then the circle's edge, or the other way round)
-measure from the line to the circle's edge, square to the line: the gap between them, 0 when
-the circle touches the line. When the line cuts through the circle, the dimension measures how
-far the edge reaches past the line instead. An arc is measured to the circle it lies on. For
-the distance to the centre, click the centre point instead of the edge. In scripts:
+Лінія й коло або дуга (клацніть лінію, потім ребро кола, або навпаки)
+вимірюють від лінії до ребра кола, перпендикулярно до лінії: зазор між ними, 0, коли
+коло торкається лінії. Коли лінія перетинає коло, розмір натомість вимірює, наскільки
+ребро виступає за лінію. Дуга вимірюється до кола, на якому вона лежить. Для
+відстані до центра клацніть центральну точку замість ребра. У скриптах:
 `{"command": "sketch.dimension", "params": {"entities": ["l1", "c1"], "value": 5}}`.
 
-A point and a circle or arc measure from the point to the circle's edge, along the radius
-through the point: 0 puts the point on the circle, and a point inside the circle measures how
-far within the edge it lies. Click the side of the circle that faces away from the point to
-measure to that far edge instead. Where you place the dimension picks the direction, as for two
-points: above or below them, the horizontal distance; beside them, the vertical distance. A
-horizontal distance goes to the circle's leftmost or rightmost point, whichever side of the
-centre you clicked, and a vertical one to its lowest or highest. The same holds for a round
-edge of a body, such as a hole's rim, clicked straight in the view. In scripts, `far` lists the
-circles measured to their far edge:
+Точка й коло або дуга вимірюють від точки до ребра кола, уздовж радіуса
+через точку: 0 ставить точку на коло, а точка всередині кола вимірює, наскільки
+вона лежить усередині від ребра. Клацніть бік кола, спрямований від точки, щоб
+виміряти до того дальнього ребра натомість. Місце, де ви розміщуєте розмір, вибирає напрям, як для двох
+точок: вище або нижче них — горизонтальну відстань; збоку від них — вертикальну відстань. 
+Горизонтальна відстань іде до найлівішої або найправішої точки кола, залежно від того, з якого боку
+центра ви клацнули, а вертикальна — до найнижчої або найвищої. Те саме стосується круглого
+ребра тіла, наприклад обідка отвору, клацнутого прямо у вигляді. У скриптах `far` перелічує
+кола, виміряні до їхнього дальнього ребра:
 `{"command": "sketch.dimension", "params": {"entities": ["origin", "c1"], "far": ["c1"], "type": "horizontal"}}`.
 
-Two circles or arcs measure between their edges, along the line
-through their centres: the gap between them (0 when they touch), how far they overlap when they
-cross, or, when one lies inside the other, the narrowest gap between them (the thinnest part of
-the wall). For the distance between the centres, click the two centre points instead.
+Два кола або дуги вимірюються між їхніми ребрами вздовж лінії
+через їхні центри: зазор між ними (0, коли вони торкаються), наскільки вони перекриваються, коли
+перетинаються, або, коли одне лежить усередині іншого, найвужчий зазор між ними (найтонша частина
+стінки). Для відстані між центрами клацніть дві центральні точки натомість.
 
-A dimension the sketch can't take, because the geometry is already fixed by other constraints
-and dimensions, is added as a driven (reference) dimension instead: it is shown in
-parentheses, measures the sketch, and has no value to edit.
+Розмір, який ескіз не може прийняти, бо геометрія вже зафіксована іншими обмеженнями
+та розмірами, натомість додається як керований (довідковий) розмір: він показується в
+дужках, вимірює ескіз і не має значення для редагування.
 
-For **Coincident**, pick two points, a point and a curve (in either order), or two
-distinct straight lines. Two lines join their closest pair of endpoints; the first
-picked line stays in place when the existing constraints allow it. Pick endpoints
-explicitly when you want to connect a different pair.
+Для **Coincident** виберіть дві точки, точку й криву (у будь-якому порядку) або дві
+різні прямі лінії. Дві лінії з’єднують свою найближчу пару кінцевих точок; перша
+вибрана лінія залишається на місці, коли наявні обмеження це дозволяють. Вибирайте кінцеві точки
+явно, коли хочете з’єднати іншу пару.
 
-Horizontal/Vertical also applies immediately to one selected line or two or more distinct
-selected points. Shift-click to add the remaining points before choosing the constraint.
+Horizontal/Vertical також застосовується негайно до однієї вибраної лінії або двох чи більше різних
+вибраних точок. Shift-клацанням додайте решту точок перед вибором обмеження.
 
-For Parallel, Perpendicular, Equal, Tangent, Concentric and Collinear, select exactly two
-sketch curves (Shift-click to add the second) and choose the constraint to apply it immediately.
-You can also start the constraint first and then pick its curves. An incomplete or mixed
-selection leaves the tool ready for ordinary picking.
+Для Parallel, Perpendicular, Equal, Tangent, Concentric і Collinear виберіть рівно дві
+криві ескізу (Shift-клацанням додайте другу) і виберіть обмеження, щоб застосувати його негайно.
+Ви також можете спочатку запустити обмеження, а потім вибрати його криві. Неповний або змішаний
+вибір залишає інструмент готовим до звичайного вибору.
 
-Coincident accepts an exact selection of two points or a point and a curve. Midpoint
-accepts one point and one line, in either selection order, or two lines: the second line
-moves (keeping its length) until its midpoint sits on the first line's midpoint,
-and stays centred there as either line changes. Symmetry takes two entities that
-mirror each other (two points, two lines, or two circles or arcs) and the line or point they
-mirror about, in any order: what each pick is decides its role. Two points or two circles and
-a line mirror about the line. Two lines or two circles and a point mirror about the point. With three lines,
-the one construction line or centerline among them is the symmetry line. With three lines
-without one, or three points, the last pick is the symmetry line or centre.
-Successful constraints clear the selection; rejected constraints preserve it.
+Coincident приймає точний вибір двох точок або точки й кривої. Midpoint
+приймає одну точку й одну лінію в будь-якому порядку вибору або дві лінії: друга лінія
+рухається (зберігаючи свою довжину), доки її середина не сяде на середину першої лінії,
+і залишається там по центру, коли будь-яка лінія змінюється. Symmetry приймає дві сутності, які
+дзеркально відображають одна одну (дві точки, дві лінії або два кола чи дуги), і лінію або точку, відносно яких вони
+віддзеркалюються, у будь-якому порядку: роль кожного вибору визначається тим, чим він є. Дві точки або два кола та
+лінія віддзеркалюються відносно лінії. Дві лінії або два кола й точка віддзеркалюються відносно точки. З трьома лініями
+та одна з них, що є construction line або centerline, є лінією симетрії. З трьома лініями
+без такої або з трьома точками останній вибір є лінією або центром симетрії.
+Успішні обмеження очищають вибір; відхилені обмеження зберігають його.
 
-Under-constrained geometry is blue and fully constrained geometry turns dark, and the status
-shows the remaining degrees of freedom. A constraint or dimension that would over-constrain the
-sketch is refused rather than applied. Drag a point to move it; the solver keeps every
-constraint while you drag.
+Недообмежена геометрія синя, а повністю обмежена геометрія стає темною, і стан
+показує решту ступенів свободи. Обмеження або розмір, що переобмежив би
+ескіз, відхиляється, а не застосовується. Перетягніть точку, щоб перемістити її; розв’язувач зберігає кожне
+обмеження під час перетягування.
 
-A sketch's constraints can still come to conflict through a change elsewhere: a parameter, or an
-earlier sketch that projected geometry follows. While they do, the curves and points a failing
-constraint holds, and that constraint's glyph or dimension, are drawn in the conflict colour (red;
-the theme key `sketch_conflict`, which follows a theme's `error` colour unless the theme sets it),
-so the constraint to change or remove is easy to find. Constraints that are only redundant (implied
-by others, still holding) keep their usual look. Preferences › Sketch › **Conflicting geometry in
-the conflict colour** (on by default) turns this off: then only the glyphs and dimensions of the
-failing constraints are red, as in earlier versions.
+Обмеження ескізу все ще можуть увійти в конфлікт через зміну в іншому місці: параметр або
+попередній ескіз, за яким слідує спроєктована геометрія. Поки це триває, криві й точки, які утримує помилкове
+обмеження, а також гліф або розмір цього обмеження, малюються конфліктним кольором (червоним;
+ключ теми `sketch_conflict`, який відповідає кольору `error` теми, якщо тема не задає його),
+тож обмеження, яке треба змінити або видалити, легко знайти. Обмеження, які лише надлишкові (випливають
+з інших, але все ще виконуються), зберігають свій звичайний вигляд. Preferences › Sketch › **Conflicting geometry in
+the conflict colour** (увімкнено за замовчуванням) вимикає це: тоді червоними будуть лише гліфи й розміри
+помилкових обмежень, як у попередніх версіях.
 
-With **Constraints** visible and no tool or dialog open, the Sketch Palette offers
-**Select redundant constraints** when the solver finds individual geometric constraints
-implied by others. For example, two horizontal lines are already parallel. Select the
-redundant constraints to highlight their symbols, then press **Delete** to remove them
-or **Esc** to clear the selection. One undo restores the deleted constraints.
-The selection leaves out dimensions, constraints held by groups or owned by patterns,
-and shared midpoint symbols whose deletion could remove other constraints.
+Коли **Constraints** видимі й жоден інструмент або діалогове вікно не відкриті, Sketch Palette пропонує
+**Select redundant constraints**, коли розв’язувач знаходить окремі геометричні обмеження,
+що випливають з інших. Наприклад, дві горизонтальні лінії вже паралельні. Виберіть
+надлишкові обмеження, щоб підсвітити їхні символи, потім натисніть **Delete**, щоб видалити їх,
+або **Esc**, щоб очистити вибір. Одне скасування відновлює видалені обмеження.
+Вибір не включає розміри, обмеження, утримувані групами або належні масивам,
+і спільні символи середини, видалення яких могло б прибрати інші обмеження.
 
-## Profiles
+<a id="profiles"></a>
 
-Closed loops become profiles automatically, including regions split by crossing lines and
-islands inside outlines. Extrude, revolve, sweep and loft pick profiles.
+## Профілі
 
-A feature remembers a picked profile by the curves around it, not by where it was clicked:
-`"profiles": [{"curves": ["l1", "l2", "a1", "l3"]}]` (or `[{"curves": ["c1"]}]` for a circle)
-picks the region whose outer loop is made of exactly those curves, or the pieces of them that
-other curves cut off. It is found again on every recompute, so the feature keeps the same region
-when a parameter moves the geometry. Islands inside the region are its holes. When no region, or
-more than one (both halves of a circle cut by a line), is bounded by exactly those curves, the
-feature reports an error rather than taking another region. Profiles picked by index or by point
-(`[{"point": [x, y]}]`) are stored the same way when the feature is made.
+Замкнені контури автоматично стають профілями, зокрема області, розділені лініями, що перетинаються, і
+острови всередині контурів. Extrude, обертання, протягування й лофт вибирають профілі.
 
-## Measurement units
+Елемент запам’ятовує вибраний профіль за кривими навколо нього, а не за місцем клацання:
+`"profiles": [{"curves": ["l1", "l2", "a1", "l3"]}]` (або `[{"curves": ["c1"]}]` для кола)
+вибирає область, зовнішній контур якої складається саме з цих кривих або їхніх частин, які
+відсікли інші криві. Вона знову знаходиться під час кожної перебудови, тож елемент зберігає ту саму область,
+коли параметр переміщує геометрію. Острови всередині області є її отворами. Якщо жодна область або
+більше ніж одна (обидві половини кола, розрізаного лінією) не обмежена саме цими кривими,
+елемент повідомляє про помилку, а не бере іншу область. Профілі, вибрані за індексом або за точкою
+(`[{"point": [x, y]}]`), зберігаються так само під час створення елемента.
 
-Change the current design through **Document Settings > Units** in the browser.
-The units preference applies to new designs. Existing sketch annotations, live drawing
-lengths and Measure follow the current design units without resizing geometry.
-Inches display at least three decimal places and retain a meaningful fourth digit;
-a higher display precision can be selected in Preferences. Bare length values typed
-in the dimension tool use the current design units. Explicit units such as `25.4 mm`
-remain valid in an inch design. Angular dimensions keep their angular units. Deliberately typed four-place inch literals
-retain trailing zeros. Component/canvas distance controls and inspection, parts-library
-and flat-pattern measurements follow design units too; parameter expressions and metric
-standard names retain their explicit authored units.
+<a id="measurement-units"></a>
 
-Measure shows the currently selected distance (centre, minimum or maximum) and separate X, Y and Z
-distances on the canvas. The component dimensions follow the world axes and remain visible
-until the Measure dialog closes. To hide these extra lines and labels, turn off
-**Preferences > Graphics > Show X/Y/Z distances**. The choice is saved between runs.
-Drag the distance or an X, Y or Z label to move it away from the part; a moved label keeps a
-line to what it measures. Double-click a label to put it back. Measuring other items starts the
-labels in their own places again.
+## Одиниці вимірювання
 
-### Reviewing mirror, pattern, and offset results
+Змініть поточний проєкт через **Document Settings > Units** у Browser.
+Параметр одиниць застосовується до нових проєктів. Наявні анотації ескізів, інтерактивні довжини креслення
+та Measure відповідають поточним одиницям проєкту без зміни розміру геометрії.
+Дюйми відображаються щонайменше з трьома десятковими знаками й зберігають значущу четверту цифру;
+вищу точність відображення можна вибрати в Preferences. Голі значення довжини, введені
+в інструменті розміру, використовують поточні одиниці проєкту. Явні одиниці, як-от `25.4 mm`,
+залишаються чинними в проєкті з дюймами. Кутові розміри зберігають свої кутові одиниці. Навмисно введені дюймові літерали з чотирма знаками
+зберігають кінцеві нулі. Елементи керування відстанню компонента/полотна та інспекція, вимірювання бібліотеки деталей
+і розгорток також відповідають одиницям проєкту; вирази параметрів і метричні
+стандартні назви зберігають свої явно задані одиниці.
 
-Mirror, rectangular/circular Pattern, and Offset show the active selection step in their
-shared tool window. Click an input to change it; click a selected object again or Ctrl/Cmd-click
-it to remove it. Each input has its own Clear button. Source inputs show a count, and single
-references identify the chosen mirror line, direction, or centre. Box selection also works
-while the window is open. Sketch modify tools take geometry from the sketch being edited.
+Measure показує поточну вибрану відстань (centre, minimum або maximum) і окремі відстані X, Y та Z
+на полотні. Розміри компонента відповідають світовим осям і залишаються видимими,
+доки діалогове вікно Measure не закриється. Щоб приховати ці додаткові лінії та мітки, вимкніть
+**Preferences > Graphics > Show X/Y/Z distances**. Вибір зберігається між запусками.
+Перетягніть відстань або мітку X, Y чи Z, щоб відсунути її від деталі; переміщена мітка зберігає
+лінію до того, що вона вимірює. Двічі клацніть мітку, щоб повернути її назад. Під час вимірювання інших об’єктів
+мітки знову починають у власних місцях.
 
-A click inside a closed profile adds the curves of its outline to the entities. A shape drawn
-inside that profile is a profile of its own: click inside it to add it too. So a click between
-two nested rectangles picks the outer rectangle alone. To have the click also pick the shapes
-inside the profile, as earlier versions did, turn on **Preferences > Sketch > A click inside a
+<a id="reviewing-mirror-pattern-and-offset-results"></a>
+
+### Перевірка результатів Mirror, Pattern і Offset
+
+Mirror, rectangular/circular Pattern та Offset показують активний крок вибору у своєму
+спільному вікні інструмента. Клацніть поле введення, щоб змінити його; клацніть вибраний об’єкт ще раз або клацніть
+його з Ctrl/Cmd, щоб вилучити. Кожне поле введення має власну кнопку Clear. Поля Source показують кількість, а одиничні
+посилання визначають вибрану лінію дзеркального відображення, напрям або центр. Вибір рамкою також працює,
+поки вікно відкрите. Інструменти змінення ескізу беруть геометрію з ескізу, який редагується.
+
+Клацання всередині замкненого профілю додає криві його контуру до об’єктів. Фігура, накреслена
+всередині цього профілю, є окремим профілем: клацніть усередині неї, щоб також додати її. Тож клацання між
+двома вкладеними прямокутниками вибирає лише зовнішній прямокутник. Щоб клацання також вибирало фігури
+всередині профілю, як у попередніх версіях, увімкніть **Preferences > Sketch > A click inside a
 profile also picks the shapes inside it**.
 
-If your preselection includes exactly one straight construction line of the active sketch,
-opening Mirror uses it as **Mirror line**, keeping your selected entities. Other construction
-lines in the sketch do not count unless selected. With none or multiple selected construction
-lines, choose the reference manually. You can clear or replace the line. To always choose it
-manually, turn off **Preferences > Sketch > Use the preselected construction line for Mirror**.
+Якщо ваш попередній вибір містить рівно одну пряму допоміжну лінію активного ескізу,
+відкриття Mirror використовує її як **Mirror line**, зберігаючи вибрані вами об’єкти. Інші допоміжні
+лінії в ескізі не враховуються, якщо їх не вибрано. Якщо не вибрано жодної або вибрано кілька допоміжних
+ліній, виберіть посилання вручну. Ви можете очистити або замінити лінію. Щоб завжди вибирати її
+вручну, вимкніть **Preferences > Sketch > Use the preselected construction line for Mirror**.
 
-Proposed sketch geometry appears **green** before confirmation. Change the inputs or values to
-update the preview, then press **OK**. **Cancel** discards the preview. A circular pattern centre
-can be an existing point or a position clicked in empty sketch space.
+Запропонована геометрія ескізу з’являється **зеленою** до підтвердження. Змініть вхідні дані або значення, щоб
+оновити попередній перегляд, а потім натисніть **OK**. **Cancel** відкидає попередній перегляд. Центром кругового масиву
+може бути наявна точка або позиція, клацнута в порожньому просторі ескізу.
 
-Sketch patterns keep each instance related to the seed geometry: moving the seed updates the
-copies, and a copy cannot deform independently. Circle and ellipse radii follow the seed too.
-Choose a circle's centre point to keep a circular pattern centred on that circle. A centre
-placed in empty space becomes a sketch point that can be dimensioned or made coincident.
-Double-click the pattern badge (at the circular centre or beside the rectangular seed), or
-right-click a seed or copy and choose **Edit Sketch Pattern**, to change quantity, spacing,
-direction, total angle or the entities it copies. Confirmed edits preserve surviving instance
-ids, except that changing the entities rebuilds every copy, so dimensions and relations on the
-old copies are lost; Cancel discards the preview. Pattern settings survive save/reopen and undo/redo. Deleting a seed, copy or
-pattern relation breaks that association and leaves the remaining geometry independent.
-Patterns saved by older versions remain independent copies; recreate them to add associations.
+Масиви ескізу зберігають зв’язок кожного екземпляра з початковою геометрією: переміщення початкової геометрії оновлює
+копії, а копія не може деформуватися незалежно. Радіуси кіл і еліпсів також відповідають початковій геометрії.
+Виберіть центральну точку кола, щоб зберегти круговий масив центрованим на цьому колі. Центр,
+розміщений у порожньому просторі, стає точкою ескізу, якій можна задати розмір або зробити збіжною.
+Двічі клацніть бейдж масиву (у центрі кругового масиву або поруч із початковою геометрією прямокутного), або
+клацніть правою кнопкою миші початкову геометрію чи копію та виберіть **Edit Sketch Pattern**, щоб змінити кількість, крок,
+напрям, загальний кут або об’єкти, які він копіює. Підтверджені редагування зберігають ідентифікатори вцілілих екземплярів,
+крім випадку зміни об’єктів: тоді кожна копія перебудовується, тож розміри та зв’язки на
+старих копіях втрачаються; Cancel відкидає попередній перегляд. Параметри масиву переживають збереження/повторне відкриття та скасування/повторення. Видалення початкової геометрії, копії або
+зв’язку масиву розриває цю асоціацію й залишає решту геометрії незалежною.
+Масиви, збережені старішими версіями, залишаються незалежними копіями; створіть їх заново, щоб додати асоціації.
 
-Offset distances are editable driving dimensions: double-click a dimension or change its model
-parameter to resize the offset without moving its source curves. The selected side, distance,
-and association survive save/reopen and undo/redo. Symmetric offsets share one driving distance;
-Two Sides has an independent distance for each side. Disconnected selected curves or chains are
-all offset. Breaking an association retains its current geometry and removes that association's
-driver. Older offsets retain their saved fixed distances.
+Відстані Offset — це редаговані керівні розміри: двічі клацніть розмір або змініть його параметр моделі,
+щоб змінити розмір зміщення без переміщення його вихідних кривих. Вибраний бік, відстань
+і асоціація переживають збереження/повторне відкриття та скасування/повторення. Зміщення Symmetric мають одну спільну керівну відстань;
+Two Sides має незалежну відстань для кожного боку. Роз’єднані вибрані криві або ланцюги
+зміщуються всі. Розривання асоціації зберігає її поточну геометрію й вилучає керівний розмір цієї асоціації.
+Старіші зміщення зберігають свої збережені фіксовані відстані.
 
 ## 3D Brush
 
-Use **3D Brush** in the Model or Sketch toolbar, or press **W**, to sketch ideas and annotations
-in 3D. When no sketch is open, SolidCraft creates the next available sketch named `Brush1`,
-`Brush2`, and so on. To continue a sketch, right-click its Browser row or one of its strokes
-and choose **3D Brush**. The view stays where it is.
+Використовуйте **3D Brush** на панелі інструментів Model або Sketch, або натисніть **W**, щоб ескізувати ідеї й анотації
+у 3D. Коли жоден ескіз не відкрито, SolidCraft створює наступний доступний ескіз із назвою `Brush1`,
+`Brush2` тощо. Щоб продовжити ескіз, клацніть правою кнопкою миші його рядок у Browser або один із його штрихів
+і виберіть **3D Brush**. Вигляд залишається там, де був.
 
-Drag in the viewport to draw. The stroke follows the pointer on a plane facing the camera.
-Hover over a body or an earlier stroke to highlight it and set the plane through that point.
-The last depth stays set as the cursor moves into empty space. The grid has no effect on depth.
-Before the first hover, the plane passes through the view target. Orbit to draw on a plane at
-a different angle. The strokes have a model-space diameter and can pass in front of or behind
-other geometry in orthographic and perspective views.
+Перетягуйте у вікні перегляду, щоб малювати. Штрих іде за вказівником на площині, поверненій до камери.
+Наведіть курсор на тіло або попередній штрих, щоб підсвітити його й задати площину через цю точку.
+Остання глибина залишається заданою, коли курсор переходить у порожній простір. Сітка не впливає на глибину.
+До першого наведення площина проходить через ціль вигляду. Обертайте вигляд, щоб малювати на площині під
+іншим кутом. Штрихи мають діаметр у просторі моделі й можуть проходити перед або за
+іншою геометрією в ортографічних і перспективних виглядах.
 
-Choose white, black, red, yellow, green, or blue. Open **Custom color** to use the color wheel
-or paste a hex color. Use **Sample color and width** to pick both from a stroke or pick a body's
-color. The brush keeps its color and width when you leave and start 3D Brush again. The
-width slider adjusts its range to the current zoom.
+Виберіть білий, чорний, червоний, жовтий, зелений або синій. Відкрийте **Custom color**, щоб скористатися колірним колесом
+або вставити шістнадцятковий колір. Використовуйте **Sample color and width**, щоб узяти обидва параметри зі штриха або взяти колір тіла.
+Пензель зберігає свій колір і ширину, коли ви виходите й знову запускаєте 3D Brush. Повзунок
+ширини підлаштовує свій діапазон до поточного масштабу.
 
-With **3D Brush** active, click the **Erase Stroke** icon next to the colors or press
-**Shift+W**. Click or drag over strokes to erase them. One gesture is one undo step. Press
-**W** or choose a color to return to drawing. Removing the last stroke deletes the sketch if
-it contains nothing else. Both shortcuts can be changed in **File › Keyboard Shortcuts**.
+Коли **3D Brush** активний, клацніть піктограму **Erase Stroke** поруч із кольорами або натисніть
+**Shift+W**. Клацайте або перетягуйте по штрихах, щоб стерти їх. Один жест — це один крок скасування. Натисніть
+**W** або виберіть колір, щоб повернутися до малювання. Видалення останнього штриха видаляє ескіз, якщо
+він не містить нічого іншого. Обидва сполучення клавіш можна змінити в **File › Keyboard Shortcuts**.
 
-Press **Esc** to leave 3D Brush and keep the sketch open. Press **Esc** again to finish the sketch
-when **Double Esc finishes the sketch** is enabled.
+Натисніть **Esc**, щоб вийти з 3D Brush і залишити ескіз відкритим. Натисніть **Esc** ще раз, щоб завершити ескіз,
+коли **Double Esc finishes the sketch** увімкнено.
 
-Click a stroke to select it, **Shift**-click to add strokes, or drag a selection box.
-A selected sketch in the Browser selects all its strokes as a group. Selected strokes turn dark
-blue. Drag a selected stroke to move the whole group in the plane of the view. To rotate the group
-around its center, enable Preferences › Navigation › Mouse › **Rotate 3D Brush strokes with
-Option/Alt-drag**, then hold **Option** (**Alt**) while dragging a stroke.
+Клацніть штрих, щоб вибрати його, клацніть із **Shift**, щоб додати штрихи, або перетягніть рамку вибору.
+Вибраний ескіз у Browser вибирає всі його штрихи як групу. Вибрані штрихи стають темно-
+синіми. Перетягніть вибраний штрих, щоб перемістити всю групу в площині вигляду. Щоб повернути групу
+навколо її центра, увімкніть Preferences › Navigation › Mouse › **Rotate 3D Brush strokes with
+Option/Alt-drag**, а потім утримуйте **Option** (**Alt**) під час перетягування штриха.
 
-Right-click the selection and choose **Edit Stroke** to preview a new color or width. A width
-change gives every selected stroke the same diameter. Use **Scale** to resize the group
-uniformly about its center, including the stroke diameters. Use Copy and Paste on one or more
-selected strokes to place a copy near the cursor, with the same widths, colors, and spacing.
-Use **Paste in Place** to keep their original position. Paste into an open sketch or let
-SolidCraft create a new 3D Brush sketch.
+Клацніть вибір правою кнопкою миші та виберіть **Edit Stroke**, щоб попередньо переглянути новий колір або ширину. Зміна ширини
+надає кожному вибраному штриху однаковий діаметр. Використовуйте **Scale**, щоб масштабувати групу
+рівномірно відносно її центра, зокрема діаметри штрихів. Використовуйте Copy і Paste для одного або кількох
+вибраних штрихів, щоб розмістити копію біля курсора з тими самими ширинами, кольорами та інтервалами.
+Використовуйте **Paste in Place**, щоб зберегти їхню початкову позицію. Вставте у відкритий ескіз або дозвольте
+SolidCraft створити новий ескіз 3D Brush.
 
-Strokes and their styling are saved with the design. Undo and Redo work for stroke changes.
+Штрихи та їхнє оформлення зберігаються з проєктом. Undo і Redo працюють для змін штрихів.
