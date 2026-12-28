@@ -1,0 +1,426 @@
+### Open View in New Window
+
+**Default keyboard shortcut:** Ctrl+Alt+O
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| id | the view | No | default: the active view |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.pop_out`
+
+**Parameters:**
+
+```
+id?: the view (default: the active view) → id; moves the view to another desktop window of the live design; never opens a dialog
+```
+
+</details>
+
+<a id="command-tab.view.move_to_window"></a>
+
+<a id="move-view-to-window"></a>
+
+### Move View to Window
+
+**Default keyboard shortcut:** Ctrl+Alt+W
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| view | an open view id | Yes |  |
+| window | id or new | No | default |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.move_to_window`
+
+**Parameters:**
+
+```
+view: an open view id; window?: id or new (default); existing only: index?: insertion position (0 first); new only: display?: name or index, x?, y?, w?, h?: logical points, level?: views_only → view, window, created, from, closed_source, placement
+```
+
+</details>
+
+<a id="command-tab.window.rename"></a>
+
+<a id="rename-window"></a>
+
+### Rename Window
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| window | a pop-out id | Yes |  |
+| name | new window name | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.window.rename`
+
+**Parameters:**
+
+```
+window: a pop-out id; name: new window name → window, name
+```
+
+</details>
+
+<a id="command-tab.window.move_to_display"></a>
+
+<a id="move-window-to-display"></a>
+
+### Move Window to Display
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| window | a pop-out id | Yes |  |
+| display | a zero-based display index | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.window.move_to_display`
+
+**Parameters:**
+
+```
+window: a pop-out id; display: a zero-based display index → window, display
+```
+
+</details>
+
+<a id="command-tab.window.list"></a>
+
+<a id="list-windows"></a>
+
+### List Windows
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.window.list`
+
+**Parameters:**
+
+```
+no parameters → windows of the active design; main window is 0; read-only
+```
+
+</details>
+
+<a id="command-tab.window.focus"></a>
+
+<a id="show-window"></a>
+
+### Show Window
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.window.focus`
+
+**Parameters:**
+
+```
+window: a window id, including 0 for the main window → window; brings it forward
+```
+
+</details>
+
+<a id="command-tab.window.clean"></a>
+
+<a id="clean-window-present"></a>
+
+### Clean Window (Present)
+
+**Default keyboard shortcut:** F11
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| window | id | No | default: last focused |
+| on | bool | No | default: toggle |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.window.clean`
+
+**Parameters:**
+
+```
+window?: id (default: last focused); on?: bool (default: toggle) → window, on; hide or restore window chrome; never opens a dialog
+```
+
+</details>
+
+<a id="command-tab.window.options"></a>
+
+<a id="get-window-options"></a>
+
+### Get Window Options
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| window | pop-out id | No | default: current or last focused pop-out |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.window.options`
+
+**Parameters:**
+
+```
+window?: pop-out id (default: current or last focused pop-out) → window, options
+```
+
+</details>
+
+<a id="command-tab.window.set_options"></a>
+
+<a id="set-window-options"></a>
+
+### Set Window Options
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| window | pop-out id | No |  |
+| card_headers | always\|hover\|hidden | No |  |
+| keep_on_top | bool | No |  |
+| interface_size | 90\|100\|125\|150\|200 | No |  |
+| ribbon | bool | No |  |
+| ribbon_auto_hide | bool | No |  |
+| panels | bool | No |  |
+| top_bar | always\|edge | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.window.set_options`
+
+**Parameters:**
+
+```
+window?: pop-out id; card_headers?: always|hover|hidden; keep_on_top?: bool; interface_size?: 90|100|125|150|200; ribbon?: bool; ribbon_auto_hide?: bool; panels?: bool; top_bar?: always|edge → window, options
+```
+
+</details>
+
+<a id="command-tab.window.close"></a>
+
+<a id="close-window"></a>
+
+### Close Window
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| window | a pop-out id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.window.close`
+
+**Parameters:**
+
+```
+window: a pop-out id → returned: view ids sent back to the main window, in order
+```
+
+</details>
+
+<a id="command-tab.view.reopen"></a>
+
+<a id="reopen-closed-view"></a>
+
+### Reopen Closed View
+
+**Default keyboard shortcut:** Ctrl+Shift+T
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.reopen`
+
+**Parameters:**
+
+```
+no parameters → id of the view brought back, which is shown again; an error when none was closed
+```
+
+</details>
+
+<a id="command-tab.view.activate"></a>
+
+<a id="show-view"></a>
+
+### Show View
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| id | the view | Yes |  |
+| index | its place in tab order | Yes | 0 first |
+| window | defaults to the last focused window | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.activate`
+
+**Parameters:**
+
+```
+id: the view, or index: its place in tab order (0 first); window?: defaults to the last focused window → id; shows it
+```
+
+</details>
+
+<a id="command-tab.view.rename"></a>
+
+<a id="rename-view"></a>
+
+### Rename View
+
+**Default keyboard shortcut:** F2
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| id | the view | No | default: the active one |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.rename`
+
+**Parameters:**
+
+```
+name?: 1 to 64 characters after trimming, no control characters (left out, the window opens the view's name field for typing); id?: the view (default: the active one) → id, name
+```
+
+</details>
+
+<a id="command-tab.view.duplicate"></a>
+
+<a id="duplicate-view"></a>
+
+### Duplicate View
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| id | the view | No | default: the active one |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.duplicate`
+
+**Parameters:**
+
+```
+id?: the view (default: the active one) → id of the copy, which is shown; the copy sits next to the original
+```
+
+</details>
+
+<a id="command-tab.view.move"></a>
+
+<a id="move-view-1"></a>
+
+### Move View
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| from | places in tab order | Yes |  |
+| to | places in tab order | Yes | 0 first |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.move`
+
+**Parameters:**
+
+```
+from, to: places in tab order (0 first) → from, to; moves the view among the views of its design
+```
+
+</details>
+
+<a id="command-tab.view.layout"></a>
+
+<a id="show-views-together"></a>
+
+### Show Views Together
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| layout | single\|side_by_side\|stacked\|large_and_two\|grid | Yes |  |
+| window | id | No | default: last focused |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.layout`
+
+**Parameters:**
+
+```
+layout: single|side_by_side|stacked|large_and_two|grid; window?: id (default: last focused) → layout, shown: how many views the window shows together; fills the layout with the window's Model, Sheet and Render views in tab order (the active one among them); single shows one view at a time again; never edits the design
+```
+
+</details>
+
+<a id="command-tab.view.equal_sizes"></a>
+
+<a id="equal-sizes"></a>
+
+### Equal Sizes
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| window | id | No | default: last focused |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.equal_sizes`
+
+**Parameters:**
+
+```
+window?: id (default: last focused) → window; equalizes tile areas, keeping the same cells and views
+```
+
+</details>
+
+<a id="command-tab.view.reset_cameras"></a>
+
+<a id="reset-all-cameras"></a>
+
+### Reset All Cameras
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| window | id | No | default: last focused |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.reset_cameras`
+
+**Parameters:**
+
+```
+window?: id (default: last focused) → window; fits the visible views in that window
+```
+
+</details>
+
+<a id="command-tab.view.link"></a>
+
+<a id="link-cameras-between-views"></a>

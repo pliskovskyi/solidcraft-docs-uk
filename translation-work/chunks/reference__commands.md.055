@@ -1,0 +1,154 @@
+### Tangent Plane
+
+**Command group:** SOLID › CONSTRUCT
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| face | ref | Yes | any face: a cylinder, cone, sphere or torus, or another curved face such as a loft's, a sweep's or a patch's |
+| at | [x,y,z] where it touches | No | the point of the face nearest it; default: the face pick; with `point`, only kept as the face pick |
+| reference | plane or planar face ref | No | on a cylinder, cone, sphere or torus only: the plane touches where the face turns towards it: parallel to it, on the side of `at` |
+| angle | expr | No | with reference, default 0 deg: turned that far about the face's axis; not on a sphere |
+| point | point ref | No | a construction point, sketch point or vertex, found again on each change: the plane touches where it is, on the face or a face joined smoothly to it, so it follows the point round a smooth side; a point off those faces is refused; not with reference |
+| reverse | bool | No | Reverse normal: the plane faces the other way, in the same place; default false |
+| name |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `construct.plane.tangent`
+
+**Parameters:**
+
+```
+face: ref (any face: a cylinder, cone, sphere or torus, or another curved face such as a loft's, a sweep's or a patch's); at?: [x,y,z] where it touches (the point of the face nearest it; default: the face pick; with `point`, only kept as the face pick); reference?: plane or planar face ref (on a cylinder, cone, sphere or torus only: the plane touches where the face turns towards it: parallel to it, on the side of `at`); angle?: expr (with reference, default 0 deg: turned that far about the face's axis; not on a sphere); point?: point ref (a construction point, sketch point or vertex, found again on each change: the plane touches where it is, on the face or a face joined smoothly to it, so it follows the point round a smooth side; a point off those faces is refused; not with reference); reverse?: bool (Reverse normal: the plane faces the other way, in the same place; default false); name?
+```
+
+</details>
+
+<a id="command-construct.plane.along_path"></a>
+
+<a id="plane-along-path"></a>
+
+### Plane Along Path
+
+**Command group:** SOLID › CONSTRUCT
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| path | edge or sketch curve ref | Yes |  |
+| chain | bool | No | the path runs along its whole tangent chain, an edge's or a sketch curve's; default false |
+| orientation | "across" \| "along" | No | across, the default, is square to the path there; along holds the path's tangent, square to the path's own plane, against an upright wall beside a body's edge |
+| reverse | bool | No | Reverse normal: the plane faces the other way, in the same place; default false |
+| name |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `construct.plane.along_path`
+
+**Parameters:**
+
+```
+path: edge or sketch curve ref; t: expr, 0…1 along it (default 0.5); chain?: bool (the path runs along its whole tangent chain, an edge's or a sketch curve's; default false); orientation?: "across" | "along" (across, the default, is square to the path there; along holds the path's tangent, square to the path's own plane, against an upright wall beside a body's edge); reverse?: bool (Reverse normal: the plane faces the other way, in the same place; default false); name?
+```
+
+</details>
+
+<a id="command-construct.plane.perpendicular"></a>
+
+<a id="perpendicular-plane"></a>
+
+### Perpendicular Plane
+
+**Command group:** SOLID › CONSTRUCT
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| plane | plane or planar face ref | Yes |  |
+| reverse | bool | No | Reverse normal: the plane faces the other way, in the same place; default false |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `construct.plane.perpendicular`
+
+**Parameters:**
+
+```
+plane: plane or planar face ref; line: straight edge, sketch line or axis ref; reverse?: bool (Reverse normal: the plane faces the other way, in the same place; default false); name? The plane holds the line and is square to the plane
+```
+
+</details>
+
+<a id="command-construct.plane.square_to_line"></a>
+
+<a id="plane-through-point-square-to-line"></a>
+
+### Plane Through Point, Square To Line
+
+**Command group:** SOLID › CONSTRUCT
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| reverse | bool | No | Reverse normal: the plane faces the other way, in the same place; default false |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `construct.plane.square_to_line`
+
+**Parameters:**
+
+```
+line: straight edge, sketch line or axis ref; point: vertex, sketch point, construction point or fixed point; reverse?: bool (Reverse normal: the plane faces the other way, in the same place; default false); name? The plane passes through the point and is square to the line
+```
+
+</details>
+
+<a id="solid--assemble"></a>
+
+## SOLID › ASSEMBLE
+
+<a id="command-component.create"></a>
+
+<a id="new-component"></a>
+
+### New Component
+
+**Command group:** SOLID › ASSEMBLE
+
+Read the [components and joints guide](../guide/assemblies.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name | component id or name | No |  |
+| parent | component id or name | No | default: the active one |
+| parent_path | exact parent placement | No |  |
+| activate | bool | No | default true |
+| grounded | bool | No | default: true for the design's first part, false otherwise |
+| bom_quantity | what one placement means in a bill of materials | No | component.metadata.set's |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `component.create`
+
+**Parameters:**
+
+```
+name?, parent?: component id or name (default: the active one); parent_path?: exact parent placement; activate?: bool (default true); grounded?: bool (default: true for the design's first part, false otherwise); bom_quantity?: what one placement means in a bill of materials (component.metadata.set's); virtual?: true, a component with no geometry (grease, paint, a label): listed in bills of materials with its quantity, never active (default activate false; true is refused), and nothing can be put in it
+```
+
+</details>
+
+<a id="command-component.insert_design"></a>
+
+<a id="insert-design"></a>

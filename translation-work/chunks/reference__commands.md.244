@@ -1,0 +1,81 @@
+### Mute Light
+
+**Command group:** RENDER SCENE › LIGHTS
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| id | kind:slot light address | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.lights.mute`
+
+**Parameters:**
+
+```
+id: kind:slot light address; mute:bool. Validates and echoes per-document UI view state, applied to live preview and captured render copies only. Never changes saved settings or history.
+```
+
+</details>
+
+<a id="command-render.compare"></a>
+
+<a id="compare-images"></a>
+
+### Compare Images
+
+**Command group:** RENDER › RESULT
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.compare`
+
+**Parameters:**
+
+```
+left, right: live or retained result index 0..7 (oldest first), distinct and retained; OR off:true. Validated per-document comparison view request; headless echo, no rendering or design/history change.
+```
+
+</details>
+
+<a id="command-render.compare.divider"></a>
+
+<a id="move-render-comparison-divider"></a>
+
+### Move Render Comparison Divider
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.compare.divider`
+
+**Parameters:**
+
+```
+position: finite number, clamped to 0.05..0.95. Transient comparison divider request; headless echo only.
+```
+
+</details>
+
+<a id="command-render.batch"></a>
+
+<a id="render-all-shots"></a>
+
+### Render All Shots
+
+**Command group:** RENDER › BATCH
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.batch`
+
+**Parameters:**
+
+```
+request?: render.start parameters, shared across all saved shots except camera. Default: first saved setup in name order. Captures up to 32 shot cameras and queues sequentially through render.start; returns {queued:n}. Refuses active renders, no shots or stale geometry. render.status (also with {}) and the UI tick advance the queue; Cancel on the active job drops waiting shots. No design/history/revision change.
+```
+
+</details>

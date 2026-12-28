@@ -1,0 +1,339 @@
+### Reply to Markup
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| markup | id or guid | Yes |  |
+| text |  | Yes | at most 280 characters from anyone but its maker |
+| by |  | No |  |
+| set |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `markup.reply`
+
+**Parameters:**
+
+```
+markup: id or guid; text (at most 280 characters from anyone but its maker); by?; set? → markup, status
+```
+
+</details>
+
+<a id="command-markup.image"></a>
+
+<a id="markup-picture"></a>
+
+### Markup Picture
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| markup | id or guid | Yes |  |
+| file | a PNG or JPEG path | No | + name? |
+| remove | a picture's entry | No |  |
+| by |  | No |  |
+| set |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `markup.image`
+
+**Parameters:**
+
+```
+markup: id or guid; file?: a PNG or JPEG path (+ name?) | remove?: a picture's entry; by?; set? → markup, status, image?
+```
+
+</details>
+
+<a id="command-markup.resolve"></a>
+
+<a id="resolve-markup"></a>
+
+### Resolve Markup
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| markup | id or guid | Yes |  |
+| reason | what was done | Yes |  |
+| by |  | No |  |
+| set |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `markup.resolve`
+
+**Parameters:**
+
+```
+markup: id or guid; reason: what was done; by?; set? → markup, status
+```
+
+</details>
+
+<a id="command-markup.reject"></a>
+
+<a id="reject-markup"></a>
+
+### Reject Markup
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| markup | id or guid | Yes |  |
+| reason | why it was not done | Yes |  |
+| by |  | No |  |
+| set |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `markup.reject`
+
+**Parameters:**
+
+```
+markup: id or guid; reason: why it was not done; by?; set? → markup, status
+```
+
+</details>
+
+<a id="command-markup.reopen"></a>
+
+<a id="reopen-markup"></a>
+
+### Reopen Markup
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| markup | id or guid | Yes |  |
+| reason |  | No |  |
+| by |  | No |  |
+| set |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `markup.reopen`
+
+**Parameters:**
+
+```
+markup: id or guid; reason?; by?; set? → markup, status
+```
+
+</details>
+
+<a id="command-markup.delete"></a>
+
+<a id="delete-markup"></a>
+
+### Delete Markup
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| markup | id or guid | Yes |  |
+| set |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `markup.delete`
+
+**Parameters:**
+
+```
+markup: id or guid; set? → deleted: id (its pictures leave the design too)
+```
+
+</details>
+
+<a id="other-commands-selection"></a>
+
+## Other commands: selection
+
+<a id="command-selection.delete"></a>
+
+<a id="delete-1"></a>
+
+### Delete
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| items | [selection items including {type: joint_origin, name}] | No |  |
+| components | [ids or names] | No |  |
+| occurrences | [ids or names] | No |  |
+| canvases | [ids or names] | No |  |
+| point_clouds | [ids or names] | No |  |
+| joints | [ids or names] | No | an occurrence goes alone while its component has others; a component's last occurrence takes the component with it, with its subcomponents, occurrences and features, as component.delete does |
+| preserve_projection_link | bool | No | default false, passed to sketch.delete including dry_run |
+| dry_run | bool | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `selection.delete`
+
+**Parameters:**
+
+```
+items?: [selection items including {type: joint_origin, name}]; components?, occurrences?, canvases?, point_clouds?, joints?: [ids or names] (an occurrence goes alone while its component has others; a component's last occurrence takes the component with it, with its subcomponents, occurrences and features, as component.delete does);preserve_projection_link?: bool (default false, passed to sketch.delete including dry_run); dry_run?: bool → deleted, emptied_ink_sketches (if any), deleted_occurrences (if any: [{occurrence, name}], those asked for and those their component took), deleted_joints, deleted_joint_origins (if any, by name), would_fail, would_fail_joints (if any: names of joints and mates that solved and now cannot, a lost face or origin), skipped (one undo step). With a drawing open, items are its views, annotations (feature control frames, datum features and weld annotations too), tables, placed symbols and placed images ({type: drawing, drawing, object}); each view takes its annotations and placed symbols with it; a view with views projected or cut from it is refused, naming them, unless they are in items or contents: delete takes them too → views, dimensions, balloons, notes, tables, centre_marks, centre_lines, centre_circles, tags, placed_symbols, sketches, fills, images?, feature_frames?, datum_features?, weld_annotations?: [the ids that went], deleted: the names of the views that went with those asked for
+```
+
+</details>
+
+<a id="command-selection.get"></a>
+
+<a id="get-selection"></a>
+
+### Get Selection
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| detail | bool | No | default true: resolve each item's geometry |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `selection.get`
+
+**Parameters:**
+
+```
+detail?: bool (default true: resolve each item's geometry) → {count, items: [{kind (= type: body|face|edge|vertex|feature|sketch_curve|sketch_point|sketch_midpoint|sketch_constraint|profile|plane|axis|construction_point|joint_origin|occurrence…), the selection's own fields as select.set takes them (body, index, point, id, sketch, path…), and with detail: face: name (persistent face name), name_exact, surface ({type: plane|cylinder|cone|sphere|torus|other, normal/point, origin/axis/radius…}), area_mm2, planar; edge: name (persistent edge name), curve (line|circle|arc|other), length_mm, start, end, center/axis/radius for round edges; body: volume_mm3, feature, visible; joint origin: name, visible, position when resolved; any body item: component {id, name} and occurrence_path in an assembly; sketch items: sketch (its id, as select.set takes it), sketch_name, entity (line|circle|arc|point|midpoint|…), position for points and midpoints}]}; read-only, [] when nothing is selected
+```
+
+</details>
+
+<a id="other-commands-ui"></a>
+
+## Other commands: ui
+
+<a id="command-ui.assistant"></a>
+
+<a id="toggle-assistant"></a>
+
+### Toggle Assistant
+
+**Default keyboard shortcut:** Ctrl+Shift+A
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `ui.assistant`
+
+**Parameters:**
+
+```
+Show or hide Assistant in the app. Headless calls are refused without changing the design
+```
+
+</details>
+
+<a id="command-ui.app-42ar-43ustomize"></a>
+
+<a id="customize-app-bar"></a>
+
+### Customize App Bar…
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `ui.appBarCustomize`
+
+**Parameters:**
+
+```
+Validate access to the application bar editor; returns {available: true}. Only an interactive start toggles tray edit mode; programmatic calls never open dialogs
+```
+
+</details>
+
+<a id="command-ui.app-42ar-52eset"></a>
+
+<a id="reset-app-bar"></a>
+
+### Reset App Bar
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `ui.appBarReset`
+
+**Parameters:**
+
+```
+Reset the saved application bar layout in the connected app; returns {reset: true}. Headless sessions validate the request only; no dialog or design change
+```
+
+</details>
+
+<a id="command-ui.palette"></a>
+
+<a id="search-commands"></a>
+
+### Search Commands
+
+**Default keyboard shortcut:** S
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `ui.palette`
+
+**Parameters:**
+
+```
+Open command search in the app. Headless calls are refused without changing the design
+```
+
+</details>
+
+<a id="command-ui.toggle_visibility"></a>
+
+<a id="showhide-selection"></a>
+
+### Show/Hide Selection
+
+**Default keyboard shortcut:** V
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `ui.toggle_visibility`
+
+**Parameters:**
+
+```
+Show or hide what is selected in the app. Headless calls are refused without changing the design; browser.visibility takes explicit items
+```
+
+</details>
+
+<a id="command-ui.dialog_ok"></a>
+
+<a id="dialog-ok"></a>
+
+### Dialog OK
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `ui.dialog_ok`
+
+**Parameters:**
+
+```
+Runs OK in the feature dialog open in the app, as Enter does; bind it to a key in Preferences. Only the app has a dialog: called here it is refused, and changes nothing
+```
+
+</details>
+
+<a id="other-commands-edit"></a>
+
+## Other commands: edit
+
+<a id="command-edit.undo"></a>
+
+<a id="undo"></a>

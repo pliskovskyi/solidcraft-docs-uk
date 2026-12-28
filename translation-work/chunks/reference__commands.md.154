@@ -1,0 +1,131 @@
+### Save As
+
+**Default keyboard shortcut:** Ctrl+Shift+S
+
+Read the [import and export guide](../guide/files.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| path |  | Yes | a design file name, .sc as a rule; one that opens as another kind of file, such as .step, .stl or .dxf, is refused: file.export writes those |
+| format | container\|json | No | default: json for .json, otherwise container |
+| compression | fast\|compact | No | default: fast |
+| cache_level | 1..9 | No | how hard the saved model is compressed, for this save: 1 is fastest, 9 is smallest; default: the design's own level, the `cache_level` of document.metadata.set, else 6; a container only |
+| cache | bool | No | the evaluated model, so the design opens without rebuilding; default: true; left out, without waiting, while an imported file's check of its parts still runs |
+| linked_bodies | bool | No | the bodies of linked designs and linked STEP files, with a linked design's mesh bodies; false: the file keeps each link without its bodies, opening the design reads them from the linked files again, and a container has no saved model; a link whose file cannot be read now keeps its bodies and is named in warnings; default: as the design was last saved or opened, true for a new design |
+| preview | bool | No | saved display meshes, default: false |
+| overwrite | bool | No | as file.save, when `path` is the design's own file |
+| sign | bool and signing_key? | No | as file.save, and likewise only from the app's own Save |
+| also_export | [stl\|3mf\|step] | No | as file.save: also export the design beside the new file, part.sc → part.stl, part.3mf, part.step; default: the design's own also_export property → also_exported |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `file.save_as`
+
+**Parameters:**
+
+```
+path (a design file name, .sc as a rule; one that opens as another kind of file, such as .step, .stl or .dxf, is refused: file.export writes those); format?: container|json (default: json for .json, otherwise container); compression?: fast|compact (default: fast); cache_level?: 1..9 (how hard the saved model is compressed, for this save: 1 is fastest, 9 is smallest; default: the design's own level, the `cache_level` of document.metadata.set, else 6; a container only); cache?: bool (the evaluated model, so the design opens without rebuilding; default: true; left out, without waiting, while an imported file's check of its parts still runs); linked_bodies?: bool (the bodies of linked designs and linked STEP files, with a linked design's mesh bodies; false: the file keeps each link without its bodies, opening the design reads them from the linked files again, and a container has no saved model; a link whose file cannot be read now keeps its bodies and is named in warnings; default: as the design was last saved or opened, true for a new design); preview?: bool (saved display meshes, default: false); overwrite?: bool (as file.save, when `path` is the design's own file); sign?: bool and signing_key? (as file.save, and likewise only from the app's own Save); also_export?: [stl|3mf|step] (as file.save: also export the design beside the new file, part.sc → part.stl, part.3mf, part.step; default: the design's own also_export property → also_exported) → print_faces_left_out as file.save; drawings_moved_in: the drawings the design kept in drawing files (.scdwg), by name, when it is saved to another file: the new file holds them itself, and the drawing files are not changed and still draw the original
+```
+
+</details>
+
+<a id="command-file.package"></a>
+
+<a id="package"></a>
+
+### Package
+
+Read the [import and export guide](../guide/files.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| format | container\|json | No | default: json for .json, otherwise container |
+| compression | fast\|compact | No | default: compact |
+| keep_history | bool | No | default true; false: the bodies only, with no timeline, each exact B-rep or, named in as_mesh?: [body names], a mesh; quality?/chord? as the mesh exports take them |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `file.package`
+
+**Parameters:**
+
+```
+path (a new design file, .sc as a rule; not the design's own file or one it links) — saves a copy of the design and everything it links as one plain design file to send: every linked design, and every design those link, comes in as a component with its own history, as component.break_link brings it, the links are cut, and the rebuild cache is left out (opening the file rebuilds it); imported bodies stay. The open design, its file and its linked files are not changed. A link whose history can't come in (its file is missing, unreadable or not allowed) keeps the bodies it last read and is named in not_included; format?: container|json (default: json for .json, otherwise container); compression?: fast|compact (default: compact); keep_history?: bool (default true; false: the bodies only, with no timeline, each exact B-rep or, named in as_mesh?: [body names], a mesh; quality?/chord? as the mesh exports take them) → path, bytes, brought_in, not_included, notices, breps?, meshes?, left_out?, warnings
+```
+
+</details>
+
+<a id="command-file.save_all"></a>
+
+<a id="save-all"></a>
+
+### Save All
+
+**Default keyboard shortcut:** Ctrl+Alt+S
+
+Read the [import and export guide](../guide/files.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `file.save_all`
+
+**Parameters:**
+
+```
+no parameters → {saved, skipped, saved_count, skipped_count}: saves every open design tab that has unsaved changes and a writable file path, without prompting for untitled tabs or overwriting read-only or externally changed files; clean tabs are ignored and ineligible dirty tabs are reported in `skipped`
+```
+
+</details>
+
+<a id="command-file.verify"></a>
+
+<a id="verify-signature"></a>
+
+### Verify Signature
+
+Read the [import and export guide](../guide/files.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| path |  | No | default: the design's current file |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `file.verify`
+
+**Parameters:**
+
+```
+path? (default: the design's current file) → {path, status, reason?, truncated, records: [{method, key_id, user_id?, author?, created?, format, covered}]}: status is unsigned, valid, not_covered (signed earlier, saved since without a key), invalid or unsupported
+```
+
+</details>
+
+<a id="command-file.gpg_keys"></a>
+
+<a id="signing-keys"></a>
+
+### Signing Keys
+
+Read the [import and export guide](../guide/files.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `file.gpg_keys`
+
+**Parameters:**
+
+```
+→ {available, keys: [{fingerprint, key_id, user_id, on_card}]}: the GnuPG secret keys a save can sign with (desktop only)
+```
+
+</details>
+
+<a id="command-file.export"></a>
+
+<a id="export"></a>

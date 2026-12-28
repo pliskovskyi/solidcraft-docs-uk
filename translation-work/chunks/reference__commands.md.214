@@ -1,0 +1,257 @@
+### Hide Automatic Center Mark
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.auto_center_mark.hide`
+
+**Parameters:**
+
+```
+view: id or unambiguous saved Browser name, printed label text, or structural label (trimmed, case-sensitive; ids take priority); at: [x, y] on its sheet, paper mm from the lower-left corner; band_mm?: 0 to 50, 1 when left out. Hides the automatic centre mark or line of the view drawn nearest the point, within the band, by excluding its first rim (as drawing.auto_center_mark.exclude does), so it stays hidden when the view's kinds change. A bolt circle or a hole grid's centre line goes when its holes' marks are hidden. One undo step. The answer is inspect's.
+```
+
+</details>
+
+<a id="command-drawing.auto_center_mark.inspect"></a>
+
+<a id="inspect-automatic-center-marks"></a>
+
+### Inspect Automatic Center Marks
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.auto_center_mark.inspect`
+
+**Parameters:**
+
+```
+view: id or unambiguous saved Browser name, printed label text, or structural label (trimmed, case-sensitive; ids take priority) → {view, enabled, exclusions: [{reference, status, why?, exact, candidates?}], changed, reason?, kinds?, own_kinds?, grid_lines?: [{ends, marks}], bolt_circles?: [{centre, diameter, marks}], no_bolt_circle?: [{body?, path?, holes, why}]}: the saved exclusions and their reference statuses, and, when automatic marks are on, why the current model cannot be scanned for them, the bolt circles the view's holes make (model millimetres; read before exclusions, each drawn while any of its marks is) and, for each placed body with none, why (fewer than three hole centres, not on one circle, not evenly round it, or more than 64), and the centre lines through the rows and columns of its hole grids while its kinds draw them (model millimetres, read before exclusions). All are read from the model and the view's settings as they are now. A deferred drawing's sheet keeps showing the marks and failures it last drew until drawing.update, and drawing.scene lists that view in out_of_date meanwhile.
+```
+
+</details>
+
+<a id="command-drawing.auto_center_mark.exclude"></a>
+
+<a id="exclude-automatic-center-mark"></a>
+
+### Exclude Automatic Center Mark
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.auto_center_mark.exclude`
+
+**Parameters:**
+
+```
+view: id or unambiguous saved Browser name, printed label text, or structural label (trimmed, case-sensitive; ids take priority); edge: model edge pick with optional occurrence path: a rim of a centre mark (an arc's too, whatever the view's kinds draw now), or of a round feature whose centre line it drops; or reference: that rim as drawing.scene's auto_marks or inspect name it, instead of edge. Refused on a view that draws another configuration or position. One undo step.
+```
+
+</details>
+
+<a id="command-drawing.auto_center_mark.include"></a>
+
+<a id="include-automatic-center-mark"></a>
+
+### Include Automatic Center Mark
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.auto_center_mark.include`
+
+**Parameters:**
+
+```
+view: id or unambiguous saved Browser name, printed label text, or structural label (trimmed, case-sensitive; ids take priority); reference: saved exclusion as returned by inspect, even when lost, or all: true for every one of the view's; allowed on a view that draws another configuration or position, to clean up a saved rule. One undo step.
+```
+
+</details>
+
+<a id="command-drawing.center_circle.add"></a>
+
+<a id="add-center-circle"></a>
+
+### Add Center Circle
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| overshoot_mm | how far each radial line runs past its hole on paper | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.center_circle.add`
+
+**Parameters:**
+
+```
+view: saved view id or unambiguous saved Browser name, printed label text, or structural label (trimmed, case-sensitive; ids take priority); holes: 3 to 1024 rim edge picks, each a circle seen face-on; overshoot_mm: how far each radial line runs past its hole on paper. The hole centres must lie on one circle within the bodies' tolerance: never a best fit. The view must draw the parts and show the assembled design. One undo step.
+```
+
+</details>
+
+<a id="command-drawing.center_circle.edit"></a>
+
+<a id="edit-center-circle"></a>
+
+### Edit Center Circle
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| circle | id | Yes |  |
+| overshoot_mm | how far each radial line runs past its hole on paper | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.center_circle.edit`
+
+**Parameters:**
+
+```
+circle: id; overshoot_mm: how far each radial line runs past its hole on paper. One undo step if changed.
+```
+
+</details>
+
+<a id="command-drawing.center_circle.inspect"></a>
+
+<a id="inspect-center-circle"></a>
+
+### Inspect Center Circle
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| circle | id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.center_circle.inspect`
+
+**Parameters:**
+
+```
+circle: id → saved record and the current circle and holes or reference status, with a warning if its view no longer draws a part or draws another configuration or position.
+```
+
+</details>
+
+<a id="command-drawing.center_circle.remove"></a>
+
+<a id="remove-center-circle"></a>
+
+### Remove Center Circle
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| circle | id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.center_circle.remove`
+
+**Parameters:**
+
+```
+circle: id → removed circle. One undo step.
+```
+
+</details>
+
+<a id="command-drawing.center_marks.from_holes"></a>
+
+<a id="add-center-marks-from-holes"></a>
+
+### Add Center Marks from Holes
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| holes | 1 to 1024 face-on rim picks | Yes | one or two picks may also be open model arcs seen obliquely |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.center_marks.from_holes`
+
+**Parameters:**
+
+```
+view: saved view id or unambiguous saved Browser name, printed label text, or structural label (trimmed, case-sensitive; ids take priority); holes: 1 to 1024 face-on rim picks (one or two picks may also be open model arcs seen obliquely); overshoot_mm: on paper, how far each centre mark and radial line runs past its hole's rim, and a centre line past each hole's centre (its mark's arm already reaches past the rim) → made (mark, line or circle) and the new ids. One hole makes a centre mark; two make a mark on each and a centre line between them; three or more make a pitch circle, as drawing.center_circle.add does. One undo step.
+```
+
+</details>
+
+<a id="command-drawing.center_line.add"></a>
+
+<a id="add-center-line"></a>
+
+### Add Center Line
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| overshoot_mm | extension on paper at each end | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.center_line.add`
+
+**Parameters:**
+
+```
+view: saved view id or unambiguous saved Browser name, printed label text, or structural label (trimmed, case-sensitive; ids take priority); a and b: model point picks; overshoot_mm: extension on paper at each end. The view must draw both parts and show the assembled design. One undo step.
+```
+
+</details>
+
+<a id="command-drawing.center_line.between"></a>
+
+<a id="add-center-line-between-edges"></a>
+
+### Add Center Line Between Edges
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.center_line.between`
+
+**Parameters:**
+
+```
+view: saved view id or unambiguous saved Browser name, printed label text, or structural label (trimmed, case-sensitive; ids take priority); a and b: straight edge picks; overshoot_mm: extension on paper at each end. Parallel edges get the line midway between them, other edges the line halving the angle between them; either runs over the length both edges share in the view. Refused when an edge isn't straight or is seen end on, when the edges lie on one line or share no length, or when it names one edge twice. The view must draw both parts and show the assembled design. One undo step.
+```
+
+</details>
+
+<a id="command-drawing.center_line.edit"></a>
+
+<a id="edit-center-line"></a>
+
+### Edit Center Line
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| line | id | Yes |  |
+| overshoot_mm | extension on paper at each end | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.center_line.edit`
+
+**Parameters:**
+
+```
+line: id; overshoot_mm: extension on paper at each end; end?: one end only, a or b, as a drag on it sets it. One undo step if changed.
+```
+
+</details>
+
+<a id="command-drawing.center_line.inspect"></a>
+
+<a id="inspect-center-line"></a>

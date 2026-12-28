@@ -1,0 +1,120 @@
+### Unified and Linked designs
+
+A **Unified design** keeps everything in one `.sc` file: parts, assemblies and drawings. That is
+the default, and nothing needs to change. A **Linked design** keeps them in files of their own
+that link each other: parts in `.scprt` files, assemblies in `.scasm` files and drawings in
+`.scdwg` files. `.scprt` and `.scasm` files are design files like `.sc`, and the extension
+restricts nothing: a design can mix its own components with links to `.sc`, `.scprt` and `.scasm`
+files.
+
+- **Save as Part File…** (`component.save_part`, a component's right-click menu) does what Extract
+  to File does, to a `.scprt` file named after the component beside the design.
+- **Split into Part Files** (`component.split_all`, the design's right-click menu) saves every
+  component at the top of the design that isn't linked yet as a part file, in one undo step, then
+  offers to save the design itself as a `.scasm` (the reply's `assembly`). Joints and references
+  to the parts' faces and edges keep working through the links.
+**File → Package…** turns a Linked design back into one Unified design (below).
+
+**Joints** (`joint.create`, J) connect two components by joint origins that snap to faces, edges,
+circles and vertices: rigid, revolute, slider, cylindrical, pin-slot, planar and ball, with
+offsets, flip and limits. **As-built Joint** keeps the current position, **Rigid Group** locks
+components together, **Drive Joints** moves a joint through its values, and **Motion Link**
+couples two joints. A rigid joint holds its parts still, so Drive Joints has nothing to drive on
+it: it says so and offers **Edit Joint**, where the joint's type changes to Revolute (rotate),
+Slider (slide) or Cylindrical (both). Links can be chained (one joint drives a second, which drives a
+third), and a value is carried through a chain of up to 64 links in whatever order they were
+made. Contact sets stop motion where bodies would pass through each other,
+**Motion Study** keys joint values along a timeline, and **Interference** shows overlapping
+volumes in red, lists the pairs closer than its **Clearance** and each body's nearest neighbour.
+
+In the Joint and Joint Origin dialogs, picking a straight edge puts the origin at its midpoint
+with the motion axis along that edge. A revolute joint turns about the picked edge; a slider
+moves along it. Round edges use their circle's centre and normal. Existing saved joint origins
+keep their axes.
+
+The Browser lists named joint origins under **Joints**, even before you create a joint.
+Click the eye beside an origin to hide its marker. The folder eye hides all the markers
+and remembers the individual choices. To remove an origin, select its row and press **Delete**.
+Scripts hide one with `browser.visibility {"joints": [{"origin": "Hinge seat"}], "visible": false}`
+and select it with `select.set {"items": [{"type": "joint_origin", "name": "Hinge seat"}]}`. A
+plain name in `joints` means the joint of that name first, and the origin when no joint has it.
+
+A joint origin picked on a part inside a sub-assembly that is placed more than once stays on the
+copy it was picked on. A joint at it holds or moves that copy as a whole, since every copy shares
+the part inside. Scripts give the copy with `"path"`: the occurrence ids from the root down to the
+part, as `occurrence.properties` reports them.
+
+A joint origin on a face or a hole keeps the turn it had when it was picked: when the face tilts
+(a bend angle or a rotation changing with a parameter) the part on it tilts with the face but
+doesn't spin about it.
+
+A joint origin can also sit on an edge of a flat face (`"edge": [x, y, z]`): at the edge's middle,
+pointing out of the face with its y into it, or with `"corner": [x, y, z]` at the corner near that
+point, its x and y running along the two edges into the face. The edge, the face and the corner
+are found again by name, so a bracket set 40 mm in from a panel's corner (a planar joint with
+values `[40, 40, 0]`) stays 40 mm in from that corner when the panel changes size.
+
+In scripts, give a hole as `"circle": [x, y, z]`, with a point on its rim or its centre: a screw
+joined there follows the hole when a parameter moves it. The other forms do something else at a
+hole. `"face"` follows the centre of the whole face. `"edge"` on a round edge is a point on the
+rim, not the centre. `"point"` is fixed in the part and follows nothing. `joint.as_built` without
+`at` is fixed in both parts too. A joint at a fixed point still holds after the hole moves, so it
+shows no error and no conflict, but the screw is beside the hole.
+
+To center a slider in a slot, open **Constrain** and turn on **Center between two faces**.
+Pick the two parallel walls of the slot, then pick the reference on the slider. Pick a plane
+that marks the slider's middle, or turn on **Center the part by two faces** and pick its two
+parallel faces. For a round part, pick its cylindrical face or axis instead. The rule follows
+the named faces when the design changes. A slider can still slide along the walls and turn
+about their normal; a round part's axis stays in the halfway plane.
+
+Scripts pass `"faces": [[x, y, z], [x, y, z]]` as a joint origin, with one point on each of two
+parallel faces of the same occurrence. Use `assembly.constraint.create` with `"type": "center"`
+for the plane or two-face case, or `joint.create` with `"type": "line_on_plane"` for an axis.
+For a part with a datum at its middle, **Construct → Midplane** followed by a mate to that
+datum is also an option.
+
+A joint's Z offset, angle, values and the minimum and maximum of its limits can be typed as
+expressions over the design's parameters (`"offset": "gap + 2"`, `"values": ["travel"]`,
+`"limits": [[0, "travel"]]`). The joint keeps them and works them out again whenever the design
+changes, so a part seated `gap` above a panel moves with `gap`, and a slider limited to `travel`
+stops at the new `travel` (its value is held inside the new limits). Renaming a
+parameter carries into the joints that use it, and deleting one they use is refused. If an
+expression stops working out (say a parameter becomes an angle), the joint is left out of the
+solve and `joint.solve` gives the reason, instead of placing the part from old numbers. Typing a
+plain number, or driving the value, drops that expression.
+
+**Edit Joint → Position** shows **Offset X**, **Offset Y** and **Offset Z**. In the dialog, X and Y
+are where Component 1's origin sits from Component 2's, along world X and Y laid onto the joint's
+plane (world Z takes the place of the one the plane faces, as the two arrows at Component 2's
+origin show); on a top or bottom face they are exactly world X and Y. Offset Z goes along the
+joint's axis. The joint keeps X and Y along its first attachment's own axes, which is what
+scripts give as `offset_x` and `offset_y`; the dialog turns one into the other, so designs saved
+before keep their parts where they were. Expressions typed for X and Y follow their parameters
+just as Offset Z does. Where the joint's axes don't line up with world X and Y (a part turned
+45 degrees, say), the joint keeps them as a mix such as `0.7071067811865476 * (gap)`, and Edit
+Joint shows their values. Older designs keep their saved attachment
+positions, with X and Y initially zero for additional shifts from those positions. Assembly
+constraints keep their existing controls and reference geometry until changed to a plain joint.
+
+**Relations** are joints that tie only part of a placement, so a part is placed the way a
+designer describes it, one relation at a time: `parallel` (z along z, free to move and turn
+about it), `perpendicular` and `angle` (z square to z, or at the joint's `angle` from mated),
+`point_on_plane` (a point on a face's plane, `offset` off it), `point_on_line` (a point on an
+axis) and `line_on_plane` (an axis on a face's plane: a cylinder's radius as `offset` lays it
+tangent). A relation is made where the parts are: B moves no further than the relation needs.
+Several relations between the same two parts add up; the solver meets them together, each one's
+degrees of freedom come off what is left, and one that can't be met is reported, not forced:
+
+```json
+{"command": "joint.create", "params": {"type": "parallel", "a": "Panel top", "b": "Bracket bottom"}}
+{"command": "joint.create", "params": {"type": "point_on_plane", "a": "Panel top", "b": "Bracket corner"}}
+{"command": "joint.create", "params": {"type": "parallel", "a": "Panel front", "b": "Bracket face", "flip": true}}
+{"command": "joint.create", "params": {"type": "point_on_plane", "a": "Panel front", "b": "Bracket corner", "offset": -40}}
+{"command": "joint.create", "params": {"type": "point_on_plane", "a": "Panel end", "b": "Bracket corner", "offset": -40}}
+```
+
+leaves the bracket flat on the panel, square to its front, its corner 40 mm in from the front and
+the end, wherever the panel's size takes them. Coincident faces are a `planar` joint, a distance
+between faces is `planar` with an `offset`, concentric is `cylindrical` and two points that meet
+are `ball`.

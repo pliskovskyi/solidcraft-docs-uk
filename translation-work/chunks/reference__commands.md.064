@@ -1,0 +1,92 @@
+### Finish with AutoConstrain
+
+**Command group:** SKETCH › FINISH SKETCH
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.finish_auto_constrain`
+
+**Parameters:**
+
+```
+like AutoConstrain (tolerance?, angle_tolerance?, dimensions?, datum?), then Finish Sketch; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="sketch--create"></a>
+
+## SKETCH › CREATE
+
+<a id="command-sketch.line"></a>
+
+<a id="line"></a>
+
+### Line
+
+**Command group:** SKETCH › CREATE
+
+**Default keyboard shortcut:** L
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| points | [[x,y] \| "l1.end" \| {at, ref}…] | Yes | x and y each a number or an expression over the design's parameters and the sketch's other points ("p1.x"), "W / 2": such a point is fixed where it comes to and follows the parameters, while text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point; likewise wherever a point argument also takes a point id |
+| closed | bool | No |  |
+| construction | bool | No |  |
+| ids | [..] | No |  |
+| infer | bool | No | add horizontal/vertical |
+| connect | bool | No | default true: a new point landing exactly on an existing point, the origin too, is joined to it: merged into it when neither point is special (the origin, linked, fixed, placed by or named in expressions, owned by a pattern or offset), otherwise made coincident with it; a point placed by expressions is not joined; `sketch.point` with an `id` keeps its point and makes it coincident |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.line`
+
+**Parameters:**
+
+```
+points: [[x,y] | "l1.end" | {at, ref}…] (x and y each a number or an expression over the design's parameters and the sketch's other points ("p1.x"), "W / 2": such a point is fixed where it comes to and follows the parameters, while text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point; likewise wherever a point argument also takes a point id), closed?: bool, construction?: bool, ids?: [..], infer?: bool (add horizontal/vertical); sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works; connect?: bool (default true: a new point landing exactly on an existing point, the origin too, is joined to it: merged into it when neither point is special (the origin, linked, fixed, placed by or named in expressions, owned by a pattern or offset), otherwise made coincident with it; a point placed by expressions is not joined; `sketch.point` with an `id` keeps its point and makes it coincident). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.rectangle.two_point"></a>
+
+<a id="2-point-rectangle"></a>
+
+### 2-Point Rectangle
+
+**Command group:** SKETCH › CREATE
+
+**Default keyboard shortcut:** R
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| equal | bool | No | default false; use the larger corner extent to place a square and keep adjacent sides equal |
+| construction |  | No |  |
+| rotatable | bool | No | hold the sides parallel and perpendicular with only the bottom horizontal, so deleting that constraint lets the rectangle turn; default false: each side horizontal or vertical |
+| connect | bool | No | default true: a new point landing exactly on an existing point, the origin too, is joined to it: merged into it when neither point is special (the origin, linked, fixed, placed by or named in expressions, owned by a pattern or offset), otherwise made coincident with it; a point placed by expressions is not joined; `sketch.point` with an `id` keeps its point and makes it coincident |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.rectangle.two_point`
+
+**Parameters:**
+
+```
+p0, p1: opposite corners [x,y] (a coordinate may be an expression over the design's parameters and the sketch's other points ("p1.x"): the corner is fixed and follows them; text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the corner), or a snap that holds the corner there, as `sketch.point` takes one: "mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", "vertex:x,y,z", {vertex: [x,y,z]} or {on_edge: [x,y,z]} of the model; equal?: bool (default false; use the larger corner extent to place a square and keep adjacent sides equal); construction?; rotatable?: bool (hold the sides parallel and perpendicular with only the bottom horizontal, so deleting that constraint lets the rectangle turn; default false: each side horizontal or vertical). Returns sides {bottom, right, top, left} (line ids) and corners {bottom_left, bottom_right, top_right, top_left} (point ids); sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works; connect?: bool (default true: a new point landing exactly on an existing point, the origin too, is joined to it: merged into it when neither point is special (the origin, linked, fixed, placed by or named in expressions, owned by a pattern or offset), otherwise made coincident with it; a point placed by expressions is not joined; `sketch.point` with an `id` keeps its point and makes it coincident). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.rectangle.three_point"></a>
+
+<a id="3-point-rectangle"></a>

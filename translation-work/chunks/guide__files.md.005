@@ -1,0 +1,72 @@
+`file.export` with `format: "stla"` (or `file.export_stl` with `ascii: true`) and `solids: "face"` writes an ASCII STL with
+one named `solid` block per B-rep face, named by the face's persistent name, so CFD meshers such as snappyHexMesh and
+cfMesh make a boundary patch of each. It is command-only for now. The naming rule is in
+[`docs/formats/stl-face-solids.md`](https://github.com/tangency-labs/solidcraft/blob/main/docs/formats/stl-face-solids.md).
+
+**File → Export URDF…** (`file.export` with a `.urdf` path) writes the assembly for robot
+simulators and ROS: a link per component placement with its mesh, mass and inertia, and the
+assembly's joints, so the parts move in the simulator as they do in SolidCraft. The meshes are
+written as STL files next to the `.urdf`. See [`docs/urdf.md`](https://github.com/tangency-labs/solidcraft/blob/main/docs/urdf.md).
+
+Saves are atomic: a crash at any moment leaves either the old file or the new one, and the
+replaced version is kept as `<file>.bak`. A save keeps the file's permissions, and a design
+opened through a symbolic link (a synced folder linked into a project) is saved into the file the
+link points to, so the link stays. Unsaved changes in every open tab are autosaved to separate
+entries in a recovery folder, and the next launch offers to recover each design. Saving or
+closing one tab removes only its recovery entry. Older design files are upgraded on open, and files
+from a newer version open with a warning.
+
+Some shared folders on Windows let you change a file but not delete it, so a new file can't take the
+old one's place. There SolidCraft copies the old version to `<file>.bak`, then writes the design in
+place. A crash during that write can leave the design incomplete. To recover the previous version,
+copy `<file>.bak` to a new name ending in `.sc`. An export has no backup, so SolidCraft does not
+replace an existing export in such a folder: export under another name.
+
+**Save** writes a container by default; files named `.json` keep JSON on subsequent saves.
+**Save As** offers a container or plain JSON on
+desktop; **Save As JSON** is also available in the File menu on desktop and web. Both start
+from the name of the open file, or from the design's new name when it was renamed since it
+was opened or saved; a new design starts from its own name. Choose
+the `.json` extension for plain JSON. **Export Design as JSON** writes an independent,
+self-contained copy without changing the current file. Scripts can explicitly pass
+`"format": "json"` to `file.save` or `file.save_as` even with a `.sc` name.
+Opening detects the format from the contents, so existing JSON designs keep working.
+Containers favor fast reading and saving by default. Scripts can request
+`"compression": "compact"` when file size matters more than CPU time.
+
+Containers deduplicate identical STEP, mesh and image payloads. Mesh coordinates retain
+their original double precision; this is not a conversion to STL. Geometry still rebuilds
+from the timeline when opening. When a saved display preview is available, desktop Open
+shows it while checking geometry; editing starts after the complete rebuild. Cancelling
+keeps the current design. Previews cannot be edited or measured. Scripts can opt in to a disposable geometry
+cache with `cache: true` on warm saves; saving never rebuilds cold geometry just to
+create one. Ordinary saves and browser downloads default to `cache: false`. An additional display-mesh cache remains opt-in
+with `preview: true`. Unsupported or mismatched caches are ignored. Browser opening
+still rebuilds synchronously.
+A save also includes a picture of the design, from the window, the command line or a script. It
+travels with the file, so Home and the parts library can show the design without rebuilding it.
+It shows the model alone from the isometric view. SolidCraft draws a grid under it in your theme's
+3D view colours, and the model lifts off the grid while the pointer is on its card. If your system
+turns animations off, it stays still. A missing picture is drawn again, and saving with
+`cache: false` omits it.
+The repository's `docs/design-container.md` describes limits and encoding details.
+
+Designs are saved in the newest format this version of SolidCraft knows (`"format": "solidcraft/N"`
+in the file). It opens designs of every older format and upgrades them as they open. A design
+from a newer version opens too, with a notice saying so: what this version can read is read, and
+a feature it can't read stays on the timeline with an error saying so, so you can see what is
+missing. Saving such a design keeps what this version can't read and the file's format number, so
+the newer version finds its work again. Development (nightly) builds save a format number no release
+reads yet.
+
+Sketch patterns retain their live direction-line references and placement settings when saved.
+Older patterns keep their fixed vector directions and original placement defaults.
+
+Upgrading keeps what a design meant. Designs keep recorded body transfers, explicit 3D curve coordinate
+spaces and certified face bindings, alongside semantic configuration styles, associative
+free-form offsets and cylindrical emboss selections. Older ownership maps, geometry and
+expressions retain their saved meaning. Legacy 3D curves with retained associations receive
+their producer's coordinate-space marker without changing any saved points; detached curves
+retain world coordinates. A lost cross-component association refreshed by an older build may
+need an explicit relink or refresh when its source returns. Loading never guesses a numerical
+correction. Association records, coordinate arrays and placements are bounded and checked.

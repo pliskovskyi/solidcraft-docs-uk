@@ -1,0 +1,143 @@
+## The templates
+
+Each release has `solidcraft-<version>-windows-policy-templates.zip`, listed in
+`SHA256SUMS.txt`. It holds the administrative template, `solidcraft.admx`, and its English text,
+`en-US/solidcraft.adml` (they are also in `packaging/windows/policies/` in the source). Take the
+zip from the release you deploy: it holds the policies that version reads. The policies appear in
+the **SolidCraft** folder.
+
+**Group Policy.** Copy `solidcraft.admx` into `PolicyDefinitions` and `solidcraft.adml` into
+`PolicyDefinitions\en-US`, on one computer (`%SystemRoot%\PolicyDefinitions`) or in the domain's
+central store. The policies are under both Computer Configuration and User Configuration,
+Administrative Templates, SolidCraft.
+
+**Intune.** In the Intune admin center choose Devices, Manage devices, Configuration, the
+Import ADMX tab, Import, and upload the two files. Then choose Create, New policy, the platform
+Windows 10 and later and the profile type Templates, Imported Administrative templates, and set
+the policies. Intune takes one language file for a template, and only the English one. A later
+version of the template has the same namespace, and Intune refuses a second upload of it: delete
+the profiles that use the imported template and the template itself, then import the new files.
+([Microsoft's instructions](https://learn.microsoft.com/mem/intune/configuration/administrative-templates-import-custom).)
+
+**Without the templates.** Any tool that writes the registry values above gives the same
+result, for example:
+
+```
+reg add HKLM\Software\Policies\SolidCraft /v CheckForUpdates /t REG_DWORD /d 0 /f
+reg add HKLM\Software\Policies\SolidCraft /v OrganizationName /t REG_SZ /d "Example Corp" /f
+reg add HKLM\Software\Policies\SolidCraft /v DefaultUnits /t REG_SZ /d in /f
+reg add HKLM\Software\Policies\SolidCraft /v ShowDonateButton /t REG_DWORD /d 0 /f
+reg add HKLM\Software\Policies\SolidCraft /v AiPermissions /t REG_SZ /d ask /f
+```
+
+## macOS
+
+SolidCraft 0.46 and later read the same value names as managed preferences of the domain
+`io.tangencylabs.solidcraft`, which a configuration profile installs: numbers as `integer`, the
+name as `string`. `packaging/macos/policies/solidcraft.mobileconfig` in the source is a sample
+profile; remove the keys you don't set and give it your own identifiers before you deploy it with
+your MDM (or install it by opening it). A profile for the computer (`/Library/Managed
+Preferences/io.tangencylabs.solidcraft.plist`) wins over one for the user, value by value.
+Values under a `Recommended` dictionary set changeable defaults, as on Windows.
+
+## Linux and FreeBSD
+
+SolidCraft 0.46 and later read `/etc/solidcraft/policy.json`, a JSON object of the same value
+names (`packaging/linux/policies/policy.json` in the source is a sample):
+
+```json
+{ "CheckForUpdates": 0, "UsageStatistics": 0, "OrganizationName": "Example Corp" }
+```
+
+A `recommended` object (also accepted as `Recommended`) carries the same names and types
+for changeable defaults, for example `{"recommended": {"DefaultUnits": "mm"}}`.
+
+Make it owned by root and not writable by others (`chmod 644`): a file anyone may write is
+ignored. A Flatpak or Snap sees its own `/etc`, not the computer's, so use the distribution's
+package (deb, rpm, AppImage or the FreeBSD package) where you need the policy to apply.
+
+## Keeping data inside the organization
+
+These are the features that send something from SolidCraft to a server outside your
+organization, and the policy that turns each off:
+
+| What leaves the computer | Where it goes | Policy |
+|---|---|---|
+| Update checks | GitHub's `api.github.com`, or your own update feed | `CheckForUpdates` = `0`, or `UpdateFeedUrl` to ask your own server |
+| Anonymous usage statistics | SolidCraft's metrics server (`metrics.solidcraft.io`, [Privacy](https://github.com/tangency-labs/solidcraft/blob/main/docs/privacy.md)) | `UsageStatistics` = `0` |
+| What a person asks an AI agent, and what the agent sees | The AI provider the agent uses | `AiFeatures` = `0`, `AgentControl` = `0`, `ConnectAiApps` = `0` |
+| Problem reports, with what the person ticks | SolidCraft's ticket server, or GitHub | `AllowProblemReports` = `0` |
+| A model sent to Open with EasyPrint | Printables | `AllowEasyPrint` = `0` |
+
+Crash reports never leave the computer on their own, but a report often holds the design it
+crashed on. `AllowCrashReports` = `0` stops SolidCraft writing them.
+
+Linked designs and fonts on network locations are read from your own file servers
+(Preferences, General, Network locations).
+
+## Check that a policy applies
+
+While any policy is set, the application bar shows a briefcase and **Managed by** with the
+organization's name (**Managed by your organization** without `OrganizationName`). A narrow
+window shows **Managed** or the briefcase alone, and the tooltip has the whole text. Clicking it
+opens Preferences, General. Preferences and About show the same line.
+
+In Preferences, each setting a policy sets is greyed out, shows the organization's choice, and
+says **Set by your organization**: Updates, Language, Saving and Community on the General page,
+Units of new designs on the Design page, and the AI settings above on the Assistant page. With
+`AiPermissions` set, the Assistant page also says that each agent's own permissions and the
+**Always allowed** answers don't apply. With `CheckForUpdates` set to `0`, **Check now** is
+unavailable too. A Donate or Discord button the policy shows has no way to hide it: its × says
+**Set by your organization** instead.
+
+An agent or a script sees the same through the control channel: the reply of `ui.prefs` has a
+`policy` object that lists the locked settings, their values in force (`settings`), the
+features turned off (`off`: `crash_reports`, `easyprint`, `problem_reports`) and the organization's name. The settings themselves report each person's own stored choice, and a
+request that changes a locked setting is refused ([control protocol](https://github.com/tangency-labs/solidcraft/blob/main/docs/control-protocol.md)).
+
+## Your own update feed
+
+`UpdateFeedUrl` points update checks at a server you run, for networks that block
+`api.github.com`, for organizations that approve each release before it is offered, and to keep
+a whole fleet off GitHub's shared rate limit. macOS takes the key `UpdateFeedUrl` as a `string`;
+Linux and FreeBSD take it in `policy.json` as a string.
+
+The address must answer a plain `GET` over https with JSON in the shape of GitHub's
+`releases/latest`. This is the least it needs:
+
+```json
+{
+  "tag_name": "v0.54.1",
+  "prerelease": false,
+  "draft": false,
+  "assets": [
+    { "name": "SHA256SUMS.txt", "browser_download_url": "https://updates.example.org/solidcraft/0.54.1/SHA256SUMS.txt" },
+    { "name": "solidcraft-linux-x86_64.AppImage", "browser_download_url": "https://updates.example.org/solidcraft/0.54.1/solidcraft-linux-x86_64.AppImage", "size": 41234567 }
+  ]
+}
+```
+
+- `tag_name` is a version, with or without the `v`. A release marked `prerelease` or `draft` is
+  not offered. `name`, `body` (the release notes, Markdown) and `html_url` are used when
+  present, and are optional.
+- Each asset has the file name SolidCraft's releases use (`solidcraft-windows-x64.msi`,
+  `solidcraft-linux-x86_64.AppImage`, ...) and an `https://` `browser_download_url`. The
+  packages may be on any https server, the feed's or another. Assets that are not https are
+  ignored.
+- The list must include `SHA256SUMS.txt`; a feed without it counts as failed. Builds that carry
+  an update signing key also need `SHA256SUMS.txt.minisig` in the list: a feed without it is
+  still accepted for the check, but **Update now** refuses to install from it.
+- Whatever server a package comes from, **Update now** checks it against that `SHA256SUMS.txt`,
+  and the signature where the build has a key, exactly as for GitHub: a package that does not
+  match is deleted and nothing changes.
+
+If the feed cannot be reached, answers with anything but `200`, is not JSON of this shape, or
+lacks assets, that check fails, the same as any other failed check, and SolidCraft's log has one
+line saying the feed failed. GitHub is never asked while `UpdateFeedUrl` is set. The next check
+tries the feed again. With `UpdateFeedUrl`
+not set, SolidCraft asks GitHub as before. `CheckForUpdates` = `0` still turns every check off,
+the feed's included.
+
+**Update now** asks the feed again. If the feed answers, its release is what gets installed (a
+rolled-back feed wins over the release the window showed). If the feed fails, the install fails
+with a plain message and nothing changes; GitHub is never asked.

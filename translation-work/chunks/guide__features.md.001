@@ -1,0 +1,115 @@
+## The features
+
+| Panel | Features |
+|---|---|
+| Create | extrude (one side, two sides, symmetric, taper, start offset, to a distance or through all; new body, join, cut, intersect; thin walls along curves), revolve, sweep, loft, box, cylinder, sphere, torus, coil, pipe, rib, web, emboss, hole (simple, counterbore, countersink, tapped; on faces, at distances from edges, or at sketch points; with a print allowance), thread, shaft spline, rectangular/circular/path patterns, mirror |
+| Modify | press pull, fillet, chamfer, shell, draft, parting draft, scale, combine, split body, offset face, replace face, move/copy, align, remove |
+| Construct | offset plane (at a distance or through a point), plane at angle, plane along path |
+| Inspect | measure, section analysis, interference, compare bodies, curvature comb and map, zebra, draft, minimum radius, isocurves, centre of mass, surface types |
+
+**Move/Copy** (M) can move several parts in succession. Select a body or component, position it
+and click **Apply**. The window stays open with the selection cleared, ready for the next part.
+To move the same part again, select it again. **Done** applies the last move and closes the
+window. **Cancel** discards the current preview and keeps moves and copies already applied.
+
+**Identification Color** lets you mark machining steps. Right-click the stock body in the
+Browser and choose **Identification Color** to make it grey. On the timeline or in the Browser,
+right-click the feature that cut the pocket and give it a red colour. Setting a colour turns on
+**Component Colors** (Solid › Inspect). After later edits, only faces that the model still
+traces back to the pocket cut keep its red colour.
+
+You can also colour a component or the design root. A feature's colour takes priority over
+the body's, and a body's over its component's. For a single colour across a body or component,
+select **Show one color** after choosing the colour. Clear the checkbox to see individual colours again.
+
+The design saves these colours. Turn off **Component Colors** to see the usual appearances.
+Identification colours leave physical materials, renders and exports unchanged.
+
+**Extract to File** saves the marks on the bodies, features and subcomponents that move
+to the new file. The assembly's root colour stays in the assembly. After extraction or
+**Insert Design**, open the linked part itself to see its saved marks. In the assembly,
+you can give the linked component or its bodies their own identification colours.
+
+Scripts use `appearance.identification_color` with either a `body` name, a `feature` id or a `component`
+id (0 for the design root). Set `color` to `[255, 0, 0]` or `"#ff0000"` for red, or omit it
+to clear the colour. For a body or component, add `"uniform": true` to show one colour.
+
+**Surface Types** (Solid › Inspect) colours every face by the surface the kernel stores it on, in
+the same colours as Component Colors: a plane keeps the body grey, and a cylinder, cone, sphere,
+torus, B-spline, NURBS surface, revolved profile, blend or sweep each has a colour of its own. Use
+it to see where a face became a spline instead of staying a plane, cylinder or other analytic
+surface. Your appearances, materials and component colours are not shown while it is on, and
+nothing in the design changes. A legend names the kinds the model has. Resting the pointer on a
+face shows what the kernel holds for it: its kind and surface data, its loops, edges and vertices,
+the curves its edges lie on, its area, tolerance and parameter domain, and the feature that made
+it with how long that feature took to build (the kernel keeps no time per face). Each view keeps
+its own setting, as with Component Colors. Scripts and agents use `inspect.surface_types` to turn
+it on or off and `inspect.face_kernel_info` for the same data.
+
+**Quick measurement** shows the size of your selection in the bottom right corner of the view,
+above History. It is off by default. To turn it on, open Measure (**I**), tick
+**Quick measurement on selection** and close Measure. You can also use **Display › Show › Quick measurement**
+on the navigation bar, press **S** and search for **Quick Measurement**, or use
+**Preferences › Graphics › In the view › Quick measurement**. All four controls change the same setting.
+
+Select an edge for its length, a circle for its diameter (⌀) and radius (R), a face for its area and
+perimeter, or a point for its position. Select two items for their distance or angle. Click the
+readout to copy it. For a distance, the click also shows or hides the X, Y and Z offsets.
+
+The Measure tool (**I**) does more. With its **Spacing of several holes** option ticked, three or more round edges or
+holes measure together: the gap between each neighbouring pair in order along the row, the span,
+whether the spacing is even (and the gap that differs when a hole is left out), and for a bolt
+circle its pitch-circle diameter and the angle between holes.
+
+With Quick measurement on, Shift-click two or more edges or sketch curves to see their count
+and combined length, including arc lengths. The curves need not be connected. Two edges also
+show their distance or angle when available. Selecting three or more faces or sketch regions
+shows their total area.
+
+**Scale bar** (off by default; turn it on in the View menu at the right end of the navigation bar): the view's
+bottom left corner shows a bar and the length it stands for, such as `20 mm`. The length is a round
+number (1, 2 or 5 times a power of ten) in the design's units, and it changes as you zoom. In an
+orthographic view the scale is the same everywhere. In a perspective view, nearer things look
+larger, so the bar gives the scale at the centre of the view, and its label says so. The control
+channel and assistants turn it on with the `view.scale_bar` command, `{"enabled": true}`.
+
+Extrude, Revolve, Sweep, Loft, Coil and the Box, Cylinder, Sphere and Torus choose their
+operation from what their material does, until you pick one: **Join** when it makes one body with
+a body it touches (a block against a wall, a ring round a hole, a boss meeting only part of a
+face), **New Body** when it would be a separate piece, and **Cut** when it goes into a body
+(Extrude) or lies inside one (Revolve and the Box, Cylinder, Sphere and Torus). The window finds
+out by running the Join on a copy of the design in the background, so its choice is what OK
+makes; it changes only when that check is in, and OK waits for it. An operation you pick stays,
+and a feature you edit keeps its own. Pipe, Thicken and Boundary Fill start as a New Body.
+**Choose the operation automatically** (Preferences › Design, on by default) turns this choice
+off: each window then keeps the operation it opens with, Extrude its own Join or Cut, as before.
+
+Extrude, Revolve, Sweep, Loft, Pipe, Thicken, Boundary Fill, Coil and the solid primitives (Box, Cylinder, Sphere, Torus and Cone) also offer **New Component**, which they never choose by themselves. It makes a New Body in a
+new component under the active one, and the active component stays as it was. Every body the
+feature makes goes into that one component. The **Component** box under Operation names it; left empty, it gets the
+default name (`Component1`, `Component2` and so on). When you edit the feature you can change
+between New Body and New Component. SolidCraft refuses the change when it would move a body or give
+a later feature another result, and names that feature: a later cut that names no bodies, for
+example, reaches the bodies of the active component, or every body when that component has none, so
+moving a body into a new component can change what it cuts. It also refuses to take the feature out of a component
+that has been moved or turned, by a step in the history or now, or has a joint. A feature made with New Component shows
+it when you edit it. Choosing another operation takes it back to the parent component, and removes
+the component if nothing else uses it.
+
+Finish Form offers New Component too, in the Form panel's Operation list. Form Surface does not,
+because it replaces a face of its source body, and neither does a Form with Unweld or Weld objects
+still to finish.
+
+**Target Bodies** shows the bodies a Join, Cut or Intersect will use, in Extrude, Revolve, Sweep,
+Loft, Coil, Pipe, Thicken and the Box, Cylinder, Sphere, Torus and Cone, and OK stores exactly
+those. In Extrude, Revolve, Sweep and Loft a Join starts with the body the profile is sketched
+on (or whose face it uses) as soon as you pick it. A Cut or Intersect starts at All, so a cut
+sketched on one body's face still goes through every body it meets. A profile on no body, and
+the other features, leave it empty. Until you pick or remove a body there, the box follows your
+other choices; after that it keeps yours. Left empty, the box says **All**: a Join joins every
+body the feature touches or intersects, a Cut cuts every body it intersects, and an Intersect
+intersects every body, removing any the feature misses, each time the model rebuilds, even hidden
+bodies. Clearing the box (its **×**) chooses that. Editing a feature shows the bodies it stored,
+or All when it stored none. Emboss has no Target Bodies: with some bodies hidden, it names the
+shown ones as its targets, so a hidden body is never embossed, and showing it again later changes
+nothing.

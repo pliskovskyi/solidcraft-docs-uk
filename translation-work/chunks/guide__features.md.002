@@ -1,0 +1,122 @@
+A Join you pick whose material touches none of its target bodies still joins it, to the first
+one as a separate piece, and the feature's warning says so: "`Body1` is now in 2 separate
+pieces". Combine Join also reports when disconnected pieces remain in one body. It keeps their
+shared body name and does not split the pieces into separate Browser entries. Undo the Combine to
+keep the original bodies separate. Changing the default does not alter operations already saved
+in a design.
+
+**Letters joined with Combine.** A text extruded with New Body makes one body per letter, and a
+Combine keeps the names of the letters you picked. When the text gets longer, the new letters stay
+separate bodies, and the Combine's warning names them. Extrude the text with the operation Join
+instead, and it joins whatever letters the text has.
+
+**A clearance round a Combine cut.** Parts that fit into each other, such as a pin in a hole
+or a slider in a slot, need a small gap. With the operation Cut, Combine's **Offset** grows each
+tool by that much before it cuts; the tool bodies themselves do not change. A negative offset
+shrinks the tools instead, for a press fit. **Faces** chooses All (every face of every tool moves)
+or Selected (only the faces picked under **Faces to Offset** move; a tool with none of them cuts
+as it is). **Round Edges** rounds each edge between two moved faces; **Round Radius** sets the
+radius, by default the offset itself, so the gap is the same all round.
+
+```json
+{"command": "solid.combine", "params": {"target": "Block", "tools": ["Pin"], "operation": "cut", "keep_tools": true, "offset": "gap", "offset_edges": "round"}}
+```
+
+**A new sketch from inside Extrude.** The Extrude dialog's **New Sketch** button (or a click on
+an origin or construction plane while **Profiles** is still empty) opens a sketch while the
+dialog waits: pick its plane or planar face and draw. **Finish Sketch** (or Extrude's own button
+or shortcut) comes back to the dialog with the dialog's other settings as they were. A sketch
+with one profile has it picked; with more, none is picked and you pick the ones to extrude.
+**Cancel Sketch** comes back without it. **OK** makes the
+sketch and the extrude one undo step; **Cancel** leaves the design and the undo history as they
+were. The sketch is an ordinary timeline entry of its own, and `solid.extrude` is unchanged for
+scripts.
+
+**Extrude to a picked target** (Preferences › Tools, on by default) lets a pick choose the
+extent. With it on and a profile selected in the solid Extrude dialog, picking a face away from
+its plane, a curved face, an off-plane vertex or a plane parallel or at a slant to it
+automatically switches **Distance** to **To Object**. Coplanar faces still join the profile
+selection; a plane the extrusion runs along is not a target. Clicking into the **Profiles** box first makes the next picks profiles
+again, even off the plane. The extent can still be chosen manually. For a new extrusion without
+start or end offsets or a From Object input, the target also sets the stored distance and
+one-sided direction, so returning to **Distance** keeps that reach. Thin Extrude keeps its
+existing picks. With the setting off, picks only add profiles.
+
+**To Object** and **From Object** also take a point that isn't on the model: hover a sketch line
+or an edge and click one of the points that light up, its ends or its middle (a hole's centre
+too), the way Move's points are picked. So an extrude can end where two sketch lines meet.
+
+A Join **To Object** joins the body it runs to only when that body is one of its **Target
+Bodies**. Picking the To Object puts that body in the box, so you can see it. Take it out of the
+box and it stays a separate body that only sets where the extrusion ends, as long as another body
+is still in the box: an empty box is All, which joins every body the extrusion touches, the To
+body too. A hidden body is not put
+in. With **Two Sides**, each side whose extent is To Object puts its own body in the box, and
+each can be taken out on its own. A Join To Object saved by an earlier release joins the bodies it
+runs to whatever its targets say, and keeps doing so until you edit it in the Extrude window,
+which shows those bodies in **Target Bodies** too.
+
+**To Object** and **From Object** also take an origin or construction plane, or a construction
+point. The extrusion follows the plane or the point when a parameter moves it. A plane parallel
+to the sketch ends the extrusion on it. A plane at a slant cuts the end along it, as a slanted
+face does. A plane the extrusion runs along gives no end, so it can't be picked. A point ends
+the extrusion on the plane through it, parallel to the sketch. Editing the extrusion shows the
+plane or the point it follows. Scripts and MCP give them as `to: {plane: "Target"}` (or just the
+plane's name) and `to: {construct_point: "P1"}`, and the same for `from`. With **Two Sides**,
+scripts and MCP give the second side's To Object the same way, as `to2`. The second side ends on
+a level, so it takes a plane parallel to the sketch or a point; a plane at a slant is refused.
+
+**To Next** (Extent Type, or `to_next: true` in scripts) runs each part of the profile on, one
+way, until it first meets a face of a solid body, so a boss grows up to a curved wall, a stepped
+floor or several faces at different heights, and follows them when they move. A profile that
+starts inside a body runs on until it leaves it instead, which is how a Cut To Next is made. It
+is refused, with the reason, where part of the profile meets no body, where part runs on past
+the side of a body that covers only part of it (split the profile, or use To Object), where the
+profile starts partly inside a body and partly outside, and for a Cut that starts outside every
+body. To Next doesn't yet go with Two Sides, Symmetric, a taper or a thin wall.
+
+Dragging Extrude's distance arrow stops at flat faces parallel to the profile that lie over it,
+such as the far side of the block a cut goes into: once the arrow's tip comes within a few
+screen points of such a face, the distance becomes exactly that face's and the face is
+outlined. Elsewhere the distance moves in round steps. Hold Alt or Ctrl for a free drag, which
+stops at neither. **Extrude arrow stops at faces** (Preferences › Tools, on by default) turns
+the face stops off; the arrow then moves in round steps only, as before. The distance stays a number; to follow the face when the model changes, use
+**To Object** or **Through All**.
+
+A positive extrude taper slopes the side walls outward, so the profile grows along the
+extrusion direction and the far end is larger; a negative taper slopes them inward, making
+the far end smaller. For example, a 10 × 10 mm square extruded 10 mm with `taper: "5 deg"`
+has an approximately 11.75 × 11.75 mm far face; with `taper: "-5 deg"`, it is approximately
+8.25 × 8.25 mm.
+
+A taper slopes the sides of any profile, sketch text included: lines, arcs and spline or conic
+curves move in or out together, and a flat tip shorter than the taper closes to a point. On
+spline and conic sides the slope is approximate: the moved outline is a curve of the same kind
+within 2 % of the taper's offset (or 10 µm) of the true one, a curve that turns too much for
+that being cut into pieces first; where a curve bends tighter than the offset, the offset folds
+and is smoothed over. A taper steeper than the profile's details (a stroke, a curve or a gap
+narrower than it) is refused. The refusal says as much as is known of how wide that part is, how
+far from the start it closes, a distance that builds and a taper that builds; with two sides,
+several profiles or a profile with holes it also says which part those are for. When an inward
+taper closes the whole profile before the far end, the body ends there and the feature's warning
+says how far it reached. A taper
+composes with a start offset (a drafted pocket that starts part way up a part): the offset moves
+the profile along the normal and the sides are drafted from there, so the profile is the section
+at the start whatever the offset. On a symmetric extrude the taper drafts both halves from the
+start plane outward; on two sides it drafts the first side, and `taper2` (Taper Angle 2) the
+second, which takes the taper when `taper2` is left out. A taper of 6 deg with `taper2: "-6 deg"`
+makes one slope through the profile. A thin wall on two sides or symmetric, and a symmetric
+extrude with Symmetric Offset, are not tapered yet and say so.
+
+**Thin Extrude** (`thin: true` on `solid.extrude`, the Thin Extrude box in its dialog) builds a
+wall of constant thickness along sketch curves instead of filling profiles: open chains (a single
+wall) and closed loops (a ring), lines, arcs, circles, ellipses and splines. In the dialog, a
+picked profile stands for the curves around it (its outline and its holes). The wall lies on the curves' centre, inside,
+outside, or on both sides with two thicknesses (`side`: `center`, `inside`, `outside`,
+`two_sides` with `thickness2`). A closed loop's inside is the area it encloses; an open chain's
+is the side it bends toward (the inside of a U), and a straight line's is the left of its first
+curve as drawn. Curves that meet end to end are one chain whose corners are mitred; walls that
+cross or meet (a ring and a cross, a honeycomb) become one piece. Every extent, operation and target of an extrude applies, and a taper
+for walls of straight lines or of whole circles. A wall thicker than the
+radius of a curve it follows on the inside is refused. Spline walls follow the exact offset
+within 0.0001 mm.

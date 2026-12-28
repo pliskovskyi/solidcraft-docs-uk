@@ -1,0 +1,113 @@
+## Composition and rules
+
+| Component | Contract |
+| --- | --- |
+| `ReviewAndApply` | Shared resource card, wrapping Replaces/Kept rows, variant content, acknowledgement, Cancel and a gated apply action. Physical plans offer Copy plan. Composes `Confirm`. Gallery: `review_and_apply`. |
+| `SphereTile::badge` | Optional availability text on a three-column library tile, alongside the user-count badge. Uses theme tokens. |
+| `catalog_footer`, `catalog_footer_with_tip`, `catalog_footer_height` | One-line information note with ellipsis and full guidance on hover; optional separate tooltip text. |
+| `CatalogLayout` | Fills the remaining panel height with a scroll body above a measured bottom footer. Optional minimum search-row count keeps lists usable while a long detail card scrolls independently. |
+
+- Every outer host uses `ui_kit::Container` with a semantic `Surface`. The shell
+  publishes the layout once per frame; `Container::floating()` and `frame()` own
+  adaptive placement policy and chrome. `Panel`, `Window`, `Confirm` and `Menu`
+  compose it. Raw egui hosts and outer shadows are rejected recursively, including
+  platform apps. The mandatory `cargo xtask ui-containers` gate runs in fast CI and
+  scans new crates/apps automatically, including macro bodies and alias chains. See the [container audit and migration inventory](ui-container-audit.md).
+
+- Colours, typography, dimensions and spacing come from `theme::Tokens`.
+- `Container::selection_card` extends the navigation host with a bounded, rounded
+  selection pill. `selection_actions` composes its name chip and quiet icon actions;
+  callers supply command data and dispatch the chosen action. `Container::tooltip`
+  shares the library samples' tooltip frame and padding.
+- Sliders only via `ui_kit::slider`; `Slider` options change behaviour, never appearance.
+  Raw sliders and duplicate track/thumb painters are forbidden in the UI and apps.
+- `scope(ui, add)` supplies form styling. `row(ui, label, add)` aligns labels and
+  controls at `control_height` (28 pt). Wide manager rows use a 104 pt label basis
+  with a 10 pt gutter, derived from the compact 70 pt basis and spacing tokens.
+  Compact rows retain their 8 pt gutter. Labels widen from the appropriate basis
+  to at most 1.6 times that width and never exceed half the row.
+- A command dialog's pick boxes stand at the top of its form, except one a control shows
+  (an Extent Type's To Object, an option's Pivot, an Operation's Target Bodies): that box opens
+  right under the control.
+  The control adds the box with `set_object_accepting` (or `ModeDrafts::pick`), which marks it
+  `follows_control`, and names it on its own field with `Field::reveals`. The host presents it
+  right after that field, in a section too, so a closed section hides it. A control that keeps
+  its box out of sight for now says so with `ToolBody::hide_picks`. A box that stops showing
+  stops being the active pick. A box no field revealed is presented at the end of the form and
+  counted as `dialog:unplaced_picks`, which the form checks require to be 0.
+- `expr_row`, `hint_row`, `text_row` and `choice_row` compose `row` with the existing
+  expression, hinted expression, plain text and dropdown controls. They preserve row order,
+  labels, focus IDs and completion; callers keep Enter/change ownership and explicit dropdown IDs.
+  `count_row` composes `row` with `count_field` for pattern quantities. `action_row` composes `row`
+  (empty label column) with `button_at` across the control column, for a one-shot action in a
+  card (its text from the catalog); it returns clicked and publishes `dialog:action:{key}`. `checked_row` is
+  `hint_row` for a value the form checks before it runs: with a warning, the field is outlined in
+  the warning colour and the message sits under it (`warning_caption`), so colour is never the
+  only cue.
+- `continuity` is the one continuity picker: every feature that meets or matches neighbouring
+  geometry at a continuity (Patch, Blend, Boundary, Match, Loft, Fillet, Extend, a sketch bridge
+  curve) chooses it here. One table names each level by its friendly name with the code after it,
+  "Position (G0)", "Tangent (G1)", "Curvature (G2)", "Curvature change (G3)", "Smooth curvature
+  change (G4)", with a hover line per level and the command word `g0` … `g4`. A feature passes the
+  run of levels it builds exactly (`continuity::Levels`); the others are hidden, never greyed. The
+  table and its portable form fields live in `solidcraft_ui_intent::continuity` (re-exported
+  as `ui_kit::continuity`), so a tool body builds the field without desktop widgets:
+  `continuity::field(id, label, &mut level, levels, &help, |field| render(host, [field]))`, with
+  the hover text from `Levels::help` (`ui_kit::continuity::help` translates it), and
+  `continuity::field_with_own` for a feature's own first option that is no level (Extend's
+  Natural). `ui_kit::continuity::row_ui` is the same choice as a plain desktop row. Per-edge rows
+  (a boundary curve's, a patch edge's) use the same labels. Per-edge rows (a boundary curve's, a patch edge's) use the same labels.
+  The label of an `expr_row` or `hint_row` scrubs: dragging it sideways changes a
+  literal value (`20 mm`, `45°`) by about a hundredth of its size per point, on that step's
+  grid, Shift ten times finer and Ctrl/Cmd ten times coarser. It keeps the unit and decimal
+  mark as typed, never makes a size negative, and leaves expressions and parameters alone.
+- `Panel::workspace` owns grip-based left/right placement and bounded width resizing for
+  floating workspace cards, including in Compact ribbon layouts. It reuses the 40 pt
+  Panel/Window header and padded body, with no second top inset below the ribbon.
+  Persistent workspace cards omit the close action. `Panel::workspace_with_header` lets tree cards
+  compose the shared `tree_header` (title, compact lens and quiet search action). Its tree policy
+  caps the card at ten 28 pt rows and lets rows own their 8 pt side insets; header navigation
+  retains a separate title grip. Optional header actions share the same title band.
+  `Panel::stack_bounds` places several cards down one column: a card whose content fits gets
+  exactly that height, every card keeps the minimum the host measures for it, the space left
+  goes to the cards that would scroll, and when not even the minimums fit the lowest cards fold
+  to their header without overlapping. `stack_first_bounds` reserves a bounded Browser above its
+  companion; `stack_next_bounds` places that companion with the shared gap. `Panel::bottom_strip`
+  uses `Container::bottom_strip_rect`, the same placement as Design History.
+  `Container::navigation_card` supplies the shared Navigation surface for anchored HUDs.
+  Register measured card rectangles and reserved edges with `shell::register_panel` so
+  fitting and pointer shielding agree. Feature modules provide content, never outer chrome.
+- `Panel` owns bounded windows, feature/palette composition, scrolling bodies,
+  pinned actions, compute status and keyboard routing. `wide()` uses three card
+  widths. `feature_frame` and `palette_frame` retain docked/floating surfaces.
+  `FeatureOptions::apply_label` adds Apply; `Panel::actions` supplies custom labels.
+  With `DialogButtons::Top` published (Preferences › Interface › Dialog buttons), `feature`
+  puts the actions in the header row through `HeaderActions` instead of a footer: the same
+  buttons, enabled states, keyboard and handles, each as wide as its bold label, with Cancel
+  standing in for the close button and the compute status in the title's place.
+  `palette` (the Sketch panel) follows the same preference: its footer row moves under the
+  header, above the options.
+  `body_rows` caps a manager's scrolling body independently of its position; short
+  viewports still keep the header and actions visible.
+- `Window` composes the shared Panel frame with a 40 pt icon/title/close header,
+  padded content and optional 48 pt footer. `show_with_left` pins a left action beside
+  the right-aligned buttons. `show_pages` accepts declarative `WindowPage` entries
+  (icon, i18n label key, optional group heading, stable handle, scroll policy and draw callback).
+  Every window drawn through `show_pages` / `show_pages_with_header` folds: the frame keeps
+  the fold state per window (in egui's memory, under the window's Id) and its title bar
+  draws a `dialog:collapse` chevron left of the close button, so the caller passes nothing.
+  While folded the window is its title bar — the search strip, the page list, the pages and
+  the footer stay hidden — with the window's width, its top-left corner and no rule under
+  the bar. `Window::unfold` expands a window again; a page opened programmatically (the
+  control channel, a search result) and a window opened again come back unfolded. Every
+  `Window` keeps its top-left when its content size changes: egui anchors a window at its
+  pivot point, which the opening placement centres, so a card that grew or shrank would
+  otherwise slide to keep its old centre.
+  Its 188 pt soft page list (150 pt below a 700 pt window width) has 32 pt icon/label rows,
+  selected tint/ink and a divider. Page windows use the navigation board's border/radius
+  and the shared menu shadow; other windows retain their shared card surface.
+  Preferences has nine grouped pages; legacy control-channel page names remain aliases.
+  `page_rows` opts into a taller body while preserving viewport bounds.
+  `actions`, `anchor`/`placed`, `cards`, `fields` and `keep_open_on_escape` retain
+  existing window behavior. Empty action labels omit the footer.
+- `Confirm` is an input-blocking modal using the same card frame and footer controls.

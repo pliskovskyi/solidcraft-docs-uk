@@ -1,0 +1,107 @@
+#### CLI у кожному пакеті
+
+Програма лише одна. Застосунок SolidCraft також є інструментом командного рядка: якщо запустити його з прапорцем `--cli` на початку (`solidcraft --cli mcp`, `SolidCraft --cli run …` на macOS), він запустить CLI без вікна та графіки. Кожен пакет постачає `solidcraft-cli` поруч із застосунком як невеликий лаунчер, який запускає застосунок саме в такий спосіб, з тими самими аргументами, вводом, виводом і кодом завершення, тому `solidcraft-cli mcp` та всі наявні налаштування продовжують працювати:
+
+| Пакет | `solidcraft-cli` |
+| --- | --- |
+| macOS dmg | `SolidCraft.app/Contents/MacOS/solidcraft-cli` |
+| Windows MSI та portable zip | `solidcraft-cli.exe` поруч із `solidcraft.exe` (MSI також додає цю теку до `PATH`) |
+| deb, rpm, Arch | `/usr/bin/solidcraft-cli` |
+| AppImage | `usr/bin/solidcraft-cli` всередині нього, а також обгортка `~/.local/bin/solidcraft-cli`, яку він створює |
+| Linux та FreeBSD tar.gz | `bin/solidcraft-cli` |
+| Flatpak | `/app/bin/solidcraft-cli` (`flatpak run --command=solidcraft-cli io.tangencylabs.solidcraft`) |
+| Snap | `$SNAP/usr/bin/solidcraft-cli` (`solidcraft.cli`) |
+| Nix | `$out/bin/solidcraft-cli` (автономний CLI, зібраний поруч із застосунком) |
+
+У Windows `solidcraft.exe` — це віконна програма; якщо запустити її з `--cli` через `solidcraft-cli.exe`, вона підключається до цієї консолі, завершується комбінацією Ctrl+C і не завантажує жодних віконних графічних бібліотек, тому вона також працює на Windows Server Core. Завантаження лише для CLI (`solidcraft-cli-<version>-<platform>`) містять автономний CLI без застосунку, призначений для серверів та CI.
+
+Хто що запускає:
+
+- **Вбудований чат з агентом** (**The in-app agent chat**) запускає власну програму застосунку з `--cli` як MCP-сервер свого агента, тому він ніколи не шукає файл `solidcraft-cli`. `SOLIDCRAFT_CLI` перевизначає це.
+- **Довідка > Підключити ШІ-асистентів…** (**Help > Connect AI assistants…**) та `solidcraft-cli mcp setup` записують повний шлях до лаунчера `solidcraft-cli` у налаштування кожного асистента, оскільки асистент запускає його пізніше, без вікна (з AppImage — обгортку `~/.local/bin`, оскільки власна тека AppImage зникає після його закриття).
+- **Клієнт Python** (**The Python client**) (`uvx solidcraft`) бере `SOLIDCRAFT_CLI`, потім власне завантаження, потім `solidcraft-cli` у `PATH` або лаунчер встановленого застосунку тієї ж мінорної версії чи новішої, і завантажує лише CLI, якщо його немає (див. [Python API](python-api.md)).
+
+Найшвидший спосіб: **Довідка > Підключити ШІ-асистентів…** у застосунку. Щоразу під час відкриття він шукає наведених нижче асистентів, показує, чи є в кожного з них сервер `solidcraft`, і має кнопку «Підключити» (**Connect**) для тих, у кого його немає. Для асистентів, яких немає у списку, він показує запис сервера, який потрібно скопіювати в налаштування MCP цього асистента. З термінала:
+
+```sh
+solidcraft-cli mcp setup            # every client found on this computer
+solidcraft-cli mcp setup --dry-run  # show what it would write, change nothing
+solidcraft-cli mcp setup --client opencode --live
+```
+
+(`mcp install` робить те саме.) Ця команда додає сервер `solidcraft`, використовуючи повний шлях до `solidcraft-cli`, який її запускає, тому нічого не потрібно додавати до `PATH`. Клієнт вважається встановленим, якщо існує його тека з налаштуваннями, при цьому жодна клієнтська програма не запускається. Підтримуються:
+
+| `--client` | Файл налаштувань |
+| --- | --- |
+| `opencode` | `~/.config/opencode/opencode.json` (або `.jsonc`) |
+| `claude-desktop` | `%APPDATA%\Claude\claude_desktop_config.json`, `~/Library/Application Support/Claude/`, `~/.config/Claude/` та теки пакета з Microsoft Store (`%LOCALAPPDATA%\Packages\Claude_…\LocalCache\Roaming\Claude` і `%LOCALAPPDATA%\Claude-Data\claude_…`) |
+| `claude-code` | `~/.claude.json` (область користувача `mcpServers`) |
+| `cursor` | `~/.cursor/mcp.json` |
+| `codex` | `$CODEX_HOME` або `~/.codex`, `config.toml` (CLI, розширення IDE та десктопний застосунок) |
+| `gemini` | `~/.gemini/settings.json` |
+| `copilot` | `~/.copilot/mcp-config.json` (GitHub Copilot CLI) |
+| `windsurf` | `~/.codeium/windsurf/mcp_config.json` |
+| `zed` | `settings.json` у Zed (`context_servers`) |
+| `vscode` | Користувацький `mcp.json` у VS Code |
+| `muse` | `$XDG_CONFIG_HOME/muse/settings.json` або `~/.config/muse/settings.json` (Muse Code; новий файл отримує `"schema_version": 1`) |
+| `atomcode` | `$ATOMCODE_HOME` або `~/.atomcode`, `mcp.json` ([AtomCode](https://github.com/atomgit-atomcode/atomcode)) |
+
+Змінюються лише записи `solidcraft`; усе інше у файлі (інші сервери, коментарі, порядок) залишається як було. Оновлення замінюють файл атомарно та зберігають попередню версію як `<name>.bak`. У разі помилки запису налаштування залишаються недоторканими. Файл, який не вдається розпарсити, ігнорується. Процес налаштування також перевіряє наявність змін із моменту читання файлу та відхиляє застарілі редагування. Ця перевірка звужує вікно стану гонитви (race condition) з іншою програмою, яка записує свої налаштування; вона не може виключити запис після перевірки. Якщо після оновлення програма перемістилася, повторний запуск налаштування лише оновить шлях до запису, який воно створило. Запис, який ви змінили (додаткові аргументи, інша програма), залишається таким, як ви його налаштували. Прапорець `--live` також додає `solidcraft-live`, який створює міст до відкритого застосунку (порт 7878, див. нижче). Після цього перезапустіть клієнт.
+
+SolidCraft також робить це самостійно: під час запуску застосунок додає запис `solidcraft` до кожного встановленого клієнта (і оновлює його шлях після оновлення), а також одноразово повідомляє, які клієнти він підключив. Він не чіпає запис, програму чи аргументи якого ви змінили. Зняття прапорця **Налаштування > Асистент > Додати SolidCraft до ШІ-застосунків** (**Preferences > Assistant > Add SolidCraft to AI apps**) вимикає цю функцію, що видаляє записи, які запускають `solidcraft-cli mcp`. Запуски з `--control` або `SOLIDCRAFT_CONTROL_PORT` (автоматизація) не впливають на ваші клієнти.
+
+Якщо ви хочете налаштувати клієнт вручну, ось потрібні записи. OpenCode (`opencode.json`):
+
+```json
+{
+  "mcp": {
+    "solidcraft": { "type": "local", "command": ["/path/to/solidcraft-cli", "mcp"], "enabled": true }
+  }
+}
+```
+
+Claude Code (файл проєкту `.mcp.json` або `claude mcp add solidcraft -- solidcraft-cli mcp`; налаштування, додане під попередньою назвою, продовжує працювати, див. [примітки щодо сумісності](https://github.com/bherbruck/solidcraft/blob/main/docs/compatibility.md#mcp)):
+
+```json
+{
+  "mcpServers": {
+    "solidcraft": { "command": "solidcraft-cli", "args": ["mcp"] }
+  }
+}
+```
+
+Якщо термінал не знаходить `solidcraft-cli` (старіші інсталятори Windows не додають його теку до `PATH`; де вона знаходиться, див. нижче), вкажіть повний шлях до нього (за замовчуванням `C:\Program Files\SolidCraft\solidcraft-cli.exe`):
+`claude mcp add solidcraft -- "C:\Program Files\SolidCraft\solidcraft-cli.exe" mcp`.
+
+Claude Desktop (`claude_desktop_config.json`), з мостом до запущеного застосунку:
+
+```json
+{
+  "mcpServers": {
+    "solidcraft": { "command": "/path/to/solidcraft-cli", "args": ["mcp", "--connect", "127.0.0.1:7878"] }
+  }
+}
+```
+
+У Windows інсталятор розміщує `solidcraft-cli.exe` поруч із `solidcraft.exe` у `C:\Program Files\SolidCraft` (portable zip також містить обидва файли). Вкажіть повний шлях, подвоюючи кожен зворотний скіш у JSON. Ця конфігурація оголошує два сервери: `solidcraft` моделює в автономному режимі (без вікна; стабільніше для таймінгів), `solidcraft-live` керує відкритим застосунком, щоб ви могли спостерігати за моделюванням агента. `--allow-path` вказує теку, де агент може зберігати та експортувати файли; вона вже має існувати.
+
+```json
+{
+  "mcpServers": {
+    "solidcraft": {
+      "command": "C:\\Program Files\\SolidCraft\\solidcraft-cli.exe",
+      "args": ["mcp", "--allow-path", "C:\\Users\\NAME\\SolidCraft-Agent"]
+    },
+    "solidcraft-live": {
+      "command": "C:\\Program Files\\SolidCraft\\solidcraft-cli.exe",
+      "args": ["mcp", "--connect", "127.0.0.1:7878", "--allow-path", "C:\\Users\\NAME\\SolidCraft-Agent"]
+    }
+  }
+}
+```
+
+Запустіть застосунок із його каналом керування для `solidcraft-live` через PowerShell:
+`& "C:\Program Files\SolidCraft\solidcraft.exe" --control 7878`, або один раз для кожного запуску:
+`setx SOLIDCRAFT_CONTROL_PORT 7878`.
+
+Відкривайте `claude_desktop_config.json` через **Налаштування > Розробник > Редагувати конфігурацію** (**Settings > Developer > Edit Config**) у Claude Desktop, а не за його шляхом: збірка Claude Desktop з Microsoft Store (MSIX) може зберігати свої дані у власних теках (`%LOCALAPPDATA%\Claude-Data\claude_…`, або у старіших версіях `%LOCALAPPDATA%\Packages\…\LocalCache\Roaming\Claude`) замість `%APPDATA%\Claude`, і «Редагувати конфігурацію» відкриває саме той файл, який застосунок фактично читає. `mcp setup` записує в кожну з цих тек, якщо вона існує. Повністю закрийте Claude Desktop (з області сповіщень) і запустіть його знову, щоб завантажити сервери.

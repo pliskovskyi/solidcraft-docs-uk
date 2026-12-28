@@ -1,0 +1,186 @@
+### Inspect Center Line
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| line | id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.center_line.inspect`
+
+**Parameters:**
+
+```
+line: id → saved record and current endpoints or reference status, with a warning if its view no longer draws a part or draws another configuration or position.
+```
+
+</details>
+
+<a id="command-drawing.center_line.remove"></a>
+
+<a id="remove-center-line"></a>
+
+### Remove Center Line
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| line | id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.center_line.remove`
+
+**Parameters:**
+
+```
+line: id → removed line. One undo step.
+```
+
+</details>
+
+<a id="command-drawing.center_mark.add"></a>
+
+<a id="add-center-mark"></a>
+
+### Add Center Mark
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| edge | model edge pick with optional occurrence path | Yes |  |
+| overshoot_mm | extension on paper at each end | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.center_mark.add`
+
+**Parameters:**
+
+```
+view: saved view id or unambiguous saved Browser name, printed label text, or structural label (trimmed, case-sensitive; ids take priority); edge: model edge pick with optional occurrence path; overshoot_mm: extension on paper at each end → mark and resolved circle. The view must draw the part and show the assembled design. One undo step.
+```
+
+</details>
+
+<a id="command-drawing.center_mark.align"></a>
+
+<a id="align-center-marks-to-edge"></a>
+
+### Align Center Marks to Edge
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| edge | a straight edge pick drawn in their view | No | left out or null: back on the sheet's axes |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.center_mark.align`
+
+**Parameters:**
+
+```
+marks: [id], 1 to 10000, each once, all on one view; edge?: a straight edge pick drawn in their view (left out or null: back on the sheet's axes) → {marks, changed: the marks whose alignment changed}. Each mark turns to lie along the edge as its view shows it, its +x arm along the edge's way nearest the sheet's +x, and turns with the edge as the model changes; an edge later lost, curved or seen end on leaves it on the sheet's axes, with a warning in its inspect reply. Refused when the edge isn't straight or is seen end on in the view. One undo step if changed.
+```
+
+</details>
+
+<a id="command-drawing.center_mark.edit"></a>
+
+<a id="edit-center-mark"></a>
+
+### Edit Center Mark
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| mark | id | Yes |  |
+| overshoot_mm | extension on paper at each end | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.center_mark.edit`
+
+**Parameters:**
+
+```
+mark: id; overshoot_mm: extension on paper at each end; end?: one arm only, +x, +y, -x or -y along the mark's own axes (the sheet's, or its edge's when it lies along one), as a drag on its end sets it. One undo step if changed.
+```
+
+</details>
+
+<a id="command-drawing.center_mark.inspect"></a>
+
+<a id="inspect-center-mark"></a>
+
+### Inspect Center Mark
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| mark | id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.center_mark.inspect`
+
+**Parameters:**
+
+```
+mark: id → saved record and current circle or reference status, with a warning if its view no longer draws the part or draws another configuration or position.
+```
+
+</details>
+
+<a id="command-drawing.center_mark.remove"></a>
+
+<a id="remove-center-mark"></a>
+
+### Remove Center Mark
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| mark | id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.center_mark.remove`
+
+**Parameters:**
+
+```
+mark: id → removed mark. One undo step.
+```
+
+</details>
+
+<a id="command-drawing.center_style.set"></a>
+
+<a id="set-center-mark-style"></a>
+
+### Set Center Mark Style
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| gap_mm | the gap between a centre mark's small cross and its arms | No | 0: one stroke each way through the centre |
+| break_mm | the break each side of a dimension's line or text that a centre mark or line crosses | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.center_style.set`
+
+**Parameters:**
+
+```
+extension_mm?: how far automatic centre marks and lines run past their circle or ends, on paper, and where the Center Mark and Center Line tools start; gap_mm?: the gap between a centre mark's small cross and its arms (0: one stroke each way through the centre); mark_mm?: the small cross's size end to end, drawn once there is a gap; break_mm?: the break each side of a dimension's line or text that a centre mark or line crosses. Each 0 to 5000 mm; one left out keeps its value. breaks?: text_and_lines (the default) or text, where a centre mark or line runs on through a dimension's lines; break_at_text?: true to break them at every other annotation that carries text too: notes, balloons, GD&T frames and datum boxes, view labels, detail and section letters, placed symbols' text and revision tags, not tables (default false). pitch_text?: the text a new pitch circle dimension starts with, {value} being its number (null: the default, {value} PCD); placed ones keep their own → {style: {extension_mm, gap_mm, mark_mm, break_mm, breaks, break_at_text, pitch_text}, own: whether the drawing keeps a style of its own (false: the default, saved as nothing), changed: [lengths, breaks, break_at_text and pitch_text]}. A manual mark or line keeps its own overshoot. With nothing given it changes nothing and answers the style. One undo step if changed.
+```
+
+</details>
+
+<a id="command-drawing.check"></a>
+
+<a id="check-drawing"></a>

@@ -1,0 +1,189 @@
+## `pointcloud.*`
+
+| Command | Id | Toolbar |
+|---|---|---|
+| Delete Point Cloud | `pointcloud.delete` | – |
+| Point Cloud Deviation | `pointcloud.deviation` | – |
+| Edit Point Cloud | `pointcloud.edit` | – |
+| Insert Point Cloud | `pointcloud.insert` | SOLID › INSERT |
+| Point Clouds | `pointcloud.list` | – |
+| Reload Point Cloud | `pointcloud.reload` | – |
+
+## `pulley.*`
+
+| Command | Id | Toolbar |
+|---|---|---|
+| Insert Pulley | `pulley.insert` | – |
+
+## `render.*`
+
+| Command | Id | Toolbar |
+|---|---|---|
+| Layered Surface Aging | `render.aging.describe` | – |
+| Render Backends | `render.backends` | – |
+| Render All Shots | `render.batch` | RENDER › BATCH |
+| Frame Render Subject | `render.camera.fit` | – |
+| Inspect Render Camera | `render.camera.get` | – |
+| Set Render Camera | `render.camera.set` | – |
+| Cancel Render | `render.cancel` | – |
+| Save Clear Coat | `render.coat.bind` | – |
+| Remove Clear Coat | `render.coat.unbind` | – |
+| Compare Images | `render.compare` | RENDER › RESULT |
+| Move Render Comparison Divider | `render.compare.divider` | – |
+| Lens and Creative Effects | `render.effects.describe` | – |
+| Set Render Environment | `render.environment.set` | – |
+| Export Render Image | `render.export` | – |
+| Inspect HDR Source | `render.hdr.inspect` | – |
+| Apply Library Opaque Appearance | `render.library.appearance.apply` | – |
+| Inspect Render Library Resource | `render.library.describe` | – |
+| Apply Built-in HDR Environment | `render.library.environment.apply` | – |
+| Browse Render Library | `render.library.list` | – |
+| Prepare Physical Reference | `render.library.physical.prepare` | – |
+| Inspect Original Surface Map | `render.library.preview` | – |
+| Apply Authored Studio Lights | `render.library.studio.apply` | – |
+| Prepare Authored Studio Lights | `render.library.studio.prepare` | – |
+| Save Surface Binding | `render.library.surface.bind` | – |
+| Prepare Authored Surface Maps | `render.library.surface.prepare` | – |
+| Remove Surface Binding | `render.library.surface.unbind` | – |
+| Find Render Library Targets | `render.library.targets` | – |
+| Add Light | `render.lights.add` | – |
+| Duplicate Render Light | `render.lights.duplicate` | – |
+| List Render Lights | `render.lights.list` | – |
+| Mute Light | `render.lights.mute` | RENDER SCENE › LIGHTS |
+| Remove Render Light | `render.lights.remove` | – |
+| Set Render Light | `render.lights.set` | – |
+| Solo Light | `render.lights.solo` | RENDER SCENE › LIGHTS |
+| Save Optical Binding | `render.optics.bind` | – |
+| Remove Optical Binding | `render.optics.unbind` | – |
+| Set Render Output Size | `render.output.size` | – |
+| Check Render Request | `render.preflight` | – |
+| Copy Render Check Report | `render.preflight.copy` | – |
+| Apply Native Studio | `render.preset.apply` | – |
+| Review Native Studio | `render.preset.resolve` | – |
+| Review Fixed Sampling Budget | `render.quality.prepare` | – |
+| Close Render Image (Escape) | `render.result.close` | – |
+| Copy Render Image | `render.result.copy` | – |
+| Discard Render Result | `render.result.discard` | – |
+| Retain Displayed Render Result | `render.result.pin` | – |
+| Regrade Linear Master | `render.result.regrade` | – |
+| Select Render Result | `render.result.select` | – |
+| View Render Image | `render.result.view` | – |
+| Inspect Render Scene | `render.scene` | RENDER › SCENE |
+| Apply Render Camera | `render.settings.apply` | – |
+| Save Render Settings with HDR | `render.settings.capture_hdr` | – |
+| Render Settings | `render.settings.get` | – |
+| Save Render Settings | `render.settings.set` | – |
+| Duplicate Render Shot | `render.shot.duplicate` | – |
+| Remove Render Shot | `render.shot.remove` | – |
+| Rename Render Shot | `render.shot.rename` | – |
+| Save Physical Render Background | `render.stage.backdrop` | – |
+| Remove Render Stage | `render.stage.clear` | – |
+| Save Render Ground | `render.stage.ground` | – |
+| Render Image (R) | `render.start` | RENDER › IMAGE |
+| Render Progress | `render.status` | – |
+| Import Surface Maps | `render.surface.import` | – |
+| List Embedded Surface Images | `render.texture.list` | – |
+| Remove Embedded Surface Image | `render.texture.remove` | – |
+
+## `scan.*`
+
+| Command | Id | Toolbar |
+|---|---|---|
+| Align Scan | `scan.align` | SOLID › MODIFY |
+
+## `select.*`
+
+| Command | Id | Toolbar |
+|---|---|---|
+| Select All (Ctrl+A) | `select.all` | – |
+| Select Boundary | `select.boundary` | – |
+| Clear Selection | `select.clear` | – |
+| Select Edge Loop | `select.edge_loop` | – |
+| Selection filter | `select.filter` | – |
+| Invert Selection | `select.invert` | – |
+| Selection Mode | `select.mode` | – |
+| Select Same Look | `select.same_look` | – |
+| Select | `select.set` | – |
+| Select Sharp Edges | `select.sharp_edges` | – |
+
+## `selection.*`
+
+| Command | Id | Toolbar |
+|---|---|---|
+| Delete | `selection.delete` | – |
+| Get Selection | `selection.get` | – |
+
+## `settings.*`
+
+| Command | Id | Toolbar |
+|---|---|---|
+| Apply Settings Profile | `settings.profile.apply` | – |
+| Delete Settings Profile | `settings.profile.delete` | – |
+| Export Settings Profile | `settings.profile.export` | – |
+| Import Settings Profile | `settings.profile.import` | – |
+| Settings Profiles | `settings.profile.list` | – |
+| Rename Settings Profile | `settings.profile.rename` | – |
+| Save Settings Profile | `settings.profile.save` | – |
+
+## `shaft_spline.*`
+
+| Command | Id | Toolbar |
+|---|---|---|
+| Shaft Spline | `shaft_spline.insert` | SOLID › CREATE |
+
+## `storage.*`
+
+| Command | Id | Toolbar |
+|---|---|---|
+| Delete Plugin File | `storage.delete_blob` | – |
+| Read Plugin Data | `storage.get` | – |
+| List Plugin Data | `storage.list` | – |
+| Patch Plugin Data | `storage.patch` | – |
+| Set Plugin Data | `storage.set` | – |
+
+## `tab.*`
+
+| Command | Id | Toolbar |
+|---|---|---|
+| Apply View Layout | `tab.layout.apply` | – |
+| List Saved View Layouts | `tab.layout.list` | – |
+| Remove Saved View Layout | `tab.layout.remove` | – |
+| Rename Saved View Layout | `tab.layout.rename` | – |
+| Save View Layout | `tab.layout.save` | – |
+| Show View | `tab.view.activate` | – |
+| Show View Beside | `tab.view.beside` | – |
+| Close View | `tab.view.close` | – |
+| Close Other Views | `tab.view.close_others` | – |
+| Close Views to the Right | `tab.view.close_right` | – |
+| Collapse Views | `tab.view.collapse` | – |
+| Duplicate View | `tab.view.duplicate` | – |
+| Equal Sizes | `tab.view.equal_sizes` | – |
+| Show Views Together | `tab.view.layout` | – |
+| Link Cameras Between Views | `tab.view.link` | – |
+| List Views | `tab.view.list` | – |
+| Move View | `tab.view.move` | – |
+| Move View to Window (Ctrl+Alt+W) | `tab.view.move_to_window` | – |
+| Open Another View (Ctrl+T) | `tab.view.open` | – |
+| Open View in New Window (Ctrl+Alt+O) | `tab.view.pop_out` | – |
+| Rename View (F2) | `tab.view.rename` | – |
+| Reopen Closed View (Ctrl+Shift+T) | `tab.view.reopen` | – |
+| Reset All Cameras | `tab.view.reset_cameras` | – |
+| Clean Window (Present) (F11) | `tab.window.clean` | – |
+| Close Window | `tab.window.close` | – |
+| Show Window | `tab.window.focus` | – |
+| List Windows | `tab.window.list` | – |
+| Move Window to Display | `tab.window.move_to_display` | – |
+| Get Window Options | `tab.window.options` | – |
+| Rename Window | `tab.window.rename` | – |
+| Set Window Options | `tab.window.set_options` | – |
+
+## `ui.*`
+
+| Command | Id | Toolbar |
+|---|---|---|
+| Customize App Bar... | `ui.appBarCustomize` | – |
+| Reset App Bar | `ui.appBarReset` | – |
+| Toggle Assistant (Ctrl+Shift+A) | `ui.assistant` | – |
+| Dialog OK | `ui.dialog_ok` | – |
+| Search Commands (S) | `ui.palette` | – |
+| Show/Hide Selection (V) | `ui.toggle_visibility` | – |

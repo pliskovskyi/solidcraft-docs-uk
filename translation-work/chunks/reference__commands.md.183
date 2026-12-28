@@ -1,0 +1,75 @@
+### Motion Interference
+
+Read the [components and joints guide](../guide/assemblies.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| study | id\|name | Yes |  |
+| occurrences | [ids or names] | No | two or more, checked against each other; default every occurrence |
+| against | [ids or names] | No | check only against these |
+| contact_sets | true | No | the pairs of the design's contact sets |
+| exclude_pairs | [[a, b]] | No | skip pairs by occurrence id or name, including descendants, or placed body name; occurrences take precedence |
+| samples |  | No | 2…1000, default the study's steps + 1, at most 1000 |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `motion.interference`
+
+**Parameters:**
+
+```
+study: id|name; occurrences?: [ids or names] (two or more, checked against each other; default every occurrence), with against?: [ids or names] (check only against these) or "*" (against the rest of the design), or contact_sets?: true (the pairs of the design's contact sets); exclude_pairs?: [[a, b]] (skip pairs by occurrence id or name, including descendants, or placed body name; occurrences take precedence); samples? (2…1000, default the study's steps + 1, at most 1000); budget_s?: seconds (above 0, at most 86400; default a fixed work budget): the time the check may take instead, looked at between samples, for a mechanism such as a gear train that needs longer → intended?: [{a, b, reason}] (pairs of bodies declared intended, for the session or saved in the design with assembly.intended_contact.add: not checked, never a collision); collisions: [{a, b, first_step, last_step, steps: [[from, to]…] (the step ranges where they overlap), volume_mm3 (the most volume they share at a sample, worked out exactly from the bodies), deepest_step (the first sample sharing that volume), not_measured (null, or why the volume was not worked out at every sample they overlap, such as a budget it ran past: then volume_mm3 and deepest_step are null, never an estimate), depth_mm (the greatest certified lower bound on penetration at the checked samples; 0 where a face has no depth bound and the shared volume alone found the overlap)}], clear (every sample checked and none collide; never while truncated; it says nothing of the steps between samples), note? (when the samples are fewer than the study's steps + 1: how many poses the study is played at, so not every step is checked), pairs (checked), samples (taken), truncated (the work budget, or budget_s, ran out; checked_to: the last step checked), budget_s (when given), stopped_at, stopped_by_loop. The study plays as motion.play plays it but contact sets do not stop it, on a copy (the design is not changed). Parts are tested at the samples only: one that passes wholly through another between two samples is missed
+```
+
+</details>
+
+<a id="command-motion.list"></a>
+
+<a id="list-motion-studies"></a>
+
+### List Motion Studies
+
+Read the [components and joints guide](../guide/assemblies.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `motion.list`
+
+**Parameters:**
+
+```
+no parameters → studies: [{id, name, steps, keys: [{joint, joint_name, index, unit, points: [[step, value]], expressions?, easings?, curves?}], configs?, params?, errors?}], key values in the units motion.study takes (deg or mm), so a listed study's keys can go back to motion.study unchanged (to change that study, pass its id as study: motion.study takes no id key); traces: [{sketch, motion, samples, error}], the design's associative traces. Read-only
+```
+
+</details>
+
+<a id="command-motion.delete"></a>
+
+<a id="delete-motion-study"></a>
+
+### Delete Motion Study
+
+Read the [components and joints guide](../guide/assemblies.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| study |  | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `motion.delete`
+
+**Parameters:**
+
+```
+study
+```
+
+</details>
+
+<a id="command-motion.simulate"></a>
+
+<a id="simulate-motion"></a>

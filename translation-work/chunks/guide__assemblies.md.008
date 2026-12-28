@@ -1,0 +1,111 @@
+  flexible occurrences inside it, at every level. Each of those has its own pose here too. For
+  example, a machine with two units of two hinges each can have its four hinges at four
+  angles. A rigid occurrence on the way shows everything below it in the saved pose. To move
+  a mechanism two levels down, make each level flexible: the lower levels in their linked
+  designs, and the top level here.
+- **Gears and cams.** The motion links between the joints of the linked design come with
+  them. A gear, a rack and pinion or a screw keeps its ratio, and a cam keeps the follower
+  travel that the linked design worked out. You change them in the linked design. **Update
+  Links** then reads the new ratio or travel.
+- **Whole occurrences.** An exploded view moves a linked subassembly as one occurrence, rigid
+  or flexible. It has no steps for the components inside it. URDF export writes the pose that
+  is shown, without the joints of the linked design.
+- **Break Link** makes every occurrence rigid first, then keeps the components as ordinary
+  components with the bodies the link read.
+
+**Keep Its Components** changes a link that puts all bodies into the one linked component. The
+menu offers it on every such link. A
+joint that was picked on a face of that component then stays where it is, as a fixed frame, and
+the reply names it. Pick its face again to make it follow the face.
+
+When the linked design has no components of its own, **Keep Its Components** says so in the
+status line. Nothing else changes until the design has some: **Update Links** keeps them from
+then on.
+
+Once a design is picked, **Insert Design** shows its options on the right, and **OK** inserts
+it. **Keep its components** makes a linked subassembly. It starts off: all bodies go into the
+one linked component, as in earlier versions. **Flexible** makes the new occurrence flexible.
+It starts off too, and it needs the first one: the panel greys it until that one is ticked. A
+paste of a copied linked component keeps its components as the last Insert Design did, and
+comes in rigid. In scripts, use `structure` and
+`flexible` on `component.insert_design` (both
+default to `false`, and `flexible` keeps the components as `structure` does),
+`component.relink` and `component.link_mode`. `component.link_mode` takes
+`occurrence` for one occurrence. Without `occurrence`, the command changes every occurrence.
+`component.links` reports `structure` and the flexible occurrences of each link. A linked
+design with more than 5,000 components or 20,000 occurrences is too large for a link to keep.
+With `structure: true` it is refused. With `flexible` alone it goes into one component, and
+the reply says so.
+
+**Extract to File** and **Replace with Link** still make links of the earlier kind.
+**Replace with Link** and `component.copies` compare a component body for body with such a
+link. They refuse a link that keeps its design's components, and the message says how to go
+on: `component.link_mode` with `structure: false`, replace, then `structure: true` again.
+Given a design file (`path`), **Replace with Link** uses a link of the earlier kind to that
+file when this design has one.
+
+To edit a linked part where it sits, double-click it, in the Browser or on one of its faces in
+the view, or choose **Edit in Place** from its menu. Its design opens in a tab of its own with the
+rest of the assembly drawn faded around it, at the placement you picked, and the part's own
+history, Browser and commands work as usual. **Update Links** there also reads the assembly's
+links again and redraws it. **Finish Edit** (`component.finish_edit`), at the right end of the
+**MODEL** tab, or the mouse's back button, saves the part and goes back to the assembly, which
+takes up the change; the part's tab closes again when the edit opened it. Run as a command (by
+an agent, for example), it does not save: the part must be saved first. **Activate** still makes
+a linked component the active one without opening it, and a double-click on a component that
+is not linked activates it. **Double-click a component to activate it, or to edit a linked one in
+place** (Preferences, Design, `double_click_components`) turns this off: a double-click in the
+Browser then activates every component, and one in the view does nothing.
+
+If a source file moves or is renamed, right-click its linked component or occurrence in the
+Browser and choose **Component → Relink Source (All Instances)…**. Choose the saved `.sc` design
+to use. Relinking updates that component's stored path and solid bodies for **all its
+instances**, keeping their identities and placements. Cancelling or choosing a missing,
+invalid, empty or self-referencing design leaves the assembly unchanged. The operation is
+one undo step and the new path is saved relative to the assembly when possible.
+
+To swap only one occurrence of a component placed several times, right-click that occurrence
+and choose **Component → Relink Source…**. Only that occurrence shows the chosen design. It
+keeps its position, grounding and joints, which move to the same faces of the new design where
+it has them. It becomes an occurrence of the component already linked to that design, or of a
+new linked component; the other occurrences keep the old source. Scripts pass the occurrence:
+`component.relink {component, occurrence, path}`, and the reply's `component` is then the one
+the occurrence shows and `previous_component` the one it showed.
+
+Relink Source leaves the linked bodies' names as they are, unless the new source has another
+number of bodies, when they take the source's names. **Relink Source and Use Its Names…**
+(in the same menu) gives the bodies the new source's names instead: what the design keeps under
+the old names (materials, appearances, later features that name the body) follows each body to
+its new name, and the linked feature takes the source design's name when it still had its
+component's. The component's own name stays yours, and a body whose new name another body
+already has takes the first free numbered name, `Name (2)`, as Insert Design would give it, and
+is reported in the warnings. Scripts pass `names: "keep"`
+(the default) or `names: "sync"`; it applies when the whole component is relinked, not to one
+placement shown by `occurrence`, which shows a component made from the new source.
+
+Scripts use `component.relink {component, path}`. The reply includes `previous_path`, `path`,
+`warnings`, `joint_errors` and `joint_conflicts`. Changed geometry can invalidate a joint's
+face reference: relinking reports those joints in the reply and UI status/message history;
+repair the joint or undo the relink. Relink does not repair or verify the intended meaning of
+existing joints.
+When linked geometry changes and the component has joints, a reminder to check those joints
+is also shown even if the solver reports no error: a successful solve does not prove that a
+joint still describes the intended connection.
+
+STEP export writes the component tree as an assembly.
+
+Right-click a component in the Browser and choose **Component → Properties**, or use **Inspect → Measure →
+Properties** for the selected placement or the active component, to inspect material-aware
+mass, volume, surface area, centre of mass, first moments, moment of inertia and world bounds.
+While the window is open, the view marks the centre of mass with the three principal axes
+standing out of it. Descendants and
+repeated instances contribute to assembly totals; pending moves are included. A component
+uses its first placement; `occurrence.properties` selects a specific instance. Root Properties
+measures the complete assembly. A placement that counts as a reference (a bill of materials
+type, below) adds nothing, nor does anything inside it; the component or occurrence measured
+counts whatever its type. Volumes are summed, including overlapping bodies, rather than
+measuring their union. A placement's Properties also shows where it sits: **Position** and
+**Rotation** (angle, then axis), with **Frame** choosing between **In parent** and **World**, and
+**Copy matrix** for the matrix `occurrence.move` takes. The same workflow is available through `component.properties` and
+`occurrence.properties`; see
+[placement and measurement details](https://github.com/tangency-labs/solidcraft/blob/main/docs/assembly-properties.md).

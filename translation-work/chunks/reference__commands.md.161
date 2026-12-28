@@ -1,0 +1,291 @@
+### Inspect Plugin
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| path | plugin package folder | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `plugin.inspect`
+
+**Parameters:**
+
+```
+path: plugin package folder; returns inert manifest and approval hash covering manifest and component; runs no plugin code
+```
+
+</details>
+
+<a id="command-plugin.install"></a>
+
+<a id="install-plugin"></a>
+
+### Install Plugin
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| repository | GitHub owner/repo to preserve for an update installed from a local path | No |  |
+| approval | exact hash from a reviewed dry run | No | mismatch refuses installation |
+| archive | exact .zip hash from that dry run | No | any changed file refuses installation |
+| replace | bool | No | required to replace an installed plugin of the same id |
+| dry_run | bool | No |  |
+| approve | {command_groups, folders: [{name, path, read, write}], fuel?: exactly the manifest's limits.fuel, at most 10000000000000, memory_mib?: exactly the manifest's limits.memory_mib, allowed above the user's ceiling for this package, input_folder?: bool, only for an importer that asks for it} | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `plugin.install`
+
+**Parameters:**
+
+```
+path?: plugin .zip, url?: owner/repo[@ref], or an HTTPS repository or release URL on github.com (exactly one of path/url; the Mac App Store build refuses url with unsupported_capability install_from_url); URL installs require both hashes from a reviewed dry run; repository?: GitHub owner/repo to preserve for an update installed from a local path; approval?: exact hash from a reviewed dry run (mismatch refuses installation), archive?: exact .zip hash from that dry run (any changed file refuses installation), replace?: bool (required to replace an installed plugin of the same id), dry_run?: bool, approve?: {command_groups, folders: [{name, path, read, write}], fuel?: exactly the manifest's limits.fuel, at most 10000000000000, memory_mib?: exactly the manifest's limits.memory_mib, allowed above the user's ceiling for this package, input_folder?: bool, only for an importer that asks for it}; validates requested approvals and checks the .zip (one plugin, safe paths, size caps, manifest) and unpacks it into the plugins folder; runs no plugin code
+```
+
+</details>
+
+<a id="command-plugin.last_failure"></a>
+
+<a id="plugin-last-failure"></a>
+
+### Plugin Last Failure
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `plugin.last_failure`
+
+**Parameters:**
+
+```
+No parameters. For a plugin's own code: its last failed run ({entry, at_ms, message}) until a run of it succeeds, so it can say in its panel what went wrong last time (a memory or time limit, a refused permission); null when there is none, and outside a plugin run. Needs no command group
+```
+
+</details>
+
+<a id="command-plugin.list"></a>
+
+<a id="list-plugins"></a>
+
+### List Plugins
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `plugin.list`
+
+**Parameters:**
+
+```
+List inspected and installed plugin manifests, namespaced entries, declared effects and input schemas; no plugin code runs
+```
+
+</details>
+
+<a id="command-plugin.precompile"></a>
+
+<a id="precompile-plugin"></a>
+
+### Precompile Plugin
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| plugin | name or id of an installed plugin | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `plugin.precompile`
+
+**Parameters:**
+
+```
+plugin: name or id of an installed plugin; synchronously compile into the plugin cache without executing guest code
+```
+
+</details>
+
+<a id="command-plugin.preview"></a>
+
+<a id="plugin-preview"></a>
+
+### Plugin Preview
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `plugin.preview`
+
+**Parameters:**
+
+```
+No parameters. For a plugin's own code: preview is true while a plugin dialog's live preview runs the entry on a scratch design that is thrown away, so the entry can leave out detail the preview does not need (small holes, fastener models); false in a run whose result is kept. Needs no command group
+```
+
+</details>
+
+<a id="command-plugin.remove"></a>
+
+<a id="remove-plugin"></a>
+
+### Remove Plugin
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| id | installed plugin id | Yes |  |
+| remove_user_data | optional bool | Yes | omitted or false keeps per-user settings, true deletes them too |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `plugin.remove`
+
+**Parameters:**
+
+```
+id: installed plugin id, remove_user_data: optional bool (omitted or false keeps per-user settings, true deletes them too); removes its folder and stored grants without executing code or prompting
+```
+
+</details>
+
+<a id="command-plugin.revoke"></a>
+
+<a id="revoke-plugin-approvals"></a>
+
+### Revoke Plugin Approvals
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| id | plugin id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `plugin.revoke`
+
+**Parameters:**
+
+```
+id: plugin id; takes back everything approved for it and keeps it installed: it runs with nothing granted until it is installed again with approvals
+```
+
+</details>
+
+<a id="command-plugin.run"></a>
+
+<a id="run-plugin"></a>
+
+### Run Plugin
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| path |  | Yes |  |
+| approval | exact hash from plugin.inspect after reviewing permissions | Yes |  |
+| entry |  | Yes |  |
+| params | JSON | No |  |
+| ui_event | explicit typed panel action | No |  |
+| expected_design | {document_id, revision} | No | refuse stale edits with both expected and actual tokens |
+| named | bool | No | refusals name the missing grant and how to approve it |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `plugin.run`
+
+**Parameters:**
+
+```
+path, approval: exact hash from plugin.inspect after reviewing permissions, entry, params?: JSON, ui_event?: explicit typed panel action, expected_design?: {document_id, revision} (refuse stale edits with both expected and actual tokens), named?: bool (refusals name the missing grant and how to approve it); explicit native Wasm component execution, one undo step; errors discard all edits
+```
+
+</details>
+
+<a id="command-plugin.screen"></a>
+
+<a id="plugin-screen"></a>
+
+### Plugin Screen
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| plugin | id of a live-screen plugin | Yes | [[email protected]](/cdn-cgi/l/email-protection) |
+| body | [x, y, z] in mm on a face of that body | No |  |
+| point | [x, y, z] in mm on a face of that body | No | omit both to clear |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `plugin.screen`
+
+**Parameters:**
+
+```
+plugin: id of a live-screen plugin ([email protected]); body?, point?: [x, y, z] in mm on a face of that body (omit both to clear) → {plugin, body?, face?}: marks the face the plugin's screen is drawn on, kept with the design by the face's persistent name so edits that keep the face keep the screen; one face per plugin, replacing the last; solid bodies only. The app shows the plugin's frames on it while the screen runs
+```
+
+</details>
+
+<a id="command-plugin.screen_run"></a>
+
+<a id="run-plugin-screen"></a>
+
+### Run Plugin Screen
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| plugin | id of a live-screen plugin | Yes | [[email protected]](/cdn-cgi/l/email-protection) |
+| action | play \| pause \| stop | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `plugin.screen_run`
+
+**Parameters:**
+
+```
+plugin: id of a live-screen plugin ([email protected]); action: play | pause | stop → {plugin, action}: the app runs the screen on the face plugin.screen marked and gives it the keys (play), takes the keys back and pauses it (pause), or stops it and forgets its face (stop); without the app it changes nothing
+```
+
+</details>
+
+<a id="command-plugin.screens"></a>
+
+<a id="list-plugin-screens"></a>
+
+### List Plugin Screens
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `plugin.screens`
+
+**Parameters:**
+
+```
+No parameters → {screens: [{plugin, body, face, status: set | lost, problem?}]}: the faces live-screen plugins draw on (plugin.screen); lost: the face was cut away or its body removed. Read-only
+```
+
+</details>
+
+<a id="command-plugin.tools"></a>
+
+<a id="list-plugin-tools"></a>
+
+### List Plugin Tools
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `plugin.tools`
+
+**Parameters:**
+
+```
+name?: one tool, <plugin>.<entry>; every installed, enabled plugin's entries as tools for agents: name, kind (command, exporter or importer), the plugin's name, version and description, effect and strict input schema, and with name a command entry's approval hash; no plugin code runs
+```
+
+</details>
+
+<a id="other-commands-storage"></a>

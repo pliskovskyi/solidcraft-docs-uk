@@ -1,0 +1,251 @@
+### List Body Features
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | name | No | a placed copy's name means the body it shows; default every body |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `model.body_features`
+
+**Parameters:**
+
+```
+body?: name (a placed copy's name means the body it shows; default every body) → bodies: [{body, features: [{id, name}]}], in timeline order the feature that created each body, every later one that changed it, and those of bodies consumed into it. Read-only
+```
+
+</details>
+
+<a id="command-model.select"></a>
+
+<a id="find-faces-or-edges"></a>
+
+### Find Faces or Edges
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| kind | face\|edge | Yes |  |
+| body | name | No | default every solid body |
+| type | plane\|cylinder\|cone\|sphere\|torus\|spline\|other | No | faces |
+| line |  | Yes | edges |
+| circle |  | Yes | edges |
+| ellipse |  | Yes | edges |
+| polyline |  | Yes | edges |
+| spline |  | Yes | edges |
+| other |  | Yes | edges |
+| normal | [x,y,z] | No | faces: planar faces facing this way |
+| axis | [x,y,z] | No | faces: cylinders and cones about this axis; edges: straight edges along it, circles about it; either sense |
+| furthest | [x,y,z] | No | keep what reaches furthest along it; of faces tied there, those facing it there; of edges, those whose nearest point is furthest too; ties kept: [0,0,1] = a box's top and not its sides; faces must be plane, cylinder or cone |
+| feature | id\|name | No | faces it made, a copy's by the copying feature; edges of those faces |
+| area | {min?, max?} | No | faces, mm² |
+| length | {min?, max?} | No | edges, mm |
+| adjacent_to | [face names] | No | faces sharing an edge with each; edges bounding each |
+| angle_tolerance | degrees | No | default 0.5 |
+| mode | all\|one | No | one: exactly one match, else refused naming every candidate |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `model.select`
+
+**Parameters:**
+
+```
+kind: face|edge; body?: name (default every solid body); type?: plane|cylinder|cone|sphere|torus|spline|other (faces), line|circle|ellipse|polyline|spline|other (edges); normal?: [x,y,z] (faces: planar faces facing this way); axis?: [x,y,z] (faces: cylinders and cones about this axis; edges: straight edges along it, circles about it; either sense); furthest?: [x,y,z] (keep what reaches furthest along it; of faces tied there, those facing it there; of edges, those whose nearest point is furthest too; ties kept: [0,0,1] = a box's top and not its sides; faces must be plane, cylinder or cone); feature?: id|name (faces it made, a copy's by the copying feature; edges of those faces); area?: {min?, max?} (faces, mm²); length?: {min?, max?} (edges, mm); adjacent_to?: [face names] (faces sharing an edge with each; edges bounding each); angle_tolerance?: degrees (default 0.5); mode?: all|one (one: exactly one match, else refused naming every candidate) → {kind, count, matches: [{body, name (persistent), index, point (picks it), type, area|length, normal?, axis?, reach?, reach_nearest?, reach_slack? (with furthest), made_by: [{id, name}], name_exact?}]}. Every filter must hold; furthest applies last. Read-only
+```
+
+</details>
+
+<a id="other-commands-form"></a>
+
+## Other commands: form
+
+<a id="command-form.edit_face.move"></a>
+
+<a id="move-points-by-expression"></a>
+
+### Move Points by Expression
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| vertices | [point numbers in the Form] | Yes |  |
+| points | surface\| control | No | default: the points on the surface, as a drag moves them |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.edit_face.move`
+
+**Parameters:**
+
+```
+vertices: [point numbers in the Form]; by: [x,y,z] numbers in mm or length expressions, along axes; weights?: 0..1 for each point, how much of the move it takes (1); axes?: three unit directions at right angles, in the world (X, Y, Z); points?: surface (default: the points on the surface, as a drag moves them) | control; positions?: [[x,y,z]] where each point goes first, in the world (a turn or scale made in the same step). Only while Edit Face is open in Form mode: Finish keeps the expressions in the Edit Face, so it follows the design's parameters. One Form undo step
+```
+
+</details>
+
+<a id="command-form.prototype.match"></a>
+
+<a id="match-form-boundary"></a>
+
+### Match Form Boundary
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| edge | a free Form boundary edge | Yes |  |
+| tolerance | fitted CAD mm | No | .01 |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.match`
+
+**Parameters:**
+
+```
+body and exactly one of face or closed edges; edge: a free Form boundary edge; order?:0,1,2. Match exact CAD support with persistent references. Tolerances: position_mm?.001, tangent_deg?.1, curvature_relative?.01; tolerance?: fitted CAD mm (.01).
+```
+
+</details>
+
+<a id="command-form.prototype.unweld"></a>
+
+<a id="unweld-form"></a>
+
+### Unweld Form
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| edges | one separating interior seam | Yes |  |
+| separate | true | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.unweld`
+
+**Parameters:**
+
+```
+edges: one separating interior seam; separate?: true; name?. Refined Unweld retains both source hierarchies and requires separate Forms. Base cages may stay in one disjoint Form. With symmetry on, two separate Forms that each still have it keep it; any other cut turns it off and replies symmetry_off: true. Finish publishes both pieces; Cancel restores the source.
+```
+
+</details>
+
+<a id="command-form.prototype.weld"></a>
+
+<a id="weld-forms"></a>
+
+### Weld Forms
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| other | {kind:draft,part} or {kind:feature,feature} | Yes |  |
+| first_edge | one free edge of each of two equal openings | No |  |
+| second_edge | one free edge of each of two equal openings | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.weld`
+
+**Parameters:**
+
+```
+other: {kind:draft,part} or {kind:feature,feature}; first_edge?, second_edge?: one free edge of each of two equal openings; within?: mm, instead of the edges. Openings: identify equal free openings, opposite winding, midpoint controls, maximum sharpness. Within: every rim point of the other Form at most that far from a rim point of this Form joins it, chains of such points as one, at their centroid; refused when nothing is that close, when two points of one face would join or one would land where another point of one of its faces lies, or when the result is not a valid cage. The reply's weld: {points, into} tells what joined. Symmetry stays on when the joined cage has it; otherwise it goes off and the reply has symmetry_off: true. The second object is consumed only on Finish; Cancel and undo restore it.
+```
+
+</details>
+
+<a id="command-form.refined_weld"></a>
+
+<a id="weld-refined-forms"></a>
+
+### Weld Refined Forms
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| features | two saved independent Form feature IDs | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.refined_weld`
+
+**Parameters:**
+
+```
+features: two saved independent Form feature IDs; edges?: one directed free logical edge per Form, omit to align the only two openings; name?. Adds one qualified seam retaining both editable sources.
+```
+
+</details>
+
+<a id="command-form.refined_weld.remove"></a>
+
+<a id="remove-refined-form-weld"></a>
+
+### Remove Refined Form Weld
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | refined Weld feature ID | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.refined_weld.remove`
+
+**Parameters:**
+
+```
+feature: refined Weld feature ID. Removes the seam as one undoable edit and restores both source bodies when the result has no dependent features.
+```
+
+</details>
+
+<a id="command-form.prototype.transform"></a>
+
+<a id="place-form"></a>
+
+### Place Form
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| matrix | proper rigid column-major 4x4 relative world transform | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.transform`
+
+**Parameters:**
+
+```
+matrix: proper rigid column-major 4x4 relative world transform; checkpoint?: true. Changes placement while retaining local controls, hierarchy and symmetry.
+```
+
+</details>
+
+<a id="command-form.prototype.tool.begin"></a>
+
+<a id="preview-form-tool"></a>
+
+### Preview Form Tool
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.tool.begin`
+
+**Parameters:**
+
+```
+Start an isolated tool preview. Apply keeps one action; Cancel restores source, undo and redo exactly.
+```
+
+</details>
+
+<a id="command-form.prototype.tool.preview"></a>
+
+<a id="update-form-tool-preview"></a>

@@ -1,0 +1,131 @@
+# Window and layout reference
+
+This page holds the details of each part of the window: the preferences that change it, the
+gestures for every mouse preset, settings files and theme files. For a first look at the window,
+read [A tour of the window](ui-tour.md) instead.
+
+## Title bar and design tabs
+
+On Windows and Linux the application bar is the window's title bar. On the left:
+the File menu (New, Open, Save, Save As, Export…), undo and redo, the Home tab (the start page)
+and one tab per open design (each with its own undo history, selection and camera; a dot marks
+unsaved changes). On the right: Report a bug, Help (?), Preferences (which hold the theme) and
+the window's buttons.
+
+Files dragged from a file manager onto the tabs open there, each as a design
+in a new tab: a mark shows the place between the tabs. A CAD, mesh, drawing or point cloud file
+dropped there becomes a design of its own; dropped on the view instead, it is inserted into a
+design that has features.
+
+Double-click a design's tab, or right-click it and choose **Rename**, to
+rename the design: type the name, then press Enter or click elsewhere to keep it, or Esc to leave
+the old one (Preferences › Interface turns the double-click off, for a double-click that maximizes
+the window instead; **Rename** stays in the menu). Double-click a view's sub-tab (Model, Sketch 1…)
+to rename that view the same way; the same preference turns that off, and the view's **Rename
+view** row and F2 still work.
+
+**Duplicate** in a design tab's right-click menu
+opens a copy of the design in a new tab next to it, named "… copy" and not saved yet. **Save**
+and **Save As…** in the same menu save that tab's design (it is shown first), as the File menu's
+do. With a design's views shown as tabs inside its tab, the chevron right after its + folds them
+away to save room, leaving the design's name and how many views it has; the chevron brings them
+back.
+
+On Linux, to have your
+desktop's own title bar and window buttons instead, set
+`SOLIDCRAFT_TITLEBAR=system` or put `"titlebar": "system"` in `graphics.json` in the settings
+folder (see [Troubleshooting](troubleshooting.md#reset-the-settings)) and restart; `app` (the
+default) puts the application bar back.
+
+The operating system's window title automatically shows the active design, such as
+`Bracket — SolidCraft`. Unsaved changes add an asterisk: `Bracket * — SolidCraft`.
+Taskbars and window switchers use this title; the application bar itself is unchanged.
+With no design open, the title is `SolidCraft`.
+
+### Quick-access bar
+
+Right-click any ribbon button, a row of a section's drop-down or a command
+search result and choose **Add to Quick Access**: the command's icon joins the application bar,
+after Save, Undo and Redo. A click starts the command as its ribbon button does; drag a button
+along the bar to reorder it; right-click it and choose **Remove from Quick Access** to take it off.
+The bar is empty, and so not shown, until a command is added, and holds up to 24 commands. Narrow
+windows hide it with Undo and Redo. It is saved with the toolbar's customisations, so it is
+exported with the keyboard shortcuts and carried by settings profiles.
+
+## Toolbar (ribbon)
+
+The workspace switcher (DESIGN) sits on the left: click it to change workspace,
+or right-click it to pick, save or reset the workspace's panel layout. The tabs (MODEL, SURFACE,
+ASSEMBLE, INSERT, INSPECT, MANAGE, VIEW and SHEET METAL) hold sections of commands. SKETCH appears while
+editing a sketch; SHEET METAL is always there and is highlighted for the active sheet body. Both select automatically
+when entered, and the other tabs remain available. Click a
+panel's name for all its commands.
+
+With **Switch panel menus on hover** enabled in
+**Preferences > Layout > Toolbar tabs**, click once to open a menu, then hover another
+panel's name to switch. Move outside the ribbon and open menu to close it.
+
+Drag a command from the dropdown onto a panel's label
+or empty space to append it; the insertion line shows its destination. Drop onto an existing
+button to insert before it. Buttons can also move between panels, and the layout is saved.
+
+Click the **+** after the tabs, right-click a tab or empty toolbar space, or use
+**Preferences > Layout > Toolbar tabs** to hide or restore tabs. Every existing tab,
+including Sheet Metal and Weldments, stays visible by default. Tabs you hide stay hidden in every
+design until you show them again. Hidden tabs keep
+their customised buttons, commands in search and shortcuts; with all tabs hidden, **+** remains.
+
+A settings file or settings profile can also rename tabs and change their order: the toolbar
+settings' `tab_names` (a tab's id, such as `MODEL`, to the name shown, up to 40 characters, in
+every language) and `tab_order` (tab ids, listed tabs first; the rest follow in their usual
+order, and Sketch stays right after Model). **Reset All** puts the names and the order back.
+
+### Ribbon options
+
+General › **Show text under ribbon icons** is a separate, saved option for either
+layout. Turn it off for shorter icon-only command buttons; tooltips, section names
+and command menus remain available.
+
+Layout › **Show only the ribbon's tabs** (off by default) folds the ribbon to its tab
+row, so the view gets the room its panels took. Click a tab to show its panels over the view; they
+close again when a command starts, when the pointer leaves them, when Escape is pressed or when the
+open tab is clicked again. The command **Ribbon Tabs Only** (VIEW tab, the toolbar's right-click
+menu and command search) switches the option, so it can be given a key in Keyboard Shortcuts:
+choose it again to keep the whole ribbon shown. Scripts run `view.ribbon_tabs_only` with
+`{"on": true}` or `{"on": false}`, or with no parameters to switch.
+
+Interface › **Menus** › **Large icons** (the default is **List**) shows a section's
+command menu as rows of large icons instead of a list of names. Point at an icon for its name,
+shortcut and help; the arrow keys move across and between rows. Rest the pointer on an icon for
+two seconds and a pin in its corner can be clicked to pin it to the ribbon or remove it (a
+quicker click anywhere on the icon starts the command). Right-clicking the icon, or dragging it
+onto the ribbon, also pins it; a pinned command always shows its pin.
+
+To change the order of a section's menu, drag a command to another place in it (list or large
+icons): a line shows where it will go. A command stays within its group (Edges, Faces, …). The
+order is kept with the toolbar, and **Reset Toolbar** restores it. Two menus keep their built-in
+order and can't be rearranged: Sketch › **Create** and the **»** overflow menu.
+
+Interface › **Leave pinned commands out of the drop-down menus** (off by default) lists in a
+section's menu only the commands that are not already buttons on the ribbon. When the window is
+too narrow for a section's buttons, its menu lists them again.
+
+## Workspace layout
+
+General › **Workspace layout** switches between **Floating** cards and **Compact**
+panels. Compact joins the workspace selector and ribbon into one top bar, puts
+Browser flush underneath with a square join, and docks tool sheets below the
+compass. Tool sheets remain draggable: their four corners round away from the right
+edge, and their two right corners square when docked there. Browser keeps only the height its contents need. Assistant remains on the
+outside edge, and History keeps its chosen bottom, left or shared Browser column.
+The choice is saved between launches. Switching preserves the current tool,
+camera, selection and design; Cancel and Restore page defaults work like other preferences.
+
+## Browser
+
+The design as a tree: document settings and units, named views, the
+origin, bodies, sketches, construction planes, canvases, joints and components. A component's
+radio button makes it the active component, and right-clicking any row gives that item's menu.
+Rows drag into groups and other components.
+**Move/Copy** in a body group's menu opens the command with every body in the group already picked,
+the groups inside it included.

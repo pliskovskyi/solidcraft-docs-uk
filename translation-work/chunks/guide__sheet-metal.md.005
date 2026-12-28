@@ -1,0 +1,127 @@
+**Picked faces** (Convert's `face` and `faces`; Faces in the dialog): pick a face of the sheet
+and the sharp edges that become bends (`bends`; Bend Edges in the dialog). The faces reached
+from the picked faces across those edges become the sheet. They are surfaces, whatever the body
+is: a solid's faces become the outside of the sheet, with the rule's thickness taken into the
+body, and a shelled body's walls are no different (Convert reads no other side of a face;
+Recognize, below, does). Each sharp edge stays where the faces of its bend would meet, so the
+part keeps its envelope and the flat pattern is the outside lengths less a bend deduction per
+bend, 2·(R + T)·tan(θ/2) − θ·(R + K·T). Bends turn either way, follow one another and take any
+angle (the walls of a tapered tray at 72°). An edge between two faces of the sheet that is no
+bend is cut open, each side half the rule's **gap** from the plane halfway between the two, like
+the corners of a tray. A bend drawn as a chamfer (a flat strip between two faces, the chord of
+the bend's arc, as models without bend radii draw one) is a face of the sheet like any other:
+its two edges are the bends to pick, and a pick in the middle of the strip is refused. A bend
+modeled with its radius (a cylinder between two flat faces tangent to it, as sheet metal parts
+from other systems come, or a filleted edge) is picked anywhere on its cylinder, and converts the
+same way while its inside radius is short of about five thicknesses (see Convert above): the
+sheet is bent there with the rule's radius and K-factor, not the modeled radius, so the flat
+pattern is the one your tooling makes; from five thicknesses on it is a roll. The result is an
+ordinary sheet body: edge flanges, cuts, Unfold, the flat pattern and its exports work on it,
+and it follows the solid when a parameter changes (the edges and the picked faces are found by
+their names). Without bend edges the sheet is the faces picked alone: one face is a plate.
+Either way round walls (holes, slot ends, rounded corners, notches) stay circles and arcs in the
+flat pattern and the DXF, and the holes and slots of every face of the sheet are its cut-outs,
+where the bends put them. Not converted yet: a hole that reaches into the band a bend takes from
+its panel (cut it after converting), and bends that close a ring.
+
+```json
+{"command":"solid.box","params":{"length":100,"width":60,"height":30,"body_name":"Block"}}
+{"command":"sheet.convert","params":{"body":"Block","face":[50,30,0],
+ "bends":[[50,0,0],[100,30,0],[50,60,0],[0,30,0]]}}
+```
+
+(A tray: the block's bottom and its four walls, the rule's thickness in from their outside; the
+block's top is no face of the sheet.)
+
+**Recognize Sheet Metal** (`sheet.recognize`) reads a body that is sheet metal already (a shelled
+part, a plate, a part from another system) as one sheet. The side of the face picked (`face`;
+Surface Face in the dialog), else of the body's largest face, is the sheet's surface, and every
+face of that side has its other side one thickness behind it; a body whose walls are of more than
+one thickness is refused, naming them. A bend can be picked on either side, on its edge or on its
+modeled cylinder, and the sharp edges that are not picked are cut open. A modeled cylinder is a
+bend or a roll as in Convert, its inside radius measured in the body's own thickness. Round walls
+that a STEP file writes in pieces (a hole as two half-cylinders) are one circle each. The sheet
+is still the rule's: the rule's thickness, taken into the material from the surface side, and
+the rule's bend radius, whatever the body's (but see `keep_radii` below), and the feature's
+warning says where they differ.
+To keep the body's own sizes, `new_rule` (New Rule in the dialog) first makes a rule of the
+body's thickness and of the inside radius most of its modeled bends have, its K-factor, reliefs
+and gaps the active rule's, and the sheet takes it; `sheet.measure_body` reads those values
+without changing the design.
+
+A rule has one bend radius, so by default every bend takes it. Take a part 1.5 mm thick with
+three bends of inside radius 1.5 mm and one of 2.6 mm: `new_rule` makes a rule of R1.5 (of two
+radii that as many bends have, the smaller), all four bends of the sheet and of its flat pattern
+are R1.5, and the warning says where the body differs. With `keep_radii` (Keep Modeled Radii in
+the dialog), each modeled bend keeps its own inside radius instead: the fourth bend stays R2.6 and
+unfolds by R2.6, with the rule's K-factor. A sharp edge picked as a bend has no radius to keep and
+takes the rule's. `sheet.measure_body` lists the radius of each modeled bend in `bend_radii_mm`,
+so a script can check for a mix. It takes no `skip`, so the list can include bends on faces that
+`sheet.recognize` leaves out with `skip`, which `new_rule` does not count.
+
+```json
+{"command":"solid.box","params":{"length":100,"width":60,"height":30,"body_name":"Tray"}}
+{"command":"solid.shell","params":{"faces":[[50,30,30]],"thickness":2}}
+{"command":"sheet.recognize","params":{"body":"Tray","face":[50,30,0],
+ "bends":[[50,0,0],[100,30,0],[50,60,0],[0,30,0]],"new_rule":"Tray 2 mm"}}
+```
+
+Recesses with a flat floor and walls square to the face, such as an engraved label or a
+counterbore, are kept as pockets of the sheet: the flat pattern lists each under `pockets` (its
+outline, side and depth), and the DXF draws its outline on the pocket layer of its depth, apart
+from the cut contours, for a laser to mark rather than cut. Recognize keeps a shell's or a
+plate's own, at any depth short of the thickness and from either face; a plate raised in places
+(a boss) is no plate of even thickness and is refused. Convert keeps a recess only where its
+walls and floor are picked to engrave (`engrave`; Engrave Faces in the dialog): it is then a
+pocket of the panel round it, as deep as its floor lies behind that panel's face, and one deeper
+than the sheet is thick is refused. A recess not picked may be a pocket the design means: its
+faces are panels, or, where only the face it is cut into is picked, its opening is a hole of
+that panel. A bend across a pocket is refused as for any pocket, so fold or flange clear of an
+engraving.
+
+The `face` can also be the name `model.faces` lists for it (`"face":"F1:+z"`), which saves
+computing a point on a face with holes or a curved outline: `model.faces` gives every face a
+`point` that lies on it.
+
+For a shop drawing or spreadsheet, `sheet.export_bend_table` returns CSV by default; choose
+`format: "json"` for structured data. It includes the sheet rule, thickness, bend angles,
+radii, allowances and flat centre-line coordinates. Each bend has its bend angle (`angle_deg`)
+and its included angle (`included_angle_deg`, below; the CSV's last column, so the columns before
+it keep their places). Lengths use millimetres and
+angles use degrees. A bend is listed where its centre line has material: one that a cut-out has shortened
+gives the length and ends it has left, and one that cut-outs split gives a row for every piece,
+all with the bend's number (the flat pattern and the DXF draw the same pieces as bend lines).
+Supply `path` to save it, or omit `path` to receive the content through the command
+response. `body` defaults to the last sheet body. Exporting does not add a timeline entry or
+consume an undo step.
+
+```json
+{"command":"sheet.export_bend_table","params":{"format":"csv","path":"bracket-bends.csv"}}
+{"command":"sheet.export_dxf","params":{"path":"bracket-flat.dxf"}}
+```
+
+The DXF is an AutoCAD 2000 (`AC1015`) drawing, made for a laser-cutting shop's
+nesting or CAM software: each kind of line is on a layer of its own, with a colour (AutoCAD's
+index) and, for the bends, a linetype that the file defines.
+
+`"units"` is `mm` (the default) or `inches`: in `inches` every coordinate, radius and text height
+is written in inches, the header is `$INSUNITS 1` and `$MEASUREMENT 0` (instead of `$INSUNITS 4`
+and `$MEASUREMENT 1`), the `DASHED` pattern is in half and quarter inches, the bend notes' radii
+are in inches and the pocket layers name their depths in inches (`POCKET_…_Z…_TO_…_IN`). The
+drawing is the same part, only its units are different; the bend table's CSV stays in millimetres.
+
+```json
+{"command":"sheet.export_dxf","params":{"path":"bracket-flat-in.dxf","units":"inches"}}
+```
+
+`"bend_lines"` (default `true`) and `"markings"` (default `true`) keep or leave out the bend
+centre lines and the letters' contours with the notes of bends and formed beads — for a cutter that
+would cut or etch them. The notes beside hardware holes don't follow `"markings"`: they are written
+only when `"hardware_notes": true` asks for them. **Export DXF…** opens these options before the save picker, from the flat-pattern panel
+or the Sheet Metal ribbon. The choices apply to that export only.
+
+| Layer | Colour | Line | Holds |
+|---|---|---|---|
+| `OUTLINE` | 7 white or black | continuous | the outer contour of each piece of the sheet |
+| `CUT` | 4 cyan | continuous | what is cut out inside it: holes, slots, and the loose pieces a cut leaves (the middle of a ring) |
+| `TEXT` | 2 yellow | continuous | the letters that text cut through the sheet, with their counters; only with `"text": "cut"`, the default |

@@ -1,0 +1,81 @@
+**File → Send to Slicer** (also on the Insert tab's Files panel, and in the right-click menu of a
+body) is the short way: it saves the selected bodies as a 3MF in millimetres, without face tags,
+and sends it to a slicer. It always asks which one and pre-selects the slicer you used last time,
+so the usual case is one click or Enter. The list shows the slicers found on the computer with their
+icons; **Custom…** adds any other program to the top of the list (kept between runs; hover an entry
+you added and press Delete to remove it). On Linux only, a program whose desktop entry says it opens
+3MF or STL files is listed even if SolidCraft doesn't know it by name. Windows and macOS list the
+known slicers only, found in the usual program folders and on `PATH`. It falls back to an STL if the
+3MF can't be written. Scripts and the control channel use `file.send_to_slicer`
+with a `slicer`, which sends without a dialog. They can start only the slicers in the
+list and programs you added under **Custom…**; any other program path is refused, and an AI agent's
+request to save a mesh or send it to a slicer asks first and names the slicer.
+
+The bodies of one placed component go to the slicer as one object, each body a part of it, so a
+print-in-place design keeps its parts where they are. Tick **Each body as its own object** (3MF only)
+to send every body as an object of its own instead, laid on its own print face, which the slicer can
+then move, turn and arrange apart. The window remembers it for the next send. Scripts pass
+`objects: "body"` to `file.send_to_slicer`.
+
+**The Linux Flatpak can't open slicers installed on your computer.** It runs in a sandbox, and a
+program added with **Custom…** is started inside that sandbox too. An AppImage slicer doesn't open
+there, because the sandbox has no FUSE, even though SolidCraft says the file was sent
+([#30786](https://github.com/tangency-labs/solidcraft/issues/30786)). Save the file with
+**File → Export 3MF…** instead, and open it from your slicer. Export 3MF saves each body as it
+lies, not turned onto its print face (below), so orient those bodies in the slicer.
+
+A body can have a **print face**: the flat face it should lie on in the slicer. Select the face
+and press **Ctrl+B** (or **Print Face** in the face's right-click menu); press it again to clear
+it. The Send to Slicer window shows the print face of each body being sent in its **Print
+face** row. A face you pick there in the viewport becomes the print face of its body, in place
+of the one it had; take a face out of the row to clear its body's. Each send then turns a
+copy of the body so the print face points down at Z = 0, with its centre of mass over the
+origin; the design itself does not move. This goes for STEP too, and in a 3MF or a STEP the
+bodies of one placed component are turned together. The face is tinted and outlined in the
+viewport, and a copy made with Move/Copy or Mirror keeps it. A print face that is gone or no
+longer flat is reported, and the body is sent as it lies. Curved faces and mesh bodies can't be
+print faces.
+Scripts and agents can write the same laid-down copies to an STL or 3MF file without a slicer:
+`file.export_stl`, `file.export_3mf`, `file.export` and `file.save_mesh` take
+`lay_on_print_faces: true`, and the reply names the bodies that were laid on their print face.
+Known limitation: after a shell of a body that is already shelled, no face of that body can be
+marked, as no sketch can be attached to one either; this needs kernel work in solidcore.
+
+The list also has a plain **EasyPrint (Printables, in the browser)** row, and it is the one entry
+that works in the browser build too. EasyPrint is Printables' slicer, so choosing it uploads the
+selected bodies (a 3MF, 100 MB at most) to Printables' servers and opens the model there in your
+browser. The link expires after 30 minutes, and you need to be signed in to Printables. SolidCraft
+asks once before the first upload and remembers that you agreed. Nothing is uploaded unless you pick
+this row. SolidCraft isn't affiliated with Printables. Scripts use `file.open_in_easyprint`, which refuses unless it gets `consent: true`,
+and an AI agent's request to use it asks first.
+
+Files sent to a slicer go to a folder only you can
+read: `~/.cache/solidcraft/slicer` on Linux, `~/Library/Caches/SolidCraft/slicer` on macOS and
+`%LOCALAPPDATA%\SolidCraft\slicer` on Windows. The name stays the same for the same design and
+the same bodies, so sending again **replaces the file the slicer has open**: use the slicer's
+Reload from disk to pick it up. If Windows won't let the file be replaced because the slicer holds
+it, the new copy gets a number (`name-2.3mf`) and the status line says so. Files older than seven days are
+deleted the next time SolidCraft starts.
+
+To keep the file with your other parts instead, tick **Keep in a folder** in the Send
+window (the desktop app only) and **Choose…** a folder. The file is then saved there, named after the
+design with the next free version (`Mount plate-v1.3mf`, `Mount plate-v2.3mf`, …), and the slicer
+opens that file. Tick **Replace file** to keep one file (`Mount plate.3mf`)
+instead. SolidCraft remembers the folder for each saved design (a design that was never saved asks again), so the next send of it starts with
+the folder already chosen; untick the box to go back to the slicer folder. Scripts pass `copy_to`
+(the folder) and, to replace the file, `copy_overwrite: true` to `file.send_to_slicer`; the reply has
+`copy: true` and the `version`.
+
+If the slicer is already running, PrusaSlicer, SuperSlicer and Cura load the file in
+the open window instead of starting another one (they are started with `--single-instance`).
+Other slicers, Bambu Studio and OrcaSlicer among them, are started as they are, so they may open a
+second window. You can turn this off in
+Preferences → General, except for PrusaSlicer 3.0, whose launcher can't hand a file to a running
+window without it. Scripts pass `single_instance: false` to `file.send_to_slicer` or `file.save_mesh`.
+
+PrusaSlicer 2 and 3 behave differently, so SolidCraft reads which one an install is from the
+version in its installed metadata (a Flatpak's own files, or the `metainfo` file of a package); it
+never runs the program to ask. PrusaSlicer 2 is sent the file with `--single-instance`. PrusaSlicer 3
+is started on its own first, SolidCraft waits up to ten seconds for it to be ready, and then sends the
+file. If the version can't be read, the command decides: the `slic3r-app-launcher` launcher is
+treated as PrusaSlicer 3, and any other entry is left as it is.

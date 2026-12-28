@@ -1,0 +1,331 @@
+### Render selection
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| kind | nothing\|environment\|lighting\|light\|shot\|output\|wear\|sampling\|effects\|check | Yes |  |
+| id | bounded nonempty string for light/shot | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.render_select`
+
+**Parameters:**
+
+```
+kind: nothing|environment|lighting|light|shot|output|wear|sampling|effects|check; id?: bounded nonempty string for light/shot → validated transient Browser focus; never edits the design or opens a dialog
+```
+
+</details>
+
+<a id="command-view.render_stage"></a>
+
+<a id="render-stage"></a>
+
+### Render Stage
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| stage | look\|light\|frame\|output | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.render_stage`
+
+**Parameters:**
+
+```
+stage: look|light|frame|output → {stage}; per-document UI state, never edits or evaluates the design; headless validation only
+```
+
+</details>
+
+<a id="command-view.shots_strip"></a>
+
+<a id="shots-strip"></a>
+
+### Shots Strip
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| visible | bool | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.shots_strip`
+
+**Parameters:**
+
+```
+visible: bool → {visible}; Render Shots strip UI preference. Headless echo only, no document edits or undo
+```
+
+</details>
+
+<a id="command-view.render_dock"></a>
+
+<a id="move-render-dock"></a>
+
+### Move Render Dock
+
+**Command group:** RENDER › SCENE
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| panel | inspector\|browser | Yes |  |
+| side | left\|right | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.render_dock`
+
+**Parameters:**
+
+```
+panel: inspector|browser; side: left|right → {panel, side}; Render dock UI preference; headless echo only, no document edits or undo
+```
+
+</details>
+
+<a id="command-view.layout"></a>
+
+<a id="workspace-layout"></a>
+
+### Workspace layout
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| mode | floating\|compact | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.layout`
+
+**Parameters:**
+
+```
+mode: floating|compact → validated workspace layout; display only, never opens a dialog
+```
+
+</details>
+
+<a id="command-view.history_layout"></a>
+
+<a id="history-layout"></a>
+
+### History layout
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| width | 1..1000000 | No |  |
+| dock | bottom\|left\|under_browser\|browser | No | browser: the history in the browser, no timeline |
+| collapsed | bool | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.history_layout`
+
+**Parameters:**
+
+```
+width?: 1..1000000; dock?: bottom|left|under_browser|browser (browser: the history in the browser, no timeline); collapsed?: bool → validated layout request; display only, never opens a dialog
+```
+
+</details>
+
+<a id="command-view.graphics_preset"></a>
+
+<a id="graphics-preset"></a>
+
+### Graphics Preset
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| preset | default\|performance\|quality | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.graphics_preset`
+
+**Parameters:**
+
+```
+preset: default|performance|quality → preset, enabled, display_quality, supersampling, supersampling_adaptive; Default: AO, Normal, no SSAA; Quality: AO, Fine, adaptive 2x SSAA; Performance: no AO, Normal, no SSAA
+```
+
+</details>
+
+<a id="command-view.ambient_occlusion"></a>
+
+<a id="ambient-occlusion"></a>
+
+### Ambient Occlusion
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| enabled | bool | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.ambient_occlusion`
+
+**Parameters:**
+
+```
+enabled: bool → enabled; apply soft contact shading in the GPU viewport
+```
+
+</details>
+
+<a id="command-view.isolate_others"></a>
+
+<a id="show-isolated-away-parts"></a>
+
+### Show Isolated-Away Parts
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| show | hidden\|transparent\|wireframe | No |  |
+| pick | bool | No | at least one |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.isolate_others`
+
+**Parameters:**
+
+```
+show?: hidden|transparent|wireframe, pick?: bool (at least one) → what was set; how the view shows the parts an Isolate hid: not at all, see-through, or as their edges, and whether a click on them selects them (pick: true) or goes through them; display only, never opens a dialog
+```
+
+</details>
+
+<a id="command-view.origin_axes_across_view"></a>
+
+<a id="origin-axes-across-the-whole-view"></a>
+
+### Origin Axes Across the Whole View
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| enabled | bool | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.origin_axes_across_view`
+
+**Parameters:**
+
+```
+enabled: bool → enabled; extend the origin axes across the view, or keep the short axes when false; display only, never opens a dialog
+```
+
+</details>
+
+<a id="command-view.perspective"></a>
+
+<a id="perspective-view"></a>
+
+### Perspective view
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| enabled | bool | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.perspective`
+
+**Parameters:**
+
+```
+enabled: bool → enabled; draw the view in perspective, or orthographic when false; a sketch being edited is always shown orthographic
+```
+
+</details>
+
+<a id="command-view.scale_bar"></a>
+
+<a id="scale-bar"></a>
+
+### Scale Bar
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| enabled | bool | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.scale_bar`
+
+**Parameters:**
+
+```
+enabled: bool → enabled; show a bar in the view's bottom left corner and the round length it stands for in the design's units (at the view's centre in perspective), or hide it when false; display only, never opens a dialog
+```
+
+</details>
+
+<a id="command-view.angle_readout"></a>
+
+<a id="view-angles"></a>
+
+### View Angles
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| enabled | bool | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.angle_readout`
+
+**Parameters:**
+
+```
+enabled: bool → enabled; show the view's pitch, yaw and roll (degrees, as view.apply's camera in radians) and Ortho or Persp under the orientation gizmo; display only, never opens a dialog
+```
+
+</details>
+
+<a id="command-view.navigate"></a>
+
+<a id="navigate-view"></a>

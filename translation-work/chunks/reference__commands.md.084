@@ -1,0 +1,106 @@
+### Extend
+
+**Command group:** SKETCH › MODIFY
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| curve | id | Yes |  |
+| at | [x,y] near the end to extend | Yes | a line runs on to the nearest curve, or the previewed reach when nothing is in the way; an arc grows along its circle and closes into a whole circle when nothing stops it |
+| curves | [id, id] | Yes | two lines or arcs of this sketch, grown until they meet and joined there |
+| at | [[x,y],[x,y]] | No | one point per curve: the end to grow; default the end nearest the meeting point |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.extend`
+
+**Parameters:**
+
+```
+curve: id, at: [x,y] near the end to extend (a line runs on to the nearest curve, or the previewed reach when nothing is in the way; an arc grows along its circle and closes into a whole circle when nothing stops it) | curves: [id, id] (two lines or arcs of this sketch, grown until they meet and joined there), at?: [[x,y],[x,y]] (one point per curve: the end to grow; default the end nearest the meeting point). `curve` and `curves` exclude each other; the two-curve form returns moved: the meeting point's id; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="command-sketch.break"></a>
+
+<a id="break"></a>
+
+### Break
+
+**Command group:** SKETCH › MODIFY
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.break`
+
+**Parameters:**
+
+```
+curve: id, at: [x,y] (split at the nearest crossing or constrained point on each side, keeping all pieces. At a shared end, the selected curve gets its own end there.) | points: [[x,y]…] (1…1000 positions projected onto the curve, with duplicates merged; a position on a point already held on the curve, such as a Divide Curve point, ends both pieces on that point; on a line or arc this includes a point held at another line's middle, such as a center rectangle's centre). A circle needs two distinct boundaries or projected points. A drawn 3D line or arc splits at the point of it over each place given, into lines or arcs of its circle; the new pieces are in created.wires. Breaking a circle of a sketch pattern releases the pattern (released_patterns: ids): the copies stay as ordinary geometry; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.scale"></a>
+
+<a id="sketch-scale"></a>
+
+### Sketch Scale
+
+**Command group:** SKETCH › MODIFY
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| entities | [curve/point ids] | Yes |  |
+| base | [x,y] or point ref | Yes |  |
+| factor | number | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.scale`
+
+**Parameters:**
+
+```
+entities: [curve/point ids], base: [x,y] or point ref, factor: number; the driving length and radius dimensions wholly inside the selection scale too (a formula becomes `(formula) * factor`); a hold tying the selection to a point that stays is let go when the scale moves away from it; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="command-sketch.transform"></a>
+
+<a id="transform"></a>
+
+### Transform
+
+**Command group:** SKETCH › MODIFY
+
+**Default keyboard shortcut:** G
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.transform`
+
+**Parameters:**
+
+```
+entities: [curve/point ids], factor?: number (scale), scale_x?, scale_y?: width and height factors apart, along the sketch's axes (default factor; a circle becomes an ellipse and an arc an exact rational spline; refused with texts, groups or driving dimensions in the selection), angle?: degrees (turn), center?: [x,y] or point ref (what scales and turns stay put; default [0,0]), translate?: [dx,dy] (applied last); scales, turns and moves in one step; a free point held only to the picked geometry (a rounded rectangle's centre) goes with it; returns `released`: the constraints tying the picked geometry to what stays that the change let go, as {id, kind}; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="command-sketch.move"></a>
+
+<a id="movecopy-sketch-entities"></a>

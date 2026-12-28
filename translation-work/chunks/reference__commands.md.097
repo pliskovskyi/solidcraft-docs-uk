@@ -1,0 +1,75 @@
+### Offset Surface
+
+**Command group:** SURFACE › CREATE
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| faces | [[x,y,z]] | Yes | points on the faces |
+| body |  | No |  |
+| distance | expr | Yes | signed, along the faces' normals; 0 copies the faces |
+| chain | bool | No | each pick's whole smooth chain of faces |
+| tolerance | expr | No | how far apart the offsets of two neighbouring faces may lie along their shared edge and still be joined into one edge, default 0.01 mm; it does not change any face's shape; faces across a sharp edge are joined exactly, without it |
+| stays_surface | bool | No | default true: a result whose shells close stays a surface body, which Stitch makes a solid; false: it becomes a solid, as features saved before it keep |
+| name | string | No | the feature's name in the timeline; default: a numbered name such as Fillet1 |
+| body_name | string | No | the new body's name: the first of body_names |
+| body_names | [string] or one string | No | the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `surface.offset`
+
+**Parameters:**
+
+```
+faces: [[x,y,z]] (points on the faces); body?; distance: expr (signed, along the faces' normals; 0 copies the faces); chain?: bool (each pick's whole smooth chain of faces); tolerance?: expr (how far apart the offsets of two neighbouring faces may lie along their shared edge and still be joined into one edge, default 0.01 mm; it does not change any face's shape; faces across a sharp edge are joined exactly, without it); corners?: extended|apart (default extended: picked faces that turn sharply across an edge they share move as one sheet, each extended until the offsets meet or trimmed where they cross; faces it cannot join (facing different ways, three on one edge, a face left with nothing) move apart, with a warning naming them; apart: each face moves on its own and they come apart there, as features saved before it build). Every face moves to its exact offset, none is fitted: a sphere stays a sphere, a spline face keeps its exact offset surface, and an offset that would fold a face over is refused. A new surface body; stays_surface?: bool (default true: a result whose shells close stays a surface body, which Stitch makes a solid; false: it becomes a solid, as features saved before it keep); name?: string (the feature's name in the timeline; default: a numbered name such as Fillet1); body_name?: string (the new body's name: the first of body_names); body_names?: [string] or one string (the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them). A body name has at most 128 characters and no control character (a line break, a tab)
+```
+
+</details>
+
+<a id="command-surface.midsurface"></a>
+
+<a id="midsurface"></a>
+
+### Midsurface
+
+**Command group:** SURFACE › CREATE
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body |  | Yes |  |
+| max_thickness | expr | No | default: the analysis's suggestion |
+| min_thickness | expr | No | default 0 |
+| min_aspect | number | No | default 5: walls whose span is less than this many times their thickness need a decision; lower flags fewer, higher more |
+| pairs | [[[x,y,z], [x,y,z]]] | No | a point on each face of each pair to build, as surface.midsurface_analyze lists them; default: the pairs it is sure of |
+| exclude | [[x,y,z]] | No | points on faces whose pairs are left out |
+| include_review_pairs | bool | No | default false |
+| carry_holes | bool | No | default true: holes through both faces stay holes |
+| suppress_holes_below | expr | No | default 0: holes no wider are filled |
+| keep_original | bool | No | default true |
+| stitch | bool | No | default true: one surface body sewn where sheets meet, edges where three meet left open, a solid where the sheets close, as surface.stitch's; false: a body per sheet, and per piece of a sheet a joint cut in pieces across a carried hole |
+| tolerance | expr | No | how far a freeform wall's sheet may lie from its true mid-surface; default 1% of the wall's thickness, at most 0.05 mm |
+| name | string | No | the feature's name in the timeline; default: a numbered name such as Fillet1 |
+| body_name | string | No | the new body's name: the first of body_names |
+| body_names | [string] or one string | No | the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `surface.midsurface`
+
+**Parameters:**
+
+```
+body; max_thickness?: expr (default: the analysis's suggestion); min_thickness?: expr (default 0); min_aspect?: number (default 5: walls whose span is less than this many times their thickness need a decision; lower flags fewer, higher more); pairs?: [[[x,y,z], [x,y,z]]] (a point on each face of each pair to build, as surface.midsurface_analyze lists them; default: the pairs it is sure of); exclude?: [[x,y,z]] (points on faces whose pairs are left out); include_review_pairs?: bool (default false); carry_holes?: bool (default true: holes through both faces stay holes); suppress_holes_below?: expr (default 0: holes no wider are filled); keep_original?: bool (default true); stitch?: bool (default true: one surface body sewn where sheets meet, edges where three meet left open, a solid where the sheets close, as surface.stitch's; false: a body per sheet, and per piece of a sheet a joint cut in pieces across a carried hole); tolerance?: expr (how far a freeform wall's sheet may lie from its true mid-surface; default 1% of the wall's thickness, at most 0.05 mm); faces_one_way?: bool (default true: two sheets that run on into each other across a seam a third ends on are joined there, so they face the same way whatever the order; false: sewn in the order they come, as features saved before it keep). The surface halfway between each pair of faces that face each other across material (flat walls, drafted walls up to 10 degrees on the plane bisecting their faces, round walls, and freeform walls: two faces of any kind, one the other's offset, proved within the tolerance), joined where flat and round walls meet. The feature stores the pairs chosen (a round pair not built yet among them); the reply's warning lists what is not covered; name?: string (the feature's name in the timeline; default: a numbered name such as Fillet1); body_name?: string (the new body's name: the first of body_names); body_names?: [string] or one string (the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them). A body name has at most 128 characters and no control character (a line break, a tab)
+```
+
+</details>
+
+<a id="command-surface.ruled"></a>
+
+<a id="ruled-surface"></a>

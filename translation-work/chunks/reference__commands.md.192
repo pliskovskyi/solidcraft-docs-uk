@@ -1,0 +1,240 @@
+### Size for a Hole
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| family | as parts.library lists it | Yes |  |
+| picks | [{type: face\|edge, body, index, point}] on a hole's bore wall or rim | Yes | the first is answered |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `parts.hole_size`
+
+**Parameters:**
+
+```
+family: as parts.library lists it; picks: [{type: face|edge, body, index, point}] on a hole's bore wall or rim (the first is answered) → diameter (mm), size? (the size parts.insert makes for that hole: the screw the hole is tapped for, or the bolt a clearance hole's feature was made for while the hole is ISO 273's for it, else the largest that fits it), thread? (the thread the hole's own feature taps it with)
+```
+
+</details>
+
+<a id="command-parts.resize"></a>
+
+<a id="change-part-size"></a>
+
+### Change Part Size
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| component | id\|name of an inserted part | Yes |  |
+| size |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `parts.resize`
+
+**Parameters:**
+
+```
+component: id|name of an inserted part; size?; length? — rebuilds it (joints keep it seated); thread?: cosmetic | modeled, as parts.insert takes it (left out: as the part has it)
+```
+
+</details>
+
+<a id="other-commands-pulley"></a>
+
+## Other commands: pulley
+
+<a id="command-pulley.insert"></a>
+
+<a id="insert-pulley"></a>
+
+### Insert Pulley
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| profile |  | Yes | gt2: 2 mm pitch \| htd3m \| htd5m |
+| teeth |  | Yes | 10..200: the grooves |
+| belt_width |  | No | mm, 1..100, default 6 for gt2, 9 for htd3m, 15 for htd5m; the toothed part is 1 mm wider so the belt runs free |
+| flanges |  | No | bool, default true: a flange at each end |
+| bore_diameter |  | No | mm: an axle hole; none without it |
+| bore_offset |  | No | mm: the hole's centre along +X |
+| name |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `pulley.insert`
+
+**Parameters:**
+
+```
+profile (gt2: 2 mm pitch | htd3m | htd5m), teeth (10..200: the grooves), belt_width? (mm, 1..100, default 6 for gt2, 9 for htd3m, 15 for htd5m; the toothed part is 1 mm wider so the belt runs free), flanges? (bool, default true: a flange at each end), bore_diameter? (mm: an axle hole; none without it), bore_offset? (mm: the hole's centre along +X), name? → component, occurrence, name, pitch_diameter, outside_diameter, width (mm, flanges included)
+```
+
+</details>
+
+<a id="other-commands-document"></a>
+
+## Other commands: document
+
+<a id="command-document.units"></a>
+
+<a id="change-design-units"></a>
+
+### Change Design Units
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| units | mm\|cm\|m\|in\|ft | Yes | display and unit-less parameters; values keep their meaning |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `document.units`
+
+**Parameters:**
+
+```
+units: mm|cm|m|in|ft (display and unit-less parameters; values keep their meaning)
+```
+
+</details>
+
+<a id="command-document.certify_geometry"></a>
+
+<a id="certify-geometry"></a>
+
+### Certify Geometry
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| on | bool | Yes | the design's blends, corner patches and offset sheets built with their bounds proved; off, the default, samples them, several times faster |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `document.certify_geometry`
+
+**Parameters:**
+
+```
+on: bool (the design's blends, corner patches and offset sheets built with their bounds proved; off, the default, samples them, several times faster)
+```
+
+</details>
+
+<a id="command-document.metadata"></a>
+
+<a id="design-properties"></a>
+
+### Design Properties
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `document.metadata`
+
+**Parameters:**
+
+```
+→ metadata: the design's metadata object as saved (other tools' keys too); properties: each of SolidCraft's design properties (project, part number, revision…), its text or null (absent, or not text)
+```
+
+</details>
+
+<a id="command-document.metadata.set"></a>
+
+<a id="change-design-properties"></a>
+
+### Change Design Properties
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `document.metadata.set`
+
+**Parameters:**
+
+```
+key and value, or values: {key: value, …} (all or nothing, one undo step). SolidCraft's keys, the ones document.metadata's properties lists, take text ("" or null removes); cache_level takes 1..9, how hard every save of this design compresses its saved model (1 fastest, 9 smallest; null: the default); also_export takes a list of stl, 3mf and step, the files every save of this design also writes beside it with the same name (Also save as, per design; [] or null: none); part_number_expression takes a text expression the part number follows as parameters change ("'STRIP-' + number(k, 0)", or a text parameter's name; a part_number set as text ends it); another tool's data goes under its reverse-DNS key such as com.example.tool (an object; null removes) → metadata, changed: [keys]
+```
+
+</details>
+
+<a id="command-document.metadata.remove"></a>
+
+<a id="remove-design-property"></a>
+
+### Remove Design Property
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| key | [keys] | Yes |  |
+| keys | [keys] | Yes | any key, also one another tool wrote |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `document.metadata.remove`
+
+**Parameters:**
+
+```
+key, or keys: [keys] (any key, also one another tool wrote) → metadata, removed: [keys that were there]
+```
+
+</details>
+
+<a id="command-document.inspect"></a>
+
+<a id="inspect-design"></a>
+
+### Inspect Design
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| measure | bool | No | include body measurements |
+| sketch_counts | bool | No | each sketch also gives its plane and its number of points and constraints |
+| history | bool | No | also undo_history and redo_history: the labels of the steps edit.undo and edit.redo would take, next first, with how many commands each takes back; nothing is undone |
+| timeline | true\| "summary"\| false | No | default; each feature as id, name, type, with error, warning, suppressed and rolled_back only when set; left out |
+| bodies | true\| "names"\| false | No | default; each body with visible, false when it is hidden itself, by a placement above it, by its Browser folder or by an Isolate; only the body names, nothing measured; left out |
+| limit | integer | No | >=1, at most this many entries in bodies and in timeline; adds bodies_total, bodies_truncated, timeline_total, timeline_truncated, offset and truncated |
+| offset | integer | No | >=0, skip this many entries first in bodies and in timeline |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `document.inspect`
+
+**Parameters:**
+
+```
+measure?: bool (include body measurements); sketch_counts?: bool (each sketch also gives its plane and its number of points and constraints); history?: bool (also undo_history and redo_history: the labels of the steps edit.undo and edit.redo would take, next first, with how many commands each takes back; nothing is undone); timeline?: true (default) | "summary" (each feature as id, name, type, with error, warning, suppressed and rolled_back only when set) | false (left out); bodies?: true (default; each body with visible, false when it is hidden itself, by a placement above it, by its Browser folder or by an Isolate) | "names" (only the body names, nothing measured) | false (left out); limit?: integer (>=1, at most this many entries in bodies and in timeline; adds bodies_total, bodies_truncated, timeline_total, timeline_truncated, offset and truncated); offset?: integer (>=0, skip this many entries first in bodies and in timeline)
+```
+
+</details>
+
+<a id="command-document.revision"></a>
+
+<a id="design-revision"></a>
+
+### Design Revision
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `document.revision`
+
+**Parameters:**
+
+```
+→ document_id (the open design's identity, new on opening or starting a design), revision (moves whenever the design, what is hidden or a component's uncaptured position changes, never on a selection or a view; from one counter for the whole run, so it never repeats). Read-only
+```
+
+</details>
+
+<a id="command-document.list"></a>
+
+<a id="list-designs"></a>

@@ -1,0 +1,92 @@
+### Corner Join
+
+**Command group:** SHEET METAL › MODIFY
+
+Read the [sheet metal guide](../guide/sheet-metal.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| overlap | length expression for partial_overlap only | Yes |  |
+| gap | length expression | No | default: sheet rule |
+| body | sheet body | No |  |
+| name | string | No | the feature's name in the timeline; default: a numbered name such as Fillet1 |
+| body_name | string | No | the new body's name: the first of body_names |
+| body_names | [string] or one string | No | the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sheet.corner_join`
+
+**Parameters:**
+
+```
+covering, covered: central edge names <face>|<face>, e.g. F3:bend.inner:F2:side:l1|F3:bottom:F2:side:l1; kind?: butt (default, a rip: both flanges cut back square by half the gap), partial_overlap or full_overlap; overlap: length expression for partial_overlap only; gap?: length expression (default: sheet rule); body?: sheet body; name?: string (the feature's name in the timeline; default: a numbered name such as Fillet1); body_name?: string (the new body's name: the first of body_names); body_names?: [string] or one string (the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them). A body name has at most 128 characters and no control character (a line break, a tab)
+```
+
+</details>
+
+<a id="command-sheet.unfold"></a>
+
+<a id="unfold"></a>
+
+### Unfold
+
+**Command group:** SHEET METAL › MODIFY
+
+Read the [sheet metal guide](../guide/sheet-metal.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body |  | No | default: the only one that isn't flat yet, or the one `fixed` is on |
+| fixed | [x,y,z] on the flat panel that stays where it is | No | default: the largest flat panel, or the one an earlier unfold of the sheet fixed |
+| name | string | No | the feature's name in the timeline; default: a numbered name such as Fillet1 |
+| body_name | string | No | the new body's name: the first of body_names |
+| body_names | [string] or one string | No | the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sheet.unfold`
+
+**Parameters:**
+
+```
+body? (default: the only one that isn't flat yet, or the one `fixed` is on) — all bends; fixed?: [x,y,z] on the flat panel that stays where it is (default: the largest flat panel, or the one an earlier unfold of the sheet fixed); name?: string (the feature's name in the timeline; default: a numbered name such as Fillet1); body_name?: string (the new body's name: the first of body_names); body_names?: [string] or one string (the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them). A body name has at most 128 characters and no control character (a line break, a tab)
+```
+
+</details>
+
+<a id="command-sheet.refold"></a>
+
+<a id="refold"></a>
+
+### Refold
+
+**Command group:** SHEET METAL › MODIFY
+
+Read the [sheet metal guide](../guide/sheet-metal.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body |  | No | default: the only unfolded sheet |
+| name | string | No | the feature's name in the timeline; default: a numbered name such as Fillet1 |
+| body_name | string | No | the new body's name: the first of body_names |
+| body_names | [string] or one string | No | the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sheet.refold`
+
+**Parameters:**
+
+```
+body? (default: the only unfolded sheet); name?: string (the feature's name in the timeline; default: a numbered name such as Fillet1); body_name?: string (the new body's name: the first of body_names); body_names?: [string] or one string (the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them). A body name has at most 128 characters and no control character (a line break, a tab)
+```
+
+</details>
+
+<a id="command-sheet.manage_rules"></a>
+
+<a id="sheet-metal-rules"></a>

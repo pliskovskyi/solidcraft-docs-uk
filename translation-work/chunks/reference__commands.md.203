@@ -1,0 +1,242 @@
+### Move Timeline Marker
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.rollback`
+
+**Parameters:**
+
+```
+position: number of features to keep active, or "end" (omit = end) | feature: id|name (the marker goes right after it); give one of them, not both (a null position is not given)
+```
+
+</details>
+
+<a id="command-timeline.roll_to"></a>
+
+<a id="roll-history-marker"></a>
+
+### Roll History Marker
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.roll_to`
+
+**Parameters:**
+
+```
+position: number of features to keep active, or "end" (omit = end) | feature: id|name (the marker goes right after it); give one of them, not both (a null position is not given)
+```
+
+</details>
+
+<a id="command-timeline.step_back"></a>
+
+<a id="step-history-back"></a>
+
+### Step History Back
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.step_back`
+
+**Parameters:**
+
+```
+→ marker: one step back, the marker rolling one feature back (the features after it are rebuilt); at the start of the history the marker stays
+```
+
+</details>
+
+<a id="command-timeline.step_forward"></a>
+
+<a id="step-history-forward"></a>
+
+### Step History Forward
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.step_forward`
+
+**Parameters:**
+
+```
+→ marker: one step forward, the marker rolling one feature forward; at the end of the history the marker stays
+```
+
+</details>
+
+<a id="command-timeline.roll_to_start"></a>
+
+<a id="roll-history-to-start"></a>
+
+### Roll History to Start
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.roll_to_start`
+
+**Parameters:**
+
+```
+→ marker: the marker to the start of the history, every feature rolled back; at the start of the history the marker stays
+```
+
+</details>
+
+<a id="command-timeline.roll_to_end"></a>
+
+<a id="roll-history-to-end"></a>
+
+### Roll History to End
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.roll_to_end`
+
+**Parameters:**
+
+```
+→ marker: the marker to the end of the history, every feature built; at the end of the history the marker stays
+```
+
+</details>
+
+<a id="command-timeline.reorder"></a>
+
+<a id="reorder-feature"></a>
+
+### Reorder Feature
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | id\|name | Yes |  |
+| position | its new index | Yes |  |
+| after | id\|name | Yes |  |
+| before | id\|name | Yes | exactly one; another feature, found in the timeline as it is when the command runs |
+| active | bool | No | true = it ends up before the history marker, false = behind it; other features keep their state |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.reorder`
+
+**Parameters:**
+
+```
+feature: id|name, position: its new index | after: id|name | before: id|name (exactly one; another feature, found in the timeline as it is when the command runs), active?: bool (true = it ends up before the history marker, false = behind it; other features keep their state); refused when a feature that worked would fail, unless allow_errors?: bool (default false): then made, and broken: [{feature, error}] lists the features it broke → feature, position: its index now, from: its index before, moved: bool, note?: why nothing moved, or that a position past the end meant the last slot, warnings?: [{feature, warning}] (the features whose warning the move gave, changed or ended: the warning now, null when it ended)
+```
+
+</details>
+
+<a id="command-timeline.reorder_many"></a>
+
+<a id="reorder-features"></a>
+
+### Reorder Features
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| features | [id\|name] | Yes |  |
+| position | insertion slot in the current history | Yes |  |
+| after | id\|name | Yes |  |
+| before | id\|name | Yes | exactly one; a feature not in `features`, found in the timeline as it is when the command runs |
+| active | bool | No | as timeline.reorder's |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.reorder_many`
+
+**Parameters:**
+
+```
+features: [id|name], position: insertion slot in the current history | after: id|name | before: id|name (exactly one; a feature not in `features`, found in the timeline as it is when the command runs); selected features keep their relative order; active?: bool (as timeline.reorder's); refused when a feature that worked would fail, unless allow_errors?: bool (default false): then made, and broken: [{feature, error}] lists the features it broke → warnings?: [{feature, warning}] (the features whose warning the move gave, changed or ended: the warning now, null when it ended)
+```
+
+</details>
+
+<a id="command-timeline.redefine"></a>
+
+<a id="edit-feature"></a>
+
+### Edit Feature
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | id\|name | Yes |  |
+| command | the feature's command id | Yes |  |
+| params | its parameters | Yes | the feature is rebuilt in place; an axis, direction, origin or translation equal to the saved one, in the component's coordinates as timeline.inspect prints it, is kept as saved, any other is read as the command reads it |
+| world | bool | No | default false: true reads every one in the world, also where it matches the saved numbers |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.redefine`
+
+**Parameters:**
+
+```
+feature: id|name, command: the feature's command id, params: its parameters (the feature is rebuilt in place; an axis, direction, origin or translation equal to the saved one, in the component's coordinates as timeline.inspect prints it, is kept as saved, any other is read as the command reads it), world?: bool (default false: true reads every one in the world, also where it matches the saved numbers) → feature, recomputed, restored, rolled_back: bool (the feature is after the history marker, so the edit is not built yet; `note` then says so), warning? (also says which values were kept as saved, or read in the world within 1e-9 of the saved ones, where the two readings differ)
+```
+
+</details>
+
+<a id="command-timeline.dependents"></a>
+
+<a id="feature-dependents"></a>
+
+### Feature Dependents
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | id\|name | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.dependents`
+
+**Parameters:**
+
+```
+feature: id|name → features deleted with it, and features that would fail without it
+```
+
+</details>
+
+<a id="command-timeline.suppress"></a>
+
+<a id="suppress-feature"></a>
+
+### Suppress Feature
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | id\|name | Yes |  |
+| features | [id\|name] | Yes |  |
+| groups | [timeline folder ids] | Yes | every feature and joint in those folders and their nested folders; one undo step |
+| suppressed | bool | No | default toggles: features and joints are all suppressed unless all of them already are, then all are unsuppressed |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.suppress`
+
+**Parameters:**
+
+```
+feature: id|name | features: [id|name] | groups: [timeline folder ids] (every feature and joint in those folders and their nested folders; one undo step), suppressed?: bool (default toggles: features and joints are all suppressed unless all of them already are, then all are unsuppressed) → feature: id (or features: [ids]; groups: [ids] and joints: [ids] when groups are given), suppressed, failing?: [{feature, error}] lists features that worked before the change and now fail, warnings?: [{feature, warning}] (the features whose warning the change gave, changed or ended: the warning now, null when it ended)
+```
+
+</details>
+
+<a id="command-timeline.edit"></a>
+
+<a id="edit-feature-1"></a>

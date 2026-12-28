@@ -1,0 +1,25 @@
+## When something goes wrong
+
+- **The curve is tiny or huge.** Check the numbers in the rule and the Start/End range: `sin`
+  never goes past 1, so `sin(x)` alone is at most 1 mm high. Multiply it (`8 * sin(x)`).
+- **The wave has too few bumps, or far too many.** Check the angle convention: `sin(x)` repeats every
+  `360` along x in a new curve, and every `2 * pi` in an older radians curve.
+- **The circle has a gap.** Starting at `0`, use `360` for `sin(t)` and `cos(t)` in a new curve.
+  Use `2 * pi` or `360 deg` for a curve that reads `t` in radians.
+- **An older script makes several profiles instead of one.** New equation curves read bare
+  trig arguments in degrees. For a radian involute parameter, use `cos(t rad)` and
+  `sin(t rad)`, keeping factors of `t` outside these functions unchanged. Replaying
+  commands creates new curves; opening an older saved design preserves its angle convention.
+- **A rule is rejected.** Use `*` for multiply (`2 * t`, not `2t`), and close every bracket.
+
+## For scripts and agents
+
+The commands are `sketch.equation_curve` and `sketch.equation_curve.edit` (see the
+[command reference](../reference/commands.md)). The curve is a fit point spline through points
+worked out from the rules, as many as keep it within the **Tolerance** (0.01 mm unless you set
+another), up to 500. Its points are fixed, so other curves can start at its ends. When a parameter
+a rule uses changes, the points follow. With a `z` formula the curve is a 3D sketch curve (a
+`wires` entry of the sketch) drawn through the same number of fit points, and the 3D sketch
+option must be on. Giving `z` turns a plane curve into a 3D one and `explicit: true` turns it
+back: each is a new curve, whose id the reply names. The pictures on this page come from the
+scripts in `docs/book/scripts/equation-*.json`.

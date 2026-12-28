@@ -1,0 +1,222 @@
+### Cam
+
+**Command group:** SOLID › ASSEMBLE
+
+Read the [components and joints guide](../guide/assemblies.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| a | the cam's joint | Yes | revolute |
+| follower | knife\|roller\|flat | No | default knife; flat: a face square to a slider's line |
+| radius | the roller's radius | No | mm, an expression or {circle: [x,y,z], occurrence?}: the roller's round face, which is its tip too |
+| flip | bool | No | ride the cam from the other side than the one the follower is on now |
+| link | index | No | replace that motion link; profile, follower, radius and tip left out then keep that cam's definition, picked profile and round face included, and flip left out keeps the side it rides from now |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `joint.cam`
+
+**Parameters:**
+
+```
+a: the cam's joint (revolute); b: the follower's joint, a slider (a translating follower) or a revolute (an oscillating one), b driven by a; profile: {sketch: id|name, index?: the profile (default: the largest)} | {edges: [[x,y,z]…] (points on edges of the cam's bodies forming one closed loop, world), occurrence?}: the cam's outline, in a plane square to its axis, read again whenever the design changes; follower?: knife|roller|flat (default knife; flat: a face square to a slider's line); radius?: the roller's radius (mm, an expression or {circle: [x,y,z], occurrence?}: the roller's round face, which is its tip too); tip?: a joint origin where the follower touches: its knife's point or its roller's centre, such as {circle: [x,y,z]} on the roller (needed for an oscillating follower; a translating one's line runs through it, by default along its slider's axis); flip?: bool (ride the cam from the other side than the one the follower is on now); link?: index (replace that motion link; profile, follower, radius and tip left out then keep that cam's definition, picked profile and round face included, and flip left out keeps the side it rides from now) → link, lift: {min, max, rise, unit} (b's travel over a turn of the cam), reverse (the side it rides from), follower_offset (mm: how far a translating follower's line passes from the cam's axis); b keeps where it is, also when the link replaces another (at the current pose)
+```
+
+</details>
+
+<a id="command-assembly.constraint.create"></a>
+
+<a id="constrain"></a>
+
+### Constrain
+
+**Command group:** SOLID › ASSEMBLE
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| type | mate\|flush\|distance\|concentric\|insert\|parallel\|perpendicular\|angle\|tangent\|point_on_axis\|center | Yes | a between-faces reference midway between two faces |
+| offset | the gap | No | mm or an expression; needed for distance |
+| angle | deg or an expression | No | needed for angle |
+| flip | turn b over | No |  |
+| name |  | No | default: the rule and a number, Mate1 |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `assembly.constraint.create`
+
+**Parameters:**
+
+```
+type: mate|flush|distance|concentric|insert|parallel|perpendicular|angle|tangent|point_on_axis|center (a between-faces reference midway between two faces); a, b: references, as joint.create's origins (a planar face or a datum plane for a plane, a round face, circle or axis for an axis, a point; b moves); offset?: the gap (mm or an expression; needed for distance); angle?: deg or an expression (needed for angle); flip?: turn b over; center_faces?: a mate between two planar faces only: true brings the two faces' centres together, so b moves sideways as well as across the gap (off by default: b keeps its place in the plane; any other rule or reference is refused); name? (default: the rule and a number, Mate1); quiet?. Kept as a joint of the kind the rule needs (mate, flush and center planar, distance planar or point on plane, concentric cylindrical, insert revolute, tangent line on plane, point on axis point on line), made where the parts are, so b moves no further than the rule needs → joint, name, dof, conflicts, fixed as joint.create
+```
+
+</details>
+
+<a id="command-contact.enable_sets"></a>
+
+<a id="enable-contact-sets"></a>
+
+### Enable Contact Sets
+
+**Command group:** SOLID › ASSEMBLE
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| enabled | bool | No | default true |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `contact.enable_sets`
+
+**Parameters:**
+
+```
+enabled?: bool (default true) — driving joints and motion studies stop where bodies in one contact set would pass through each other
+```
+
+</details>
+
+<a id="command-contact.enable_all"></a>
+
+<a id="enable-all-contact"></a>
+
+### Enable All Contact
+
+**Command group:** SOLID › ASSEMBLE
+
+Read the [solid features guide](../guide/features.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `contact.enable_all`
+
+**Parameters:**
+
+```
+every occurrence takes part in contact (one set of all)
+```
+
+</details>
+
+<a id="command-contact.disable_all"></a>
+
+<a id="disable-contact"></a>
+
+### Disable Contact
+
+**Command group:** SOLID › ASSEMBLE
+
+Read the [solid features guide](../guide/features.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `contact.disable_all`
+
+**Parameters:**
+
+```
+contact off
+```
+
+</details>
+
+<a id="command-contact.create"></a>
+
+<a id="new-contact-set"></a>
+
+### New Contact Set
+
+**Command group:** SOLID › ASSEMBLE
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| occurrences | [ids or names] | Yes | two or more |
+| name |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `contact.create`
+
+**Parameters:**
+
+```
+occurrences: [ids or names] (two or more); name?
+```
+
+</details>
+
+<a id="command-motion.study"></a>
+
+<a id="motion-study"></a>
+
+### Motion Study
+
+**Command group:** SOLID › ASSEMBLE
+
+Read the [components and joints guide](../guide/assemblies.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name |  | No |  |
+| study |  | No | edit an existing one |
+| steps |  | No | timeline length, default 100 |
+| keys | [{joint, index?, points: [[step, value], …], easings?, curves?, expressions?}] | No | values: degrees for angles, mm for distances, or expressions; optional `expressions` matches `points` in length with `null` for plain numbers so `motion.list` keys round-trip unchanged; expressions naming parameters are kept and re-evaluated when parameters or configurations change |
+| configs | [{step, config}] | No | step-keyed configuration switches |
+| params | [{step, name, value}] | No | step-keyed parameter overrides |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `motion.study`
+
+**Parameters:**
+
+```
+name?; study? (edit an existing one); steps? (timeline length, default 100); keys?: [{joint, index?, points: [[step, value], …], easings?, curves?, expressions?}] (values: degrees for angles, mm for distances, or expressions; optional `expressions` matches `points` in length with `null` for plain numbers so `motion.list` keys round-trip unchanged; expressions naming parameters are kept and re-evaluated when parameters or configurations change); configs?: [{step, config}] (step-keyed configuration switches); params?: [{step, name, value}] (step-keyed parameter overrides) → study, name, steps, keys, warnings?: [string] (one for each key that asks a joint value for more than its limits allow: motion.play holds the value at the limit)
+```
+
+</details>
+
+<a id="command-motion.trace"></a>
+
+<a id="motion-trace"></a>
+
+### Motion Trace
+
+**Command group:** SOLID › ASSEMBLE
+
+Read the [components and joints guide](../guide/assemblies.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| study | id\|name | Yes |  |
+| joint | id\|name with from and to | Yes | degrees for angles, mm for distances, or expressions |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `motion.trace`
+
+**Parameters:**
+
+```
+occurrence: id|name, or an occurrence path [ids] (an instance inside sub-assemblies); point: [x,y,z] world point on it, where it is placed now; study: id|name, or joint: id|name with from and to (degrees for angles, mm for distances, or expressions) and index? (which value, default 0); samples? (2…500, default the study's steps + 1, or 100) - the point's path as the study plays or the joint is driven, closed loops following → points: [[x,y,z]…] world positions, samples (taken), stopped_at (the sample where the motion stopped short; the trace ends there), stopped_by_loop, stopped_by_contact, unmoved?: [{joint, name, reason}] (when the point never moves: the driven joints that can move nothing, as motion.play lists them) (the design is not changed)
+```
+
+</details>
+
+<a id="command-explode.create"></a>
+
+<a id="exploded-view"></a>

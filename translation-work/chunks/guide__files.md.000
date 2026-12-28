@@ -1,0 +1,108 @@
+# Import and export
+
+Everything here starts from the **File** menu at the top left.
+
+<img class="dark-ui" src="../media/files/menu.png" alt="The File menu, numbered 1 to 5">
+<img class="light-ui" src="../media/files/menu.light.png" alt="The File menu, numbered 1 to 5">
+
+**1** Open a design (or a STEP, IGES or mesh file as a new one) · **2** Insert a file into the open
+design · **3** Save · **4** Export: meshes, STEP, a DXF of the view, URDF, JSON ·
+**5** Design properties
+
+| Format | Read | Write |
+|---|---|---|
+| `.sc` (versioned container or JSON design; `.solidcraft` files from earlier releases still open) | yes | yes |
+| `.scprt` part and `.scasm` assembly (the same design file as `.sc`, under another name) | yes | yes |
+| `.scdwg` drawing file (a drawing beside the design it draws) | yes | yes |
+| `.json` (self-contained plain JSON design) | yes | yes |
+| STEP (AP203, AP214, AP242) | solids, assemblies, units, names, colours, layers (as body folders) | AP242 with names, colours, the component tree and body folders (as layers); the curves of sketches when asked for |
+| Packed STEP (`.stpZ`, `.step.gz`) | as STEP: the one STEP file inside, packed with ZIP or GZip | |
+| STEP XML `.stpx` (AP242 Edition 3) | the assembly: parts, names and positions, with the solids of the STEP files it names in its folder (desktop app and command line) | |
+| IGES 5.3 | manifold solids, or trimmed surfaces sewn into solids | manifold solids with names and colours; the curves of sketches when asked for |
+| FreeCAD `.FCStd` | sketches and features (Pad, Pocket, Revolution, Groove, Fillet, Chamfer, primitives, Mirrored, patterns, a body's BaseFeature as its solid), else solids and sketches, through cadmpeg | |
+| Rhino `.3dm` | solids, through cadmpeg | Rhino 8, through cadmpeg: bodies with flat faces and straight edges exact, others as meshes; names and colours (desktop only) |
+| Creo `.prt` part, `.asm` assembly (also versioned, `part.prt.3`) | solids cadmpeg can read, through cadmpeg; an assembly's parts and subassemblies from the files beside it, each where the assembly places it (desktop and CLI; the browser reads parts only) | |
+| 3MF, STL, OBJ | mesh bodies | yes |
+| glTF 2.0 (`.glb`, `.gltf` with its `.bin` files) | mesh bodies in the node tree's components, materials as appearances | `.glb`: placed bodies with their colours, metallic and roughness, in metres with Y up |
+| OpenUSD (`.usd`, `.usda`, `.usdc`, `.usdz`), through cadmpeg | mesh bodies in the prim tree's components, materials as appearances; with `geometry: "exact"`, its B-reps as B-rep bodies | each body's mesh, named, with its exact B-rep where cadmpeg's model holds it; looks with metallic, roughness and opacity; the component tree; in metres with Z up, or meshes only with Y up for viewers (`purpose: distribution`) |
+| 3MF with face tags | as 3MF | each triangle tagged with its B-rep face, exact coordinates |
+| URDF | | the assembly as a robot: links with meshes, mass and inertia, joints from the assembly's joints |
+| DXF, SVG | into a sketch | sketches and flat patterns as DXF |
+| Airfoil coordinates (`.dat`, Selig or Lednicer) | into a sketch, as one spline at the chord you set | |
+| PNG, JPEG | canvases and decals | |
+
+**File → Export GLB…** (`file.export` with a `.glb` path) writes one binary glTF file for web viewers,
+renderers such as Blender, and game engines. Each body is a node named after it, where the design places
+it. Its colour, metallic and roughness become a glTF material, and a face with a look of its own gets that
+look. A body with no colour gets the Render workspace's grey. The file is in metres with Y up, as glTF
+requires, through one root node. A transparent body or face, and a body that a render setup gives an
+image texture or optics, are refused with a message that names the body, since the file would show it
+wrongly; leave such a body out with `bodies`. A refused export leaves a file already at the path as it was.
+
+**File → Export OpenUSD…** (`file.export` with a `.usd`, `.usda`, `.usdc` or `.usdz` path) writes an
+OpenUSD stage for NVIDIA Omniverse and Isaac Sim, Blender, Apple's tools and other USD viewers. The
+extension picks the encoding: `.usda` is text, `.usdc` and `.usd` are binary, and `.usdz` is a package of
+one text file with its images. The design is written straight into cadmpeg's model, which cadmpeg writes as USD. With
+no bodies chosen, each component placement is an `Xform` prim named after the occurrence, holding its
+component's bodies; a component placed more than once is written once, under the abstract `Prototypes`
+prim, and referenced at each placement. Chosen bodies are written where the design shows them, under one
+prim named after the design. Each body is a prim named after it, holding its exact B-rep (a `BrepArray`
+prim) and the mesh SolidCraft draws it with, made at the export's Mesh quality (`quality`: standard, fine
+or finest, as for STL). A mesh body has its mesh alone, and so has a body whose shape cadmpeg's model
+cannot hold exactly yet, with a warning naming it. Looks become `UsdPreviewSurface` materials named after them, with their colour,
+opacity (a transparent look stays transparent), metallic, roughness and index of refraction; a face with a
+look of its own gets that material. The stage is in metres with Z up and says so in its metadata.
+With `purpose: distribution`, the file is for a viewer or a game engine rather than a CAD program: each
+body is its mesh alone, the pictures shown on the model go into a `.usdz` package, and the stage has Y up,
+the whole design turned to stand in it under one prim. A body with no colour gets a grey material, the
+app's own default body colour, as a viewer may show a body without one in a look of its own. Use it for a
+`.usdz` to send to an iPhone or iPad, whose AR Quick Look shows the part at true size. On the command line
+it is `solidcraft-cli run --in part.sc --out part.usdz --purpose distribution`. File → Export OpenUSD writes the file for CAD. An export that
+writes physics keeps Z up whatever its purpose. An export that asks for `physics` but cannot write it
+(it names `bodies`, or the design has no components placed rigidly) writes no physics, says so in a warning
+and follows its purpose.
+With `physics: true`, an export of the whole design also writes OpenUSD physics for a simulator: its
+rigid, revolute, slider, cylindrical, planar and ball joints (revolute and slider joints keep their limits;
+the others are written without them, with a warning), each grounded placement fixed to the world, each
+placement of a component as a rigid body, each component's mass, centre of mass and principal inertia from
+its bodies' materials, and a physics scene. Gears between two revolute joints and a rack and pinion become
+PhysX gear and rack-and-pinion joints beside the articulation, which Newton does not read. With
+`couplings: mimic`, each motion link between revolute or slider joints (gears, a rack and pinion, a screw)
+becomes instead a mimic constraint on the joint it drives, inside the articulation, which Newton and Isaac
+Sim both read: the driven joint's value is the ratio times its driver's, with the ratio's sign. Between two
+joints of one kind it is written both as PhysX's mimic and as Newton's (`NewtonMimicAPI`), with MuJoCo's
+equality parameters (`MjcEqualityJointAPI`'s `solref` 0.005 s, critically damped, and a nearly hard
+`solimp`), so a coupling carrying load holds in Newton's MuJoCo solver. A chain of
+links is coupled to its farthest written driver. A driven joint without limits gets its driver's range
+through the link, which PhysX needs before it applies a mimic; `follower_margin` (degrees, or mm for a
+slider) widens it so the driver's own limit stops the pair first. A link whose driver has no limits, or
+whose joints are not in one articulation (PhysX applies a mimic only within one), stays a PhysX coupling
+joint, with a warning. Cams, suppressed joints and links of other joint kinds are left out with a warning.
+For a robot a simulator loads as it is: `floating_base: true` leaves the grounded placements free instead
+of fixed to the world (the articulation stays rooted there); `physics_scene: false` leaves the scene out,
+for an asset loaded into a simulator's own scene; `name` names the root prim; and
+`link_names: component` names each part placed once after its component (`Arm`, not `Arm_1`). The joints
+keep their names. Each revolute or slider joint's saved dynamics (`joint.dynamics`) go with it: a
+position drive as a `UsdPhysics` drive limited by the effort, the armature and speed limit as
+PhysX joint attributes, and the friction as PhysX's per-axis friction effort; Newton, which reads its own
+attributes, gets the armature, passive damping, friction and speed limit as `NewtonJointAPI`'s;
+`self_collision: false` (or `true`) turns an articulation's
+self-collision off (or on). Each body collides as `body.collision` says: `auto` and `mesh` as its
+mesh's convex hull, `box` and `sphere` as its bounding box or sphere (`cylinder` as the hull, with a
+warning) and `none` not at all; a body whose material has contact properties (`material.contact`:
+static and dynamic friction, restitution) has them bound to its collider as a physics material. They
+come along when a design is inserted into another or pasted there; a built-in material keeps the
+values this design gives it, if any.
+An open surface has no collision unless `box`, `sphere` or `cylinder` is
+chosen for it, and a warning says so. A cylindrical, planar or ball joint is written without its saved
+drive and dynamics, with a warning. With bodies chosen, a placement that is not rigid, or copies of a
+flexible subassembly in different poses, no physics is written, and a warning says why. With `render_setup: <name>` and a `.usdz` path, the images that render setup gives the
+bodies (base colour, roughness, metallic, and a normal map the file can show as the renderer does) go
+into the package, on each body's mesh; a `.usda` or `.usdc` file is written without them, with a warning.
+With `images: true` and a `.usdz` path, each picture shown on the model (a decal or a placed image) goes
+into the package as a body of its own in its component, named after it: a quad lifted 0.2 mm off each
+side, its image as its colour and, for a PNG with transparency, its opacity. A hidden picture is not
+written; a `.usda` or `.usdc` file, or an export of chosen bodies, leaves the pictures out with a warning.
+With `render_setup`, a body the setup gives optics is written as glass, in every encoding: the setup's
+index of refraction, and full transmission on the MaterialX OpenPBR shader with the colour 1 mm of the
+absorption leaves (a reader of the preview surface alone shows it opaque, and a warning says so).

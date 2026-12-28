@@ -1,0 +1,94 @@
+### Set T-spline Edge Continuity
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | id\|name of a T-spline Surface | Yes |  |
+| chart | its chart | No | default 0; any chart side of the side of the sheet, as for attach |
+| edge | [x,y,z] world point on an edge of its chain | Yes | the net's chain_edges[].at |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `surface.tspline.edge_order`
+
+**Parameters:**
+
+```
+feature: id|name of a T-spline Surface; side: s0|s1|t0|t1, a side attached to a body's edges; chart?: its chart (default 0; any chart side of the side of the sheet, as for attach); edge: [x,y,z] world point on an edge of its chain (the net's chain_edges[].at); order: g0|g1|g2 (or as_face, below), how the side meets the faces beside that edge alone (the orders attach builds; g1 and g2 where the cage is cubic across the side). The side is eased from one edge's order to the next over about one cage square past the vertex between them, so it stays smooth there; every other edge keeps its order. The side's own order takes the edge's own order away. The edge is kept by its persistent name, as the chain's edges are, so it keeps its order through upstream changes that keep it, and an edge the chain no longer holds loses it. A side along sketch curves takes g0 only: a higher order is refused with the reason. For a T-spline made by surface.tspline.fill or surface.tspline.replace, whose sides are always attached, `side` and `edge` may be left out: with `edge`, that edge of the opening or face alone changes; with `side` alone, every edge along that side; with neither, all of them. An edge is changed whole, also where a mark cuts it between two sides. order as_face lets a replacement meet its edges as the old face did (one edge or side only while the rest follow it: the net's fill_continuity.order is as_face). The layout stays; points you moved keep their places wherever they stay free, and the reply's refitted counts those that could not (g2 holds the first inner row too, g1 only the edge); an unshaped surface takes the smooth start of its new orders. Refused where the grid is so coarse that the sides would hold every point (split its squares first).
+```
+
+</details>
+
+<a id="command-surface.tspline.band"></a>
+
+<a id="set-t-spline-continuity-band"></a>
+
+### Set T-spline Continuity Band
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | id\|name of a T-spline Surface | Yes |  |
+| chart | its chart | No | default 0; any chart side of the side of the sheet, as for attach |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `surface.tspline.band`
+
+**Parameters:**
+
+```
+feature: id|name of a T-spline Surface; side: s0|s1|t0|t1, a side attached to a body's edges at g1 or g2; chart?: its chart (default 0; any chart side of the side of the sheet, as for attach); band: a fraction of the first cell from 0.1 to 0.5 (a thin band: the side's change of tangent, and curvature, stays within it, and outside it the sheet keeps the cage's shape), or "spread" (the cage's own reach, about two cells at g1, three at g2), which a side takes unless a thin band is asked for. A thin band that has no room on the grid, because a star point stands too near the side, is refused and changes nothing: split the squares beside the edge or round the star point first, or use spread. Where a later edit takes the room away, the side is built spread, says so in the feature's note, and takes its thin band again once it fits. At g2 a thin side's first inner row is free: its tangent handle. The band's lines are derived on every rebuild, never saved in the cage; the net lists each side's band (bands) with its width in mm, its tightest radius and its inner edge. A thin band can bend tightly: its radius is measured, never refused.
+```
+
+</details>
+
+<a id="command-surface.tspline.weight"></a>
+
+<a id="weight-t-spline-points"></a>
+
+### Weight T-spline Points
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | id\|name of a T-spline Surface | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `surface.tspline.weight`
+
+**Parameters:**
+
+```
+feature: id|name of a T-spline Surface; points: [[x,y,z]] world points, each picking the control point nearest it (not one an attached side locks); by?: one factor for every picked point's weight, more than 0 (above 1 pulls the surface towards the points, below 1 loosens it); to?: [w] one new weight per pick (give `by` or `to`). Weights go from 1/8 to 8, the hidden frame points' included; surface.tspline.weight_range gives the factors that keep the cage well formed. Each point keeps its place; the hidden frame points beyond the edge take their share, so the sheet's edge follows its edge points. The grid does not change.
+```
+
+</details>
+
+<a id="command-surface.tspline.weight_range"></a>
+
+<a id="read-t-spline-weight-range"></a>
+
+### Read T-spline Weight Range
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | id\|name of a T-spline Surface | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `surface.tspline.weight_range`
+
+**Parameters:**
+
+```
+feature: id|name of a T-spline Surface; points: [[x,y,z]] world points, each picking the control point nearest it (not one an attached side locks). Returns {min, max}: the factors surface.tspline.weight's `by` may scale those points' weights by, every weight staying within 1/8 to 8 and the cage well formed (exact to rounding).
+```
+
+</details>
+
+<a id="command-surface.tspline.fill"></a>
+
+<a id="fill-opening"></a>

@@ -1,0 +1,73 @@
+## Compact replies
+
+`execute` and `batch` default to `verbose: true`, preserving the full command results.
+For long modelling sessions, set `verbose: false` at the tool-argument level:
+
+```json
+{"name": "execute", "arguments": {"command": "solid.box", "params": {"length": 10, "width": 10, "height": 10}, "verbose": false}}
+```
+
+With `verbose: false`, a `created` list of more than 20 ids (a drawing of many curves) is left out and
+counted instead: `curve_count`, `constraint_count`, `dimension_count` and `point_count`.
+`sketch.inspect` lists every id.
+
+Feature replies omit the full `bodies` list while keeping `feature`, `name`,
+`created_bodies`, `changed_bodies` and `removed_bodies`. A cut can therefore report a
+changed body even when no body name was added or removed. Sketch replies keep new
+IDs under `created` and omit only identical top-level `points`, `curves`,
+`constraints` and `dimensions` lists. When a sketch command creates more points than
+its new curves have ends (the poles of an offset's splines), `created.points` becomes
+`created.point_count`: refer to those curves by their ids. A `sketch.move_points` reply gives
+`moved_count` and `reached` (true when every point reached its target) instead of the `moved`
+list, and lists only the moves that missed under `not_reached` (`point`, `to`, `at`).
+An export's mesh warnings (STL, OBJ and 3MF: faces left short of the smallest angle asked or
+off the surface, edges off the curve) are counted. Two or more lines of one kind become one line
+that gives how many there were, the bounds or reasons that stopped the mesh, the worst of them and
+the bodies they are on, for example
+`3 faces short of the 25° asked (stopped by: Corner, Points); the sharpest: smallest angle 3.00°
+("Base": face 9); bodies: "Lid" (1), "Base" (2)`. A face past its chord tolerance is never counted with
+one within it, and a surface or curve summary gives the chord tolerance of the face or edge it
+names. Body names are quoted, and faces that no bound stopped are counted as "nothing stopped
+N faces". `warning_count` gives the number of lines that `verbose: true` lists, and is there only
+when some lines were counted together. An export with one warning, or with no two warnings of one
+kind, keeps its `warnings` list as it is and has no `warning_count`: the length of `warnings` is the
+count. A line in a wording the compact reply doesn't know stays as it is.
+
+A `warning` that is null is left out. A null `error` stays, so a client that reads `error` still
+finds it. A `display_value` the same as `value` (a new parameter in its own unit) is left out.
+
+`timeline.export_script` with a `path` writes the script and replies with `path` (as given),
+`absolute_path` (the file written, in full: a relative `path` resolves against the folder the app
+runs in), `bytes` (its size) and `steps`. `absolute_path` is left out when it can't be worked out:
+in browser storage, or when the app's folder has a name that isn't valid UTF-8. On Linux and macOS
+a `..` stays in it, because removing it from the text alone would name another file when the folder
+before it is a symbolic link; Windows removes it, as Windows resolves the path that way itself. The compact reply leaves the script itself out, as it is in the file. An older app
+that gives no `bytes` keeps the script in the reply.
+
+All other fields and errors are unchanged;
+inspection commands still return their complete results. Compaction uses the
+engine's reply directly, without an additional design-inspection request.
+
+For drawings and configurations, ask for a short reply in the command's `params`, independently
+of `verbose`:
+
+```json
+{"name": "execute", "arguments": {"command": "config.activate", "params": {"row": "Large", "reply": "short"}}}
+```
+
+- `drawing.create` and `drawing.open`: `{id, name, sheets: [{id, name, views}]}`, where `views`
+  is the number of views on that sheet. Title blocks and view records are left out.
+- `config.table`: `{columns, rows: [{id, name}], row_count, active}`. `columns` lists column keys;
+  cells, rules, rebuild problems and style records are left out.
+- `config.activate`: `{active, row_count, errors, created_bodies, changed_bodies, removed_bodies}`.
+  The body lists give names before and after the switch; `changed_bodies` lists existing bodies
+  whose exact geometry or topology differs, and mesh bodies whose held shape was replaced.
+  Feature failures stay in `errors`, as in the full
+  reply. The active row's `failures` (including joint and face-colour problems), `warnings` and
+  `sketches` are also kept when nonempty, and `style_error` when present. The configuration table,
+  rule trace and style records are left out.
+
+`active` is the row's name, or `null` when no row is active. Leaving out `reply`, or setting it
+to `"full"`, keeps each command's full reply. The same parameter works in `batch` steps and
+direct engine calls; `verbose: false` alone does not shorten these replies. Use `drawing.inspect`
+or `config.table` without `reply: "short"` when the full records are needed.

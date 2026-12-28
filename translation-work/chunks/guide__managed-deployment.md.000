@@ -1,0 +1,18 @@
+# Managing SolidCraft in an organization
+
+An administrator can set some SolidCraft settings for everyone who uses a computer: with Group
+Policy or Microsoft Intune on Windows, a configuration profile or MDM on macOS, and a file in
+`/etc` on Linux and FreeBSD. A setting under policy shows in Preferences as **Set by your
+organization**, and people cannot change it. While any policy is set, SolidCraft says it is
+**Managed by** the organization.
+
+A computer without a policy behaves exactly as before. SolidCraft only reads the policy: it
+writes nothing, and it sends nothing about the policy anywhere.
+
+## Install
+
+The Windows installer (`solidcraft-windows-x64.msi`, also arm64 and x86) installs for all users.
+`msiexec /i solidcraft-windows-x64.msi /qn` installs it without questions, so a deployment tool
+can run it. People without administrator rights can install it just for themselves instead
+([Getting started](getting-started.md#installing-on-windows)); policies under
+`HKLM\Software\Policies\SolidCraft` apply to that copy too.

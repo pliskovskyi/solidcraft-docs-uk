@@ -1,0 +1,369 @@
+### Change Library Entry
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| entry | id | Yes |  |
+| revision | the one read | Yes | 64 hex digits |
+| definition |  | Yes |  |
+| provenance |  | No | default: kept |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `library.entry.edit`
+
+**Parameters:**
+
+```
+entry: id, revision: the one read (64 hex digits), definition, provenance? (default: kept); refused when the file changed since; the id stays, the revision changes
+```
+
+</details>
+
+<a id="command-library.entry.remove"></a>
+
+<a id="remove-library-entry"></a>
+
+### Remove Library Entry
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| entry | id | Yes |  |
+| revision | the one read | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `library.entry.remove`
+
+**Parameters:**
+
+```
+entry: id, revision: the one read; its file moves to the library's .removed folder, never deleted; refused when the file changed since
+```
+
+</details>
+
+<a id="command-library.entry.copy"></a>
+
+<a id="copy-library-entry"></a>
+
+### Copy Library Entry
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| entry | id | Yes | any library, the built-in one too |
+| to | a library id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `library.entry.copy`
+
+**Parameters:**
+
+```
+entry: id (any library, the built-in one too), to: a library id; a new entry there under a new id, with the same values and provenance
+```
+
+</details>
+
+<a id="command-library.entry.status"></a>
+
+<a id="check-library-copies"></a>
+
+### Check Library Copies
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| materials | [design material names] | No |  |
+| looks |  | No | default: true without materials |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `library.entry.status`
+
+**Parameters:**
+
+```
+materials?: [design material names], looks? (default: true without materials) → copies: [{kind, name, targets?, entry, revision, state, changed_here_too?, current_revision?, why?}], each design material and look copied from a library (material.assign / appearance.assign with entry); state up_to_date | changed_here | out_of_date | entry_missing | library_unavailable | library_not_listed | receipt_damaged; reads no files
+```
+
+</details>
+
+<a id="command-library.entry.update"></a>
+
+<a id="update-from-library"></a>
+
+### Update from Library
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `library.entry.update`
+
+**Parameters:**
+
+```
+materials?: [design material names], looks?: [entry ids], all?: bool, discard_changes? false: each copy takes its entry's current values and receipt in one undo step; names, bodies and uses stay; a copy changed in this design needs discard_changes; one whose entry can't be used is refused with why
+```
+
+</details>
+
+<a id="command-library.entry.favorite"></a>
+
+<a id="star-library-entry"></a>
+
+### Star Library Entry
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| entry | id | Yes |  |
+| favorite | bool | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `library.entry.favorite`
+
+**Parameters:**
+
+```
+entry: id, favorite: bool → entry, kind, favorite, look? (an appearance's, as appearance.favorite gives it); only a usable entry is starred; any material's star can go, an appearance's while its entry can be read; at most 256 material stars and 256 Render library favorites; the app keeps them (a material's in library_favorites, an appearance's in render_library_favorites); no document change
+```
+
+</details>
+
+<a id="command-library.entry.picks"></a>
+
+<a id="list-starred-and-recent-library-entries"></a>
+
+### List Starred and Recent Library Entries
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `library.entry.picks`
+
+**Parameters:**
+
+```
+→ favorites: [{entry, kind, name, state, why}] (starred material entries), recent: [...] (entries copied into a design, newest first); state usable | entry_missing | library_unavailable | library_not_listed; none is left out; reads no files
+```
+
+</details>
+
+<a id="other-commands-tab"></a>
+
+## Other commands: tab
+
+<a id="command-tab.layout.apply"></a>
+
+<a id="apply-view-layout"></a>
+
+### Apply View Layout
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name | a saved view layout | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.layout.apply`
+
+**Parameters:**
+
+```
+name: a saved view layout → name; arranges the current design's views in the saved window setup
+```
+
+</details>
+
+<a id="command-tab.layout.list"></a>
+
+<a id="list-saved-view-layouts"></a>
+
+### List Saved View Layouts
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.layout.list`
+
+**Parameters:**
+
+```
+no parameters → layouts: names of the app's saved view layouts; read-only
+```
+
+</details>
+
+<a id="command-tab.layout.remove"></a>
+
+<a id="remove-saved-view-layout"></a>
+
+### Remove Saved View Layout
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name | a saved view layout | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.layout.remove`
+
+**Parameters:**
+
+```
+name: a saved view layout → name; removes it from the app's saved layouts
+```
+
+</details>
+
+<a id="command-tab.layout.rename"></a>
+
+<a id="rename-saved-view-layout"></a>
+
+### Rename Saved View Layout
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name | a saved view layout | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.layout.rename`
+
+**Parameters:**
+
+```
+name: a saved view layout; new_name: 1 to 64 characters after trimming, no control characters → name, new_name
+```
+
+</details>
+
+<a id="command-tab.layout.save"></a>
+
+<a id="save-view-layout"></a>
+
+### Save View Layout
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.layout.save`
+
+**Parameters:**
+
+```
+name: 1 to 64 characters after trimming, no control characters → name; saves the current window setup for reuse with any design
+```
+
+</details>
+
+<a id="command-tab.view.open"></a>
+
+<a id="open-another-view"></a>
+
+### Open Another View
+
+**Default keyboard shortcut:** Ctrl+T
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| kind | model\|sheet\|render\|animation | No | default: the active view's kind |
+| subject | encoded drawing id / encoded sheet id | No | legacy bare sheet id when unambiguous |
+| reuse | bool | No | default: true with a subject, false opens another view |
+| window | id | No | default: last focused |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.open`
+
+**Parameters:**
+
+```
+kind?: model|sheet|render|animation (default: the active view's kind); subject?: encoded drawing id / encoded sheet id (legacy bare sheet id when unambiguous); reuse?: bool (default: true with a subject, false opens another view); window?: id (default: last focused) → the request, id: the view now shown; the window opens a sub-tab of the shown design; never edits the design or opens a dialog
+```
+
+</details>
+
+<a id="command-tab.view.close"></a>
+
+<a id="close-view"></a>
+
+### Close View
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| id | the view | No | default: the active one |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.close`
+
+**Parameters:**
+
+```
+id?: the view (default: the active one) → id; closes it, which Reopen Closed View undoes; the last view of a design never closes (an error); never opens a dialog
+```
+
+</details>
+
+<a id="command-tab.view.close_others"></a>
+
+<a id="close-other-views"></a>
+
+### Close Other Views
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| id | the view to keep | No | default: active |
+| window | id | No | default: the named view's window or last focused |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.close_others`
+
+**Parameters:**
+
+```
+id?: the view to keep (default: active); window?: id (default: the named view's window or last focused) → id, window; closes the other views in that window
+```
+
+</details>
+
+<a id="command-tab.view.close_right"></a>
+
+<a id="close-views-to-the-right"></a>
+
+### Close Views to the Right
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| id | the view to keep | No | default: active |
+| window | id | No | default: the named view's window or last focused |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.close_right`
+
+**Parameters:**
+
+```
+id?: the view to keep (default: active); window?: id (default: the named view's window or last focused) → id, window; closes the views to the right of that view in that window
+```
+
+</details>
+
+<a id="command-tab.view.pop_out"></a>
+
+<a id="open-view-in-new-window"></a>

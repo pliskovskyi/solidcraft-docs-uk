@@ -1,0 +1,76 @@
+## A typical session
+
+```text
+→ {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"me","version":"1"}}}
+→ {"jsonrpc":"2.0","method":"notifications/initialized"}
+→ {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"batch","arguments":{"commands":[
+     {"command":"sketch.create","params":{"plane":"XY"}},
+     {"command":"sketch.rectangle.two_point","params":{"p0":[0,0],"p1":[40,30]}},
+     {"command":"sketch.finish"},
+     {"command":"solid.extrude","params":{"distance":20}},
+     {"command":"solid.fillet","params":{"edges":[[0,0,10]],"radius":3}},
+     {"command":"sketch.create","params":{"plane":"XY"}},
+     {"command":"sketch.circle.center","params":{"center":[20,15],"radius":5}},
+     {"command":"solid.extrude","params":{"distance":20,"operation":"cut"}}]}}}
+← {"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"{\"ok\": true, \"completed\": 8, \"results\": [...]}"}]}}
+→ {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"measure","arguments":{}}}
+← … "total": {"volume_mm3": 22390.6, …}
+→ {"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"screenshot","arguments":{"view":"iso"}}}
+← {"jsonrpc":"2.0","id":4,"result":{"content":[{"type":"image","mimeType":"image/png","data":"iVBORw0…"},{"type":"text","text":"{\"source\":\"model\",…}"}]}}
+→ {"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"export","arguments":{"path":"/tmp/part.step"}}}
+```
+
+The tests in `crates/mcp/src/tests.rs` run sessions like this (box → fillet → hole, parameters,
+batch rollback, hostile arguments) and check the results only through MCP.
+
+For a compact sheet-metal flat pattern, call `execute {command: "sheet.flat_pattern", params: {summary: true}}`. The result keeps the size, bends and `cutout_shapes`, returns `outline_shapes` (circles, lines and arcs (free-form outlines fitted within 0.001 mm)), and omits the duplicate outline and cut-out point lists. Pockets keep their depth and shape data. The default reply is unchanged.
+
+## Trace canvas regions with independent tolerances
+
+`canvas.to_sketch` accepts `regions` when selected regions need different colour
+tolerances. Each entry supplies a canvas-plane point in millimetres and a tolerance
+from 0 to 100. Supply one to 64 entries. The command creates one sketch from their
+union. For example:
+
+```json
+{"canvas": "Logo", "regions": [{"at": [10, 5], "tolerance": 12}, {"at": [25, 5], "tolerance": 30}]}
+```
+
+Do not combine `regions` with `at` or the top-level `tolerance`. Existing single-point
+and point-list `at` calls keep their global tolerance and existing behaviour. The
+optional `resolution` parameter sets the longest working side in pixels. It accepts
+whole numbers from 1 to 40000000 and defaults to 512. The source is never enlarged.
+For example, add `"resolution": 2048` to a region or legacy `at` call. The same chosen
+resolution is used for tracing; this parameter is independent of SVG insertion's
+resolution option. Programmatic calls do not open the Trace Region card.
+For explicit regions, set `"keep_small_contours": true` to retain small
+contours. Omitting it or setting it to false preserves existing filtering.
+
+The interactive Trace Region card shares one tolerance by default. With
+**Set tolerance per region** on, the slider edits the active region and each
+additional region starts at 20%. Programmatic calls use `regions` directly.
+
+Command catalogue entries (`engine.commands`, `solidcraft-cli commands`, and MCP
+`list_commands` with `compact: false`) include `ribbon`, a list of default built-in
+placements `{tab, group, label, in_menu}`. Names are English captions; `in_menu`
+marks a group menu entry rather than a promoted button. For example, `sketch.create`
+includes Model › Sketch › New Sketch, and `parameters.change` includes Configure.
+An empty list means the command has no ribbon placement. These defaults precede
+user customisation and responsive overflow. The existing `label`, `tab`, and
+`panel` fields retain the command's own label and legacy categories; they do not
+describe ribbon placement. MCP field projections can select `ribbon`, for example
+with `fields: ["id", "ribbon"]`.
+
+## Naming bodies in scripts
+
+Automatic names such as `Body1` and `Body2` are numbered in the order bodies are created, so
+inserting a feature before them can change which body gets which number. They are not stable
+references for scripts. When creating a body, pass `body_name` to commands such as
+`solid.extrude` or `solid.box`, then use that name in later commands. For example, use
+`"body_name": "Mounting plate"` and refer to it as `"body": "Mounting plate"`.
+See [solid features](features.md) for body creation tools.
+
+## See also
+
+- [Agent chat](agent-chat.md) for the in-app Assistant panel (ACP coding agents and API endpoints).
+- [Local models with the Assistant](local-models.md) for running Ollama or LM Studio with the in-app Assistant.

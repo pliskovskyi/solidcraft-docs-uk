@@ -1,0 +1,113 @@
+## Тести
+
+| Що | Де | Запуск |
+|---|---|---|
+| Модульні тести та тести рушія | поруч із кодом або у файлах `*_tests.rs` | `cargo xtask test` (або `cargo test --workspace --profile ci`) |
+| Сценарії інтерфейсу користувача | `crates/ui-egui/tests/scenarios/*.json` | частина `cargo test` |
+| Еталонні тести | `cargo xtask oracle` | `tests/oracle/` (див. нижче) |
+
+Еталоном того, що будує ядро, є драбина випадків ядра (`tests/kernel-cases/ladder/`,
+`cargo xtask kernel-cases --ladder`, [docs/kernel-ladder.md](docs/kernel-ladder.md)).
+
+**Випадки ядра потрапляють до solidcore.** Випадок, який перевіряє операцію ядра (булеву операцію, згладжування, оболонку, протягування, геометрію імпорту), є новим записом у корпусі solidcore,
+`solidcore/crates/solidcore/tests/kernel_cases/<area>/` у цьому репозиторії, з відповіддю в замкненій формі або точною. Створіть його чернетку як випадок оснащення (rig case) тут, експортуйте за допомогою
+`cargo xtask kernel-cases --area <area> --export DIR`, додайте `DIR/<area>/<case>.json` та його
+`.bodies.json.gz` до `solidcore` і видаліть чернетку; або напишіть запис вручну, як описано в README цієї папки. Робочий процес дзеркалювання надсилає зміни до
+[tangency-labs/solidcore](https://github.com/tangency-labs/solidcore). `tests/kernel-cases/` не приймає
+нових випадків: його список `CASES` лише зменшується (`cargo xtask lists`). Випадки рівня застосунку (що робить команда, інтерфейс користувача, правила продукту) залишаються в SolidCraft як тести в наявному тестовому файлі їхньої області або як сценарії інтерфейсу користувача.
+
+Корпус іменування перевіряє постійні імена: кожне ім’я, яке зберігає проєкт корпусу, досі знаходить грань або ребро, і дві збірки називають його грані та ребра однаково
+(`cargo test --profile ci -p solidcraft-cli --test naming_corpus`).
+[docs/mutation-testing.md](docs/mutation-testing.md) показує, як знайти поведінку ядра, яку пропускають ці набори тестів чорного ящика.
+
+**Сценарії інтерфейсу користувача** керують реальним застосунком у фоновому режимі (headless): запускають інструмент, клацають площину або точку ескізу, натискають клавіші, а потім перевіряють результат.
+
+```json
+[
+  {"start": "sketch.create"},
+  {"click": {"plane": "XY"}},
+  {"start": "sketch.rectangle.two_point"},
+  {"click": {"sketch": [0, 0]}},
+  {"click": {"sketch": [40, 30]}},
+  {"expect": {"errors": 0}}
+]
+```
+
+Новий файл `.json` у цій папці підхоплюється автоматично. Щоб зафіксувати помилку до її виправлення, додайте `{"pending": "why"}` у сценарій і видаліть це в PR, який виправляє помилку.
+
+**Тест, що не проходить, без його виправлення не можна злити як є:** це зробить CI гілки `main` червоним для всіх.
+Або додайте виправлення в той самий PR, або позначте тест як `#[ignore = "fails until #123 is fixed"]`
+(тоді його можна буде злити відразу), і видаліть цей рядок у PR, який виправляє помилку.
+
+**Використовуйте профіль `ci`.** CI запускає тести з `--profile ci`: легка оптимізація, таблиці рядків,
+без LTO та з вимкненими налагоджувальними твердженнями (debug assertions). Він
+збирається в кілька разів швидше, ніж `--release`. Якщо тест не проходить лише у звичайній налагоджувальній збірці (debug build), вкажіть це в PR. `cargo xtask test` збирає тести з ним, а потім запускає кожен тестовий бінарний файл одночасно
+(`cargo test` запускає їх один за одним); аргументи після `--` передаються кожному бінарному файлу, наприклад
+`cargo xtask test -- shell`. Збірки та тести типово використовують усі ваші ядра; ніщо в
+репозиторії їх не обмежує. Лише якщо ви хочете залучити менше ядер (скажімо, щоб спільна машина залишалася придатною для використання), встановіть для
+`SOLIDCRAFT_TEST_JOBS` додатне ціле число: це обмежує кількість команд верхнього рівня для тестів/побічних перевірок, які
+`cargo xtask test` та `cargo xtask ci` запускають одночасно, а послідовний воркер wasm/doc
+займає один із цих слотів. Кожен бінарний файл і побічна перевірка все одно запускаються після збоїв.
+Без цієї змінної наявна паралельність залишається незмінною. Якщо її встановлено, кожен тестовий бінарний файл
+успадковує `RUST_TEST_THREADS` та `ACTION_MATRIX_JOBS` зі значенням `max(1, cpus / jobs)` — паралелізм машини, розподілений між запущеними бінарними файлами, — якщо ви не встановите жодну з них явно;
+явні перевизначення від викликача завжди мають пріоритет. Налаштування завдань збірки Cargo залишається незалежним перевизначенням викликача; це обмеження не змінює фільтри тестів, тайм-аути або базові лінії (baselines).
+Тести в групі `gpu-path` для nextest (`.config/nextest.toml`: трасувальника шляхів на GPU) виконуються по одному у власній пакетній обробці, як і під nextest, якщо ви самі не виберете тести або потоки (аргументи тесту після `--` або `RUST_TEST_THREADS`).
+Тести виконуються паралельно один з одним на завантаженій машині, тому тест не повинен залежати від реального часу (wall-clock timing).
+
+**Готові pull request-и тестують те, чого вони торкаються.** CI зіставляє змінені файли з пакетами робочого середовища і
+запускає Clippy, тестову збірку та тести для них і їхніх залежностей.
+[Селектор пакетів](scripts/ci/affected.py) та [робочий процес CI](.github/workflows/ci.yml) визначають,
+які зміни потребують нативних перевірок; зміни в документації, пакуванні, інших робочих процесах і лише в скриптах ботів
+запускають тільки перевірки репозиторію, у pull request-ах та в `main`. Зміни в масштабах усього робочого середовища,
+групи черги злиття (merge-queue), нічні запуски та робочий процес Run вибирають усе робоче середовище повністю. Push у `main`
+повторно використовує успішний запуск черги злиття для того самого коміту і виконує лише перевірки репозиторію,
+якщо з моменту останнього успішного push у `main` код не змінювався; інакше запускається повний
+набір тестів. Тести документації, еталонні тести та завдання для Windows запускаються лише в `main` та в нічних збірках.
+
+**CI шардує тести.** Одне завдання збирає їх в архів cargo-nextest; два шарди запускаються в
+pull request-ах і чотири — під час повної валідації. Кожен тест виконується у власному процесі: не покладайтеся
+на стан, залишений іншим тестом.
+У pull request-ах пропускається кілька важких тестів (від однієї до дванадцяти хвилин кожен), які виконуються під час повної валідації
+(черга злиття, нічні збірки, ручні запуски та push у `main`, які ще не були протестовані чергою).
+Перевіряйте цю валідацію після злиття. Вони перелічені в
+`.config/nextest.toml` та на [сторінці тестування](docs/book/src/dev/testing.md):
+
+- `solidcraft-engine`: `tests::hostile_params_never_panic`, усе в `tests::robustness`,
+  `pattern_suppress_tests::enclosure_arc_extinction_keeps_a_real_sharp_inner_lip_after_resize_and_reopen`,
+  `pattern_suppress_tests::enclosure_datums_follow_wall_height_and_board_depth_with_material_proofs`,
+  `cmd::plastic::tests::enclosure_snap_fit_follows_resized_front_wall`, контрактні тести `atomic_commands`
+- `solidcraft-kernel`: `tests::boolean_identity_on_tangent_primitives`, `tspline::tests::hostile_tsplines_never_panic` та тести властивостей `boolean_props`
+  (вони запускаються лише в нічному завданні «Property tests»: їхні вхідні дані випадкові, тому `main` їх також пропускає)
+- `solidcraft-ui-egui` сценарії: `acceptance_sensor_enclosure`
+- тести, які займають понад хвилину на CI-ранері (#25666):
+  - `solidcraft-engine`: `cmd::features_more::tests::a_tapered_text_joins_a_block_on_its_face_or_hanging_over_its_edge`,
+    `thread_tests::flat_flank_threads_on_holes_beside_each_other_all_build`,
+    `cmd::drawing_revision::tests::hostile_revision_calls_are_refused`,
+    `cmd::shaft_spline::tests::hostile_parameters_never_panic_and_absurd_values_are_refused`,
+    `cmd::sketch_modify::tests::pattern_tests::a_pattern_too_large_to_solve_says_why`,
+    `cmd::sheet::convert_tests::recognize::a_perforated_channel_read_back_from_step_finds_its_bends_and_holes`
+  - `solidcraft-ui-egui`: `icon_audit::requested_menu_icons_have_artwork_and_match_manifest`,
+    `file_load_ui_tests::insert_design_reads_the_saved_design_while_the_window_draws`,
+    `prefs::tests::smed_is_a_driver_choice_where_it_runs`
+  - `solidcraft-doc`: `eval::cost_tests::a_modelled_thread_on_holes_apart_matches_one_thread_per_hole`
+  - `solidcraft-kernel`: `sweep_rails_tests::a_rail_along_a_dense_polyline_joins_its_runs_in_a_balanced_union`,
+    `tests::fillet_tabbed_plate_outer_loop_and_partial_selection_after_hole`
+  - `solidcraft-smlib`: `core::blend_tests::a_curvature_round_takes_each_wedges_equal_area_in_one_call`,
+    `ssi_corpus::solidcore_global_intersect_at_1e_6`
+  - `solidcraft-feature-shaft-spline`: `tests::hostile::hostile_numbers_through_every_public_function_never_panic_or_hang`
+
+**Матриця дій (action matrix)** випробовує кожну звичайну дію на кожній грані, ребрі, вершині та тілі
+корпусу проєктів, звіряючись із зафіксованим храповиком (ratchet) ([docs/action-matrix.md](docs/action-matrix.md)).
+Pull request, який робить дію успішною, має зафіксувати це за допомогою `cargo xtask action-matrix --bless`;
+той, що призводить до збою раніше успішної дії, провалює вибірку, яку перевіряє кожен запуск CI.
+
+**Еталонні тести** знаходяться в [`tests/oracle/`](tests/oracle/), кожен із них — це `recipe.json`
+у нашому власному форматі з `expected.json` поруч. SolidCraft перебудовує рецепт і порівнює
+кількість тіл, об’єм, площу, центр мас і обмежувальний паралелепіпед (bounding box) (а там, де є `reference.stl`, —
+саму поверхню). Очікувані значення або розраховуються в замкненій формі
+(`tools/oracle-analytic/`), або обчислюються шляхом побудови того самого рецепта у FreeCAD, запущеному як окрема
+програма (`tools/freecad-oracle/`); у кожному файлі вказано, як саме. Згенерований
+[звіт про еталонні тести](docs/oracle.md) містить поточну кількість випадків і результати. CI-завдання еталонних тестів
+запускає `cargo xtask oracle` під час повної валідації та в pull request-ах, які зачіпають `solidcraft-cli`. Випадок, який
+не проходить через відому помилку, вказує номер проблеми в `expected.json` (`"known_failure": "#123"`);
+ніколи не змінюйте очікуване значення, щоб воно збігалося з виводом SolidCraft.

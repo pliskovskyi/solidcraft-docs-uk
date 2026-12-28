@@ -1,0 +1,15 @@
+## Extending and checking the kit
+
+Add one implementation, document its tokens/options here, re-export it through
+`mod.rs`, and add one table entry in `gallery::ELEMENTS`. Keep implementation-only
+helpers private. Add interaction tests when the element introduces an action.
+
+The gallery checks geometry, label alignment, handles and effective paint bounds in
+both themes. Field/footer/panel tests retain focus, completion and action coverage.
+`ui_kit_guard_tests` scans every UI feature module recursively, rejects raw control constructors
+and methods (including aliases), and rejects removed legacy helpers. The raw-control
+allowance table is empty and guarded against additions. Standard colour/font guards,
+Clippy, wasm, i18n, assets, icons and layers still apply.
+
+See [remaining coverage boundaries](manage-ui-kit-audit.md) for specialised surfaces
+that remain outside the kit and why.

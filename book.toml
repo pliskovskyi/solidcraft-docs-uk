@@ -1,0 +1,30 @@
+[book]
+title = "SolidCraft"
+description = "Український переклад офіційного посібника SolidCraft — відкритої параметричної 3D CAD на чистому Rust: посібник користувача і посібник розробника."
+authors = ["SolidCraft contributors"]
+language = "uk"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+git-repository-url = "https://github.com/pliskovskyi/solidcraft-docs-uk"
+site-url = "/solidcraft-docs-uk/"
+additional-css = ["theme/media.css"]
+additional-js = ["theme/notice.js"]
+no-section-label = false
+
+[output.html.search]
+enable = true
+
+[output.html.redirect]
+# Pages included from the repository (CONTRIBUTING.md, docs/*.md) keep their repository-relative
+# links; these send them to the right place.
+"/dev/mcp.html" = "../guide/mcp.html"
+"/dev/docs/oracle.html" = "../oracle.html"
+"/dev/README.html" = "https://github.com/tangency-labs/solidcraft/blob/main/README.md"
+"/dev/ATTRIBUTION.html" = "https://github.com/tangency-labs/solidcraft/blob/main/ATTRIBUTION.md"
+"/dev/AGENTS.html" = "https://github.com/tangency-labs/solidcraft/blob/main/AGENTS.md"
+"/dev/ROADMAP.html" = "https://github.com/tangency-labs/solidcraft/blob/main/ROADMAP.md"

@@ -1,0 +1,223 @@
+### Convert Fillet / Chamfer
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | id\|name | Yes |  |
+| target | fillet\|chamfer | No | default: the opposite blend type |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `solid.convert_blend`
+
+**Parameters:**
+
+```
+feature: id|name, target?: fillet|chamfer (default: the opposite blend type) → feature, name, from, to, recomputed, restored, failing?: converts a Fillet to a Chamfer or a Chamfer to a Fillet in place on the timeline, keeping its position, id, name, edges, body, tangent_chain and size expression(s); refuses features that do not map one-to-one
+```
+
+</details>
+
+<a id="other-commands-mesh"></a>
+
+## Other commands: mesh
+
+<a id="command-mesh.convert"></a>
+
+<a id="convert-mesh"></a>
+
+### Convert Mesh
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | mesh body name | No | default: the selected mesh body |
+| tolerance | length expression | No | default 0.05 mm |
+| method | standard | No | default |
+| repair | bool | No | default false: repair the mesh first without moving it, filling holes over their own corners, putting doubled, flipped and stray facets right and leaving edges of more than two triangles with two; refused, naming the edges left, when it cannot close the mesh, before either method |
+| name |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `mesh.convert`
+
+**Parameters:**
+
+```
+body?: mesh body name (default: the selected mesh body); tolerance?: length expression (default 0.05 mm); method?: standard (default) or reconstruct (the mesh painted into faces, each fitted a plane, cylinder, cone, sphere or torus; others stay facets); repair?: bool (default false: repair the mesh first without moving it, filling holes over their own corners, putting doubled, flipped and stray facets right and leaving edges of more than two triangles with two; refused, naming the edges left, when it cannot close the mesh, before either method); replace_source?: bool (default true: the solid takes the mesh body's place and name; false keeps the mesh and adds the solid beside it as `<mesh> Solid`): rebuild a closed mesh as an editable solid — supported straight-extrusion parts and planar shoulders as planar and cylindrical faces, other closed meshes as the faceted solid their triangles describe — with a parametric timeline feature in the mesh body's owning component (the active component must be that component or an ancestor; otherwise activate the named component first); the active component is unchanged; for meshes over the conversion triangle limit, run Reduce Mesh (mesh.reduce) on the source and convert the reduced mesh; name?
+```
+
+</details>
+
+<a id="command-mesh.reduce"></a>
+
+<a id="reduce-mesh"></a>
+
+### Reduce Mesh
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | mesh body name | No | default: selected body |
+| replace_source | bool | No | default false |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `mesh.reduce`
+
+**Parameters:**
+
+```
+body?: mesh body name (default: selected body); exactly one of triangle_count: positive integer or percentage: retained percent strictly between 0 and 100; replace_source?: bool (default false); name?: feature name. Creates a separate mesh in the source component, preserving the original; with replace_source it takes the source body's place and name instead (its placement and component stay) and the source stays in the timeline only. Reports actual triangle count and warns when the target cannot be reached.
+```
+
+</details>
+
+<a id="command-mesh.section_stack"></a>
+
+<a id="section-stack"></a>
+
+### Section Stack
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | mesh body name | No | default: the selected mesh body |
+| plane | as sketch.create's plane | Yes |  |
+| spacing | length expression | Yes | > 0 |
+| max_sections | 1…1000 | No | default 100 |
+| extrude | bool | No | default false: extrude each section's material to the next plane, each slab a body of its own |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `mesh.section_stack`
+
+**Parameters:**
+
+```
+body?: mesh body name (default: the selected mesh body); plane: as sketch.create's plane; spacing: length expression (> 0); from?, to?: length expressions, distances along the plane's normal (default: the body's reach along it); max_sections?: 1…1000 (default 100); extrude?: bool (default false: extrude each section's material to the next plane, each slab a body of its own); name? (default "Section"): a sketch of fitted lines, arcs and circles on each plane that meets the mesh, in one timeline folder, as one undo step → sketches, planes, empty, slabs, bodies, skipped?, group
+```
+
+</details>
+
+<a id="other-commands-model"></a>
+
+## Other commands: model
+
+<a id="command-model.control_net"></a>
+
+<a id="read-control-net"></a>
+
+### Read Control Net
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| face | [x,y,z] a point on the face \| {"name": face name from model.faces} \| {"index": k} | Yes | needs `body` |
+| body | name | No | narrows a point or a name to its faces |
+| frame | world\| component | No | default: where the body is placed; the body's own component's frame |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `model.control_net`
+
+**Parameters:**
+
+```
+face: [x,y,z] a point on the face | {"name": face name from model.faces} | {"index": k} (needs `body`); body?: name (narrows a point or a name to its faces); frame?: world (default: where the body is placed) | component (the body's own component's frame). → the control net of the B-spline surface the face lies on: version, body, face, face_name, frame, surface (spline|rational_spline), trimmed (the face is less than its whole surface; the net is the whole surface's), same_sense (the face's outward normal is ∂S/∂u × ∂S/∂v), degree {u,v}, count {u,v}, knots {u,v}, distinct_knots {u,v: [{value, multiplicity}]}, clamped {u,v}, periodic {u,v}, domain {u,v: [start, end]}, control_points[i][j] (i the u index, j the v index; mm), weights (laid out as control_points; null unless rational), ties ([[i,j]…] groups of points that are one point) and editable {ok, reason?: trimmed|periodic|unclamped}. A face on a plane, an analytic surface, a blend or a sweep has no control net and is refused, naming its surface; edit?: true reads the net surface.edit_face moves instead, an analytic face's exact NURBS form (same_sense null)
+```
+
+</details>
+
+<a id="command-model.mesh"></a>
+
+<a id="read-body-mesh"></a>
+
+### Read Body Mesh
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | finite positive chord tolerance in mm | Yes |  |
+| tolerance | finite positive chord tolerance in mm | No | default 0.05 |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `model.mesh`
+
+**Parameters:**
+
+```
+body, tolerance?: finite positive chord tolerance in mm (default 0.05); evaluated component-local mesh, corners at the same point shared, at most 8192 vertices and 16384 triangles; no files or model changes
+```
+
+</details>
+
+<a id="command-model.edges"></a>
+
+<a id="list-edges"></a>
+
+### List Edges
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | name | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `model.edges`
+
+**Parameters:**
+
+```
+body: name
+```
+
+</details>
+
+<a id="command-model.faces"></a>
+
+<a id="list-faces"></a>
+
+### List Faces
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | name | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `model.faces`
+
+**Parameters:**
+
+```
+body: name → per face: index, name (what face.delete, sheet.convert `face`, solid.shell … take in place of a point), exact, area, centroid (not always on the face), plane_normal, point (a point on the face that picks it), cylinder? ({origin, axis, radius} of a cylindrical face), surface_type (plane|cylinder|cone|sphere|torus|spline|other), cone? ({apex, axis, half_angle_deg}), sphere? ({center, radius}), torus? ({center, axis, major, minor})
+```
+
+</details>
+
+<a id="command-model.threads"></a>
+
+<a id="list-threads"></a>
+
+### List Threads
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `model.threads`
+
+**Parameters:**
+
+```
+no parameters → threads: [{feature, body, designation, major_diameter, radius, pitch, internal, series, class?, hand, starts, axis_point, axis, start, end}] (mm), the threads of the design as built, cosmetic and modelled, in timeline order: none from a suppressed feature or one past the history marker. Read-only
+```
+
+</details>
+
+<a id="command-model.body_features"></a>
+
+<a id="list-body-features"></a>

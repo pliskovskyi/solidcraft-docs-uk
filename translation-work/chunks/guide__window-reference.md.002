@@ -1,0 +1,117 @@
+### Mouse presets
+
+With the **Fusion (Middle pan, Shift orbit)** preset and two-finger pan enabled, hold **Shift**
+while scrolling with two fingers to orbit freely instead of panning. No click is needed. Releasing Shift returns
+to panning, even during the same gesture. Shift does not snap this gesture to standard views;
+orbit gestures do nothing on flat 2D pages. Other presets keep their existing scroll behaviour.
+Shift+middle orbits freely in **Fusion (Middle pan, Shift orbit)** and **Inventor (Middle pan, Ctrl zoom)**.
+
+Select a straight model edge and press **Ctrl+8** (**Look At**) to look along it at the
+picked point. A circle or arc faces you with its centre in view, or with the arc alone
+where the centre is too far away for your zoom. Other planar edges face you at the pick.
+A finished sketch curve uses its sketch plane, even for an open line. In its right-click menu, **Normal to Selection** keeps your zoom and **Look At**
+frames the whole sketch. A spatial curve without a known plane has no single viewing direction.
+Repeat to flip sides while keeping scale and projection.
+
+With **SolidWorks (Middle orbit, Shift zoom)**, right-click a planar face, supported
+edge or finished sketch curve and choose **Normal to Selection** to use Look At.
+Picking **SolidWorks (Middle orbit, Shift zoom)** turns **Right drag orbits** off and sets
+Middle double-click to Fit. Both can be changed back afterwards.
+
+Picking **Onshape (Right-drag orbit)** turns **Right drag orbits** on, including after another
+preset turned it off.
+With this preset, right-drag orbits, middle-drag or Ctrl+right-drag (Cmd also works on macOS)
+pans, and the wheel zooms. **Free orbit** remains a separate preference.
+
+With the **CATIA** mouse preset, you can turn on **Roll at the edge of the view** in
+**Preferences → Navigation**. Start a two-button turn near the edge. Move around the
+center to roll the view like a dial. Moving inside the center circle switches to your
+usual orbit style for the rest of the turn, even if you move outside again. The circle
+spans 80% of the shorter side of the view. Start inside to orbit immediately.
+
+**CATIA (Middle pan, two-button orbit)** navigation holds the middle button for everything: on
+its own it pans; with the left or right button held too it turns the view; letting that button
+go while the middle one stays down zooms (drag up to zoom in), and pressing it again turns the
+view again. The drag changes between turning and zooming without being let go of. A middle
+click brings the point under the pointer to the middle of the view, and orbits turn about that
+point until Home, Fit or a standard view; zooming and panning keep it. Each view keeps its own
+point, unless the views' orientations are linked: then they share it. A middle double-click
+fits. A left or right click pressed while the middle button is held is part of the gesture: it
+selects nothing and opens no menu, whichever button is let go first.
+
+With **Touchpad** selected in Preferences › Navigation, hold **Shift** and move the pointer to
+pan, or hold **Alt** (**Option** on macOS) and move it to orbit—no mouse button is needed.
+Vertical two-finger scrolling zooms in this preset, regardless of the saved two-finger pan
+setting; switching presets restores that setting. Release the modifier to stop navigating.
+Shift+click and Shift+left-drag still select. Combined Shift+Alt or Ctrl/Cmd modifiers do not
+start pointer-only navigation.
+
+**FreeCAD Gesture (Left orbit, Right pan)** orbits with a left drag and pans with a right drag.
+Hold both buttons and drag sideways to tilt the view. The wheel and two-finger scroll zoom; a
+middle click sets the point under the pointer as the rotation centre. A left click still selects.
+While editing a sketch or using a tool, hold Alt while left dragging to orbit; an ordinary left
+drag remains available for editing.
+
+Navigation › **Alias** uses Alias's camera keys: Shift+Alt+left drag orbits, Shift+Alt+middle
+drag pans and Shift+Alt+right drag zooms (drag down to move away, up to move closer). Without
+Shift+Alt, a left drag still selects with a box and drags sketch geometry.
+
+Some Linux desktops take Alt+drag for themselves (moving or resizing windows), so the viewport
+never sees it. To free it:
+
+- **KDE Plasma:** System Settings › Window Management › Window Behavior › Window Actions, set
+  **Modifier key** to Meta (or None).
+- **GNOME:** run `gsettings set org.gnome.desktop.wm.preferences mouse-button-modifier '<Super>'`
+  (or set Tweaks › Windows › Window Action Key to Super).
+
+### Mouse gestures
+
+**Mouse gestures** (Preferences › Navigation, off by default) work with **SolidWorks (Middle orbit, Shift zoom)**
+only (the wheel orbits, Ctrl + wheel pans) and take over the right button, which then no longer
+orbits: hold it and move the pointer 4 pt to open a ring of tools (280 pt inside, 350 pt outside), even
+while a tool is active, and touch a tool's zone to take it. A right-click that does not move still
+opens the usual context menu. Each studio has its own
+tools, and **Customize…** sets how many tools a studio's ring holds and in which place. Zones
+alternate between two tints, three when the number of tools is odd. The optional radial context
+menu is a separate setting, and gestures take the right button from it while they are on.
+
+## Axis view and Home
+
+The axis view shows the world's X/Y/Z directions in SolidCraft's colors. Click a signed
+axis tip to look along that axis; click the aligned tip again to look from the opposite side.
+Drag the axis view to orbit around the view centre, with Shift for snapping. Top and bottom
+keep the nearest quarter-turn heading. The house, the navigation bar's Home button and a
+middle-button double-click in the view go
+home, framing what is shown now (Navigation › **Middle double-click** can make it Fit, which
+keeps the orientation, or turn it off).
+
+Interface › **OK and Cancel in the view's corner** puts a large check and cross at the view's
+top right while a dialog or a sketch is open, and moves the axis view down below them.
+With a dialog open they do what its OK and Cancel do (the check is grey whenever OK is); in a
+sketch without a dialog they are Finish Sketch and Cancel Sketch.
+
+### View angles
+
+**View angles** in the navigation bar's View menu (or Preferences › Graphics, or the
+`view.angle_readout` command) shows the view's pitch, yaw and roll in degrees under the axis
+view, with **Ortho** or **Persp** for the projection; it is off by default and updates as the
+view turns. The angles turn about the up axis: yaw 0° is the Front view, 90° Left, −90° Right
+and 180° Back; pitch 90° is the Top view and −90° the Bottom; a positive roll turns the model
+clockwise on screen. Click the readout to type exact angles; **Apply** turns the view there
+(it keeps the view's centre and zoom). Scripts set the same angles in radians with `view.apply`.
+
+## Dialogs
+
+Dialogs dock on the right with a live preview. Most features also show drag handles and a
+value box in the viewport. Preferences › Interface › **Dialogs** › *In the left column* opens
+them in the browser's place instead (and the History's, when it is at the left), at least as
+wide as that column; the column comes back as it was when the dialog closes.
+While a dialog
+holds the column, the view's top-left corner shows the design's name: click it to open the
+Origin, Bodies and (with the History at the left) the features over the view, and click a row
+to pick it for the dialog's active box.
+
+Interface › **Dialog buttons** › **Top** puts OK, Cancel and Apply in
+the dialog's title row, right of the title, where they stay while sections open and close;
+Cancel then also takes the place of the close button. Enter and Esc work as before. The Sketch
+panel's Finish Sketch, Look at and Slice move up under its title, above the options.

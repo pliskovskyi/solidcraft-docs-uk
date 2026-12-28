@@ -1,0 +1,165 @@
+### Curvature
+
+**Command group:** SKETCH › CONSTRAINTS
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| a | two curves sharing an end point | Yes |  |
+| b | two curves sharing an end point | Yes | curvature continuous, G2 |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.constraint.curvature`
+
+**Parameters:**
+
+```
+a, b: two curves sharing an end point (curvature continuous, G2); sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="command-sketch.constraint.polygon"></a>
+
+<a id="polygon"></a>
+
+### Polygon
+
+**Command group:** SKETCH › CONSTRAINTS
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| lines | [line ids] of a closed chain: equal sides with every corner on one circle | Yes | a regular polygon |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.constraint.polygon`
+
+**Parameters:**
+
+```
+lines: [line ids] of a closed chain: equal sides with every corner on one circle (a regular polygon); sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="command-sketch.auto_constrain"></a>
+
+<a id="autoconstrain"></a>
+
+### AutoConstrain
+
+**Command group:** SKETCH › CONSTRAINTS
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.auto_constrain`
+
+**Parameters:**
+
+```
+tolerance?: mm (default 0.01), angle_tolerance?: deg (default 1), dimensions?: bool (default true), datum?: point ref the position dimensions are measured from (default the sketch origin; an unknown point is refused): infer constraints, then dimension until fully constrained; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="command-sketch.auto_constrain_from_datum"></a>
+
+<a id="autoconstrain-from-datum"></a>
+
+### AutoConstrain from Datum
+
+**Command group:** SKETCH › CONSTRAINTS
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| datum | point ref | No | default the sketch origin |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.auto_constrain_from_datum`
+
+**Parameters:**
+
+```
+datum?: point ref (default the sketch origin); like AutoConstrain with positions measured from the datum; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="sketch--modify"></a>
+
+## SKETCH › MODIFY
+
+<a id="command-sketch.blend_curve"></a>
+
+<a id="blend-curve"></a>
+
+### Blend Curve
+
+**Command group:** SKETCH › MODIFY
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| a |  | Yes |  |
+| b | end points of two curves | Yes | "l1.end", "a2.start" |
+| continuity | g1\|g2\|g3\|g4 | No | default g1: a tangent spline; g2…g4 match the reference curves' curvature, curvature rate and 4th derivative as well, as one Bézier of degree 5, 7 or 9 |
+| construction |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.blend_curve`
+
+**Parameters:**
+
+```
+a, b: end points of two curves ("l1.end", "a2.start"), continuity?: g1|g2|g3|g4 (default g1: a tangent spline; g2…g4 match the reference curves' curvature, curvature rate and 4th derivative as well, as one Bézier of degree 5, 7 or 9); construction?; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.merge_lines"></a>
+
+<a id="merge-lines"></a>
+
+### Merge Lines
+
+**Command group:** SKETCH › MODIFY
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| curves | [line ids] | Yes | at least two, joined end to end on one straight line |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.merge_lines`
+
+**Parameters:**
+
+```
+curves: [line ids] (at least two, joined end to end on one straight line). The first keeps its id and runs from one outer end of the run to the other; the others go. Direction relations of the pieces move onto it, their lengths go, and a point between pieces that another curve or a constraint uses stays on it. Frame Members built on the sketch name it in place of the lines that went, and Rotate steps on those lines turn it. Returns line: the merged line's id, removed: [ids], frames: [Frame Members and Rotate steps changed]; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.group.make"></a>
+
+<a id="make-group"></a>

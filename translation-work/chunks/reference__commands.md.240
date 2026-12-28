@@ -1,0 +1,313 @@
+### Review Fixed Sampling Budget
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| id | Q-* | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.quality.prepare`
+
+**Parameters:**
+
+```
+id: Q-*; variant:fixed_samples_png for the existing GPU projection, or cpu_progressive_png for Q-001/002/003 CPU cost budgets; acknowledge_omissions:true. Optional cpu:{minimum_budget:compact|studio|workstation,adaptive?:captured AdaptiveSampling} selects the smallest existing profile admitting pilots plus production without lowering minimum_budget. CPU budgets use authored sizes, 16/32/64 production samples and seed21026; preserve transport depth, denoise, optics and effects. Read-only numerical projections, not convergence/time guarantees or complete quality acceptance. Never switches executor, adopts fixed CPU sampling or mutates a shot.
+```
+
+</details>
+
+<a id="command-render.shot.duplicate"></a>
+
+<a id="duplicate-render-shot"></a>
+
+### Duplicate Render Shot
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name | u64 | Yes |  |
+| new_name | u64 | Yes |  |
+| expected_revision | u64 | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.shot.duplicate`
+
+**Parameters:**
+
+```
+name, new_name, expected_revision:u64. Copies exact saved setup and resource references in one undo. Existing destinations refuse; captured jobs and camera navigation are unchanged.
+```
+
+</details>
+
+<a id="command-render.shot.rename"></a>
+
+<a id="rename-render-shot"></a>
+
+### Rename Render Shot
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name | u64 | Yes |  |
+| new_name | u64 | Yes |  |
+| expected_revision | u64 | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.shot.rename`
+
+**Parameters:**
+
+```
+name, new_name, expected_revision:u64. Renames exact saved setup in one undo; an existing destination or stale review refuses.
+```
+
+</details>
+
+<a id="command-render.shot.remove"></a>
+
+<a id="remove-render-shot"></a>
+
+### Remove Render Shot
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name | u64 | Yes |  |
+| expected_revision | u64 | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.shot.remove`
+
+**Parameters:**
+
+```
+name, expected_revision:u64. Removes only that saved setup in one undo; retains resources, geometry and captured results.
+```
+
+</details>
+
+<a id="command-render.library.preview"></a>
+
+<a id="inspect-render-library-source"></a>
+
+### Inspect Render Library Source
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.library.preview`
+
+**Parameters:**
+
+```
+id: SURF-*. Returns bounded hash-verified original base-color PNG bytes and source-map fidelity label, not a rendered material thumbnail. No external paths, rendering or document edits.
+```
+
+</details>
+
+<a id="command-render.library.physical.prepare"></a>
+
+<a id="prepare-physical-reference"></a>
+
+### Prepare Physical Reference
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| id | named built-in physical profile | Yes |  |
+| name | proposed new material label | Yes |  |
+| acknowledge_reference | true | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.library.physical.prepare`
+
+**Parameters:**
+
+```
+id: named built-in physical profile, name: proposed new material label, acknowledge_reference:true. Read-only loss-aware creation plan using native ValidatedCard admission and one point density; returns source receipts, extended fields and omissions. Does not execute material.create, assign bodies or infer effective-part physics.
+```
+
+</details>
+
+<a id="command-render.stage.ground"></a>
+
+<a id="save-render-ground"></a>
+
+### Save Render Ground
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name | typed raytrace setup | Yes |  |
+| set | setup patch | No |  |
+| margin_fraction | 0.25 | No |  |
+| gap_mm | 0.1 | No |  |
+| reflectance_linear | [0.18,0.18,0.18] | No |  |
+| replace_stage | false | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.stage.ground`
+
+**Parameters:**
+
+```
+name: typed raytrace setup, set?: setup patch, margin_fraction?:0.25, gap_mm?:0.1, reflectance_linear?:[0.18,0.18,0.18], replace_stage?:false. Fits one finite passive ground below the visible product once and saves its physical transforms in one undo. Product AABB separation is rechecked on every render.
+```
+
+</details>
+
+<a id="command-render.stage.backdrop"></a>
+
+<a id="save-physical-render-background"></a>
+
+### Save Physical Render Background
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name | typed raytrace setup | Yes |  |
+| set | setup patch | No |  |
+| kind | floor_wall or cyclorama | Yes |  |
+| reflectance_linear | [0.18,0.18,0.18] | No |  |
+| expected_revision | reviewed revision | Yes |  |
+| replace_stage | false | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.stage.backdrop`
+
+**Parameters:**
+
+```
+name: typed raytrace setup, set?: setup patch, kind: floor_wall or cyclorama, reflectance_linear?: [0.18,0.18,0.18], expected_revision: reviewed revision, replace_stage?:false. Fits a finite floor/wall or a 24-strip polygonal cyclorama behind the visible subject using the saved camera azimuth; world +Z up and a minimum one-mm stage envelope. Preserves subject geometry, lighting, output, pose and engineering materials; one undo and rechecked product separation. Not an infinite/analytically smooth/terrain background.
+```
+
+</details>
+
+<a id="command-render.stage.clear"></a>
+
+<a id="remove-render-stage"></a>
+
+### Remove Render Stage
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name | setup | Yes |  |
+| set | setup patch | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.stage.clear`
+
+**Parameters:**
+
+```
+name: setup, set?: setup patch. Removes saved render-only panels atomically; CAD geometry and lighting are unchanged.
+```
+
+</details>
+
+<a id="command-render.library.surface.bind"></a>
+
+<a id="save-surface-binding"></a>
+
+### Save Surface Binding
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name | CPU or GPU setup | Yes |  |
+| set | setup patch | No |  |
+| surface | same input as render.library.surface.prepare | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.library.surface.bind`
+
+**Parameters:**
+
+```
+name: CPU or GPU setup; set?: setup patch; surface: same input as render.library.surface.prepare; replace?: false. Pins exact source hashes and definition/feature/occurrence identity with local-mm mapping in one undo. No paths, mesh ordinals or physical material changes.
+```
+
+</details>
+
+<a id="command-render.library.surface.unbind"></a>
+
+<a id="remove-surface-binding"></a>
+
+### Remove Surface Binding
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name | setup | Yes |  |
+| target | saved definition/feature/component/occurrence_path | Yes |  |
+| set | setup patch | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.library.surface.unbind`
+
+**Parameters:**
+
+```
+name: setup, target: saved definition/feature/component/occurrence_path, set?: setup patch. Removes only that explicit binding in one undo; no device or current geometry required.
+```
+
+</details>
+
+<a id="command-render.result.pin"></a>
+
+<a id="retain-displayed-render-result"></a>
+
+### Retain Displayed Render Result
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.result.pin`
+
+**Parameters:**
+
+```
+job?: completed JobId (default selected result), or null to clear selection. Selects within the eight retained completed results; oldest is evicted first. Preserves exact export bytes and original host memory accounting. No design/undo change; preview or foreign jobs refuse.
+```
+
+</details>
+
+<a id="command-render.library.targets"></a>
+
+<a id="find-render-library-targets"></a>
+
+### Find Render Library Targets
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| query | exact-name substring | No |  |
+| offset | 0 | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.library.targets`
+
+**Parameters:**
+
+```
+query?: exact-name substring; offset?:0; limit?:128 (1..128). Returns a bounded page of captured body ordinals/names, revision and scene bounds. Settles the model through ordinary command handling; never returns a large mesh payload.
+```
+
+</details>
+
+<a id="command-render.library.list"></a>
+
+<a id="browse-render-library"></a>

@@ -1,0 +1,112 @@
+### Import with Plugin
+
+Read the [import and export guide](../guide/files.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| path |  | Yes |  |
+| format | installed importer plugin_id.entry | No | default: the one claiming the file's extension; see plugin.list importers |
+| options | the importer's declared options | No |  |
+| named | bool | No | refusals name the missing grant and how to approve it |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `file.import`
+
+**Parameters:**
+
+```
+path, format?: installed importer plugin_id.entry (default: the one claiming the file's extension; see plugin.list importers), options?: the importer's declared options, named?: bool (refusals name the missing grant and how to approve it); opens the file as a new, unsaved design made by the importer plugin and returns its loss_report; never opens a dialog
+```
+
+</details>
+
+<a id="command-file.new"></a>
+
+<a id="new-design"></a>
+
+### New Design
+
+**Default keyboard shortcut:** Ctrl+N
+
+Read the [import and export guide](../guide/files.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name |  | No |  |
+| new_tab | bool | No | true opens the design in a tab of its own after the active one and shows it, so the design that was open stays open and every later command acts on the new one; default false: the active design is replaced; the desktop window only |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `file.new`
+
+**Parameters:**
+
+```
+name?; new_tab?: bool (true opens the design in a tab of its own after the active one and shows it, so the design that was open stays open and every later command acts on the new one; default false: the active design is replaced; the desktop window only) → name, document_id (with new_tab)
+```
+
+</details>
+
+<a id="command-file.revert_saved"></a>
+
+<a id="revert-to-saved"></a>
+
+### Revert to Saved
+
+Read the [import and export guide](../guide/files.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `file.revert_saved`
+
+**Parameters:**
+
+```
+→ reads the active design again from the file it was opened or saved as, as File > Revert to Saved does, and answers as doc.open does, with document_id, the id the design has from now on. It never asks: unsaved changes are lost, and the history with them. A design with no file yet, and a file that is gone or unreadable, are refused and leave the design as it is
+```
+
+</details>
+
+<a id="command-file.save"></a>
+
+<a id="save"></a>
+
+### Save
+
+**Default keyboard shortcut:** Ctrl+S
+
+Read the [import and export guide](../guide/files.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| path |  | No | default: current file; a name that opens as another kind of file, such as .step, .stl or .dxf, is refused: file.export writes those |
+| format | container\|json | No | default: json for .json, otherwise container |
+| compression | fast\|compact | No | default: fast |
+| cache_level | 1..9 | No | how hard the saved model is compressed, for this save: 1 is fastest, 9 is smallest; default: the design's own level, the `cache_level` of document.metadata.set, else 6; a container only |
+| cache | bool | No | the evaluated model, so the design opens without rebuilding; default: true; left out, without waiting, while an imported file's check of its parts still runs |
+| linked_bodies | bool | No | the bodies of linked designs and linked STEP files, with a linked design's mesh bodies; false: the file keeps each link without its bodies, opening the design reads them from the linked files again, and a container has no saved model; a link whose file cannot be read now keeps its bodies and is named in warnings; default: as the design was last saved or opened, true for a new design |
+| preview | bool | No | saved display meshes, default: false |
+| overwrite | bool | No | replace the design's file even though another program or computer changed it since it was opened or saved; without it that save is refused |
+| sign | bool | No | the app's own Save only: sign the save with GnuPG, appending a provenance record; container only; a script or agent is refused |
+| signing_key | fingerprint or user id | No | default: GnuPG's default signing key |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `file.save`
+
+**Parameters:**
+
+```
+path? (default: current file; a name that opens as another kind of file, such as .step, .stl or .dxf, is refused: file.export writes those); format?: container|json (default: json for .json, otherwise container); compression?: fast|compact (default: fast); cache_level?: 1..9 (how hard the saved model is compressed, for this save: 1 is fastest, 9 is smallest; default: the design's own level, the `cache_level` of document.metadata.set, else 6; a container only); cache?: bool (the evaluated model, so the design opens without rebuilding; default: true; left out, without waiting, while an imported file's check of its parts still runs); linked_bodies?: bool (the bodies of linked designs and linked STEP files, with a linked design's mesh bodies; false: the file keeps each link without its bodies, opening the design reads them from the linked files again, and a container has no saved model; a link whose file cannot be read now keeps its bodies and is named in warnings; default: as the design was last saved or opened, true for a new design); preview?: bool (saved display meshes, default: false); overwrite?: bool (replace the design's file even though another program or computer changed it since it was opened or saved; without it that save is refused); sign?: bool (the app's own Save only: sign the save with GnuPG, appending a provenance record; container only; a script or agent is refused); signing_key?: fingerprint or user id (default: GnuPG's default signing key) → signature: {method, fingerprint, user_id?} when signed; also_export?: [stl|3mf|step] (once the design is written, also export it beside the design file with the same base name, part.sc → part.stl, part.3mf, part.step, as file.export with nothing selected and its default options; an existing file of that name is replaced, each written atomically; default: the design's own choice, its `also_export` property set in Design Properties or with document.metadata.set, none when it has none; [] writes none; an export that fails does not fail the save → also_exported: [{format, path, error?}]; a design with no bodies writes none); → print_faces_left_out: the bodies the design shows, by their shown names, whose print faces the file was written without, because they are not kept (the app's Keep print faces preference, off by default; the design keeps them); empty otherwise; drawings_moved_in as file.save_as
+```
+
+</details>
+
+<a id="command-file.save_as"></a>
+
+<a id="save-as"></a>

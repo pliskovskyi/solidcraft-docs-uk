@@ -1,0 +1,331 @@
+### Link Cameras Between Views
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| window | id | No | default: last focused |
+| mode | off\|orientation\|zoom\|both | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.link`
+
+**Parameters:**
+
+```
+window?: id (default: last focused); mode: off|orientation|zoom|both → window, mode; sets how visible Model views share camera changes
+```
+
+</details>
+
+<a id="command-tab.view.beside"></a>
+
+<a id="show-view-beside"></a>
+
+### Show View Beside
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| edge | left\|right\|top\|bottom of the active view | No | default: right |
+| window | id | No | default: last focused |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.beside`
+
+**Parameters:**
+
+```
+id?: the open Model, Sheet or Render view to show (default: a new Model angle); edge?: left|right|top|bottom of the active view (default: right); placement?: requires id and replaces edge, {kind:empty,index}, {kind:replace,target}, or {kind:split,target,edge}; window?: id (default: last focused) → id, edge or placement, shown; allows up to four views without a limit per kind
+```
+
+</details>
+
+<a id="command-tab.view.collapse"></a>
+
+<a id="collapse-views"></a>
+
+### Collapse Views
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| collapsed | bool | No | default: the other way round from now |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.collapse`
+
+**Parameters:**
+
+```
+collapsed?: bool (default: the other way round from now) → collapsed: as the views are now; folds the shown design's sub-tabs into its tab (its name and how many views it has) or shows them again; the views themselves are unchanged
+```
+
+</details>
+
+<a id="command-tab.view.list"></a>
+
+<a id="list-views"></a>
+
+### List Views
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `tab.view.list`
+
+**Parameters:**
+
+```
+no parameters → views: [{id, kind, name, subject?, active}] of the shown design in tab order, collapsed: whether they are folded into its tab; read-only
+```
+
+</details>
+
+<a id="other-commands-window"></a>
+
+## Other commands: window
+
+<a id="command-window.options.use_as_default"></a>
+
+<a id="use-window-options-as-default"></a>
+
+### Use Window Options as Default
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| window | pop-out id | No | default: current or last focused pop-out |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `window.options.use_as_default`
+
+**Parameters:**
+
+```
+window?: pop-out id (default: current or last focused pop-out) → window, options; saves its options as the defaults for new pop-outs
+```
+
+</details>
+
+<a id="other-commands-generator"></a>
+
+## Other commands: generator
+
+<a id="command-generator.list"></a>
+
+<a id="list-generators"></a>
+
+### List Generators
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `generator.list`
+
+**Parameters:**
+
+```
+no parameters → generators: [{id, name, description, license, author, path, templates, prefixes}] installed for this user, skipped: folders that are not valid packages, with why
+```
+
+</details>
+
+<a id="command-generator.parse"></a>
+
+<a id="read-ordering-code"></a>
+
+### Read Ordering Code
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| generator | an installed package's id or its folder | Yes |  |
+| code | the ordering code | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `generator.parse`
+
+**Parameters:**
+
+```
+generator: an installed package's id or its folder; code: the ordering code; options?: choices the code does not carry, passed to the script as fields.options → ok, reason? (invalid | not_modelled | limit | error), message? (the generator's own words), generator, code (in the template's spelling), template?, fields?, configuration? (the row to select), parameters (name: expression), description?, provenance? ({row, source, page?, status}), warnings. A refused code is an answer, not an error. Never changes the design
+```
+
+</details>
+
+<a id="command-generator.code"></a>
+
+<a id="print-ordering-code"></a>
+
+### Print Ordering Code
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| generator | an installed package's id or its folder | Yes |  |
+| parameters | the field values by name | Yes |  |
+| template | print with this template's pattern | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `generator.code`
+
+**Parameters:**
+
+```
+generator: an installed package's id or its folder; parameters: the field values by name; template?: print with this template's pattern → code, template. A value the template cannot say (outside its list or range) is an error naming the field
+```
+
+</details>
+
+<a id="command-generator.template"></a>
+
+<a id="try-code-template"></a>
+
+### Try Code Template
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| template | a field template such as MGN{size: 7\|9\|12\|15}R{length: int 40..2000} | Yes |  |
+| code | a code to read | No |  |
+| parameters | field values to print | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `generator.template`
+
+**Parameters:**
+
+```
+template: a field template such as MGN{size: 7|9|12|15}R{length: int 40..2000}; code?: a code to read, or parameters?: field values to print → parameters? or code?, prefixes
+```
+
+</details>
+
+<a id="command-generator.insert"></a>
+
+<a id="insert-part-from-ordering-code"></a>
+
+### Insert Part From Ordering Code
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| generator | an installed package's id or its folder | No | omit with code to pick the installed generator whose prefixes match it |
+| code | the ordering code | No |  |
+| parameters | field values as generator.parse gives them | No |  |
+| placement | {parent, translate, axis, angle, origin, matrix, to_matrix, tolerance} as component.insert_design takes them | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `generator.insert`
+
+**Parameters:**
+
+```
+generator?: an installed package's id or its folder (omit with code to pick the installed generator whose prefixes match it); code?: the ordering code, or parameters?: field values as generator.parse gives them; placement?: {parent, translate, axis, angle, origin, matrix, to_matrix, tolerance} as component.insert_design takes them → generator, code, component, occurrence?, configuration?, parameters, description?, provenance?, warnings, bodies, volume_mm3?, bbox_mm? [x, y, z], faces?. A new component linked to the generator's parametric design, built with the code's configuration row and parameters, its part number the printed code; one undo step. component.set_link_parameters changes its values later. A refused code is an error and leaves the design as it was
+```
+
+</details>
+
+<a id="command-generator.check"></a>
+
+<a id="check-generator"></a>
+
+### Check Generator
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| generator | an installed package's id or its folder | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `generator.check`
+
+**Parameters:**
+
+```
+generator: an installed package's id or its folder → generator, passed, results: [{code, ok, problems}]. Runs the package's declared [[example]] codes, each in a scratch design: it must read, print back as itself, insert and measure as declared (volume, bounding box, faces), and an invalid example must be refused; the open design is not changed
+```
+
+</details>
+
+<a id="other-commands-settings"></a>
+
+## Other commands: settings
+
+<a id="command-settings.profile.list"></a>
+
+<a id="settings-profiles"></a>
+
+### Settings Profiles
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `settings.profile.list`
+
+**Parameters:**
+
+```
+→ profiles: [name], active: name|null; handled by the app
+```
+
+</details>
+
+<a id="command-settings.profile.save"></a>
+
+<a id="save-settings-profile"></a>
+
+### Save Settings Profile
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name | 1..64 characters | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `settings.profile.save`
+
+**Parameters:**
+
+```
+name: 1..64 characters → name; keeps the current input and interface settings under `name` (replacing a profile of that name) and makes it the active one
+```
+
+</details>
+
+<a id="command-settings.profile.apply"></a>
+
+<a id="apply-settings-profile"></a>
+
+### Apply Settings Profile
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name |  | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `settings.profile.apply`
+
+**Parameters:**
+
+```
+name → name, applied, skipped: [preference]; switches every setting the profile holds at once
+```
+
+</details>
+
+<a id="command-settings.profile.rename"></a>
+
+<a id="rename-settings-profile"></a>

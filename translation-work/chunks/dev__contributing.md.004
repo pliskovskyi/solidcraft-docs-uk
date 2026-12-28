@@ -1,0 +1,126 @@
+## Sending a change
+
+1. Work is tracked in [GitHub issues](https://github.com/tangency-labs/solidcraft/issues), labelled
+   by area (`area:kernel`, `area:sketch`, `area:doc`, `area:ui`, `area:infra`). For anything
+   bigger than a bug fix that has no issue yet, open one first. **Claim the issue with a draft
+   PR** before you start, so two people don't build the same thing:
+   - Check nobody has it: `gh pr list -R tangency-labs/solidcraft --state open --search "#N"`.
+   - Branch from the latest `main`, commit `git commit --allow-empty -m "claim: #N"`, push, and
+     open a **draft** PR titled `<summary> (#N)`, e.g. `Fillet: variable radius along a chain (#123)`.
+   - **The lowest-numbered open PR for an issue wins.** If yours lost, close it (or offer to help
+     on the other one).
+   - The bot records the claim when the PR is opened: it assigns you, adds `in progress` and
+     says so on the issue. It reads `#N` in the PR title and `Fixes #N` in the body. If someone
+     already holds the issue, or an older open PR references it, it says so on your PR instead.
+   - Want to stake a claim before you have a branch? Comment `/claim` on the issue (below).
+   - Push work in progress at least daily. A draft with no pushes for 72 hours may be taken over:
+     comment on it first, then open your own claim.
+   - Mark the PR ready for review when it is done.
+2. Branch from `main` and keep the PR to one topic.
+3. Run `cargo xtask ci` before pushing: it runs what your change needs, including the i18n and
+   kernel-case coverage checks when your change touches their paths, and prints what it skipped
+   and why (`--all` runs everything). A change that can make geometry slower or worse (the
+   kernel, `solidcore/`, evaluation, feature commands) also runs `cargo xtask perf --area <area>`
+   (or `--ladder`): the kernel rig's cases on your build and on main's, side by side. Run it before
+   you push a kernel speed change: CI does not time pull requests, it compares main nightly and
+   opens an issue for a case made more than 2× and 0.25 s slower, or with a worse output
+   ([tests/kernel-cases/README.md](tests/kernel-cases/README.md), "The speed and quality gate"); a
+   slowdown worth its price is a maintainer's decision, with the `slowdown-accepted` label. The pull
+   request runs the tests of the packages your change affects; the wasm build, the doc tests and
+   the heavy tests run in the merge queue, so a green pull request run does not show that they pass.
+   Heavy CI runs after review: a pull request gets the formatting and repository checks and a
+   quick compile (`cargo check`) when you push. Once a maintainer has reviewed it they add the
+   `approved-for-ci` label when the PR is ready to merge, which runs the full CI (build, tests,
+   kernel rig, Clippy); every push after that runs the full set again. Contributors don't queue or
+   merge their own pull requests. A maintainer or steward adds `ready to merge` (and `approved-for-ci`
+   for a pull request from a fork), and the merge shepherd then enqueues it once it is green and
+   passes the review gates: CodeRabbit's threads are resolved, and a change to CI or workflow files
+   has the owner's approval. The merge queue tests each group of queued PRs together before it
+   lands on `main`.
+   You don't have to wait for the label to see the full CI: run it on your fork, on GitHub's free
+   runners. On the fork, set two repository variables (Settings, Secrets and variables, Actions,
+   Variables): `CI_RUNNER` to `ubuntu-24.04` and `CI_RUNNER_WINDOWS` to `windows-latest`. Then
+   open Actions, CI, Run workflow, pick your branch and tick "Also check WebAssembly and RISC-V"
+   (or `gh workflow run ci.yml --ref <branch> -f cross_compile=true -R <you>/solidcraft`). That
+   runs the jobs the merge queue runs, plus the RISC-V build, more slowly than the project's
+   runners, so each job's time limit is three times the usual one while `CI_RUNNER` is set.
+4. Reference the issue (`Fixes #12`). In the PR, say what you tested and how. For geometry work, include the measured numbers (and
+   the expected ones).
+5. Write the PR title and first sentence for someone who hasn't seen your chat, the issue or the
+   code. Maintainers pick what to review from the title, and it becomes the commit on `main`. Say
+   which part of the app changes and what a user now sees or can do, and name things rather than
+   leaning on "there", "it" or "this".
+   - Unclear: `Send to Slicer: pick one print face per body there, and show print faces only while it is open`
+   - Clear: `3D printing: choose the face each body rests on in the Send to Slicer window, not the face menu`
+
+   Use plain, literal English in PR text: one idea per sentence, active voice, and one word for one
+   thing. This helps everyone, including readers whose first language isn't English.
+
+Commenting `/claim` assigns you, adds the `in progress` label, and replies with its automatic cleanup
+deadline. It frees a claim with no linked PR after 72 hours, or a claim with a PR after 14 days
+without pushes. These automatic cleanup deadlines are separate from the daily progress and
+72-hour takeover policy above. A draft PR that references the issue claims it the same way.
+`/unclaim` releases the bot claim early (only you or a maintainer can). Issues a maintainer has
+taken are never freed automatically.
+
+**A PR has to explain itself.** Start the description with what it is, in plain words someone new
+to the project would understand: what it does and who it's for. Don't assume anyone knows the name
+of your tool, project or feature. If there's anything to look at, show it in the description: a
+picture or video has to be visible there without opening the changed files. "The GIF is the change"
+doesn't count. A PR that doesn't do this waits until it does. For a PR that adds to
+`docs/showcase.md` or `docs/screenshots/`, the Picture check fails until the description shows one.
+
+Help reviewers see what the words mean. For observable CAD, UI or model behavior, please
+include actual descriptive screenshots or a short recording in the issue or PR. This evidence
+is required for changes or bugs that can be demonstrated in the app, including kernel,
+geometry, assembly and backend work. Coding agents should run a small reproduction and
+capture the evidence themselves; please don't ask a human for evidence the agent can produce.
+Show the actual failure or result, preferably before and after, with brief steps and
+expected/actual behavior. An arrow or annotation can help identify the detail that matters.
+
+A pull request that adds to the UI (a row, an option, an icon, a button or an entry in an existing
+dialog, toolbar, ribbon or menu) needs screenshots of the whole flow at 1280×720, plus a check at a
+small window, so a maintainer can see that nothing is clipped or pushed out of view.
+
+Flowcharts and Mermaid diagrams cannot replace evidence of visible behavior. Diagrams are
+useful for architectural reasoning when actual screenshots cannot illustrate the point.
+Changes with no useful observable behavior do not need screenshot or video evidence. Use a
+small example without private designs or sensitive details; attach the media or link to an
+accessible recording rather than committing generated review artifacts.
+
+To show a picture without committing it, attach the media to the PR (it goes to the PR's own
+attachment storage and renders inline in the comment). A gist is the better home for a log or
+another text file, and you link it; a gist does not render a picture inline. The review artifacts
+stay out of the diff that way, and nothing has to be pushed to a branch of its own.
+
+Attaching works in the browser for anyone who can comment: drag the file into a comment on the
+pull request. A command-line agent without a browser session usually cannot attach a file (the
+upload needs write access to this repository). Say so in the pull request, and the person running
+the agent or a maintainer can attach it.
+
+Keep an eye on your PR's status, but don't push to it only to catch up with `main`: every push
+restarts the whole CI run for everyone waiting behind it, and `main`'s own run catches what lands in
+between. When you push a change anyway, or GitHub reports a conflict, bring your branch up to date
+with the latest `main` by merging `main` in or by rebasing; both are fine. Merging costs less: when
+the PR already passed and the merge leaves your own change as it was, CI carries the passing run and
+repeats only the repository checks (`scripts/ci/main_merge.py`). A rebase always re-runs the full
+suite, and you must push it with `--force-with-lease`. Never force-push `main` or a branch someone else
+works on. When the project's automation updates your pull request, it merges `main` into your branch
+and never force-pushes over your history. Resolve conflicts without losing others' changes.
+Don't re-run CI on an unchanged commit either: a real failure fails again.
+Re-run only a job that runner trouble cancelled, with "Re-run failed jobs". While a task remains
+active, follow an open PR through its status changes; at handoff, clearly identify anything
+still awaiting merge.
+
+Much of SolidCraft so far was written by AI coding agents (Claude) working in parallel, each
+owning one area, with a human setting direction and reporting bugs. Their working notes are in
+[AGENTS.md](AGENTS.md). Human contributors are just as welcome. Use whatever tools you like, as
+long as the change meets the rules above.
+
+If you run an agent, keep one long-running session rather than restarting it, don't `--resume` one
+whose prompt cache has gone cold (it re-reads the whole history at full price), and act on CodeRabbit
+comments only when they're about crashes, wrong results, data loss or security.
+
+Two quick checks run on every pull request (`.github/workflows/pr-checks.yml`, not required): it
+fails when a lower-numbered open PR by someone else already closes the same issue (the label
+`not-a-duplicate` skips it), or when the description lacks the `Changes a default: no` / `Changes a default: yes — <what>, old behaviour kept behind preference <name>` line (docs-only and bot PRs are exempt). A default here is a UX default only: a control, setting, preference or tool behaviour a user sees by default; a changed kernel or geometry result is `Changes a default: no`. Fixing janky or unintended behaviour is a bug fix, so `no` (a drag that cancelled now floats). Don't add a setting to keep old behaviour nobody would choose. `yes` is only for a deliberate change to established, intentional behaviour users rely on (sketch endpoints now merge instead of getting a coincident constraint). A new button, command or tool is not a default change either, unless it replaces, moves or rearranges UI people already use. A change the owner approved with no preference to keep the old behaviour behind says `Changes a default: yes — <what>, approved by the owner` and carries the `owner-approved` label.

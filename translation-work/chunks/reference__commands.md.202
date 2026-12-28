@@ -1,0 +1,294 @@
+### Undo
+
+**Default keyboard shortcut:** Ctrl+Z
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `edit.undo`
+
+**Parameters:**
+
+```
+no parameters → undone: the undo history's label of the step taken back; undone_steps?: how many commands that one step took back, when it grouped more than one. Takes back the latest step of the drawing open when it has focus, otherwise of the model; with a sketch of the model open and nothing done in it, closes the sketch instead (undone: Edit Sketch). Refused with nothing to undo
+```
+
+</details>
+
+<a id="command-edit.redo"></a>
+
+<a id="redo"></a>
+
+### Redo
+
+**Default keyboard shortcut:** Ctrl+Y
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `edit.redo`
+
+**Parameters:**
+
+```
+no parameters → redone: the undo history's label of the step done again; redone_steps?: how many commands that one step did again, when it grouped more than one. Does again the latest step undone in the drawing open when it has focus, otherwise in the model. Refused with nothing to redo
+```
+
+</details>
+
+<a id="command-edit.repeat"></a>
+
+<a id="repeat-last-command"></a>
+
+### Repeat Last Command
+
+**Default keyboard shortcut:** Shift+R
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `edit.repeat`
+
+**Parameters:**
+
+```
+Starts the last tool or dialog started in the app again, with its defaults (a toolbar click, not a replay of its values). Only the app has a tool to start: called here it is refused, and changes nothing
+```
+
+</details>
+
+<a id="command-edit.checkpoint"></a>
+
+<a id="checkpoint"></a>
+
+### Checkpoint
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| internal | bool | No | true = temporary internal checkpoint that does not count toward or evict the 16 user slots |
+| held | bool | No | true = the one a tool goes back to itself: internal, pushed out by no other and pushing out none; forget it at the end |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `edit.checkpoint`
+
+**Parameters:**
+
+```
+internal?: bool (true = temporary internal checkpoint that does not count toward or evict the 16 user slots); held?: bool (true = the one a tool goes back to itself: internal, pushed out by no other and pushing out none; forget it at the end) → {checkpoint: id, held?}: remember the design, active editors and undo history (restore with edit.restore_checkpoint; the last 16 user checkpoints are kept, the oldest dropped first)
+```
+
+</details>
+
+<a id="command-edit.restore_checkpoint"></a>
+
+<a id="restore-checkpoint"></a>
+
+### Restore Checkpoint
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| checkpoint | id | Yes |  |
+| forget | bool | No | true = drop it without going back |
+| keep | bool | No | true = it and the later checkpoints stay, to go back to again |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `edit.restore_checkpoint`
+
+**Parameters:**
+
+```
+checkpoint: id; forget?: bool (true = drop it without going back); keep?: bool (true = it and the later checkpoints stay, to go back to again); expected_revision?: integer (refuse the restore if document.revision moved). Goes back to it, undo history included. Without keep, restoring uses it and every later checkpoint up: take a new one to go back again. Forgetting drops only it
+```
+
+</details>
+
+<a id="other-commands-timeline"></a>
+
+## Other commands: timeline
+
+<a id="command-timeline.play"></a>
+
+<a id="play-history"></a>
+
+### Play History
+
+**Command group:** INSPECT › HISTORY
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| action | toggle\|play\|stop | No | default toggle |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.play`
+
+**Parameters:**
+
+```
+action?: toggle|play|stop (default toggle) → action: validated display request; the connected UI plays from the marker to the end with a half-second pause per rebuilt step. Headless callers only validate the request; no dialog, document edit or animation clock is created
+```
+
+</details>
+
+<a id="command-timeline.rename"></a>
+
+<a id="rename"></a>
+
+### Rename
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | id\|name | Yes |  |
+| name |  | Yes | references to it follow |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.rename`
+
+**Parameters:**
+
+```
+feature: id|name, name (references to it follow)
+```
+
+</details>
+
+<a id="command-timeline.group"></a>
+
+<a id="new-folder"></a>
+
+### New Folder
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name |  | No |  |
+| features | [id\|name] | No |  |
+| joints | [id\|name] | No |  |
+| groups | [folder ids] | No |  |
+| parent | folder id | No | left out: the innermost folder that already holds all the features and groups given, else the top level; null: the top level |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.group`
+
+**Parameters:**
+
+```
+name?; features?: [id|name]; joints?: [id|name]; groups?: [folder ids]; parent?: folder id (left out: the innermost folder that already holds all the features and groups given, else the top level; null: the top level) (features and joints leave any other timeline folder)
+```
+
+</details>
+
+<a id="command-timeline.ungroup"></a>
+
+<a id="remove-feature-folders"></a>
+
+### Remove Feature Folders
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| group | id | Yes |  |
+| groups | [ids] | Yes | features and joints remain in the timeline |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.ungroup`
+
+**Parameters:**
+
+```
+group: id | groups: [ids] (features and joints remain in the timeline)
+```
+
+</details>
+
+<a id="command-timeline.rename_group"></a>
+
+<a id="rename-feature-folder"></a>
+
+### Rename Feature Folder
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| group | id | Yes |  |
+| name |  | Yes | renames the folder holding features and joints |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.rename_group`
+
+**Parameters:**
+
+```
+group: id, name (renames the folder holding features and joints)
+```
+
+</details>
+
+<a id="command-timeline.move_to_group"></a>
+
+<a id="move-to-folder"></a>
+
+### Move to Folder
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| features | [id\|name] | No |  |
+| joints | [id\|name] | No |  |
+| groups | [ids] | No |  |
+| group | id | No | features that are not next to that folder move to its end, or to its start when they stand before it, when nothing breaks there, and are active or rolled back as the features there; omit or null to move to the timeline root; features from the middle of a folder then go right after that folder, refused when a feature that worked would fail, or when an active feature would end up behind the history marker |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.move_to_group`
+
+**Parameters:**
+
+```
+features?: [id|name], joints?: [id|name], groups?: [ids], group?: id (features that are not next to that folder move to its end, or to its start when they stand before it, when nothing breaks there, and are active or rolled back as the features there; omit or null to move to the timeline root; features from the middle of a folder then go right after that folder, refused when a feature that worked would fail, or when an active feature would end up behind the history marker)
+```
+
+</details>
+
+<a id="command-timeline.move_many"></a>
+
+<a id="move-timeline-items"></a>
+
+### Move Timeline Items
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| features | [id\|name] | No |  |
+| groups | [folder ids] | No |  |
+| group | folder id | No |  |
+| position | insertion slot | Yes |  |
+| after | id\|name | Yes |  |
+| before | id\|name | Yes | exactly one; a feature that does not move, found in the timeline as it is when the command runs |
+| active | bool | No | true = the moved contents end up before the history marker, false = behind it; other features keep their state |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.move_many`
+
+**Parameters:**
+
+```
+features?: [id|name], groups?: [folder ids], group?: folder id, position: insertion slot | after: id|name | before: id|name (exactly one; a feature that does not move, found in the timeline as it is when the command runs), active?: bool (true = the moved contents end up before the history marker, false = behind it; other features keep their state); atomically changes folder membership and moves all selected contents as one block; refused when a feature that worked would fail, unless allow_errors?: bool (default false): then made, and broken: [{feature, error}] lists the features it broke → warnings?: [{feature, warning}] (the features whose warning the move gave, changed or ended: the warning now, null when it ended)
+```
+
+</details>
+
+<a id="command-timeline.rollback"></a>
+
+<a id="move-timeline-marker"></a>

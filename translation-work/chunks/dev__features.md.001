@@ -1,0 +1,164 @@
+## Sketch
+
+| Command | Id | Toolbar |
+|---|---|---|
+| Center Point Arc | `sketch.arc.center_point` | SKETCH › CREATE |
+| Tangent Arc | `sketch.arc.tangent` | SKETCH › CREATE |
+| 3-Point Arc | `sketch.arc.three_point` | SKETCH › CREATE |
+| 3D Arc | `sketch.arc3d` | – |
+| AutoConstrain | `sketch.auto_constrain` | SKETCH › CONSTRAINTS |
+| AutoConstrain from Datum | `sketch.auto_constrain_from_datum` | SKETCH › CONSTRAINTS |
+| Auto-Project Edges on Reference | `sketch.auto_project` | – |
+| Blend Curve | `sketch.blend_curve` | SKETCH › MODIFY |
+| Break | `sketch.break` | SKETCH › MODIFY |
+| Break Link | `sketch.break_link` | – |
+| 3D Brush (W) | `sketch.brush_3d` | – |
+| Cancel Sketch | `sketch.cancel` | SKETCH › FINISH SKETCH |
+| Centerline | `sketch.centerline` | SKETCH › CREATE |
+| Chain | `sketch.chain` | – |
+| Distance and Angle Chamfer | `sketch.chamfer.distance_angle` | SKETCH › MODIFY |
+| Equal Distance Chamfer | `sketch.chamfer.equal_distance` | SKETCH › MODIFY |
+| Two Distance Chamfer | `sketch.chamfer.two_distance` | SKETCH › MODIFY |
+| Center Diameter Circle (C) | `sketch.circle.center` | SKETCH › CREATE |
+| 3-Point Circle | `sketch.circle.three_point` | SKETCH › CREATE |
+| 3-Tangent Circle | `sketch.circle.three_tangent` | SKETCH › CREATE |
+| 2-Point Circle | `sketch.circle.two_point` | SKETCH › CREATE |
+| 2-Tangent Circle | `sketch.circle.two_tangent` | SKETCH › CREATE |
+| Conic Curve | `sketch.conic` | SKETCH › CREATE |
+| Sketch Constrainer | `sketch.constrainer` | SKETCH › CREATE |
+| Along Axis | `sketch.constraint.along_axis` | – |
+| Coincident | `sketch.constraint.coincident` | SKETCH › CONSTRAINTS |
+| Collinear | `sketch.constraint.collinear` | SKETCH › CONSTRAINTS |
+| Concentric | `sketch.constraint.concentric` | SKETCH › CONSTRAINTS |
+| Curvature | `sketch.constraint.curvature` | SKETCH › CONSTRAINTS |
+| Equal | `sketch.constraint.equal` | SKETCH › CONSTRAINTS |
+| Fix/Unfix | `sketch.constraint.fix` | SKETCH › CONSTRAINTS |
+| Horizontal | `sketch.constraint.horizontal` | SKETCH › CONSTRAINTS |
+| Horizontal/Vertical | `sketch.constraint.horizontal_vertical` | SKETCH › CONSTRAINTS |
+| MidPoint | `sketch.constraint.midpoint` | SKETCH › CONSTRAINTS |
+| On Plane | `sketch.constraint.on_plane` | – |
+| Parallel | `sketch.constraint.parallel` | SKETCH › CONSTRAINTS |
+| Perpendicular | `sketch.constraint.perpendicular` | SKETCH › CONSTRAINTS |
+| Polygon | `sketch.constraint.polygon` | SKETCH › CONSTRAINTS |
+| Symmetry | `sketch.constraint.symmetry` | SKETCH › CONSTRAINTS |
+| Tangent | `sketch.constraint.tangent` | SKETCH › CONSTRAINTS |
+| Vertical | `sketch.constraint.vertical` | SKETCH › CONSTRAINTS |
+| Normal/Construction (X) | `sketch.construction` | SKETCH › CREATE |
+| Construction Line | `sketch.construction_line` | SKETCH › CREATE |
+| Construction Line at Angle | `sketch.construction_line.angle` | SKETCH › CREATE |
+| Angle Bisector | `sketch.construction_line.bisector` | SKETCH › CREATE |
+| Horizontal Construction Line | `sketch.construction_line.horizontal` | SKETCH › CREATE |
+| Parallel Construction Line | `sketch.construction_line.parallel` | SKETCH › CREATE |
+| Perpendicular Construction Line | `sketch.construction_line.perpendicular` | SKETCH › CREATE |
+| Tangent at Curve Point | `sketch.construction_line.tangent_at` | SKETCH › CREATE |
+| Tangent through External Point | `sketch.construction_line.tangent_external` | SKETCH › CREATE |
+| Common Tangent | `sketch.construction_line.tangent_two` | SKETCH › CREATE |
+| Vertical Construction Line | `sketch.construction_line.vertical` | SKETCH › CREATE |
+| Copy Sketch Entities | `sketch.copy` | – |
+| Create Sketch | `sketch.create` | SOLID › CREATE |
+| 3D Sketch | `sketch.create3d` | – |
+| Coordinate Crosshairs | `sketch.crosshairs` | SKETCH › CREATE |
+| Cut Sketch Entities | `sketch.cut` | – |
+| Delete Sketch Entities | `sketch.delete` | – |
+| Detach Sketch Point | `sketch.detach_point` | – |
+| Sketch Dimension (D) | `sketch.dimension` | SKETCH › CREATE |
+| Move Dimension Text | `sketch.dimension_text` | – |
+| Drag Sketch Geometry | `sketch.drag` | – |
+| End Sketch Drag | `sketch.drag_end` | – |
+| Draw Dimensioned Sketch Geometry | `sketch.draw.dimensioned` | – |
+| Drawing Size | `sketch.drawing_bounds` | – |
+| Edit Sketch | `sketch.edit` | – |
+| Edit Stroke | `sketch.edit_ink` | – |
+| Edit Text | `sketch.edit_text` | – |
+| Ellipse | `sketch.ellipse` | SKETCH › CREATE |
+| Equation Curve | `sketch.equation_curve` | SKETCH › CREATE |
+| Edit Equation Curve | `sketch.equation_curve.edit` | – |
+| Erase Stroke (Shift+W) | `sketch.erase_ink` | – |
+| Save As DXF | `sketch.export_dxf` | – |
+| Save As SVG | `sketch.export_svg` | – |
+| Extend | `sketch.extend` | SKETCH › MODIFY |
+| Fillet | `sketch.fillet` | SKETCH › MODIFY |
+| Finish Sketch | `sketch.finish` | SKETCH › FINISH SKETCH |
+| Finish with AutoConstrain | `sketch.finish_auto_constrain` | SKETCH › FINISH SKETCH |
+| Fit Curves to Mesh Section | `sketch.fit_curves_to_section` | SKETCH › CREATE |
+| Freeze Link | `sketch.freeze_link` | – |
+| Constraint Glyphs | `sketch.glyphs` | – |
+| Include 3D Geometry | `sketch.include_3d` | SKETCH › CREATE |
+| Infinite Line | `sketch.infinite` | – |
+| Insert Airfoil | `sketch.insert_airfoil` | SKETCH › INSERT |
+| Insert DXF | `sketch.insert_dxf` | SKETCH › INSERT |
+| Insert SVG | `sketch.insert_svg` | SKETCH › INSERT |
+| Inspect Sketch | `sketch.inspect` | SKETCH › INSPECT |
+| Intersect | `sketch.intersect` | SKETCH › CREATE |
+| Intersection Curve | `sketch.intersection_curve` | SKETCH › CREATE |
+| Isoparametric Curve | `sketch.isoparametric_curve` | SKETCH › CREATE |
+| Line (L) | `sketch.line` | SKETCH › CREATE |
+| Midpoint Line | `sketch.line.midpoint` | SKETCH › CREATE |
+| 3D Line | `sketch.line3d` | – |
+| Show/Hide Projection | `sketch.link_visibility` | – |
+| Loose Ends | `sketch.loose_ends` | – |
+| Tie Loose Ends | `sketch.loose_ends.tie` | – |
+| Merge Lines | `sketch.merge_lines` | SKETCH › MODIFY |
+| Mirror | `sketch.mirror` | SKETCH › PATTERN |
+| Move/Copy Sketch Entities (M) | `sketch.move` | SKETCH › MODIFY |
+| Move 3D Point | `sketch.move3d` | – |
+| Move Brush Stroke | `sketch.move_ink` | – |
+| Drag Sketch Point | `sketch.move_point` | – |
+| Move Sketch Points | `sketch.move_points` | – |
+| Offset (O) | `sketch.offset` | SKETCH › MODIFY |
+| Break Offset Association | `sketch.offset.break` | – |
+| Sketch Palette Options | `sketch.options` | – |
+| Paste Sketch Entities | `sketch.paste` | – |
+| Paste Strokes | `sketch.paste_ink` | – |
+| Circular Pattern | `sketch.pattern.circular` | SKETCH › PATTERN |
+| Rectangular Pattern | `sketch.pattern.rectangular` | SKETCH › PATTERN |
+| Point | `sketch.point` | SKETCH › CREATE |
+| Divide Curve | `sketch.point.divide` | SKETCH › CREATE |
+| 3D Point | `sketch.point3d` | – |
+| Circumscribed Polygon | `sketch.polygon.circumscribed` | SKETCH › CREATE |
+| Edge Polygon | `sketch.polygon.edge` | SKETCH › CREATE |
+| Inscribed Polygon | `sketch.polygon.inscribed` | SKETCH › CREATE |
+| Project (P) | `sketch.project` | SKETCH › CREATE |
+| Project To Surface | `sketch.project_to_surface` | SKETCH › CREATE |
+| Center Rectangle | `sketch.rectangle.center` | SKETCH › CREATE |
+| Edge Center Rectangle | `sketch.rectangle.edge_center` | SKETCH › CREATE |
+| Rounded Rectangle | `sketch.rectangle.rounded` | SKETCH › CREATE |
+| 3-Point Rectangle | `sketch.rectangle.three_point` | SKETCH › CREATE |
+| 2-Point Rectangle (R) | `sketch.rectangle.two_point` | SKETCH › CREATE |
+| Redefine Sketch Plane | `sketch.redefine` | – |
+| Sketch References | `sketch.references` | – |
+| Remove Projection | `sketch.remove_link` | – |
+| Repair Link | `sketch.repair_link` | – |
+| Replace Sketch | `sketch.replace` | – |
+| Resume Link | `sketch.resume_link` | – |
+| Sketch Scale | `sketch.scale` | SKETCH › MODIFY |
+| Scale Strokes | `sketch.scale_ink` | – |
+| Center Point Arc Slot | `sketch.slot.arc_center` | SKETCH › CREATE |
+| Three Point Arc Slot | `sketch.slot.arc_three_point` | SKETCH › CREATE |
+| Center Point Slot | `sketch.slot.center_point` | SKETCH › CREATE |
+| Center to Center Slot | `sketch.slot.center_to_center` | SKETCH › CREATE |
+| Overall Slot | `sketch.slot.overall` | SKETCH › CREATE |
+| Snap Inference | `sketch.snap` | – |
+| Solve Sketch | `sketch.solve` | – |
+| Control Point Spline with Knots | `sketch.spline.control_knots` | SKETCH › CREATE |
+| Control Point Spline | `sketch.spline.control_point` | SKETCH › CREATE |
+| Control Point Spline (Degree 5) | `sketch.spline.control_point_5` | SKETCH › CREATE |
+| Add Control Polygon | `sketch.spline.control_polygon` | – |
+| Fit Point Spline | `sketch.spline.fit_point` | SKETCH › CREATE |
+| Fit Spline Within Tolerance | `sketch.spline.fit_tolerance` | SKETCH › CREATE |
+| Add Tangent Handles | `sketch.spline.handles` | – |
+| Add Spline Point | `sketch.spline.insert_point` | – |
+| Remove Spline Point | `sketch.spline.remove_point` | – |
+| Reset Tangent Handles | `sketch.spline.reset_handles` | – |
+| Reverse Spline Direction | `sketch.spline.reverse` | – |
+| 3D Spline | `sketch.spline3d` | – |
+| 3D Control Point Spline | `sketch.spline3d.control_point` | – |
+| Spun Profile | `sketch.spun_profile` | SKETCH › CREATE |
+| Text | `sketch.text` | SKETCH › CREATE |
+| Toggle Radius / Diameter | `sketch.toggle_diameter` | – |
+| Toggle Driven Dimension | `sketch.toggle_driven` | – |
+| Transform (G) | `sketch.transform` | SKETCH › MODIFY |
+| Trim (T) | `sketch.trim` | SKETCH › MODIFY |
+| Trim Along Path | `sketch.trim.path` | – |
+| Unlink Curve From Constraint Group | `sketch.unlink_curve_group` | – |
+| Update References | `sketch.update_references` | – |

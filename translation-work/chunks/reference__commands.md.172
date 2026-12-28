@@ -1,0 +1,230 @@
+## Other commands: body
+
+<a id="command-body.collision"></a>
+
+<a id="collision-shape"></a>
+
+### Collision Shape
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | its name | Yes |  |
+| component | id or name for all its bodies | Yes |  |
+| shape | auto\|mesh\|box\|cylinder\|sphere | Yes |  |
+| none | what it looks like to a simulator | Yes | URDF export; box, cylinder and sphere are set in the body's bounding box |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `body.collision`
+
+**Parameters:**
+
+```
+body: its name, or component: id or name for all its bodies; shape: auto|mesh|box|cylinder|sphere|none: what it looks like to a simulator (URDF export; box, cylinder and sphere are set in the body's bounding box)
+```
+
+</details>
+
+<a id="command-body.mass"></a>
+
+<a id="include-in-mass"></a>
+
+### Include in Mass
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | its name | Yes |  |
+| bodies | several | Yes |  |
+| component | id or name for all its own bodies | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `body.mass`
+
+**Parameters:**
+
+```
+body: its name, or bodies: several, or component: id or name for all its own bodies; include: bool: false leaves the bodies out of the mass (a body there only to be seen, such as a cable or tendon drawn along its route): they keep their material and look but add no mass, centre of mass or inertia to component.properties, occurrence.properties, assembly.mass_properties, the bill of materials' weight or a URDF, MJCF, SDF or USD export, where they are still drawn and collide as body.collision says; a link holding only such bodies is written as a link with no closed body is (URDF, MJCF and SDF give it their token mass, USD writes its placement with no rigid body or mass); true counts them again; mass?: kg (one body; null takes it off): the body weighs that instead of its volume times its material's density, in all of those and the joint tools, its centre of mass its shape's and its inertia scaled with it; include or mass or both; saved in the design
+```
+
+</details>
+
+<a id="command-body.edge_lines"></a>
+
+<a id="edge-lines"></a>
+
+### Edge Lines
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | its name | Yes |  |
+| bodies | several names | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `body.edge_lines`
+
+**Parameters:**
+
+```
+body: its name, or bodies: several names; show?: bool (default true): false draws the bodies without their edge lines in every visual style (an overlay such as a thin label), true draws them as the style says; saved in the design
+```
+
+</details>
+
+<a id="command-body.triangle_edges"></a>
+
+<a id="triangle-edges"></a>
+
+### Triangle Edges
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | a mesh body's name | Yes |  |
+| bodies | several | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `body.triangle_edges`
+
+**Parameters:**
+
+```
+body: a mesh body's name, or bodies: several; show?: bool (default true): true draws each side of their triangles as a faint line in every visual style, edge lines shown or not, to inspect a mesh; false draws only their outlines; refused for a body that is not a mesh; saved in the design
+```
+
+</details>
+
+<a id="command-body.rename"></a>
+
+<a id="rename-body"></a>
+
+### Rename Body
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | its name | Yes |  |
+| bodies | several body names | Yes | each in turn gets the first of name, name (2), name (3)… that no other body has |
+| name | the new name | Yes | features that use the bodies follow |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `body.rename`
+
+**Parameters:**
+
+```
+body: its name, or bodies: several body names (each in turn gets the first of name, name (2), name (3)… that no other body has), name: the new name (features that use the bodies follow)
+```
+
+</details>
+
+<a id="command-body.repair"></a>
+
+<a id="repair-part"></a>
+
+### Repair Part
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | its name | Yes | a part the modelling kernel refuses, or an open part that should be a solid |
+| gap | expr | No | default 0.2 mm, at most 1 mm: free edges that pair up within it are sewn, each sewn edge carrying its own gap as its tolerance |
+| patch_holes | bool | No | default false: loops of free edges left are patched, in the plane of the faces around them where those are that plane, else tangent to them, and sewn in; otherwise the reply offers the patches |
+| name |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `body.repair`
+
+**Parameters:**
+
+```
+body: its name (a part the modelling kernel refuses, or an open part that should be a solid); gap?: expr (default 0.2 mm, at most 1 mm: free edges that pair up within it are sewn, each sewn edge carrying its own gap as its tolerance); patch_holes?: bool (default false: loops of free edges left are patched, in the plane of the faces around them where those are that plane, else tangent to them, and sewn in; otherwise the reply offers the patches); name? → the feature, and repair: what changed face by face (rebuilt and refused faces, sewn gaps, holes with their surface.patch), faces and largest edge tolerance before and after, closed, modelling, volume. Refused with why when nothing applies
+```
+
+</details>
+
+<a id="command-body.remove_history"></a>
+
+<a id="remove-history"></a>
+
+### Remove History
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | its name | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `body.remove_history`
+
+**Parameters:**
+
+```
+body: its name → feature, name: the base feature that now holds the body's B-rep; removed: [the features that went: those that built only this body, and the sketches only they used]; kept: [features that built this body and also build or change other bodies, so they stay]; remove?: the Remove feature added before the base when kept features still build the body; faces, edges, vertices, volume_before, volume_after: the body before and after; broken: [{feature, error}] (features that worked and now fail); notes?: [references to the body's faces that could not move to the base feature's]. One undo step; refused, with why, when nothing can be removed
+```
+
+</details>
+
+<a id="command-body.print_face"></a>
+
+<a id="print-face"></a>
+
+### Print Face
+
+**Default keyboard shortcut:** Ctrl+B
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | its name | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `body.print_face`
+
+**Parameters:**
+
+```
+body: its name; point?: [x, y, z] on a flat face of it, in mm (omit to clear) → {body, face?, saved_with_design}: marks the face a slicer export (file.send_to_slicer, file.save_mesh with slicer, file.open_in_easyprint), or an STL or 3MF export with lay_on_print_faces (file.export, file.export_stl, file.export_3mf, file.save_mesh), lays the body on: turned so the face points down at Z = 0, the centre of mass over the origin. One per body, replacing the last; flat faces of solid bodies only. A print face that is gone or no longer flat is reported in the export's warnings, and the body exported as it lies. saved_with_design is false when saves leave the face out (print faces not kept, as in the app by default)
+```
+
+</details>
+
+<a id="command-body.print_faces"></a>
+
+<a id="check-print-faces"></a>
+
+### Check Print Faces
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| bodies | name \| [names] | No | default every body |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `body.print_faces`
+
+**Parameters:**
+
+```
+bodies?: name | [names] (default every body) → {bodies: [{body, status: set | none | lost, face?, problem?}], all_set}: whether each body has a print face (body.print_face) that an export would lay it on; lost: one was marked but the face is gone or no longer flat (problem says why). all_set is true when at least one body was checked and every one is set. Read-only
+```
+
+</details>
+
+<a id="other-commands-occurrence"></a>
+
+## Other commands: occurrence
+
+<a id="command-occurrence.properties"></a>
+
+<a id="occurrence-physical-properties"></a>

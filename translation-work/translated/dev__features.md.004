@@ -1,0 +1,51 @@
+## `canvas.*`
+
+| Команда | Id | Панель інструментів |
+|---|---|---|
+| Калібрувати полотно (Calibrate Canvas) | `canvas.calibrate` | — |
+| Декаль (Decal) | `canvas.decal` | ЕСКІЗ (SKETCH) › ВСТАВКА (INSERT) |
+| Видалити полотно (Delete Canvas) | `canvas.delete` | — |
+| Редагувати полотно (Edit Canvas) | `canvas.edit` | ЕСКІЗ › ВСТАВКА |
+| Вписати ескіз (Frame Sketch) | `canvas.frame_sketch` | — |
+| Полотно (Canvas) | `canvas.insert` | ЕСКІЗ › ВСТАВКА |
+| Вирівняти полотно (Straighten Canvas) | `canvas.straighten` | — |
+| Полотно в ескіз (Canvas to Sketch) | `canvas.to_sketch` | — |
+
+## `contact.*`
+
+| Команда | Id | Панель інструментів |
+|---|---|---|
+| Перевірити контакт (Check Contact) | `contact.check` | — |
+| Новий набір контактів (New Contact Set) | `contact.create` | ТВЕРДЕ ТІЛО (SOLID) › ЗБІРКА (ASSEMBLE) |
+| Вимкнути контакт (Disable Contact) | `contact.disable_all` | ТВЕРДЕ ТІЛО › ЗБІРКА |
+| Редагувати набір контактів (Edit Contact Set) | `contact.edit` | — |
+| Увімкнути всі контакти (Enable All Contact) | `contact.enable_all` | ТВЕРДЕ ТІЛО › ЗБІРКА |
+| Увімкнути набори контактів (Enable Contact Sets) | `contact.enable_sets` | ТВЕРДЕ ТІЛО › ЗБІРКА |
+| Список наборів контактів (List Contact Sets) | `contact.list` | — |
+
+## `diagnostics.*`
+
+| Команда | Id | Панель інструментів |
+|---|---|---|
+| Звіт про збій (Crash Report) | `diagnostics.crash_report` | — |
+| Звіти про збої (Crash Reports) | `diagnostics.crash_reports` | — |
+| Видалити звіти про збої (Delete Crash Reports) | `diagnostics.crash_reports.clear` | — |
+| Тест на збій (Crash Test) | `diagnostics.crash_test` | — |
+| Профіль (Profile) | `diagnostics.profile` | — |
+| Повідомити про проблему (Report an Issue) | `diagnostics.report_issue` | — |
+| Статус звіту (Report Status) | `diagnostics.report_issue_status` | — |
+| Перевірка (Validation) | `diagnostics.validation` | — |
+
+## `document.*`
+
+| Команда | Id | Панель інструментів |
+|---|---|---|
+| Показати проєкт (Show Design) | `document.activate` | — |
+| Закрити проєкт (Close design) | `document.close` | — |
+| Дослідити проєкт (Inspect Design) | `document.inspect` | — |
+| Список проєктів (List Designs) | `document.list` | — |
+| Властивості проєкту (Design Properties) | `document.metadata` | — |
+| Видалити властивість проєкту (Remove Design Property) | `document.metadata.remove` | — |
+| Змінити властивості проєкту (Change Design Properties) | `document.metadata.set` | — |
+| Ревізія проєкту (Design Revision) | `document.revision` | — |
+| Змінити одиниці вимірювання проєкту (Change Design Units) | `document.units` | — |

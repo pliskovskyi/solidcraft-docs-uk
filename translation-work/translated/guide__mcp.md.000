@@ -1,0 +1,57 @@
+# SolidCraft та ШІ-агенти (MCP)
+
+SolidCraft підтримує [Model Context Protocol](https://modelcontextprotocol.io) через stdio
+(JSON-RPC 2.0, одне повідомлення на рядок; версії протоколу 2025-06-18, 2025-03-26 та 2024-11-05).
+Агент моделює точнісінько так само, як і людина: кожен інструмент виконує команди рушія — ті самі, які використовують панель інструментів, палітра, скрипти та канал керування, і ніколи не відкриває діалогових вікон.
+
+Постійні безграфічні сесії та сесії через міст надають доступ до асинхронних зображень продукту за допомогою звичайного інструмента `execute`: `render.preflight`, `render.start`, `render.status`, `render.cancel` та `render.export`. Зберігайте повний отриманий ідентифікатор завдання; байти зображення залишаються в сесії до явного експорту у форматі PNG. Див. [завдання рендерингу](render-jobs.md).
+
+Інформацію про плагіни в пісочниці та параметричні елементи на стрічці історії, які також використовують `run(command, args)`, див. у [RFC 0002](rfcs/0002-plugins.md). Настільний MCP, описаний у цьому документі, на сьогодні залишається еталонною реалізацією.
+
+## Вибір режиму
+
+Якщо вам потрібен лише інтерактивний чат, закріплений у вікні настільної програми — з плашками виділення у вікні перегляду, скасуванням для кожного повідомлення та вбудованими підтвердженнями **Запитати / Редагування / Усе** (**Ask / Edits / All**) — використовуйте вбудовану панель [Чат агента](agent-chat.md) замість налаштування зовнішнього MCP-клієнта.
+
+Використовуйте `solidcraft-cli mcp` (або `uvx solidcraft mcp`) безпосередньо, коли ви хочете, щоб зовнішній агент для написання коду (Claude Code, Codex, Cursor, Claude Desktop, OpenCode, VS Code, Zed тощо) або ваша власна програма керували SolidCraft:
+
+| Режим | Команда | Коли використовувати |
+|---|---|---|
+| **Автоматичний (за замовчуванням)** (**Auto (default)**) | `uvx solidcraft mcp` або `solidcraft-cli mcp` | Для щоденного використання із зовнішнім агентом для написання коду. Створює міст до запущеної настільної програми, якщо ввімкнено **Налаштування → Асистент → Агенти через MCP → Дозволити підключення ШІ-агентів** (**Preferences → Assistant → Agents through MCP → Let AI agents connect**); інакше запускає безграфічну сесію і оновлює її до програми під час наступного виклику, якщо ще не було виконано жодної роботи над проєктом. |
+| **Через міст (явно)** (**Bridged (explicit)**) | `solidcraft-cli mcp --connect 127.0.0.1:7878` | Щоб спостерігати за моделюванням агента наживо в конкретному вікні настільної програми (`solidcraft --control 7878`), або запустити MCP-сервер до запуску SolidCraft без переходу в безграфічний режим. Підтримує знімки вікна, контекст виділення та інструменти керування настільною програмою. |
+| **Безграфічний** (**Headless**) | `solidcraft-cli mcp --headless` (або `--in part.sc`) | Детермінована автоматизація, CI, пакетна генерація багатьох деталей або машини без графічного інтерфейсу. Працює в тому ж процесі без GUI; додайте `--structured` для програмних клієнтів і `--render-gpu`, коли потрібні безграфічні завдання рендерингу на GPU. |
+
+## Запуск
+
+З [uv](https://docs.astral.sh/uv/) не потрібно нічого попередньо встановлювати: `uvx solidcraft mcp` запускає MCP-сервер через stdio з пакета `solidcraft` на PyPI, wheel-архів якого містить `solidcraft-cli` для Linux (x86_64, aarch64), macOS та Windows (в інших випадках пакет знаходить встановлений `solidcraft-cli` у `PATH` або через `SOLIDCRAFT_CLI`) (`pip install solidcraft` встановлює ту саму команду `solidcraft`). Будь-який MCP-клієнт приймає це як команду `uvx`, аргументи `["solidcraft", "mcp"]`:
+
+```json
+{
+  "mcpServers": {
+    "solidcraft": { "command": "uvx", "args": ["solidcraft", "mcp"] }
+  }
+}
+```
+
+`uvx solidcraft <args>` — це те саме, що й `solidcraft-cli <args>`, тому кожен прапорець нижче працює аналогічно.
+Claude Code: `claude mcp add solidcraft -- uvx solidcraft mcp`.
+
+```sh
+# Headless: an in-process design session, no window (screenshots are drawn on the GPU).
+solidcraft-cli mcp
+
+# Headless, starting from a design file or a command script.
+solidcraft-cli mcp --in part.sc
+
+# Bridged to the running app, so you can watch the agent model. Turn on the app's control
+# channel first (see below); then no flag is needed on either side:
+solidcraft &
+solidcraft-cli mcp          # finds the running app; headless when none runs (--headless forces that)
+
+# A fixed port, or a second app: name it.
+solidcraft --control 7878 &
+solidcraft-cli mcp --connect 127.0.0.1:7878
+
+# Local Streamable HTTP server: multiple local clients share one warm headless session
+# (for example a large .sc assembly kept hot in RAM, optionally with --render-gpu).
+solidcraft-cli mcp --http 127.0.0.1:8765 --http-info-file ~/.cache/solidcraft-mcp.json --in assembly.sc --render-gpu
+```

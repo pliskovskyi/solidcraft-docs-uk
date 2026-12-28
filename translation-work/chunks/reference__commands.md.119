@@ -1,0 +1,119 @@
+### Rotate Member
+
+**Command group:** WELDMENTS › MODIFY
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name | string | No | the feature's name in the timeline; default: a numbered name such as Fillet1 |
+| body_name | string | No | the new body's name: the first of body_names |
+| body_names | [string] or one string | No | the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `frame.rotate_member`
+
+**Parameters:**
+
+```
+face: {face:[x,y,z],body,index,path?} a face of the frame member to turn, picked in world mm; angle: the angle the member is turned to about its own line, counter-clockwise looking back from the line's end (an angle or a parameter expression; 0 = as the Frame Member laid it, turned about the profile's centre). Adds a step after the Frame Member. parallel_to?: a straight edge, a sketch line ({sketch, curve}) or an axis: the angle is worked out once so the picked flat side ends up parallel to it (the nearest turn, within a quarter turn of the member's current one), and only that angle is stored, not the line; it wins over `angle` when both are given. line_1?, line_2?: lines as parallel_to's: the turned member is then moved square to its own line until its outside just touches them, seen along the member, on the side of each its centre is on (one of them alone with parallel_to: that line too); only the move is stored. move_across?, move_up?: that move, along the profile's x and y before the turn (lengths or expressions, default 0); the lines win over them; name?: string (the feature's name in the timeline; default: a numbered name such as Fillet1); body_name?: string (the new body's name: the first of body_names); body_names?: [string] or one string (the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them). A body name has at most 128 characters and no control character (a line break, a tab)
+```
+
+</details>
+
+<a id="plastic--create"></a>
+
+## PLASTIC › CREATE
+
+<a id="command-plastic.boss"></a>
+
+<a id="boss"></a>
+
+### Boss
+
+**Command group:** PLASTIC › CREATE
+
+Read the [plastic parts guide](../guide/plastic.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| position | [x,y,z] on a face | Yes |  |
+| direction |  | No | default: out of the face |
+| diameter |  | Yes |  |
+| height |  | Yes |  |
+| hole_diameter |  | No |  |
+| hole_depth |  | No | default: to the face |
+| draft |  | No | angle |
+| fillet |  | No | root radius |
+| ribs |  | No | count |
+| rib_thickness |  | No |  |
+| rib_length |  | No | out from the wall |
+| rib_offset |  | No | below the top |
+| body |  | No |  |
+| name | string | No | the feature's name in the timeline; default: a numbered name such as Fillet1 |
+| body_name | string | No | the new body's name: the first of body_names |
+| body_names | [string] or one string | No | the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `plastic.boss`
+
+**Parameters:**
+
+```
+position: [x,y,z] on a face; direction? (default: out of the face); diameter, height; hole_diameter?, hole_depth? (default: to the face); draft? (angle), fillet? (root radius); ribs? (count), rib_thickness?, rib_length? (out from the wall), rib_offset? (below the top); body?; name?: string (the feature's name in the timeline; default: a numbered name such as Fillet1); body_name?: string (the new body's name: the first of body_names); body_names?: [string] or one string (the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them). A body name has at most 128 characters and no control character (a line break, a tab)
+```
+
+</details>
+
+<a id="command-plastic.lip"></a>
+
+<a id="lip"></a>
+
+### Lip
+
+**Command group:** PLASTIC › CREATE
+
+A lip raises a ridge around the opening of a case to locate its lid. Choose **Groove** to cut a recess into the rim of the mating part.
+
+<a id="before-you-start-28"></a>
+
+#### Before you start
+
+Look at the top of an open box. The **rim face** is the narrow, flat strip across the tops of its walls. Its inner edge goes around the opening and its outer edge follows the outside of the box. Click the strip between those edges, highlighted in orange below.
+
+<img src="../generated/lip-rim.png" alt="Open box with the narrow top face of all four walls highlighted in orange">
+
+<a id="try-it-on-an-enclosure"></a>
+
+#### Try it on an enclosure
+
+1. Make a box **80 mm long, 50 mm wide and 30 mm high**.
+2. Open **Shell**, select the box’s top face, set **Direction** to **Inside** and **Thickness** to **2 mm**, then confirm. The box is now open on top.
+3. Open **Lip** and click the narrow top face of one wall for **Rim face**. One pick selects the continuous face around the opening.
+4. Choose **Type → Lip** and **Rim Edge → Outside**. Set **Width** to **1 mm** and **Height** to **2 mm**, then confirm.
+
+<img src="../generated/lip-result.png" alt="Box with a raised lip along the outer half of the rim and a flat ledge beside the opening">
+
+The raised lip is highlighted in orange. It stands 2 mm above the 1 mm wide ledge left beside the opening.
+
+<a id="options-28"></a>
+
+#### Options
+
+| Choice | Effect |
+|---|---|
+| Type | **Lip** adds a ridge to this part. **Groove** cuts a channel into it. |
+| Rim Edge | **Inside** follows the edge next to the opening. **Outside** follows the outside perimeter. |
+| Width | Sets how far the band extends across the rim from the chosen edge. |
+| Height | Sets how far the lip rises above the rim, or how deep the groove is cut. |
+| Clearance | For **Groove**, adds room to the width and depth for the mating lip. Leave it blank to use the rule assigned to the body. If the body has no rule, SolidCraft uses the active rule. With neither rule, clearance is zero. |
+
+<a id="if-the-face-is-refused"></a>
+
+#### If the face is refused
+
+The top face of a solid box has no opening. Use **Shell** and pick the face you want to open. If the box is already hollow, zoom in on the top of a wall. The floor inside the box and the vertical faces of the walls cannot serve as its rim.
+
+<a id="see-also-28"></a>

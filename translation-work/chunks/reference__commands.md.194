@@ -1,0 +1,311 @@
+### Restore Named View
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| view | front\|back\|top\|bottom\|left\|right\|iso\|home\| a named view's name | No | frames the model; these names come first, in any letter case, so a saved view of the same name is not reached |
+| camera | {target: [x,y,z], yaw, pitch, distance, fov?, roll?} | No | radians, mm, about the frame the camera is in: the design's own FRONT and TOP when it has them, else its up axis; yaw: heading of the line of sight, 0 along +Y (Front), π/2 along +X (Left), π (Back), −π/2 (Right); pitch: the eye's elevation, within ±π/2, π/2 = Top; roll defaults to 0, turns the picture clockwise, must be finite and is clamped to ±π; frame? is the design frame the angles are in, {front, top} or null for none (ui.camera and the view commands always give it, so a camera given back shows the view it was captured at; missing: the design's current frame; anything else is refused); the View angles readout shows these in degrees; up is refused here: the up axis comes from the design settings |
+| camera | {eye: [x,y,z], target: [x,y,z], up?: [x,y,z], fov?, roll?} | No | world mm: looks from eye at target, the screen's up leaning to the world direction up, default +Z; not with yaw, pitch, distance or frame; the reply gives the angles |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.apply`
+
+**Parameters:**
+
+```
+view?: front|back|top|bottom|left|right|iso|home (frames the model; these names come first, in any letter case, so a saved view of the same name is not reached) | a named view's name; or camera?: {target: [x,y,z], yaw, pitch, distance, fov?, roll?} (radians, mm, about the frame the camera is in: the design's own FRONT and TOP when it has them, else its up axis; yaw: heading of the line of sight, 0 along +Y (Front), π/2 along +X (Left), π (Back), −π/2 (Right); pitch: the eye's elevation, within ±π/2, π/2 = Top; roll defaults to 0, turns the picture clockwise, must be finite and is clamped to ±π; frame? is the design frame the angles are in, {front, top} or null for none (ui.camera and the view commands always give it, so a camera given back shows the view it was captured at; missing: the design's current frame; anything else is refused); the View angles readout shows these in degrees; up is refused here: the up axis comes from the design settings) | camera?: {eye: [x,y,z], target: [x,y,z], up?: [x,y,z], fov?, roll?} (world mm: looks from eye at target, the screen's up leaning to the world direction up, default +Z; not with yaw, pitch, distance or frame; the reply gives the angles) → camera. The viewport (and the MCP screenshot) moves there. View state: not saved, not an undo step
+```
+
+</details>
+
+<a id="command-view.frame"></a>
+
+<a id="set-view-orientation"></a>
+
+### Set View Orientation
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| set | front\|top | No | the principal axis nearest `camera`'s view becomes that face; the other keeps its place when it can |
+| camera | {target, yaw, pitch, distance, fov?, roll?, up?, frame?} | Yes | the view, as ui.camera and the view commands give it |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.frame`
+
+**Parameters:**
+
+```
+set?: front|top (the principal axis nearest `camera`'s view becomes that face; the other keeps its place when it can), camera: {target, yaw, pitch, distance, fov?, roll?, up?, frame?} (the view, as ui.camera and the view commands give it); or reset?: true (back to the up axis preference). The design's standard views, Home and the orbit follow its FRONT and TOP; geometry doesn't move. Saved with the design, an undo step; the viewport turns to the face that was set → front, top (world axes) or null
+```
+
+</details>
+
+<a id="command-view.status_details"></a>
+
+<a id="viewport-status-details"></a>
+
+### Viewport Status Details
+
+Read the [window tour](../guide/ui-tour.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.status_details`
+
+**Parameters:**
+
+```
+no parameters → current effect settings/detail capabilities and retained per-seam Continuity diagnostics, with current geometry validity; read-only, no evaluation
+```
+
+</details>
+
+<a id="command-view.status_items"></a>
+
+<a id="viewport-status-items"></a>
+
+### Viewport Status Items
+
+Read the [window tour](../guide/ui-tour.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.status_items`
+
+**Parameters:**
+
+```
+no parameters → {items}; persistent viewport effects, oldest slot first, with structured settings and executable clear requests; read-only, no model evaluation
+```
+
+</details>
+
+<a id="command-view.browser"></a>
+
+<a id="browser-tree"></a>
+
+### Browser Tree
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| visible | bool | No | omitted: toggle |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.browser`
+
+**Parameters:**
+
+```
+visible?: bool (omitted: toggle) → visible?; show or hide the Browser tree panel, the design's tree of components, bodies and sketches (window setting)
+```
+
+</details>
+
+<a id="command-view.timeline"></a>
+
+<a id="history-timeline"></a>
+
+### History Timeline
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| visible | bool | No | omitted: toggle |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.timeline`
+
+**Parameters:**
+
+```
+visible?: bool (omitted: toggle) → visible?; show or hide the History timeline bar with the design's features (window setting)
+```
+
+</details>
+
+<a id="command-view.fit"></a>
+
+<a id="fit"></a>
+
+### Fit
+
+**Default keyboard shortcut:** End
+
+Read the [window tour](../guide/ui-tour.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.fit`
+
+**Parameters:**
+
+```
+no parameters → frame the active canvas or selection (with a drawing open, its sheet); display only
+```
+
+</details>
+
+<a id="command-view.home"></a>
+
+<a id="home-view"></a>
+
+### Home View
+
+**Default keyboard shortcut:** Home
+
+Read the [window tour](../guide/ui-tour.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.home`
+
+**Parameters:**
+
+```
+no parameters → home orientation framing the active canvas (with a drawing open, its whole sheet); display only
+```
+
+</details>
+
+<a id="command-view.level"></a>
+
+<a id="level-view"></a>
+
+### Level View
+
+Read the [window tour](../guide/ui-tour.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.level`
+
+**Parameters:**
+
+```
+no parameters → turn a rolled view about its line of sight until up (the design's own top, when it has one) is up on the screen; keeps the direction, target, zoom and projection; display only
+```
+
+</details>
+
+<a id="command-view.tool"></a>
+
+<a id="navigation-tool"></a>
+
+### Navigation Tool
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| tool | orbit\|pan\|zoom\|none | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.tool`
+
+**Parameters:**
+
+```
+tool: orbit|pan|zoom|none → tool; latch a camera tool, none releases it (a drawing's sheet pans and zooms)
+```
+
+</details>
+
+<a id="command-view.tool.zoom"></a>
+
+<a id="drag-to-zoom"></a>
+
+### Drag to Zoom
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| on | bool | No | omitted: toggle |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.tool.zoom`
+
+**Parameters:**
+
+```
+on?: bool (omitted: toggle) → on?; latch the Zoom tool for left-button drags. A shortcut assigned in the UI zooms while held
+```
+
+</details>
+
+<a id="command-view.pan_mode"></a>
+
+<a id="pan-mode"></a>
+
+### Pan Mode
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| on | bool | No | omitted: toggle |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.pan_mode`
+
+**Parameters:**
+
+```
+on?: bool (omitted: toggle) → on?; moving the pointer over the view pans it, no button held, until turned off, another mode or Esc
+```
+
+</details>
+
+<a id="command-view.orbit_mode"></a>
+
+<a id="orbit-mode"></a>
+
+### Orbit Mode
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| on | bool | No | omitted: toggle |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.orbit_mode`
+
+**Parameters:**
+
+```
+on?: bool (omitted: toggle) → on?; moving the pointer over the view orbits it, no button held, until turned off, another mode or Esc
+```
+
+</details>
+
+<a id="command-view.zoom_mode"></a>
+
+<a id="zoom-mode"></a>

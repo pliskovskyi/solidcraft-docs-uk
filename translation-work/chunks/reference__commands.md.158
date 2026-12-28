@@ -1,0 +1,92 @@
+### Export SDF Model
+
+Read the [import and export guide](../guide/files.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| path | the model folder | Yes | made if missing; a `.sdf` ending is dropped |
+| name |  | No | default: the folder's name |
+| static | bool | No | default true; false gives the link the bodies' mass and inertia |
+| gravity | bool | No | default true; false writes <gravity>false</gravity> on every link, so Gazebo does not pull them down; File > Export SDF Model asks, unticked by default |
+| mesh_uris | relative\|model\|file\|both | No | how model.sdf names its meshes and images; default relative: relative to model.sdf; model: model://<folder>/<file>, as Gazebo finds a model through its resource path; file: file:// and the model folder's full path, as RViz reads them; both: model.sdf with model:// and model_file_uris.sdf beside it with file:// |
+| model_uris | bool | No | older: true is mesh_uris: model, false relative; refused when it disagrees with mesh_uris |
+| simple_collisions | bool | No | with kinematics; default false: each closed body collides as its mesh; true: each closed body whose collision shape is Automatic collides as the box, cylinder or sphere of least volume round it, fitted along its principal axes or the component's axes; a body given a shape keeps it |
+| bodies | [names] | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `file.export_sdf`
+
+**Parameters:**
+
+```
+path: the model folder (made if missing; a `.sdf` ending is dropped); name? (default: the folder's name); static?: bool (default true; false gives the link the bodies' mass and inertia); gravity?: bool (default true; false writes <gravity>false</gravity> on every link, so Gazebo does not pull them down; File > Export SDF Model asks, unticked by default); mesh_uris?: relative|model|file|both (how model.sdf names its meshes and images; default relative: relative to model.sdf; model: model://<folder>/<file>, as Gazebo finds a model through its resource path; file: file:// and the model folder's full path, as RViz reads them; both: model.sdf with model:// and model_file_uris.sdf beside it with file://); model_uris?: bool (older: true is mesh_uris: model, false relative; refused when it disagrees with mesh_uris); simple_collisions?: bool (with kinematics; default false: each closed body collides as its mesh; true: each closed body whose collision shape is Automatic collides as the box, cylinder or sphere of least volume round it, fitted along its principal axes or the component's axes; a body given a shape keeps it); bodies?: [names] (default: every body; quality?: standard|fine|finest; chord?: mm, 0.001 to 1000 (instead of quality: the farthest a facet may stand off a curved face, the same for every body; coarser gives fewer triangles); kinematics?: bool (default false: one link; true, as File > Export SDF Model writes it: a link per placement and every joint of the assembly with its limits and dynamics, each copy of a sub-assembly with joints of its own, one STL per component and each mesh or image written once, each decal on every link of its component; static then defaults to false; not with bodies); expand_linked?: bool (default false; true: the links, joints, joint dynamics and mass overrides of the designs linked components name are read, through the folders you may use, and put in the model, each element named behind its placement path; implies kinematics; motion links are not written, SDFormat 1.9 has none); pose?: current|reference (with kinematics or expand_linked; default current: the links as the design has them now; reference: every joint at its zero moved into its limits; limits are written relative to the pose) → {path, format, name, files, bodies, decals, warnings, links?, joints?, report?}: a Gazebo model folder with model.config, model.sdf, meshes/ with an STL per body and an OBJ quad per shown decal, and textures/ with each decal's image, the visual's PBR albedo map;docs/sdf.md
+```
+
+</details>
+
+<a id="command-file.export_mjcf"></a>
+
+<a id="export-mjcf"></a>
+
+### Export MJCF
+
+Read the [import and export guide](../guide/files.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| path |  | Yes |  |
+| expand_linked | bool | No | default false: each linked component is one welded body; true: the bodies, joints, motion-link equality constraints, joint dynamics and mass overrides of the designs linked components name are read, through the folders you may use, and put in the model, each element named behind its placement path; a design that cannot be read, links back to one being expanded or is nested more than 8 levels deep stays one welded body, with its reason in report |
+| pose | current\|reference | No | default current: each joint at its current value; reference: every joint at its zero moved into its limits, motion links applied |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `file.export_mjcf`
+
+**Parameters:**
+
+```
+path; expand_linked?: bool (default false: each linked component is one welded body; true: the bodies, joints, motion-link equality constraints, joint dynamics and mass overrides of the designs linked components name are read, through the folders you may use, and put in the model, each element named behind its placement path; a design that cannot be read, links back to one being expanded or is nested more than 8 levels deep stays one welded body, with its reason in report); pose?: current|reference (default current: each joint at its current value; reference: every joint at its zero moved into its limits, motion links applied) → {path, format, files, bodies, joints, equalities, warnings, report?: {expanded, skipped, welded} (with expand_linked or pose)}: the whole assembly as a MuJoCo model, at its current joint values (or the reference pose), with STL meshes written next to it; docs/mjcf.md
+```
+
+</details>
+
+<a id="command-file.save_mesh"></a>
+
+<a id="save-as-mesh"></a>
+
+### Save As Mesh
+
+**Command group:** INSERT › FILES
+
+Read the [import and export guide](../guide/files.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| path |  | Yes |  |
+| format | stl\|3mf\|3mf-tagged | No | default from the extension, else stl; 3mf-tagged: docs/formats/3mf-face-tags.md |
+| bodies | [names] | No | default: all |
+| ascii | bool | No | STL |
+| single_instance | bool | No | default true; see file.send_to_slicer |
+| quality | standard\|fine\|finest | No | STL, OBJ and 3MF: how closely the mesh follows curved faces, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body's size; default standard |
+| objects | body\|component | No | 3MF only: one object per body, the default, or one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts |
+| lay_on_print_faces | bool | No | default false: each body with a print face (body.print_face) is saved laid on it; a file sent to `slicer` is laid on them whatever this says |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `file.save_mesh`
+
+**Parameters:**
+
+```
+path; format?: stl|3mf|3mf-tagged (default from the extension, else stl; 3mf-tagged: docs/formats/3mf-face-tags.md); bodies?: [names] (default: all); ascii?: bool (STL); slicer?: id or name from file.slicers, the program path it lists, or a program the user added under Custom… (send the saved file there, through the same steps as file.send_to_slicer: a slicer that has to be started first is waited for; may be deprecated later in favour of file.send_to_slicer or a Send to App workflow, kept for scripts); single_instance?: bool (default true; see file.send_to_slicer); quality?: standard|fine|finest (STL, OBJ and 3MF: how closely the mesh follows curved faces, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body's size; default standard); objects?: body|component (3MF only: one object per body, the default, or one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts); lay_on_print_faces?: bool (default false: each body with a print face (body.print_face) is saved laid on it; a file sent to `slicer` is laid on them whatever this says)
+```
+
+</details>
+
+<a id="command-file.send_to_slicer"></a>
+
+<a id="send-to-slicer"></a>

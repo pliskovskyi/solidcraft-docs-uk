@@ -1,0 +1,102 @@
+## Colour themes
+
+Interface › **Theme** lists Dark, Light and System (follows the operating system, and changes
+with it; on Linux it reads the desktop's dark or light style through the desktop portal, as
+GNOME and KDE set it), the built-in
+themes and any themes you have imported. A choice applies at once. Under the themes, **Viewport** draws the 3D view in the Light or Dark theme's colours whatever the window uses, for example the model on a light view in a dark window (**Follow theme**, the default, keeps the theme's own). **Logo** draws the SolidCraft logo at the top left in shades of the theme's accent instead of the theme's logo colours. The built-in themes are Gruvbox
+(dark and light, each in hard, normal and soft contrast), SolidCraft 95, Platinum 9, Cupertino,
+Green Phosphor, Amber Phosphor, Blueprint, One Dark, Tokyo Night, Solarized Light, Nord, High
+Contrast, Graphite, Nosferatu, Catppuccin Mocha, Okibi and Akari (dark and light, from the
+[Okibi design system](https://kaievns.github.io/okibi-akiri-design-system-spec/)), Clay and
+Clay Dark (warm ivory paper and warm charcoal, with a terracotta accent and rounded corners), and
+1-bit and 1-bit Dark (pure black and white with square corners: black on white, or white on
+black, with selections drawn inverted).
+
+A theme is a small JSON file that starts from the Dark or Light palette and changes any of its
+colours and corner radii by name:
+
+```json
+{
+  "format": "solidcraft-theme/1",
+  "name": "My Theme",
+  "base": "dark",
+  "colors": {
+    "panel": "#282828",
+    "text": "#ebdbb2",
+    "accent": "#83a598",
+    "viewport_top": "#32302f",
+    "viewport_bottom": "#32302f",
+    "axis_x": "#fb4934",
+    "axis_y": "#b8bb26",
+    "axis_z": "#83a598"
+  },
+  "radii": {
+    "radius_sm": 2,
+    "radius_md": 4,
+    "radius_lg": 6,
+    "radius_xl": 8,
+    "control_radius": 4,
+    "sketch_mode_radius": 4
+  }
+}
+```
+
+Colours are `#rrggbb`, or `#rrggbbaa` for translucent ones. A few colours, such as the four
+Continuity Analysis seams (`continuity`), take a list. Any colour the file leaves out keeps the
+base palette's value. `axis_x`, `axis_y` and `axis_z` colour every X, Y and Z axis: the origin,
+the view triad, the axes navigator and the Move gizmo. A file from an earlier version may set
+`triad` or `gizmo` instead; it still reads, and those colours now go to every axis.
+
+`radii` is optional. Its six keys above accept integers from 0 to 32 in logical UI points;
+zero makes square corners. Omitted keys keep today's base values: 4, 6, 8, 10, 6 and 7,
+respectively. The first four style small accents through large surfaces; `control_radius`
+styles form controls, and `sketch_mode_radius` styles sketch creation buttons. Themes own
+these settings, with matching shapes across light and dark variants. Dock joins remain
+square, circular controls remain circular, and control sizes and spacing stay the same.
+Platinum 9, 1-bit, 1-bit Dark, and the phosphor themes use square corners, SolidCraft 95 uses subtle 3-point
+corners, Blueprint uses the standard radii, Cupertino uses softer corners, and Clay and Clay Dark use rounded corners. Other built-in
+themes retain the defaults.
+
+Tab accents also have separate fill, small-text ink and tint keys. Sketch uses
+`sketch_accent`, `sketch_ink`, `sketch_soft`; Surface, Mesh, Sheet Metal and Render
+use `<tab>_fill`, `<tab>_ink`, `<tab>_soft` (`sheet` for Sheet Metal). Form uses
+`form_fill`, `form_tab_ink`, `form_soft` because `form_ink` names the general form
+text. Model keeps `accent`, `selected_ink`, `accent_soft`. The older
+`surface_accent`, `mesh_accent`, `form_accent` and `render_accent` keys retain their
+existing roles and values. `tab_on_fill_dark` is the dark text fallback for tab
+pills when `on_accent` has less than 4.5:1 contrast with the fill. See the
+[per-tab token reference](../dev/ui-kit.md#per-tab-accent-tokens) for all pairs.
+
+Theme files can also define `borders`: `primary` outer outlines, `secondary` major section
+rules, `tertiary` small dividers, `container` solid preview/card/keycap outlines, and independent
+`control` outlines. Each accepts a `width`
+from 0 to 4 UI points and a `color` in hex. Optional `primary_inset` adds a companion outline
+inside panel chrome, with a `gap` from 0 to 12 points. Missing settings keep existing borders.
+Blueprint uses a single white outer outline, dotted section lines and dark minor dividers. Secondary rules optionally accept `pattern: "dotted"`; the default is `solid`. Focus, selection and
+error outlines retain their semantic colours. See the UI-kit border hierarchy for the schema.
+
+SolidCraft 95 also defines optional `borders.bevel`: a per-band `width` and the
+`highlight`, `light`, `shadow` and `dark_shadow` colours. The shared UI uses these
+for raised panels/buttons, recessed fields and reversed pressed-button lighting.
+Themes that omit this setting keep their existing flat borders.
+
+Theme files may also set `icon_palette`: opaque colours for SVG display roles,
+and three-colour pale/medium/strong ramps for Solid, Surface, Mesh, Form, Sketch,
+constraints and construction. These settings colour the existing command artwork
+without changing its shapes. Omitted roles keep the default light/dark palette.
+
+- **Import…** adds a theme file and turns it on. Importing a file with the same name again updates
+  that theme. A file with an unknown colour name or a malformed colour is refused, and the message
+  names every problem. A theme shared as text imports the same way without a file: with the
+  Interface page open, press Ctrl+V (Cmd+V on a Mac), or right-click the Import tile and choose
+  **Paste theme**. Pasted text that isn't a theme is left alone. A theme file dropped on the tile
+  imports too.
+- **Export…** saves the theme on now as a complete file listing every colour and radius. It is a good starting
+  point for your own theme.
+- **Remove** deletes the selected imported theme.
+
+Retired window-band and procedural icon colours in older exports are discarded on import.
+Command icons use the shared SVG palette.
+
+Imported themes are kept with your preferences, so they work in the browser app too. Colour
+vision modes still apply on top of any theme.

@@ -1,0 +1,143 @@
+### Control Point Spline
+
+**Command group:** SKETCH › CREATE
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| points | control points | Yes | 2…500 |
+| degree | whole number 1…9 | No | default 3, a cubic; fewer than degree + 1 points take the highest degree they allow |
+| periodic | boolean | No | default false |
+| control_polygon | create selectable construction sides | No | default false |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.spline.control_point`
+
+**Parameters:**
+
+```
+points: control points (2…500); degree?: whole number 1…9 (default 3, a cubic; fewer than degree + 1 points take the highest degree they allow); periodic?: boolean (default false): closes the control polygon into a loop (degree 3 to 9, at least degree + 1 points); control_polygon?: create selectable construction sides (default false); sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.spline.control_point_5"></a>
+
+<a id="control-point-spline-degree-5"></a>
+
+### Control Point Spline (Degree 5)
+
+**Command group:** SKETCH › CREATE
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| periodic | boolean | No | default false |
+| control_polygon | create selectable construction sides | No | default false |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.spline.control_point_5`
+
+**Parameters:**
+
+```
+points: control points (2…500), degree 5; periodic?: boolean (default false): closes the control polygon into a loop (at least 6 points); control_polygon?: create selectable construction sides (default false); sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.spline.control_knots"></a>
+
+<a id="control-point-spline-with-knots"></a>
+
+### Control Point Spline with Knots
+
+**Command group:** SKETCH › CREATE
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| points | control points | Yes | 2…500 |
+| degree | 1…9 | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.spline.control_knots`
+
+**Parameters:**
+
+```
+points: control points (2…500); degree: 1…9; knots: the clamped knot vector, points + degree + 1 non-decreasing numbers (the first and last degree + 1 equal to its ends, no interior knot more than degree times): the curve is exactly this B-spline, drawn and extruded as given; weights?: one positive number per point (none: all 1), with degree 2 only (a rational quadratic, exact as conics); sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.conic"></a>
+
+<a id="conic-curve"></a>
+
+### Conic Curve
+
+**Command group:** SKETCH › CREATE
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| start | [x,y] or point refs | Yes |  |
+| end | [x,y] or point refs | Yes |  |
+| apex | [x,y] or point refs | Yes |  |
+| rho | 0…1 | No | default 0.5: parabola |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.conic`
+
+**Parameters:**
+
+```
+start, end, apex: [x,y] or point refs; rho?: 0…1 (default 0.5: parabola); sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.centerline"></a>
+
+<a id="centerline"></a>
+
+### Centerline
+
+**Command group:** SKETCH › CREATE
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| curves | [line ids] | Yes |  |
+| value | bool | No | default toggles |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.centerline`
+
+**Parameters:**
+
+```
+curves: [line ids], value?: bool (default toggles): centerline line type (not in profiles; an axis); sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="command-sketch.text"></a>
+
+<a id="text"></a>

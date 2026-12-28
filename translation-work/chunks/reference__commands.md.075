@@ -1,0 +1,127 @@
+### Vertical Construction Line
+
+**Command group:** SKETCH › CREATE
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| through | second point | No |  |
+| curve | sketch references | No |  |
+| curve2 | sketch references | No |  |
+| angle | degrees from sketch X | No |  |
+| offset | positive length | No | parallel: distance from the reference line; horizontal: distance from sketch X; vertical: distance from sketch Y; the side follows at |
+| solution | zero-based solution index | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.construction_line.vertical`
+
+**Parameters:**
+
+```
+Construction line, vertical. at: point; through?: second point; curve?, curve2?: sketch references; angle?: degrees from sketch X; offset?: positive length (parallel: distance from the reference line; horizontal: distance from sketch X; vertical: distance from sketch Y; the side follows at) and a driving dimension at that value; near?: solution selector, and the side a line with a length runs towards; solution?: zero-based solution index; length?: a segment of this length from `at`, held by a length dimension, instead of an infinite line (horizontal, vertical, angle, parallel, perpendicular); construction?: false makes that segment a normal line. Tangents take circles/arcs, or an open spline/conic endpoint for tangent_at; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.construction_line.angle"></a>
+
+<a id="construction-line-at-angle"></a>
+
+### Construction Line at Angle
+
+**Command group:** SKETCH › CREATE
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| through | second point | No |  |
+| curve | sketch references | No |  |
+| curve2 | sketch references | No |  |
+| angle | degrees from sketch X | No |  |
+| offset | positive length | No | parallel: distance from the reference line; horizontal: distance from sketch X; vertical: distance from sketch Y; the side follows at |
+| solution | zero-based solution index | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.construction_line.angle`
+
+**Parameters:**
+
+```
+Construction line, angle. at: point; through?: second point; curve?, curve2?: sketch references; angle?: degrees from sketch X; offset?: positive length (parallel: distance from the reference line; horizontal: distance from sketch X; vertical: distance from sketch Y; the side follows at) and a driving dimension at that value; near?: solution selector, and the side a line with a length runs towards; solution?: zero-based solution index; length?: a segment of this length from `at`, held by a length dimension, instead of an infinite line (horizontal, vertical, angle, parallel, perpendicular); construction?: false makes that segment a normal line. Tangents take circles/arcs, or an open spline/conic endpoint for tangent_at; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.construction_line.parallel"></a>
+
+<a id="parallel-construction-line"></a>
+
+### Parallel Construction Line
+
+**Command group:** SKETCH › CREATE
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| through | second point | No |  |
+| curve | sketch references | No |  |
+| curve2 | sketch references | No |  |
+| angle | degrees from sketch X | No |  |
+| offset | positive length | No | parallel: distance from the reference line; horizontal: distance from sketch X; vertical: distance from sketch Y; the side follows at |
+| solution | zero-based solution index | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.construction_line.parallel`
+
+**Parameters:**
+
+```
+Construction line, parallel. at: point; through?: second point; curve?, curve2?: sketch references; angle?: degrees from sketch X; offset?: positive length (parallel: distance from the reference line; horizontal: distance from sketch X; vertical: distance from sketch Y; the side follows at) and a driving dimension at that value; near?: solution selector, and the side a line with a length runs towards; solution?: zero-based solution index; length?: a segment of this length from `at`, held by a length dimension, instead of an infinite line (horizontal, vertical, angle, parallel, perpendicular); construction?: false makes that segment a normal line. Tangents take circles/arcs, or an open spline/conic endpoint for tangent_at; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.construction_line.perpendicular"></a>
+
+<a id="perpendicular-construction-line"></a>
+
+### Perpendicular Construction Line
+
+**Command group:** SKETCH › CREATE
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| through | second point | No |  |
+| curve | sketch references | No |  |
+| curve2 | sketch references | No |  |
+| angle | degrees from sketch X | No |  |
+| offset | positive length | No | parallel: distance from the reference line; horizontal: distance from sketch X; vertical: distance from sketch Y; the side follows at |
+| solution | zero-based solution index | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.construction_line.perpendicular`
+
+**Parameters:**
+
+```
+Construction line, perpendicular. at: point; through?: second point; curve?, curve2?: sketch references; angle?: degrees from sketch X; offset?: positive length (parallel: distance from the reference line; horizontal: distance from sketch X; vertical: distance from sketch Y; the side follows at) and a driving dimension at that value; near?: solution selector, and the side a line with a length runs towards; solution?: zero-based solution index; length?: a segment of this length from `at`, held by a length dimension, instead of an infinite line (horizontal, vertical, angle, parallel, perpendicular); construction?: false makes that segment a normal line. Tangents take circles/arcs, or an open spline/conic endpoint for tangent_at; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.construction_line.tangent_external"></a>
+
+<a id="tangent-through-external-point"></a>

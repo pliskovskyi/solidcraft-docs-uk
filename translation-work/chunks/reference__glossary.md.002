@@ -1,0 +1,176 @@
+### continuous member
+
+One physical length of structural stock following a connected tangent path of straight lines
+and circular bends.
+
+- **In SolidCraft:** `frame.member` with `continuous: true`; the selected curves are saved in
+  path order and produce one body, with its name pinned to the feature's `$path` key.
+- **For translators:** a member group can contain several separate stock pieces; selecting a
+  group does not join those pieces into one length of stock.
+
+### cope
+
+A shaped member end that fits against the outside of one or more mating members.
+
+- **In SolidCraft:** `frame.cope` saves the round-tube member, mating members and original path
+  end in a `FrameCope` feature. The mating bores do not leave material inside the joint.
+- **Elsewhere:** fishmouth, saddle cut, tube notch.
+- **For translators:** a physical end treatment, rather than a drawing of nominal uncut stock.
+
+### cope template
+
+A full-size development of a member's actual end-cut profile onto its outer cylindrical surface.
+
+- **In SolidCraft:** `frame.export_cope_dxf` writes a millimetre DXF with an explicit seam,
+  axial datum, inward direction and scale check.
+- **For translators:** a printable cutting guide; it does not flatten the tube's bends.
+
+### curve
+
+A sketch entity that is not a point: a line, an arc, a circle, an ellipse, a spline or a conic.
+
+- **In SolidCraft:** the sketch's `curves` design-file key; curve ids in parameters such as `path`.
+- **Don't use:** geometry, edge (for a sketch curve).
+- **Elsewhere:** curve, sketch curve, segment.
+- **For translators:** not an edge of a body.
+
+### datum identifier
+
+A letter designation that names a reference used in a geometrical tolerance specification.
+
+- **In SolidCraft:** `solidcraft_geom::gdt::DatumIdentifier` is a boxed label;
+  `DatumReference::identifier` names a reference in a frame. On a drawing, the **Datum Feature**
+  tool and `drawing.gdt.datum.add` attach one to what a view shows, with its filled triangle
+  (`solidcraft_doc::drawing::gdt::DatumFeature`); a frame's datum letters are those of the
+  drawing's datum features.
+- **Don't use:** construction plane (for the designation).
+- **For translators:** the letters identify the reference; they are not the reference geometry.
+
+### design
+
+The model that is open in SolidCraft: its timeline, components, bodies, sketches, parameters and
+settings.
+
+A design is saved as a *design file*.
+
+- **In SolidCraft:** `file.new` ("New Design"), `document.units` ("Change Design Units"),
+  `document.metadata` ("Design Properties"), `doc.open`, `doc.recover`.
+- **Don't use:** document, doc, project, file (for the model itself), part.
+- **Elsewhere:** design, document, model, part file, assembly file.
+- **For translators:** not the *Project* design property and not the sketch Project command.
+
+### design file
+
+A file in which SolidCraft saves one design, with the `.sc` extension (`.solidcraft` in earlier releases; those files still open).
+
+- **In SolidCraft:** `file.save`, `file.save_as`, `doc.open`; the `solidcraft/N` format tag.
+- **Don't use:** document, project file.
+- **Elsewhere:** design file, model file.
+- **For translators:** "file" is only for what is on disk: opening, saving, importing and
+  exporting.
+
+### dimension
+
+A constraint that sets a size, such as a length, a distance, an angle or a radius, by its value.
+
+A dimension can drive the sketch, or be driven by it and only show the value.
+
+- **In SolidCraft:** `sketch.dimension`, `sketch.dimension_text`, `sketch.toggle_driven`; a
+  dimension's id is a constraint id.
+- **Don't use:** measurement (for a dimension), size.
+- **Elsewhere:** dimension, dimensional constraint, driving dimension.
+- **For translators:** not a drawing dimension and not a measured value.
+
+### display opacity
+
+How opaque a body or component is drawn in the modelling view, in percent of what its appearance
+says. It changes no appearance, and renders and exports do not use it. Compare *appearance*, whose
+own opacity is part of how the body looks everywhere.
+
+- **In SolidCraft:** **Opacity** in the menus of bodies and components; `browser.opacity`.
+- **Don't use:** transparency (the opposite scale), visibility (that is Show/Hide).
+- **Elsewhere:** opacity.
+- **For translators:** in the menus the word is only *Opacity*.
+
+### dogbone
+
+A round relief, of a router bit's diameter, cut into an inside corner so that a square part seats
+where the bit would leave a round.
+
+A dogbone runs the length of the corner edge. Its normal style is centred on the corner's
+bisector with its circle through the sharp corner; minimal stops a gap short of the corner.
+T-bone: the relief is centred on one wall's line, the longer or the shorter one. At a square
+corner it bites that wall only; at a sharper corner it also bites the other wall.
+
+- **In SolidCraft:** the `solid.dogbone` command; its `diameter`, `style` (`normal`, `minimal`,
+  `t_bone`), `gap`, `side` (`longer`, `shorter`), `max_angle` and `along` parameters; the
+  `dogbone` feature type in a design file.
+- **Don't use:** relief cut, corner relief (sheet metal's word for the cut where two flanges meet),
+  overcut.
+- **Elsewhere:** dog-bone fillet, T-bone, mortise relief.
+- **For translators:** not a fillet or a round (those add material or round an edge off); the
+  relief removes material beyond the corner.
+
+### end cap
+
+A plate that closes the open end of a frame member, shaped like the member profile's outer outline
+and set in from its edge.
+
+An end cap is a separate body named after its member. Compare a mounting plate, which is
+rectangular or round and need not follow the profile.
+
+- **In SolidCraft:** `frame.end_cap`; the `frame_end_cap` design-file key.
+- **Don't use:** plug, lid, blank (for the plate).
+- **Elsewhere:** end cap, end plate, cap plate.
+- **For translators:** a closing plate on a tube's end, not a cap of a sketch or surface.
+
+### equation curve
+
+A sketch curve whose shape comes from formulas over a range of one variable.
+
+It is a fit point spline through fixed points that the formulas place, and they place them again
+when the design's parameters change. Compare *spline*, whose points are placed by hand.
+
+- **In SolidCraft:** `sketch.equation_curve`, `sketch.equation_curve.edit`; the `equations`
+  design-file key of a sketch; `variable_unit` says whether the variable is a plain number or a
+  length like its range.
+- **Don't use:** formula curve, function curve, parametric curve (for the command).
+- **Elsewhere:** equation-driven curve, curve from equation, function plot.
+- **For translators:** "equation" is a mathematical formula, not a balance or an equality constraint.
+
+### feature
+
+One step in the timeline that creates or changes geometry, such as an extrude, a fillet or a
+construction plane.
+
+- **In SolidCraft:** `timeline.edit`, `timeline.suppress`, `timeline.reorder`, and the other
+  `timeline.*` commands; the `features` design-file key.
+- **Don't use:** operation, step (in labels); feature (for something SolidCraft can do in
+  general: say *tool* or *capability*).
+- **Elsewhere:** feature, operation.
+- **For translators:** French uses *fonction* for a timeline feature, so "AI features" had to
+  become *fonctionnalités IA*. Translate "feature" only in the timeline sense.
+
+### feature control frame
+
+A compartmented indication of a geometrical characteristic, tolerance and any datum references.
+
+- **In SolidCraft:** `solidcraft_geom::gdt::Frame` stores the selected standard and edition,
+  characteristic, tolerance zone, supported modifiers and ordered datum references. It supplies
+  validated text and local geometry below the UI. On a drawing, the **Feature Control Frame** tool
+  and `drawing.gdt.frame.add` place one on a view, controlling an edge, a face's outline or a size
+  dimension (`solidcraft_doc::drawing::gdt::FeatureFrame`). A position or concentricity frame picked
+  by a rim or the wall of a whole round hole or boss controls that hole's or boss's axis, as it
+  would on its size dimension.
+- **Elsewhere:** feature control frame; geometrical tolerance indicator in ISO terminology.
+- **For translators:** not a dimension's size tolerance or a border around a drawing sheet.
+
+### finger joint
+
+A connection made by alternating rectangular projections on two parts.
+
+- **In SolidCraft:** `solid.finger_joint`; the `FingerJointFeature` timeline feature and its
+  `bodies`, `count`, `clearance`, `inverted` and `edge_offset` parameters.
+- **Don't use:** dovetail joint.
+- **Elsewhere:** box joint, finger joint.
+- **For translators:** a woodworking connection, not an anatomical joint.

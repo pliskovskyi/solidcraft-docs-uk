@@ -1,0 +1,118 @@
+## Splitting a body with another body
+
+**Split Body** (Model › Modify, or Surface › Edit) can cut a body with a surface body of any shape,
+or with a solid.
+
+1. Start **Split Body**.
+2. For **Body to split**, pick the body you want to cut.
+3. For **Splitting tool**, pick the other body in the Browser. Or click a face of it in the view:
+   a **Cut with** choice appears, and **Whole body** makes all of it cut.
+4. Press OK.
+
+The largest piece keeps the body's name, and the others are named after it: `Body1 (1)` and so on. The
+name stays on that piece when a later change of size makes another piece larger, and in a copy of the
+split. When a whole solid cuts, the part inside the solid keeps the name instead, whatever its size.
+Pieces of an open surface have no volume, so there the side of the tool decides.
+
+A solid leaves two pieces: the part inside it, and the rest. The solid itself stays as it was. A
+surface cuts as it is, without being extended, so it must reach all the way through the body.
+To cut with several bodies at once, add the rest under **Other bodies**; each of them must cut
+something.
+
+The other two choices under **Cut with** are **Face, extended** (the default: the one face you
+clicked, carried on past its edges) and **Picked faces** (that face and any you add under
+**Other tool faces**, as they are).
+
+## Plane at an angle
+
+**Construct › Plane at Angle** makes a construction plane that is turned from another plane about
+an axis. Use it to sketch on a slope, for example the angled flange of a bracket.
+
+1. Choose **Construct › Plane at Angle**.
+2. For **Plane**, click the plane or flat face to turn from, or leave it empty for the shortcuts below.
+3. For **Axis**, click the line to turn about: a straight edge, a sketch line or a construction
+   axis, or choose a world X, Y or Z axis. A round edge or a cylinder face gives its own axis.
+4. Type the **Angle** (it starts at 45 deg). A negative angle turns the plane the other way. When
+   **Plane** is an origin or construction plane and the option below is **Default**, you can also
+   drag the handle in the view.
+5. Click **OK**. Then start a sketch on the new plane.
+
+The **Axis** option under the angle says how the axis is used:
+
+| Option | What turns |
+|---|---|
+| Default | The picked plane turns about the axis where the axis is. If the axis is off the plane, the new plane need not touch the picked one there. |
+| Through the axis | The picked plane is first brought onto the axis, so the new plane contains the whole axis. |
+| Use axis direction only | Only the direction of the axis counts. The plane turns about a line in that direction through **Pivot** (a vertex, sketch point or construction point) projected onto the picked plane, or through the plane's origin if you pick none. |
+
+Leave **Plane** empty to make the plane pass through the selected **Axis**. The 0° reference depends on the pick:
+
+- **Origin or construction axis:** XY aligned to the axis. XZ is used instead only when the length
+  of the unit XY normal projected perpendicular to the current axis is at most `1e-6`.
+  This length is the sine of the angle between the axis and vertical: even an axis 1° off
+  vertical uses XY.
+- **Straight edge with an adjacent flat face along it:** that face supplies the reference.
+  A straight edge without such a face cannot be used alone.
+- **2D sketch line:** a plane perpendicular to the sketch. A 3D sketch line cannot be used alone.
+
+This reference is calculated anew from the current axis or supporting geometry at each rebuild;
+it is not a stored base plane. Explicitly picked planes are unchanged by this automatic choice.
+
+**Use axis direction only** needs a **Plane**; it is unavailable when using the axis alone.
+
+From a script, the command is `construct.plane.at_angle`:
+
+```json
+[{"command": "construct.plane.at_angle", "params": {"base": "XY", "axis": "Y", "angle": "30 deg"}}]
+```
+
+Omit `base` to use the axis alone, including an explicit `{"origin": [0, 0, 10], "dir": [1, 0, 0]}`.
+
+## Turning a construction plane or axis around
+
+A construction plane faces one way, and a construction axis points one way. Sketches and features
+built on them follow that way. If a plane faces the wrong way, a sketch on it faces the wrong way
+too, and an offset plane from it goes to the wrong side.
+
+To turn one around, edit it (double-click it, or **Edit Feature**) and tick **Reverse normal** for a
+plane, or **Reverse direction** for an axis, under **Options**. The same option is in the window
+when you make one. An arrow in the view shows which way the plane faces or the axis points.
+
+- A plane stays where it is, and its normal points the other way. Sketches on it turn over, and
+  offset planes from it go to the other side.
+- An axis stays where it is, and points the other way. A plane at an angle about it, and a
+  circular pattern of less than a full turn about it, turn the other way. A revolve about it
+  stays as it is: it turns the way its own direction option says.
+
+The plane or axis stays the same feature, so you don't need to fix what is built on it one by
+one. From a script, give `reverse: true` to any `construct.plane.*` or `construct.axis.*` command.
+
+## Cell Grid
+
+`solid.cell_grid` fills the closed profiles of a sketch with cells and cuts them out of the bodies
+(vents, grilles, weight-saving pockets), or with `mode: raised` stands them on the sketch plane as
+material. A profile's outer loop is the field; a loop inside it is a keep-out.
+
+The cells are hexagons, squares, triangles, circles or regular polygons (`shape`, with `size`), or
+your own: `shape: sketch` repeats the one closed profile of another sketch of the design
+(`cell_sketch`, lines and arcs, no holes), drawn and constrained like any sketch. A sketched cell
+has no lattice of its own, so you give the layout:
+
+- `pitch_x`, `pitch_y`: the distance between cell origins along a row and between rows.
+- `stagger`: how far each row shifts along the row, as a fraction of `pitch_x`, 0 to 1 (default 0).
+  0.5 gives hexagonal and brick layouts; other values give a skewed lattice.
+- `cell_angle`: turns the cell about its own origin. `angle` turns the whole grid, as for every shape.
+- `flip`: mirrors every other cell (row plus column odd), for cells that interlock.
+- `cell_origin`: the cell's origin as `[x, y]` in the cell sketch's own coordinates (default: the
+  profile's centroid). `anchor` is where the origin of the first cell sits.
+
+`web` is the least distance between neighbouring cells, checked exactly on the lines and arcs: a
+pitch that makes a cell overlap a neighbour or come nearer than `web` is refused. `size`, `sides`
+and `dot_grid` are not used by a sketched cell. `clip` defaults to `whole` for a sketched cell
+(`snap` for the built-in shapes), `free` trims the cells at the edge, and `snap` is refused.
+A cell sketch with no closed profile, or with several, is refused with the sketch's name.
+
+In the Cell Grid dialog, choose **Shape: Sketch**, pick one profile of the cell sketch, and fill in
+**Pitch X**, **Pitch Y**, **Stagger**, **Cell angle** and **Flip alternate cells**. Cell size and
+Snap are not offered, and the cell's origin is the profile's centroid (set `cell_origin` through the
+command to move it).

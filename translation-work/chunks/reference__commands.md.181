@@ -1,0 +1,141 @@
+### Sweep Joint
+
+Read the [components and joints guide](../guide/assemblies.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| joint | id\|name | Yes |  |
+| from | its value the sweep runs between | Yes |  |
+| to | its value the sweep runs between | Yes | degrees for angles, mm for distances, or expressions |
+| index |  | No | which value, default 0 |
+| step |  | No | between samples, in the joint's unit; default: fine enough that no part passes through another between two |
+| refine | mm | No | the first contact is bisected until no part moves more than this between the last clear value and the touching one; default 0.01 |
+| occurrences | [ids or names] | No | checked against each other; default every occurrence |
+| against | [ids or names] | No | check only against these |
+| contact_sets | true | No | the pairs of the design's contact sets |
+| exclude_pairs | [[a, b]] | No | skip pairs by occurrence id or name, including descendants, or placed body name; occurrences take precedence |
+| budget_s | seconds | No | at most 86400; past them the sweep stops with what it found; its work is then not capped. Without it the work caps, 4096 samples, 64 bisection steps and 500 million geometry work checks, stop it the same way |
+| report_gaps | bool | No | the nearest gap at every sample, default false |
+| apply | bool | No | leave the design where the sweep stopped; default false: the design is not changed |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `joint.sweep`
+
+**Parameters:**
+
+```
+joint: id|name; from, to: its value the sweep runs between (degrees for angles, mm for distances, or expressions); index? (which value, default 0); step? (between samples, in the joint's unit; default: fine enough that no part passes through another between two); refine?: mm (the first contact is bisected until no part moves more than this between the last clear value and the touching one; default 0.01); occurrences?: [ids or names] (checked against each other; default every occurrence), with against?: [ids or names] (check only against these) or "*" (against the rest of the design), or contact_sets?: true (the pairs of the design's contact sets); exclude_pairs?: [[a, b]] (skip pairs by occurrence id or name, including descendants, or placed body name; occurrences take precedence); budget_s?: seconds (at most 86400; past them the sweep stops with what it found; its work is then not capped. Without it the work caps, 4096 samples, 64 bisection steps and 500 million geometry work checks, stop it the same way); report_gaps?: bool (the nearest gap at every sample, default false); apply?: bool (leave the design where the sweep stopped; default false: the design is not changed) → stopped_at (the last value clear of contact, or where a loop or limit stopped it; null: it reached `to`), stopped_by: {a, b, at: [x,y,z] (where they touch, world), a_part, b_part: {component, path: [occurrence names], path_ids} (where each touching body sits)} | "loop" | "limit" | "budget" (stopped_at: the last value checked clear) | null, samples: [{value, min_gap_mm?, pair?, parts?}], min_gap? (report_gaps: {part: {mm, at_value, to}}, the nearest each part came to another), unit, gap_method ("brep": solid gaps; "mesh": at least one pair used contact triangles), gap_tolerance_mm (largest gap error allowance), pairs (checked), touching_at_start: [[a, b]] (pairs already touching at `from`, such as parts joined face to face or a door on its frame: these stop it only once they pass into each other deeper than they start), touching_parts (where their bodies sit), turning_in_place: [[a, b]] (pairs of touching_at_start with bodies that only turned about their own axis of revolution, such as a shaft in its bearing: those bodies were not measured, as such a turn cannot take them further into each other), intended?: [{a, b, reason}] (pairs of bodies declared intended, for the session with inspect.interference's exclude_pairs [a, b, reason] or saved in the design with assembly.intended_contact.add: not checked, so they never stop it), budget_s, budget_exceeded, budget_ran_out: "time" | "samples" | "bisections" (a contact reported less refined than `refine`) | "intersections" | "work" | null (with any stop, time, samples, intersections or work can also mean a pair touching at the start was not checked exactly and may go in before it), applied. The parts are tested at the samples and through the bisection; the motion is on a copy (closed loops follow, contact sets do not stop it)
+```
+
+</details>
+
+<a id="command-joint.find_limits"></a>
+
+<a id="find-joint-limits"></a>
+
+### Find Joint Limits
+
+Read the [components and joints guide](../guide/assemblies.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| joint | id\|name | Yes |  |
+| index |  | No | one value; default every value |
+| refine |  | No |  |
+| step |  | No |  |
+| occurrences |  | No |  |
+| against |  | No |  |
+| contact_sets |  | No |  |
+| exclude_pairs |  | No | as joint.sweep |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `joint.find_limits`
+
+**Parameters:**
+
+```
+joint: id|name; index? (one value; default every value); refine?, step?, occurrences?, against?, contact_sets?, exclude_pairs? (as joint.sweep) → values: [{index, dof, unit, value (now), min, max, min_by, max_by, range}], each value swept both ways from where it is (a value a motion link sets is left out, and refused when it is the only one asked for), its own limits ignored, closed loops following; each side stops at the first contact (bisected to `refine`), where a loop cannot close, or at another limit (another value's, or another joint's through a motion link): min_by/max_by {a, b, at} | "loop" | "limit" | "budget" (its work ran out: the last value checked clear) | "turn" (an angle with no contact within a turn: a turn from the other side, or ±180° from now when nothing is met at all) | "range" (a distance with no contact within the parts' reach: min/max null); touching_at_start, overlapping_at_start: [{a, b, depth_mm}] (already passing into each other: they stop it only going deeper; depth_mm is the certified lower bound, 0 for a part with no depth bound, such as an offset face, that is not stopped by sharing more volume), intended?: [{a, b, reason}] (pairs declared intended, as joint.sweep: not checked), refine_mm, gap_method, gap_tolerance_mm, pairs (0: no two parts to check, so nothing is swept). The design is not changed
+```
+
+</details>
+
+<a id="other-commands-contact"></a>
+
+## Other commands: contact
+
+<a id="command-contact.edit"></a>
+
+<a id="edit-contact-set"></a>
+
+### Edit Contact Set
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| set | id\|name | Yes |  |
+| occurrences |  | No |  |
+| name |  | No |  |
+| suppressed | bool | No |  |
+| delete | bool | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `contact.edit`
+
+**Parameters:**
+
+```
+set: id|name; occurrences?; name?; suppressed?: bool; delete?: bool
+```
+
+</details>
+
+<a id="command-contact.list"></a>
+
+<a id="list-contact-sets"></a>
+
+### List Contact Sets
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `contact.list`
+
+**Parameters:**
+
+```
+→ sets, enabled, all
+```
+
+</details>
+
+<a id="command-contact.check"></a>
+
+<a id="check-contact"></a>
+
+### Check Contact
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `contact.check`
+
+**Parameters:**
+
+```
+→ collisions: [{a, b, depth_mm}], one for each pair of bodies whose boundary penetrates the other body beyond the contact tolerance, in two occurrences of one unsuppressed contact set (under Enable All Contact, in any two occurrences). Coincident boundaries have zero penetration. A pair the depth search gives no bound for (a body with an offset or other procedural face, or the command's depth work ran out) is decided by the volume the bodies share: any shared volume, coincident copies included, is a collision. Each set lists its own pairs. a and b name the occurrences. depth_mm is the measured depth or its lower bound if the pair could not be measured completely (0 for a pair decided by shared volume). unchecked?: [{occurrence, body, code, reason}], bodies checked only partly or skipped. The code is mesh (a mesh body), placement (invalid placement), overlap (incomplete overlap measurement) or not_in_component (a body in no component under Enable All Contact; occurrence is empty). reason explains the code in English. While contact is off, collisions is empty and unchecked is absent.
+```
+
+</details>
+
+<a id="other-commands-motion"></a>
+
+## Other commands: motion
+
+<a id="command-motion.play"></a>
+
+<a id="play-motion-study"></a>

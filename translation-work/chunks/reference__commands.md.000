@@ -1,0 +1,140 @@
+<a id="command-reference"></a>
+
+# Command reference
+
+Browse commands by their names and default keyboard shortcuts. Entries are organized by command group and panel; ungrouped commands follow by area.
+
+For step-by-step instructions, start with the [window tour](../guide/ui-tour.md), [sketching guide](../guide/sketching.md) or [solid features guide](../guide/features.md). Practical command guides below explain prerequisites, options and examples in place. Entries without a practical guide link to an overview instead. [Contribute a guide, tip, demo or model link](../dev/command-guides.md).
+
+Expand **Automation details** for the command ID and parameters used by scripts, the CLI and MCP. In that notation, `?` marks an optional parameter and `expr` means a number or an expression with units.
+
+This catalog is generated from `solidcraft-cli commands` by `cargo xtask book` (1268 commands).
+
+**Practical guides:**
+
+- [Extrude](#command-solid.extrude)
+- [Revolve](#command-solid.revolve)
+- [Sweep](#command-solid.sweep)
+- [Box](#command-solid.box)
+- [Cylinder](#command-solid.cylinder)
+- [Sphere](#command-solid.sphere)
+- [Torus](#command-solid.torus)
+- [Cone](#command-solid.cone)
+- [Fillet](#command-solid.fillet)
+- [Chamfer](#command-solid.chamfer)
+- [Rectangular Pattern](#command-solid.pattern.rectangular)
+- [Circular Pattern](#command-solid.pattern.circular)
+- [Pattern on Path](#command-solid.pattern.path)
+- [Mirror](#command-solid.mirror)
+- [Hole](#command-solid.hole)
+- [Pipe](#command-solid.pipe)
+- [Bounding Solid](#command-solid.bounding_solid)
+- [Offset Face](#command-solid.offset_face)
+- [Thread](#command-solid.thread)
+- [Shell](#command-solid.shell)
+- [Vertex Chamfer](#command-solid.vertex_chamfer)
+- [Coil](#command-solid.coil)
+- [Rib](#command-solid.rib)
+- [Web](#command-solid.web)
+- [Emboss](#command-solid.emboss)
+- [Flange](#command-sheet.flange)
+- [Hem](#command-sheet.hem)
+- [Lip](#command-plastic.lip)
+- [Mounting Plate](#command-frame.plate)
+- [Shaft Spline](#command-shaft_spline.insert)
+- [Classify Points](#command-inspect.classify_points)
+
+<a id="solid--create"></a>
+
+## SOLID › CREATE
+
+<a id="command-sketch.create"></a>
+
+<a id="create-sketch"></a>
+
+### Create Sketch
+
+**Command group:** SOLID › CREATE
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| plane | XY\|XZ\|YZ\| construction plane name or id \| {origin?: [x,y,z] in mm, default [0,0,0], each a number or a length expression (an origin whose expressions name parameters is kept, and the sketch follows them when they change), x_dir, y_dir}\| {face: [world x,y,z], body?: exact world body, index?: face index, path?: complete occurrence ids, fixed?: bool} | Yes | sketch x, y along world +X, +Y on XY; +X, -Z on XZ; +Y, +Z on YZ; in world coordinates unless frame says otherwise; a named plane is the active component's own |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.create`
+
+**Parameters:**
+
+```
+plane: XY|XZ|YZ (sketch x, y along world +X, +Y on XY; +X, -Z on XZ; +Y, +Z on YZ) | construction plane name or id | {origin?: [x,y,z] in mm, default [0,0,0], each a number or a length expression (an origin whose expressions name parameters is kept, and the sketch follows them when they change), x_dir, y_dir} (in world coordinates unless frame says otherwise; a named plane is the active component's own) | {face: [world x,y,z], body?: exact world body, index?: face index, path?: complete occurrence ids, fixed?: bool}; new face attachments require a unique certified source (a flat face of a sheet metal body attaches to its panel instead, in the flat pattern's coordinates), fixed:true explicitly freezes the selected plane; offset?: expr, flip?: bool | "x" | "y" (not on a face: sketch the plane from its other side, so the normal and the default extrude direction are reversed; a half turn about the plane's own x or y axis, true picks the one keeping the sketch's y axis upward; offset still moves along the unflipped normal), frame?: world (default) | component (which coordinates an explicit plane is in; the reply's `frame` says which, with a `note` when the active component is moved or turned), view?: open Model view id (defaults to focused or most recent Model), project_edges?: bool, activate_part?: bool (default false; on a face of a body of another component than the active one: activate that component at the picked placement first, as component.activate would, and make the sketch there; it stays active afterwards and the reply's `activated` names it), name?. The new sketch is left open for editing: the drawing commands work in it until sketch.finish or sketch.cancel
+```
+
+</details>
+
+<a id="command-solid.extrude"></a>
+
+<a id="extrude"></a>
+
+### Extrude
+
+**Command group:** SOLID › CREATE
+
+**Default keyboard shortcut:** E
+
+Turn a flat sketch region into a solid, or add or remove material from an existing body. For example, a rectangle extruded 20 mm becomes a rectangular block.
+
+<a id="before-you-start"></a>
+
+#### Before you start
+
+- For a solid extrusion, finish a sketch with at least one closed region. Select the region you want, rather than an individual edge or point.
+- You can also select a planar face of an existing body instead of a sketch.
+- To add or remove material, an existing body must meet the extrusion. Choose **New Body** when you want an independent piece.
+- **Thin Extrude** uses sketch curves instead of filled regions; open chains are allowed. This is useful for a wall or a ring.
+
+<a id="options"></a>
+
+#### Options
+
+| Choice | What it does | When to use it |
+|---|---|---|
+| Profiles | Chooses the filled sketch regions to extrude. A loop inside another loop makes a hole. | Select just the regions you need when a sketch contains several. |
+| Distance | Sets how far the shape extends. Values can include units, such as **20 mm**, or a named design parameter. | Make a part to a known size. |
+| Reverse Direction | Sends the extrusion to the other side of the sketch. | The preview points away from the intended body. |
+| Symmetric | Splits the entered total distance equally across the sketch plane. **10 mm** extends **5 mm on each side**. | Keep the sketch at the middle of a part. |
+| Two Sides | Sets a separate end on each side. The second side takes a distance, Through All or To Object; its To Object takes a vertex, a point or a face parallel to the sketch, not yet a curved or slanted face. | The sketch is between two unequal extensions. |
+| Through All | Reaches through the target body. | Cut a hole that must stay open when the body becomes thicker. |
+| To Object | Stops at a selected target face, vertex or point. An offset can stop before or beyond that target. | Let the end follow another part of the design. |
+| Start | Starts at the sketch, at an offset from it, or from a selected object. | Leave a gap before the extrusion begins. |
+| Taper Angle | Slopes the side walls. | Make drafted sides; reduce the angle if the profile’s narrow details cannot support it. |
+| Operation | **New Body** makes a separate piece; **Join** adds material; **Cut** removes it; **Intersect** keeps only the overlap. | Choose the intended result explicitly when the automatic preview is not what you want. |
+| Target bodies | Chooses which existing bodies take part in a join, cut or intersection. | Several bodies lie in the extrusion’s path. |
+| Thin Extrude | Builds walls along curves; thickness and side control where the material lies. Two-sided walls can have different thicknesses. | Make ribs, walls or rings without drawing both wall boundaries. |
+
+<a id="try-it-a-20-mm-block"></a>
+
+#### Try it: a 20 mm block
+
+1. Create a sketch on the XY plane and draw a closed rectangle.
+2. Finish the sketch and choose **Extrude**.
+3. Select the rectangular region, set **Distance** to **20 mm**, and choose **New Body**.
+4. Check the preview’s direction and confirm. You should have one solid block.
+5. Edit the extrusion in the timeline to change its distance later.
+
+<a id="several-extrusions-from-one-sketch"></a>
+
+#### Several extrusions from one sketch
+
+One sketch can drive several features, each with its own distance:
+
+1. Right-click the sketch in the browser and choose **Extrude**. The window opens with the sketch’s regions picked and the sketch shown, even when an earlier feature uses it and has hidden it.
+2. Click the regions you don’t want this time to unpick them, set the distance, and choose **Apply**. The extrusion is made, and the window stays open with the sketch still shown.
+3. Pick the next region, set its distance, and **Apply** again. Choose **OK** for the last one, or press Esc when you’re done: what you applied stays.
+
+Each Apply is its own step in the timeline and in Undo. When the window closes, the sketch is hidden again unless you showed it yourself. **Revolve** on the same menu works the same way.
+
+<a id="tips-and-common-mistakes"></a>

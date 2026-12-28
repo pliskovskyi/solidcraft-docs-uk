@@ -1,0 +1,137 @@
+### Add Hardware Callout
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | the feature whose hole carries press-in hardware | Yes | the Hole feature, or the pattern or mirror that copied it: sheet.flat_pattern lists each hardware hole's feature |
+| at | [x, y] on paper in mm from the view's centre | Yes |  |
+| corner | {centre: {body, index}, path?} the centre of the hole's circular edge as drawing.dimension.add picks a centre | No | on a view of the model the leader ends there, found from the hardware record when omitted; refused on a flat pattern view, where it ends on the hole in the flat |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.hardware_callout.add`
+
+**Parameters:**
+
+```
+view: id or unambiguous saved Browser name, printed label text, or structural label (trimmed, case-sensitive; ids take priority) of a view of the part, or its flat pattern view; feature: the feature whose hole carries press-in hardware (the Hole feature, or the pattern or mirror that copied it: sheet.flat_pattern lists each hardware hole's feature); copy?: which of its holes, from 0 (default 0); at: [x, y] on paper in mm from the view's centre; corner?: {centre: {body, index}, path?} the centre of the hole's circular edge as drawing.dimension.add picks a centre (on a view of the model the leader ends there, found from the hardware record when omitted; refused on a flat pattern view, where it ends on the hole in the flat) → what drawing.note.inspect answers for it. The note reads the hardware record: its text is the count of that hardware on the sheet, its kind, thread and a stud's or standoff's length ("4× FLUSH NUT M5"), and follows the record. A hole that is gone makes it lost, keeping its last text and drawing no leader; it never moves to another hole. Refused for a feature with no hardware hole now or a view that doesn't show the part. One undo step; edit and delete it as a note.
+```
+
+</details>
+
+<a id="command-drawing.note.add"></a>
+
+<a id="add-note-1"></a>
+
+### Add Note
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.note.add`
+
+**Parameters:**
+
+```
+anchor: {sheet: id or name}, {view: id or unambiguous saved Browser name, printed label text, or structural label (trimmed, case-sensitive; ids take priority)}, {edge: {view, edge}} or {corner: {view, corner}} (an edge or a corner as drawing.dimension.add takes it; its leader ends there), or {centre: {view, centre: {mark}, {line}, {line_end: {line, end: a or b}} or {circle}}} (a centre annotation of the view by id; its leader ends on the mark's or circle's centre, the line's own end, or the line's middle); at: [x, y] on paper in mm, from the sheet's lower-left corner or the view's centre; content: text, or [{text} or {field: {source: component|drawing|sheet|revision, key, format?}}]; cap_mm?: 0.5..100, its text height; wrap_mm?: 1..5000, the width on paper its lines wrap to, broken between words (a word wider than it stands alone; its own line breaks stay; default: none, each line as long as its text); align?: left (default: the text starts at `at`), centre (the text is centred on `at`) or right (the text ends at `at`), each line of several standing the same way; at_edge?: middle (default) or picked, where an edge anchor's leader ends: on the edge's middle, or at its `point`, kept as a part of the edge's length; branches?: [{edge}, {corner} or {centre: a centre annotation as the anchor names one}], more leaders of a note on a view, 16 leaders in all, its anchor's included → what drawing.note.inspect answers for it. Saved by name, never the point picked; an edge or a corner on a part its view doesn't draw is refused. One undo step; no model is evaluated.
+```
+
+</details>
+
+<a id="command-drawing.note.delete"></a>
+
+<a id="delete-note-1"></a>
+
+### Delete Note
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| note | its id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.note.delete`
+
+**Parameters:**
+
+```
+note: its id → {note}. One undo step; no model is evaluated.
+```
+
+</details>
+
+<a id="command-drawing.note.edit"></a>
+
+<a id="edit-note-1"></a>
+
+### Edit Note
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| note | its id | Yes |  |
+| set | {at?: [x, y], content?, cap_mm?: a height, or null for the drawing's, wrap_mm?: a width, or null for lines as long as their text, align?: left, centre or right, branches?: {remove?: [numbers from 0 as the list is now, each once], add?: [{edge}, {corner} or {centre}], after those that stay}} | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.note.edit`
+
+**Parameters:**
+
+```
+note: its id; set: {at?: [x, y], content?, cap_mm?: a height, or null for the drawing's, wrap_mm?: a width, or null for lines as long as their text, align?: left, centre or right, branches?: {remove?: [numbers from 0 as the list is now, each once], add?: [{edge}, {corner} or {centre}], after those that stay}} → {note, changed: [fields]}. What it belongs to stays: to point at something else, add a new one. One undo step, none when nothing changes; no model is evaluated.
+```
+
+</details>
+
+<a id="command-drawing.note.inspect"></a>
+
+<a id="inspect-note"></a>
+
+### Inspect Note
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| note | its id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.note.inspect`
+
+**Parameters:**
+
+```
+note: its id → {note, align?: left, centre or right (none for a note saved before alignments, whose block is centred on at), record: as saved, status: ok, ambiguous, suppressed or lost, why?, point?: where its leader ends, in the design's frame, exact, candidates?: [{edge: {body, index}}], branches?: [{status, why?, point?, exact, candidates?}] (a lost one loses only its own leader), text: what it says now, its fields read for its sheet, fields?: [{source, key, state: shown, empty, lost (its sheet documents a component the design no longer has) or unknown (its source has no such field), value?, why?}], warnings?: its view edited since to leave out a part a leader points at, or its text, by its alignment at `at`, running off the paper, layout?: where it sits on its sheet now, in paper mm from the sheet's lower-left corner: {leaders: [[[x, y], ..]] each from its arrow's tip through its elbow to its end by the text, its landing included, arrows: [{tip, points: the unit direction}], text_box?: [4 corners]: start and end along its foot, then end and start along its top} (none when it isn't drawn; none while its text waits for a font, which is never waited for here), layout_why?: why it has no layout, or no box for its text, or a leader, when status doesn't say}. A lost reference keeps the note and its text in place, without a leader. Read-only; no model is evaluated.
+```
+
+</details>
+
+<a id="command-drawing.object.move"></a>
+
+<a id="move-on-sheet"></a>
+
+### Move on Sheet
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| labels | ids of views whose label moves | No | the view stays |
+| by_mm | [x, y] on paper | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.object.move`
+
+**Parameters:**
+
+```
+objects: ids of things on the open drawing's sheets: views, dimensions, notes (hole and hardware callouts are notes), balloons, feature control frames, datum features, tables, revision tags, placed symbols, images; labels?: ids of views whose label moves (the view stays); by_mm: [x, y] on paper → {moved: [ids], not_moved?: [{object, why}]}. Each moves its own place by by_mm: a view its centre (a view lined up with its parent moves along the line only, and the views lined up with it follow); what sits on a view asked for goes with it, once, and a thing asked for on a view that only followed still ends by_mm from where it was; a dimension its text, as drawing.dimension.edit's text_to_mm drags it, and a chain or a set its line across, as line_through_mm drags it; an anchored table keeps its anchor. What can't move stays and says why in not_moved: a centre mark, line or pitch circle sits on what it marks, a sheet sketch or fill moves by editing its sketch, a chain's or a set's texts sit on its members, a set's line stands outside what it measures, a note of the sheet's format stays as its template placed it. One undo step for them all, none when nothing moves; no model is evaluated.
+```
+
+</details>
+
+<a id="command-drawing.symbol.define"></a>
+
+<a id="define-symbol"></a>

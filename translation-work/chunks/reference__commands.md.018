@@ -1,0 +1,93 @@
+#### Tips and common mistakes
+
+- **Do** count the original in Quantity.
+- **Do** make the path long enough for the quantity and spacing. The command refuses copies that would run past its end.
+- **Do** leave room at bends. Holes set in from the path come closer together on the inside of a corner than the spacing. When it finds that two of them overlap there, a warning gives their instance numbers: skip one of each pair or space them wider. A very thin overlap can go unnoticed, so no warning is not proof that they are clear of each other.
+- **Do** pick the Hole or cut feature to repeat openings on the same part.
+- **Do** check the preview: the original stays where it was made, and the path determines the copies’ movement from it.
+
+<a id="see-also-10"></a>
+
+#### See also
+
+[Rectangular Pattern](#command-solid.pattern.rectangular) repeats in rows and grids. [Circular Pattern](#command-solid.pattern.circular) repeats around an axis. [Hole](#command-solid.hole) makes the first hole to pattern.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| features | [names] | Yes |  |
+| bodies | [names] | Yes |  |
+| body_name_start | integer >= 0 | No | default 1 |
+| body_name_template | string template | No | body or feature copies, join false; {i} starts at body_name_start (default 1); {j} required for multiple new bodies per feature copy; original unchanged |
+| path_sketch | sketch | Yes |  |
+| path | [curve ids in order] | Yes |  |
+| path_body | body name | No |  |
+| path_edges | [points on its edges] | No | the path is a chain of that body's edges, instead of a sketch's curves, starting at the chain's end nearest the first point, or a closed chain at its point nearest the first point |
+| count |  | Yes |  |
+| spacing |  | Yes | between instances |
+| distance |  | Yes | first to last |
+| even_spacing | true | Yes | fill the remaining path or one closed lap |
+| start | expr | No | start point: how far along the path the original sits, the copies measured on from there; default 0, the path's start |
+| start_fraction | expr | No | the start point as 0…1 of the path's length, kept as the path changes |
+| orientation | identical\|path | No | copies keep the original's orientation, the default; copies turn with the path, keeping the original's relation to it |
+| spacing_measured | along_path\|straight | No | the default; the straight distance between neighbours' starts on the path, as a chain's links on their pins; with orientation path each copy lies along the line to the next |
+| flip | bool | No | run from the path's other end |
+| skip | [instance numbers] omits whole placements | No |  |
+| skip_members | [[instance, feature name or ID, zero-based member]] omits individual openings | No | features and bodies only; 1 is the original and always stays, 2 is the first copy |
+| name | string | No | the feature's name in the timeline; default: a numbered name such as Fillet1 |
+| body_name | string | No | the new body's name: the first of body_names |
+| body_names | [string] or one string | No | the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `solid.pattern.path`
+
+**Parameters:**
+
+```
+features: [names] | bodies: [names]; body_name_start?: integer >= 0 (default 1); body_name_template?: string template (body or feature copies, join false; {i} starts at body_name_start (default 1); {j} required for multiple new bodies per feature copy; original unchanged); path_sketch: sketch; path: [curve ids in order]; path_body?: body name; path_edges?: [points on its edges] (the path is a chain of that body's edges, instead of a sketch's curves, starting at the chain's end nearest the first point, or a closed chain at its point nearest the first point); count; spacing (between instances) | distance (first to last) | even_spacing: true (fill the remaining path or one closed lap); start?: expr (start point: how far along the path the original sits, the copies measured on from there; default 0, the path's start) | start_fraction?: expr (the start point as 0…1 of the path's length, kept as the path changes); orientation?: identical (copies keep the original's orientation, the default)|path (copies turn with the path, keeping the original's relation to it); spacing_measured?: along_path (the default)|straight (the straight distance between neighbours' starts on the path, as a chain's links on their pins; with orientation path each copy lies along the line to the next); flip?: bool (run from the path's other end); skip?: [instance numbers] omits whole placements; skip_members?: [[instance, feature name or ID, zero-based member]] omits individual openings (features and bodies only; 1 is the original and always stays, 2 is the first copy). Saved placement steps and stable member identities can be sent back unchanged; name?: string (the feature's name in the timeline; default: a numbered name such as Fillet1); body_name?: string (the new body's name: the first of body_names); body_names?: [string] or one string (the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them). A body name has at most 128 characters and no control character (a line break, a tab)
+```
+
+</details>
+
+<a id="command-solid.mirror"></a>
+
+<a id="mirror"></a>
+
+### Mirror
+
+**Command group:** SOLID › CREATE
+
+Copy bodies or features to the other side of a plane: model half of a symmetric part and mirror it, or make the left-hand version of a right-hand bracket.
+
+<a id="before-you-start-11"></a>
+
+#### Before you start
+
+- Make the half (or the feature) you want to copy first.
+- Choose what to copy with Object Type. Bodies copies whole solid bodies. Features repeats a step from the History, such as a Hole or a cut Extrude, on the other side of the same body.
+- A sketch is neither. To mirror sketch curves, use the sketch’s own Mirror, or extrude the sketch first.
+- You need a plane to mirror about: an origin plane (XY, XZ or YZ), a construction plane, or a flat face of the part.
+
+<a id="options-11"></a>
+
+#### Options
+
+| Choice in the dialog | Meaning | Example or reason to choose it |
+|---|---|---|
+| Object Type | Bodies copies whole bodies. Features repeats History steps. | Features to put a second pocket on the other side of the centre line. Bodies to mirror half a part. |
+| Objects or Features | What to mirror. The box is named Objects or Features to match Object Type. With Features, pick the steps in the History; you can pick more than one. | The half body, or two Hole steps at once. |
+| Mirror Plane | The plane the copy is reflected across. | The YZ plane when the part is centred on the origin. |
+| Operation (Bodies only) | New Body keeps the copy as its own body. Join merges it with the original into one body. | Join when you modelled half a part and want one solid. New Body for a left-hand and right-hand pair. |
+
+<a id="try-it-model-half-mirror-the-rest"></a>
+
+#### Try it: model half, mirror the rest
+
+1. Sketch a 2 in × 1.5 in rectangle on the XY plane with one 1.5 in short edge on the Y axis, so the 2 in side runs along X, and Extrude it 0.5 in. This is the right half of a 4 in wide block.
+2. Click Mirror. Leave Object Type on Bodies and click the block.
+3. Click Mirror Plane, then click the YZ plane.
+4. Set Operation to Join. Click OK. The block is now 4 in wide and one body.
+5. Add a hole on one side, then Mirror again with Object Type set to Features and the Hole step picked. The hole appears at the same spot on the other side.
+
+<a id="tips-and-common-mistakes-11"></a>

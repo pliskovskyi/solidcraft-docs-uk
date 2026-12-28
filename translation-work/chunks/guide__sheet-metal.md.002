@@ -1,0 +1,132 @@
+## Rules and tools
+
+**Standard library**, at the top of Sheet Metal Rules, has the stock thicknesses of common
+materials: mild steel and stainless 304 (their sheet gauge charts), aluminium 5052-H32 and
+6061-T6, copper and brass (Brown & Sharpe), each also in the metric thicknesses 0.5 to 6 mm
+(ISO 497's R″10 preferred numbers). Pick a **Material**, choose **Sizes** (gauges or metric; a
+millimetre design shows metric first), then a **Thickness**, and the manager shows a rule of that
+name with that thickness; **OK** adds it to the design. The gauge is
+only a label that names its chart: the rule keeps the thickness. Picking another material clears
+the thickness pick and never changes the thickness by itself.
+
+The bend radius stays the rule's own, since it comes from your tooling. Where the material has a
+published minimum inside radius (5052-H32 and 6061-T6), the manager says when the radius is
+under it. The K-factor is estimated from the **Bend method** (air bending, bottoming or coining)
+at the rule's R/T, from the generic K-factor chart, and the manager says it is an estimate: a
+value your shop measured from test bends is better. A rule's **Material** is a label saved with
+it, and can be typed for any rule.
+
+**Import pack…** reads a JSON or CSV file of rules, from you or your shop, into your personal
+rules, and **Export pack…** writes them as one. The format is in
+`docs/formats/sheet-rule-packs.md`. Over MCP, `sheet.rule_library` lists the library and
+`sheet.manage_rules {"name": "AL", "material": "Aluminium 5052-H32", "gauge": "14"}` makes a rule of
+one gauge (`"gauge": "1.5 mm"` a metric thickness; with `bend_method` for the K-factor estimate; its reply's `notes` say what was
+estimated).
+
+A rule is saved in its design, and a new design starts with only the default steel rule. To use
+the same rules in every design, keep them as **personal rules**, saved in your profile: open
+**Personal rules** at the top of Sheet Metal Rules.
+
+- **Save new** keeps the rule the manager shows under a name: its thickness, K factor (or its
+  unfold choice and 90° value), bend radius, reliefs, gaps, corner relief shape and angle
+  display. A bare number is saved with the design's unit, so the rule makes the same sheet in a
+  millimetre or an inch design. `Thickness` and other expressions are kept as typed, and are
+  worked out in the design the rule is used in.
+- Picking a personal rule fills the manager with it: the design's own rule of that name, or else
+  a new rule. **OK** adds it to the design (or updates that rule); picking alone changes nothing.
+- The save icon beside the box saves the manager's values over the picked personal rule.
+  **Rename** and **Delete** change the personal rule only, never the rules already in designs.
+
+A design keeps its own copy of each rule it uses, so it builds the same on a computer without
+your personal rules. The profile keeps up to 64 of them.
+
+A copy of a sheet metal body is sheet metal too. **Mirror** (`solid.mirror` with `bodies`)
+makes the opposite hand: its own flat pattern, DXF and bend table, the mirror image of the
+original's flat, with the same thickness side, bends and flat lengths, and holes where the
+mirror puts them. A copy from **Move** (`copy: true`) or a body pattern keeps the original's
+flat pattern. Every copy takes further sheet metal features of its own. Mirroring with
+`combine` joins the two halves into one solid, which has no single sheet model yet; mirroring
+or patterning flange features themselves is not supported yet.
+
+An edge flange's `height` runs along the flange to its far edge. Where it is measured from is
+the feature's `height_from` (Height From in the Flange dialog): `outer` (the default, Outer
+Sharp) starts at the outer virtual sharp, where the lines of the base's and the flange's outer
+faces meet, so (R + T)·tan(θ/2) of it is bend before the flat leg starts (θ the bend angle, R
+the inner radius, T the thickness); `inner` (Inner Sharp) starts at the inner virtual sharp,
+R·tan(θ/2) before the leg; `tangent` is for bends past 90°, where the outer sharp runs far
+out: it starts at the line square to the flange that touches the outside of the bend, R + T
+before the leg. Up to 90° `tangent` is the outer sharp (at 90° the two are the same line, the
+base's outer face, so the leg does not jump as the angle passes 90°). A height shorter than
+what lies before the leg is refused with the smallest one that fits. With a 2 mm sheet and a
+2 mm radius, a 90° flange 20 high has a leg of 16 from the outer sharp or the tangent and 18
+from the inner sharp; at 120° it has a leg of 13.07 from the outer sharp, 16.54 from the inner
+sharp and 16 from the tangent.
+
+```json
+{"command":"sheet.flange","params":{"edges":[[50,0,2]],"height":20,"height_from":"inner"}}
+```
+
+Where an edge flange's bend starts is its `position` (Bend Position in the Flange dialog): how
+far inside the picked edge the base is cut back. `inside` (the default) puts the outer virtual
+sharp on the edge, (R + T)·tan(θ/2) inside it, so at 90° the flange's outer face is flush with
+the edge's face; `outside` (`sheet.flange` also takes `bend_outside` and saves it as `outside`) starts the bend at the edge, which
+leaves the base whole and the bend wholly outside; `middle` cuts back half of `inside`;
+`material_outside` puts the inner virtual sharp on the edge, R·tan(θ/2) inside it, so at 90°
+the flange's inner face is flush with the edge's face and its material is outside; `tangent`
+is for bends past 90°: it cuts back R + T, so the outside of the bend is tangent to the edge's
+face, touching it a quarter turn into the bend with nothing of the bend past it. At 90° that
+is `inside`. Below 90° the outside of the bend never turns parallel to the edge's face, so
+`tangent` cuts back (R + T)·sin θ instead: the bend's end is on the edge's face and the leg
+leans on out past it.
+
+```json
+{"command":"sheet.flange","params":{"edges":[[50,0,2]],"height":20,"angle":"120 deg","position":"tangent"}}
+```
+
+An edge flange's `offset` (Bend Offset under Advanced in the Flange dialog) moves its bend that
+much further out than its position starts it, and the base grows by the strip between: with
+`outside` and an offset of 3 mm the bend starts 3 mm past the edge, the base is 3 mm longer and
+so is the flat. A negative offset moves the bend in. The offset is a length expression, so a
+parameter can drive it, and the further bends of `then` take the first one's offset.
+
+```json
+{"command":"sheet.flange","params":{"edges":[[50,0,2]],"height":20,"position":"outside","offset":"3 mm"}}
+```
+
+An edge flange takes its setback off its own edge only. Where that edge ends at an inside
+corner of the base (the base runs on past it, like the leg of an L), the rest of the base
+stays, and the rule's **bend relief** (`relief_width` and `relief_depth`; Relief Width and
+Relief Depth in Sheet Metal Rules) is cut into it beside the bend's end: a slot the relief
+width wide, from the relief depth before the bend line to the relief width past the flange's
+far edge in the flat pattern. Where the corner isn't square the flange's side leans, and the
+slot follows it. The bend and the flange are then free of the base, folded and
+flat. Where the base runs on past the bend's end by less than the relief width, no slot is
+cut: the base is cut back to the bend's tangent line there instead, so that none of it lies
+against the bend's end. A relief that can't be
+cut (a width under 0.01 mm, or a slot that would cut the base apart) is left out, and the
+flange feature reports a warning saying where.
+
+An edge flange can also stand short of its edge's ends, or run past them. `start_setback` and
+`end_setback` (Start Set-back and End Set-back under Advanced in the Flange dialog) stop the
+flange, its bend with it, that far short of each end of its edge. The base keeps its edge
+beyond, and the bend relief above is cut beside each end that stops short where the base runs on
+past it. `start_extension` and `end_extension` carry the flange's flat on past its bend's ends,
+from the bend's tangent line out, and the bend stays as long as its edge: a wall extended by
+R + T reaches past a neighbouring wall's outside. The start is the end you reach first walking
+along the edge with the sheet on your left, seen from the sheet's top face. All four are length
+expressions and apply at each end of an edge that no other edge of the feature meets: where two
+of its edges meet, the corner closes as it would without them, so a set-back on a U of three
+edges stops its two free ends short and leaves its corners alone. They never apply at the
+junctions between an edge's segments, and are left off the further bends of `then`. They are
+zero or more.
+
+```json
+{"command":"sheet.flange","params":{"edges":[[50,0,2]],"height":20,"position":"outside",
+ "start_setback":"2 mm","end_setback":"2 mm"}}
+{"command":"sheet.flange","params":{"edges":[[50,0,2]],"height":20,"position":"outside",
+ "start_extension":"4 mm","end_extension":"4 mm"}}
+```
+
+A flange, a path flange or a hem can be long or steep enough to come down through another wall
+of the sheet once it is folded. It is built as asked, and the feature's warning says where the
+two meet: make it shorter, turn it away, or cut the wall back there.

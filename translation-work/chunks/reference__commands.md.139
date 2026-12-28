@@ -1,0 +1,121 @@
+### Merge T-spline Squares
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | id\|name of a T-spline Surface | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `surface.tspline.merge`
+
+**Parameters:**
+
+```
+feature: id|name of a T-spline Surface; squares: [[s, t] | {chart, at: [s, t]}] parameter points, one inside each of two or more grid squares of one chart that together make a rectangle. The grid lines inside it go, with their points; no other point moves, so merging a split square's four quarters gives back the grid before the split. One square in a star point's rings is enough: it merges the cluster's last ring split back, and is refused, naming the star point, when it cannot. With a side attached, a merge of part of a line that runs on through the side's band, which the side's rule would put straight back, is refused with a tip rather than kept as a change that changes nothing.
+```
+
+</details>
+
+<a id="command-surface.tspline.net"></a>
+
+<a id="read-t-spline-net"></a>
+
+### Read T-spline Net
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| weights | one per point | Yes |  |
+| attached | [{chart, side, order, to: edges\|curves}] | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `surface.tspline.net`
+
+**Parameters:**
+
+```
+feature: id|name of a T-spline Surface. Returns its control points in world coordinates (with a side attached, as the sheet shown fits them to the chains), the net's lines between them, and each grid square a refinement can split, by the parameter point at its middle and the surface's point there, with its chart and the star point in whose rings it lies (null elsewhere); stars: [{point, valence}], the star points, none unless the cage has several charts; sides: [{chart, side, run, points}], the sheet's sides, each chart side not joined to another with the cage points along it and run: {chart, side}, the side of the sheet it lies on as attach names it (chart sides with the same run are one side of the sheet; null for a loop round a ring, which does not attach yet); locked: one flag per point, set where an attached side sets the point; weights: one per point; attached: [{chart, side, order, to: edges|curves}]; flips: [{chart, side, at, into, faces: [continued, other], pinned}], one per attached edge with two faces at g1 and g2 (the face it continues), in world coordinates; chain_edges: [{chart, side, at, order, own}], every edge of the attached chains of edges once, at its middle in world coordinates, with the order the side meets it at, own where surface.tspline.edge_order gave it one; attachable: [body names], the bodies a side may attach to, those in the model before the feature in the timeline; attachable_sketches: [sketch ids], the sketches whose curves a side may attach to, likewise.
+```
+
+</details>
+
+<a id="command-surface.tspline.attach"></a>
+
+<a id="attach-t-spline-side"></a>
+
+### Attach T-spline Side
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | id\|name of a T-spline Surface | Yes |  |
+| side | s0\|s1\|t0\|t1 | Yes | s0 the first grid line along s, s1 the last; t0, t1 the same along t |
+| chart | the chart whose side it is | No | default 0; on a cage of several charts, any chart side of a side of the sheet names the whole side, a run of chart sides between two corners of the sheet, saved and replied as `side: {chart, side}` by the run's lowest chart, as the net's `sides[].run` |
+| order | g0\|g1\|g2 | Yes | g0: the side runs along the chain; g1: also tangent to the faces beside it; g2: also matching their curvature; the orders the kernel builds, g0 only where the cage is linear across the side: s0 and s1 by its degree along s, t0 and t1 along t, and g0 only for sketch curves |
+| body | the body whose edges they are | No | default: the body with an edge at the first point |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `surface.tspline.attach`
+
+**Parameters:**
+
+```
+feature: id|name of a T-spline Surface; side: s0|s1|t0|t1 (s0 the first grid line along s, s1 the last; t0, t1 the same along t); chart?: the chart whose side it is (default 0; on a cage of several charts, any chart side of a side of the sheet names the whole side, a run of chart sides between two corners of the sheet, saved and replied as `side: {chart, side}` by the run's lowest chart, as the net's `sides[].run`); edges?: [[x,y,z]] world points on an open chain of another body's edges, one or more per edge (left out, an attached side keeps its body, edges and pinned faces and only its order changes; a side not attached needs them); order: g0|g1|g2 (g0: the side runs along the chain; g1: also tangent to the faces beside it; g2: also matching their curvature; the orders the kernel builds, g0 only where the cage is linear across the side: s0 and s1 by its degree along s, t0 and t1 along t, and g0 only for sketch curves); body?: the body whose edges they are (default: the body with an edge at the first point); it must be in the model before the T-spline in the timeline (the net's `attachable`): a body made after it is refused, naming the feature that makes it, and the T-spline is never moved for you; curves?: [{sketch: id|name, curve: id}] sketch curves (planar or 3D) the side runs along at g0, in place of `edges` and `body` (not both), in any order and either way round, running end to end as one open chain, each sketch in the model before the T-spline (the net's `attachable_sketches`), each curve kept by its sketch and id so the side follows edits of the sketch. Sets or replaces that side's attachment. The cage is refined where the side needs it (the surface does not change), then the points along the side are fitted to the chain and saved as fitted; they follow the chain on every rebuild and are locked against moves. The chain's edges are kept by their persistent names, as a fillet keeps its edges, so the side follows any change that keeps them; an edge that is gone fails the sheet, asking for the side's edges to be picked again.
+```
+
+</details>
+
+<a id="command-surface.tspline.detach"></a>
+
+<a id="detach-t-spline-side"></a>
+
+### Detach T-spline Side
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | id\|name of a T-spline Surface | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `surface.tspline.detach`
+
+**Parameters:**
+
+```
+feature: id|name of a T-spline Surface; side: s0|s1|t0|t1, an attached side; chart?: its chart (default 0; any chart side of the side of the sheet, as for attach). Unties it: its points stay where the sheet shown has them, fitted to the chain as it is now, and can be moved again.
+```
+
+</details>
+
+<a id="command-surface.tspline.continue"></a>
+
+<a id="choose-t-spline-continued-face"></a>
+
+### Choose T-spline Continued Face
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | id\|name of a T-spline Surface | Yes |  |
+| chart | its chart | No | default 0; any chart side of the side of the sheet, as for attach |
+| edge | [x,y,z] world point near an edge of its chain with two faces beside it | Yes | the edge whose widget in surface.tspline.net's flips is nearest |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `surface.tspline.continue`
+
+**Parameters:**
+
+```
+feature: id|name of a T-spline Surface; side: s0|s1|t0|t1, a side attached at g1 or g2; chart?: its chart (default 0; any chart side of the side of the sheet, as for attach); edge: [x,y,z] world point near an edge of its chain with two faces beside it (the edge whose widget in surface.tspline.net's flips is nearest); face: [x,y,z] a world point near the face that edge should continue (the nearer of its two), or null to clear the pin and let the edge continue the face chosen automatically.
+```
+
+</details>
+
+<a id="command-surface.tspline.edge_order"></a>
+
+<a id="set-t-spline-edge-continuity"></a>

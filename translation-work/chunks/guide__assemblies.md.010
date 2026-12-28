@@ -1,0 +1,47 @@
+## Hole stacks
+
+Parts held together by rivets, bolts or pins have holes that line up through two or more
+touching layers. **Find Hole Stacks** (`inspect.hole_stacks`) lists them:
+
+```json
+{"command": "inspect.hole_stacks", "params": {"diameters": [[4, 6.5]], "touching": 0.05}}
+```
+
+Each stack has its `axis` (a unit vector pointing from `start` into the stack: down for a
+vertical stack, so `start` is on the top face), its `start` and `end` points on that axis,
+`grip_mm` (the clamped thickness from `start` to `end`) and its `layers`, outermost first:
+the `body`, the hole's diameter `d_mm` and its extent `t: [t0, t1]` in mm from `start`. A
+layer through an obround slot carries `slot: {length_mm, along}`, the slot's overall length
+and the direction of its length. Holes in no stack are listed under `lone` with their body,
+diameter, entry point `at`, axis and `depth_mm`.
+
+A layer reaches from face to face of its body: a countersink or chamfer that opens out from a
+hole counts in its extent, so it adds to the grip and closes the gap it would leave against
+the next layer, while `d_mm` stays the narrowest opening. Holes are on one axis when their
+axes are at most `axis_tolerance` apart (default 0.1 mm), either way round; a round hole
+lines up with a slot when its axis passes through the slot's centre line. Slots that no round
+hole passes through line up when they share a centre line, and their stack's axis runs
+through the middle of the length they share. Layers belong to one stack when the gap between
+them is at most `touching` (default 0.05 mm). `bodies` limits the search to some bodies,
+`diameters` to holes and slot widths in the given ranges, and `slots: false` leaves slots
+out. Standard parts already placed (a washer's hole) are left out unless named in `bodies`.
+Walls that are not one cylinder or cone — a hole another feature has cut into, or a tapped
+hole with its threads modelled — are not found.
+
+## Finding things in the browser
+
+The magnifier in the Browser panel's header (or Ctrl+F with the pointer over the browser, unless you gave Ctrl+F to a command) opens a
+search box in the header, in place of the panel's title. The box holds the magnifier, the field, a filter and **×**. It finds components, bodies, sketches, joints, and construction planes, axes and points by name. It finds the text anywhere in a name,
+ignoring case. With `*` (any text) or `?` (any one character) in it, the whole name must match:
+`*:1` finds every first instance. Each placement of a component is found on its own, so a bolt
+placed six times is listed six times, each under the components that hold it.
+
+Only the matches and their parents stay in the tree. While text is typed they are opened for the
+search; closing a row there leaves the tree's own folds as they were, and the row stays closed
+while you tick other kinds (new text opens it again). With only kinds ticked, rows you closed stay
+closed, and a row you close or open there stays so when the filter goes. The filter narrows the search to the kinds
+you tick, each with how many it matches, or with nothing typed lists everything of those kinds;
+**All kinds** clears them. **Select all** selects what was found, and **Hide others** hides every
+body it didn't find; the line under the field then says how many it hid, with **Undo**. Esc, **×**
+or the magnifier in the box ends the search and closes the box. Scripts and agents
+search the same way with `browser.find`; each match names the browser groups holding it in `groups`.

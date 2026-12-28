@@ -1,0 +1,162 @@
+# Writing a plugin
+
+This guide goes from an empty folder to two working plugins: a command that adds a plate to the
+open design, and an importer that opens a file of another format as a new design. A third
+example adds a docked panel to a command plugin. It covers the
+manifest, the WIT interface, building the component, permissions, limits, checking, testing and
+installing.
+
+The reference for everything here is [Plugins](https://github.com/tangency-labs/solidcraft/blob/main/docs/plugins.md) (placement, dialogs, package
+limits, importers, exporters) and [the runtime reference](../../../plugin-runtime.md) (execution and file
+scope). The design behind them is [RFC 0002](../../../rfcs/0002-plugins.md).
+
+## What a plugin is
+
+A plugin is a folder (shipped as a `.zip`) holding a manifest, `plugin.json`, and one WebAssembly
+component. SolidCraft runs the component in a sandbox:
+
+- A **command plugin** runs SolidCraft's own commands (the ones in `solidcraft-cli commands`, which
+  MCP clients use too) on the open design. One run is one undo step, and a failure changes
+  nothing.
+- An **importer** reads a file of a format SolidCraft doesn't read and writes a SolidCraft design.
+  The design opens as a new, unsaved design, with a report of what could not be carried over.
+- An **exporter** writes the open design as a file of a format SolidCraft doesn't write. It reads
+  the design through read-only commands and returns the file's bytes; SolidCraft writes them where
+  the user chose. See [Exporters](https://github.com/tangency-labs/solidcraft/blob/main/docs/plugins.md#exporters).
+
+A plugin has no network access, ever. It reads and writes files only in folders the user approved,
+and it runs within fuel, memory and time limits. It ships no UI code: SolidCraft draws its dialog
+from the input schema in the manifest.
+
+Plugins can be written in any language that compiles to a WebAssembly component. This guide uses
+Rust.
+
+Both examples are in SolidCraft's source, in `docs/book/plugin-examples`, and are built against
+the current WIT with every change to it (`cargo xtask plugin-examples`), so the code here
+compiles.
+
+## Start from a template
+
+The community-maintained [SolidCraft plugin template](https://github.com/AlpDmr/solidcraft-plugin-template)
+provides a working Rust command plugin, test cases, build scripts for Linux, macOS and Windows,
+and a GitHub Actions release workflow. Choose **Use this template**, set your plugin's id, name,
+description and `updates.github` repository in `plugin.json`, then follow its build instructions.
+Check the SolidCraft and WIT versions against the version you target. The steps below explain
+the same package structure if you prefer to start from an empty folder.
+
+## What you need
+
+1. Rust, with the WebAssembly target: `rustup target add wasm32-unknown-unknown`.
+2. `wasm-tools`, which wraps a WebAssembly module as a component: `cargo install wasm-tools`.
+3. `solidcraft-cli`, which comes with SolidCraft. It checks and tests plugins.
+
+## Lay out the folders
+
+Keep the package (what ships) apart from the source (what builds it):
+
+```text
+plate-maker/            the package: what the .zip holds
+  plugin.json
+  plate-maker.wasm      the built component
+  tests/                the plugin's test cases (left out of the .zip)
+plate-maker-src/        the Rust crate that builds the component
+  Cargo.toml
+  src/lib.rs
+  wit/plugin.wit        copied from SolidCraft
+```
+
+The package folder is named after the plugin's `id`.
+
+## Step 1: the manifest
+
+Create `plate-maker/plugin.json`:
+
+```json
+{
+  "id": "plate-maker",
+  "name": "Plate Maker",
+  "version": "0.1.0",
+  "description": "Adds a square plate.",
+  "capabilities": ["commands@0.2"],
+  "runtime": {
+    "module": "plate-maker.wasm",
+    "commands": ["solid.box"],
+    "entries": [{
+      "name": "plate",
+      "effect": "edit",
+      "input_schema": {"type": "object", "properties": {
+        "size": {"type": "number", "title": "Size", "default": 40, "minimum": 1, "unit": "mm"},
+        "thickness": {"type": "number", "title": "Thickness", "default": 3, "minimum": 0.1, "unit": "mm"}
+      }},
+      "slots": [{"kind": "ribbon", "name": "Model"}]
+    }],
+    "limits": {"fuel": 1000000000, "memory_mib": 32, "deadline_ms": 5000}
+  }
+}
+```
+
+| Field | What it says |
+|---|---|
+| `id` | 1 to 64 lowercase letters, digits and dashes. The package folder has this name. |
+| `name`, `version`, `description` | What the user sees: at most 80, 32 and 240 characters. |
+| `capabilities` | The host interfaces the plugin uses: `commands@0.2` for a command plugin, `formats@0.2` for an importer or exporter, plus `evaluate@0.2` for an importer that checks its result. Plugins built for 0.1 still run. |
+| `runtime.module` | The component's file name, beside `plugin.json`. |
+| `runtime.commands` | Every SolidCraft command the plugin calls, by exact id. Anything else is refused. |
+| `runtime.entries` | What the plugin offers. Each entry has a `name`, an `effect` (`edit`, or `read` for one that only reads), an `input_schema` (a JSON schema of an object) and optional `slots`. |
+| `runtime.limits` | The fuel, memory, command host calls and guest compute time one run may use (see [Limits](#limits)). |
+| `runtime.permissions` | What else it needs (see [Permissions](#permissions)). Leave it out to ask for nothing. |
+
+The input schema is the entry's dialog: SolidCraft draws a field per property, with the `title`,
+`default`, limits and `unit`, and passes the values to the plugin as JSON. A field can also take
+geometry picked in the viewport, a dropdown, or a picture per option: see
+[Plugins](https://github.com/tangency-labs/solidcraft/blob/main/docs/plugins.md#integration-apis). `slots` place the entry in a ribbon tab or the
+File or Help menu; every entry is in the Plugins menu anyway.
+
+## Step 2: the crate
+
+Create the crate beside the package folder:
+
+```sh
+cargo new --lib plate-maker-src
+cd plate-maker-src
+cargo add wit-bindgen serde_json
+```
+
+In `Cargo.toml`, make it a library WebAssembly can load, and keep the release build small:
+
+```toml
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+```
+
+## Step 3: the interface
+
+The WIT file is the contract between SolidCraft and the plugin: what the plugin may call, and what
+it must export. Copy it from SolidCraft's source, `crates/craft-plugin/wit/plugin.wit`, into the
+crate's `wit` folder:
+
+```sh
+mkdir wit
+cp <SolidCraft source>/crates/craft-plugin/wit/plugin.wit wit/plugin.wit
+```
+
+Its package is `craft:plugin@0.2.0`, and it has three worlds:
+
+- `command-plugin` imports `commands` (run a SolidCraft command), `log`, `control` (progress and
+  cancel), `files` (granted folders) and `clock`, and exports `entry`, whose `execute(entry, params)`
+  SolidCraft calls with the entry's name and its parameters as JSON.
+- `importer-plugin` imports `source` (the file being opened), `design` (where the new design
+  goes), `evaluate`, `log`, `control` and `clock`, and exports `importer`.
+- `exporter-plugin` imports `commands` (only the read-only commands its manifest lists), `log`,
+  `control` and `clock`, and exports `formats-provider`, whose `export-file(slot, options)` returns
+  the file's bytes.
+
+Errors are a `plugin-error` variant: `permission-denied`, `command-failed`, `limit-exceeded`,
+`invalid-input`, `unsupported` and the others name their cause, and the user sees them after the
+plugin's name. Return `unsupported` for a valid file or option your plugin does not handle ("the
+model has no solids"); `invalid-input` is for input that is broken.

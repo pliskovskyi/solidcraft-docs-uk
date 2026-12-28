@@ -1,0 +1,185 @@
+### Interpolate Form
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.interpolate`
+
+**Parameters:**
+
+```
+vertices?: distinct indices, all points when empty. Moves these control points, and their symmetry partners, until the surface passes through where they are now, within 1e-6 mm; the other control points stay. Frozen points stay and are not solved for; a trim wall's rim is left out. The reply's interpolate gives points (solved for), held (frozen), moved, largest_move, before and deviation (mm). Any number of points on an unrefined Form, at most 256 on a refined one. Refused with Match, on a Form Surface (its guide points are on the surface), in Edit Face (its points are the control net of a CAD face), when the surface passes through the points already and when no points bring it through. One undoable edit.
+```
+
+</details>
+
+<a id="command-form.prototype.symmetry"></a>
+
+<a id="form-symmetry"></a>
+
+### Form Symmetry
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.symmetry`
+
+**Parameters:**
+
+```
+axis?: 0 (YZ), 1 (XZ), 2 (XY), or null to disable. Stable mirrored point partners are saved with the Form.
+```
+
+</details>
+
+<a id="command-form.prototype.freeze"></a>
+
+<a id="freeze-form-points"></a>
+
+### Freeze Form Points
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| vertices | logical IDs | No |  |
+| edges | logical IDs | No |  |
+| faces | logical IDs | No | an edge or face gives its points |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.freeze`
+
+**Parameters:**
+
+```
+vertices?, edges?, faces?: logical IDs (an edge or face gives its points); freeze?: true, false unfreezes; all?: every point instead. Frozen points keep their place through drags, soft selection and tools; a tool that would move or remove one is refused. Moving or scaling the whole Form, and a support that Match or a Form Surface follows, move them. Mirror partners follow. One undoable edit, saved with the Form.
+```
+
+</details>
+
+<a id="command-form.prototype.make_symmetric"></a>
+
+<a id="make-form-symmetric"></a>
+
+### Make Form Symmetric
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| keep | positive\|negative\|average | No | positive: the normal's side |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.make_symmetric`
+
+**Parameters:**
+
+```
+axis: 0 (YZ), 1 (XZ), 2 (XY) of the Form, or plane: origin plane, construction plane, {origin?, normal} or picked planar face; keep?: positive|negative|average (positive: the normal's side); tolerance?: report threshold mm (0.01), only the moved and mismatched counts use it. Pairs controls by the face layout, mirrors the kept side, snaps self-paired controls onto the plane and turns symmetry on. Refused when the layout is not mirrored. Unrefined Forms without Match or Surface. One undoable edit.
+```
+
+</details>
+
+<a id="command-form.prototype.make_circular"></a>
+
+<a id="make-form-circular"></a>
+
+### Make Form Circular
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| sectors | 2..64 | Yes |  |
+| keep | average\|sector | No | sector: the sector centred on sector_point, a Form point off the axis, is copied around |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.make_circular`
+
+**Parameters:**
+
+```
+sectors: 2..64; axis: 0 (X), 1 (Y), 2 (Z) of the Form, or line: X/Y/Z, construction axis, {origin?, dir} or picked edge/round face; keep?: average|sector (sector: the sector centred on sector_point, a Form point off the axis, is copied around); tolerance?: report threshold mm (0.01), only the moved and mismatched counts use it. Pairs points by the face layout, repeats them around the axis, snaps points that are their own partners onto it and keeps circular symmetry on. Refused when the layout does not repeat that many times. Unrefined Forms without Match or Surface. One undoable edit.
+```
+
+</details>
+
+<a id="command-form.prototype.parameters"></a>
+
+<a id="form-parameters"></a>
+
+### Form Parameters
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| dimensions | [x,y,z] mm | No |  |
+| segments | [x,y,z] | No |  |
+| radii | [major,minor] or [outer,inner] | No |  |
+| path | [[x,y,z]] mm | No |  |
+| tolerance | fitting/qualification mm | No | Finish tolerance by default |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.parameters`
+
+**Parameters:**
+
+```
+dimensions?: [x,y,z] mm; segments?: [x,y,z]; radii?: [major,minor] or [outer,inner]; path?: [[x,y,z]] mm. Dimension changes preserve sculpted controls and target exact local CAD extents; tolerance?: fitting/qualification mm (Finish tolerance by default). Topology changes currently require an unedited primitive.
+```
+
+</details>
+
+<a id="command-form.prototype.topology"></a>
+
+<a id="edit-form-topology"></a>
+
+### Edit Form Topology
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| tool | extrude_faces\|extrude_edges\|delete_faces\|delete_edges\|add_face\|dissolve\|erase_and_fill\|fill_hole\|bridge\|weld\|unweld\|thicken\|subdivide\|crease\|uncrease | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.topology`
+
+**Parameters:**
+
+```
+tool: extrude_faces|extrude_edges|delete_faces|delete_edges|add_face|dissolve|erase_and_fill|fill_hole|bridge|weld|unweld|thicken|subdivide|crease|uncrease; faces?, edges?, vertices?, displacement?, distance?. Crease uses distance as sharpness 0..10. Delete Edges takes edges and vertices on a base cage without local refinement or dissolved seams: the faces beside each deleted edge merge, the edges between selected vertices go too, and a point left with two edges is removed; every changed face must end with four sides. Add Face takes vertices only: 3 or 4 existing points in order around the new face, on a base cage. The face must share an edge with the Form and runs the way its neighbours do; it may not have its points on one line, give an edge a third face, lie on or fold back over an existing face, or touch the Form only at a point. With symmetry its mirror image or turned copies are added too. Bridge takes free edges of two openings, or one vertex on each, segments?: 1..64 rows of faces (1), offset?: whole points by which the pairing is turned (0) and blend?: 0..1, how far the rings between the rows follow the faces' direction at both openings (1; 0 is straight); the openings may differ in point count when both counts are even or both odd. Refined Fill accepts fill_mode: automatic|single|new_cap. Delete a derived cap by its sole face ID. Refined Fill, Erase and Fill and cap deletion accept tolerance? in mm. Weld joins the picked vertices into one; with within?: mm on a base cage it joins every two points on open rims at most that far apart instead (only the picked vertices when there are any), chains of such points as one, at their centroid, never a point inside the surface nor two points of one face; refused when nothing is that close, when a point would land where another point of one of its faces lies, or when the result is not a valid cage, and the reply's weld: {points, into} tells what joined. Weld with within needs symmetry off. With symmetry on, bridge and weld (points of a base cage) take the copies of their picks along: two boundaries on one side of the mirror plane are bridged with their mirror images, a boundary and its mirror image point to partner, and two boundaries that are their own copies with the shortest symmetric bridge; the copies get the rings at the mirrored or turned places, and an offset that leaves a bridge between boundaries that are their own or each other's copies without the symmetry is refused with the offsets that keep it; welded points that meet their own copies become one point on the plane or axis. Picks on both sides of the mirror plane that are not partners are refused. Atomic validated topology edit.
+```
+
+</details>
+
+<a id="command-form.prototype.commit"></a>
+
+<a id="finish-form"></a>
+
+### Finish Form
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| tolerance | mm | No | default: the staged Finish tolerance, else the saved one, else 0.05 mm as the app uses |
+| operation | new\|join\|cut\|intersect\|new_component | No |  |
+| component_name |  | No |  |
+| targets | body names | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.commit`
+
+**Parameters:**
+
+```
+tolerance?: mm (default: the staged Finish tolerance, else the saved one, else 0.05 mm as the app uses); operation?: new|join|cut|intersect|new_component; new_component?: true makes the Form in its own component, false takes an edited one out of it; component_name?; targets?: body names; name?. Uses staged Finish options when omitted. Fit and sew CAD patches and save the editable Form feature.
+```
+
+</details>
+
+<a id="command-form.prototype.validate"></a>
+
+<a id="check-form-cad"></a>

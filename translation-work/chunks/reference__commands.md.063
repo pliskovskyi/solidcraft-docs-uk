@@ -1,0 +1,179 @@
+### Section Analysis
+
+**Command group:** SOLID › INSPECT
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| plane | XY\|XZ\|YZ \| construction plane name or id \| {origin, normal} | Yes |  |
+| flip | bool | No | hide the other side; the plane stays where it is |
+| hatch | bool | No | hatch the cut faces, in each body's colour; default true, or as it was with add or replace |
+| add | bool | No | add the plane to the section, starting one if there is none, instead of replacing it: each plane hides what lies on its positive side, so the section keeps only what every plane keeps, a quarter for two square planes; at most 6 planes, hidden ones included; the new plane takes the lowest id no plane has |
+| replace | a plane's id | No | move that plane to `plane`, keeping its id and the others; a hidden one is shown |
+| remove | a plane's id | Yes | take that plane out; the last turns the section off |
+| folder | false | Yes | hide the Analysis folder: the planes on show stop cutting and come back with folder: true; while it is hidden, hide and show change only which planes come back, and a plane added or moved shows it again, with them, and so does adding a plane it would bring back, which adds none |
+| clear | true | Yes | all planes |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `inspect.section`
+
+**Parameters:**
+
+```
+plane: XY|XZ|YZ | construction plane name or id | {origin, normal}; offset?: expr, how far the cut moves against the plane's normal as given (before any flip), so a positive distance cuts more away: into the part from a face's outward plane (XY: -Z, XZ: -Y, YZ: -X; negative moves it the other way); at?: expr, the cut's world coordinate on the named plane's axis (XY: Z, XZ: Y, YZ: X), instead of offset; flip?: bool (hide the other side; the plane stays where it is); slice?: expr, a thickness of 0 or more (hide both sides, keeping only a slab that thick centred on the plane, 0 for just the cut; it counts as two planes; without it, a plane made or moved hides one side); hatch?: bool (hatch the cut faces, in each body's colour; default true, or as it was with add or replace); add?: bool (add the plane to the section, starting one if there is none, instead of replacing it: each plane hides what lies on its positive side, so the section keeps only what every plane keeps, a quarter for two square planes; at most 6 planes, hidden ones included; the new plane takes the lowest id no plane has); replace?: a plane's id (move that plane to `plane`, keeping its id and the others; a hidden one is shown); or remove: a plane's id (take that plane out; the last turns the section off); or hide / show: a plane's id or [ids] (a hidden plane stays in the section and cuts nothing until shown); or folder: false (hide the Analysis folder: the planes on show stop cutting and come back with folder: true; while it is hidden, hide and show change only which planes come back, and a plane added or moved shows it again, with them, and so does adding a plane it would bring back, which adds none); or clear: true (all planes); save?: a name, to keep the plane made or moved as a saved section of that name too (one plane; replaces a saved section of that name; saved with the design). Each change is one undo step; the design is untouched unless `save` is given. follow?: true for a unique named construction plane, {feature,path} for a placed plane or axis, {body,face} or {body,edge} for an exact indexed pick, or {saved,plane} to reuse a support. Requires save. An explicit world plane, x_direction and pivot are kept relative to the support. Omit follow to fix a cut in world space. Returns section: the plane made {id, origin, normal, hatch, slice if a slice, and for a named plane axis and at} (null when the section is off, or for remove, hide, show and folder), planes: [{id, origin, normal, hidden, slice?}], every plane of the section by id, and folder: null, or while the folder is hidden the ids that come back with it
+```
+
+</details>
+
+<a id="command-view.review"></a>
+
+<a id="review"></a>
+
+### Review
+
+**Command group:** SOLID › INSPECT
+
+Read the [window tour](../guide/ui-tour.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| visible | bool | No | omitted: toggle |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `view.review`
+
+**Parameters:**
+
+```
+visible?: bool (omitted: toggle) → visible?; show the Review list and the review pins on the model, and let M mark (window setting; the markups themselves are markup.*)
+```
+
+</details>
+
+<a id="solid--configure"></a>
+
+## SOLID › CONFIGURE
+
+<a id="command-config.configure"></a>
+
+<a id="configure"></a>
+
+### Configure
+
+**Command group:** SOLID › CONFIGURE
+
+Read the [parameters and expressions guide](../guide/parameters.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| params | [parameter names] | No |  |
+| features | [feature names or ids] | No |  |
+| joints | [joint ids or names] | No |  |
+| occurrences | [placement ids] | No |  |
+| materials | [body names] | No |  |
+| appearances | [body names] | No |  |
+| folders | [folder ids or names] | No |  |
+| welds | [weld ids] | No | columns to add; with no rows yet, a "Default" row takes the current values |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `config.configure`
+
+**Parameters:**
+
+```
+params?: [parameter names]; features?: [feature names or ids]; joints?: [joint ids or names]; occurrences?: [placement ids]; materials?: [body names]; appearances?: [body names]; folders?: [folder ids or names]; welds?: [weld ids] (columns to add; with no rows yet, a "Default" row takes the current values)
+```
+
+</details>
+
+<a id="command-config.table"></a>
+
+<a id="display-configuration-table"></a>
+
+### Display Configuration Table
+
+**Command group:** SOLID › CONFIGURE
+
+Read the [parameters and expressions guide](../guide/parameters.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| reply | full | No | default, the whole table |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `config.table`
+
+**Parameters:**
+
+```
+reply?: full (default, the whole table) or short (column keys, row ids and names, row_count and active row); in the full table a row not built since the design or its cells last changed has unchecked: true
+```
+
+</details>
+
+<a id="sketch--finish-sketch"></a>
+
+## SKETCH › FINISH SKETCH
+
+<a id="command-sketch.finish"></a>
+
+<a id="finish-sketch"></a>
+
+### Finish Sketch
+
+**Command group:** SKETCH › FINISH SKETCH
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| restore_marker | bool | No | default true |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.finish`
+
+**Parameters:**
+
+```
+restore_marker?: bool (default true); false transfers the temporary marker directly to another editor without rebuilding the intervening timeline. A model sketch reports features that worked before the edit and now fail in `failing`, and in `warnings` the features whose warning the edit gave, changed or ended, as {feature, warning}: the warning now, null when it ended
+```
+
+</details>
+
+<a id="command-sketch.cancel"></a>
+
+<a id="cancel-sketch"></a>
+
+### Cancel Sketch
+
+**Command group:** SKETCH › FINISH SKETCH
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.cancel`
+
+**Parameters:**
+
+```
+Leaves the sketch without keeping what changed since it was created or opened for editing: the design goes back to how it was then (a new sketch is removed), as one step that Undo brings back. Refused when the undo history no longer leads back to that point (use Finish Sketch instead: it leaves the sketch as it is now, and removes one opened in the window that has nothing in it). restore_marker?: bool (default true); false transfers the temporary marker to another editor
+```
+
+</details>
+
+<a id="command-sketch.finish_auto_constrain"></a>
+
+<a id="finish-with-autoconstrain"></a>

@@ -1,0 +1,189 @@
+## `pointcloud.*`
+
+| Команда | Ідентифікатор | Панель інструментів |
+|---|---|---|
+| Видалити хмару точок (**Delete Point Cloud**) | `pointcloud.delete` | – |
+| Відхилення хмари точок (**Point Cloud Deviation**) | `pointcloud.deviation` | – |
+| Редагувати хмару точок (**Edit Point Cloud**) | `pointcloud.edit` | – |
+| Вставити хмару точок (**Insert Point Cloud**) | `pointcloud.insert` | ТВЕРДЕ ТІЛО (**SOLID**) › ВСТАВКА (**INSERT**) |
+| Хмари точок (**Point Clouds**) | `pointcloud.list` | – |
+| Перезавантажити хмару точок (**Reload Point Cloud**) | `pointcloud.reload` | – |
+
+## `pulley.*`
+
+| Команда | Ідентифікатор | Панель інструментів |
+|---|---|---|
+| Вставити шків (**Insert Pulley**) | `pulley.insert` | – |
+
+## `render.*`
+
+| Команда | Ідентифікатор | Панель інструментів |
+|---|---|---|
+| Багатошарове старіння поверхні (**Layered Surface Aging**) | `render.aging.describe` | – |
+| Бекенди рендерингу (**Render Backends**) | `render.backends` | – |
+| Рендерити всі кадри (**Render All Shots**) | `render.batch` | РЕНДЕРИНГ (**RENDER**) › ПАКЕТНА ОБРОБКА (**BATCH**) |
+| Кадрувати об’єкт рендерингу (**Frame Render Subject**) | `render.camera.fit` | – |
+| Перевірити камеру рендерингу (**Inspect Render Camera**) | `render.camera.get` | – |
+| Встановити камеру рендерингу (**Set Render Camera**) | `render.camera.set` | – |
+| Скасувати рендеринг (**Cancel Render**) | `render.cancel` | – |
+| Зберегти прозоре покриття (**Save Clear Coat**) | `render.coat.bind` | – |
+| Видалити прозоре покриття (**Remove Clear Coat**) | `render.coat.unbind` | – |
+| Порівняти зображення (**Compare Images**) | `render.compare` | РЕНДЕРИНГ › РЕЗУЛЬТАТ (**RESULT**) |
+| Перемістити роздільник порівняння рендерингу (**Move Render Comparison Divider**) | `render.compare.divider` | – |
+| Об’єктив та творчі ефекти (**Lens and Creative Effects**) | `render.effects.describe` | – |
+| Встановити середовище рендерингу (**Set Render Environment**) | `render.environment.set` | – |
+| Експортувати зображення рендерингу (**Export Render Image**) | `render.export` | – |
+| Перевірити джерело HDR (**Inspect HDR Source**) | `render.hdr.inspect` | – |
+| Застосувати непрозорий вигляд з бібліотеки (**Apply Library Opaque Appearance**) | `render.library.appearance.apply` | – |
+| Перевірити ресурс бібліотеки рендерингу (**Inspect Render Library Resource**) | `render.library.describe` | – |
+| Застосувати вбудоване середовище HDR (**Apply Built-in HDR Environment**) | `render.library.environment.apply` | – |
+| Огляд бібліотеки рендерингу (**Browse Render Library**) | `render.library.list` | – |
+| Підготувати фізичний еталон (**Prepare Physical Reference**) | `render.library.physical.prepare` | – |
+| Перевірити оригінальну карту поверхні (**Inspect Original Surface Map**) | `render.library.preview` | – |
+| Застосувати авторське студійне освітлення (**Apply Authored Studio Lights**) | `render.library.studio.apply` | – |
+| Підготувати авторське студійне освітлення (**Prepare Authored Studio Lights**) | `render.library.studio.prepare` | – |
+| Зберегти прив’язку поверхні (**Save Surface Binding**) | `render.library.surface.bind` | – |
+| Підготувати авторські карти поверхні (**Prepare Authored Surface Maps**) | `render.library.surface.prepare` | – |
+| Видалити прив’язку поверхні (**Remove Surface Binding**) | `render.library.surface.unbind` | – |
+| Знайти цілі бібліотеки рендерингу (**Find Render Library Targets**) | `render.library.targets` | – |
+| Додати джерело світла (**Add Light**) | `render.lights.add` | – |
+| Дублювати джерело світла рендерингу (**Duplicate Render Light**) | `render.lights.duplicate` | – |
+| Список джерел світла рендерингу (**List Render Lights**) | `render.lights.list` | – |
+| Приглушити джерело світла (**Mute Light**) | `render.lights.mute` | СЦЕНА РЕНДЕРИНГУ (**RENDER SCENE**) › ДЖЕРЕЛА СВІТЛА (**LIGHTS**) |
+| Видалити джерело світла рендерингу (**Remove Render Light**) | `render.lights.remove` | – |
+| Налаштувати джерело світла рендерингу (**Set Render Light**) | `render.lights.set` | – |
+| Ізолювати джерело світла (**Solo Light**) | `render.lights.solo` | СЦЕНА РЕНДЕРИНГУ › ДЖЕРЕЛА СВІТЛА |
+| Зберегти оптичну прив’язку (**Save Optical Binding**) | `render.optics.bind` | – |
+| Видалити оптичну прив’язку (**Remove Optical Binding**) | `render.optics.unbind` | – |
+| Встановити розмір вихідного файлу рендерингу (**Set Render Output Size**) | `render.output.size` | – |
+| Перевірити запит на рендеринг (**Check Render Request**) | `render.preflight` | – |
+| Копіювати звіт перевірки рендерингу (**Copy Render Check Report**) | `render.preflight.copy` | – |
+| Застосувати вбудовану студію (**Apply Native Studio**) | `render.preset.apply` | – |
+| Переглянути вбудовану студію (**Review Native Studio**) | `render.preset.resolve` | – |
+| Переглянути фіксований бюджет вибірки (**Review Fixed Sampling Budget**) | `render.quality.prepare` | – |
+| Закрити зображення рендерингу (**Close Render Image**) (Escape) | `render.result.close` | – |
+| Копіювати зображення рендерингу (**Copy Render Image**) | `render.result.copy` | – |
+| Відхилити результат рендерингу (**Discard Render Result**) | `render.result.discard` | – |
+| Зберегти відображений результат рендерингу (**Retain Displayed Render Result**) | `render.result.pin` | – |
+| Змінити градацію лінійного майстер-файлу (**Regrade Linear Master**) | `render.result.regrade` | – |
+| Вибрати результат рендерингу (**Select Render Result**) | `render.result.select` | – |
+| Переглянути зображення рендерингу (**View Render Image**) | `render.result.view` | – |
+| Перевірити сцену рендерингу (**Inspect Render Scene**) | `render.scene` | РЕНДЕРИНГ › СЦЕНА (**SCENE**) |
+| Застосувати камеру рендерингу (**Apply Render Camera**) | `render.settings.apply` | – |
+| Зберегти налаштування рендерингу з HDR (**Save Render Settings with HDR**) | `render.settings.capture_hdr` | – |
+| Налаштування рендерингу (**Render Settings**) | `render.settings.get` | – |
+| Зберегти налаштування рендерингу (**Save Render Settings**) | `render.settings.set` | – |
+| Дублювати кадр рендерингу (**Duplicate Render Shot**) | `render.shot.duplicate` | – |
+| Видалити кадр рендерингу (**Remove Render Shot**) | `render.shot.remove` | – |
+| Перейменувати кадр рендерингу (**Rename Render Shot**) | `render.shot.rename` | – |
+| Зберегти фізичне тло рендерингу (**Save Physical Render Background**) | `render.stage.backdrop` | – |
+| Видалити сцену рендерингу (**Remove Render Stage**) | `render.stage.clear` | – |
+| Зберегти площину основи рендерингу (**Save Render Ground**) | `render.stage.ground` | – |
+| Рендерити зображення (**Render Image**) (R) | `render.start` | РЕНДЕРИНГ › ЗОБРАЖЕННЯ (**IMAGE**) |
+| Прогрес рендерингу (**Render Progress**) | `render.status` | – |
+| Імпортувати карти поверхні (**Import Surface Maps**) | `render.surface.import` | – |
+| Список вбудованих зображень поверхні (**List Embedded Surface Images**) | `render.texture.list` | – |
+| Видалити вбудоване зображення поверхні (**Remove Embedded Surface Image**) | `render.texture.remove` | – |
+
+## `scan.*`
+
+| Команда | Ідентифікатор | Панель інструментів |
+|---|---|---|
+| Вирівняти скан (**Align Scan**) | `scan.align` | ТВЕРДЕ ТІЛО (**SOLID**) › ЗМІНИТИ (**MODIFY**) |
+
+## `select.*`
+
+| Команда | Ідентифікатор | Панель інструментів |
+|---|---|---|
+| Вибрати все (**Select All**) (Ctrl+A) | `select.all` | – |
+| Вибрати межу (**Select Boundary**) | `select.boundary` | – |
+| Очистити вибір (**Clear Selection**) | `select.clear` | – |
+| Вибрати цикл ребер (**Select Edge Loop**) | `select.edge_loop` | – |
+| Фільтр вибору (**Selection filter**) | `select.filter` | – |
+| Інвертувати вибір (**Invert Selection**) | `select.invert` | – |
+| Режим вибору (**Selection Mode**) | `select.mode` | – |
+| Вибрати однаковий вигляд (**Select Same Look**) | `select.same_look` | – |
+| Вибрати (**Select**) | `select.set` | – |
+| Вибрати гострі ребра (**Select Sharp Edges**) | `select.sharp_edges` | – |
+
+## `selection.*`
+
+| Команда | Ідентифікатор | Панель інструментів |
+|---|---|---|
+| Видалити (**Delete**) | `selection.delete` | – |
+| Отримати вибір (**Get Selection**) | `selection.get` | – |
+
+## `settings.*`
+
+| Команда | Ідентифікатор | Панель інструментів |
+|---|---|---|
+| Застосувати профіль налаштувань (**Apply Settings Profile**) | `settings.profile.apply` | – |
+| Видалити профіль налаштувань (**Delete Settings Profile**) | `settings.profile.delete` | – |
+| Експортувати профіль налаштувань (**Export Settings Profile**) | `settings.profile.export` | – |
+| Імпортувати профіль налаштувань (**Import Settings Profile**) | `settings.profile.import` | – |
+| Профілі налаштувань (**Settings Profiles**) | `settings.profile.list` | – |
+| Перейменувати профіль налаштувань (**Rename Settings Profile**) | `settings.profile.rename` | – |
+| Зберегти профіль налаштувань (**Save Settings Profile**) | `settings.profile.save` | – |
+
+## `shaft_spline.*`
+
+| Команда | Ідентифікатор | Панель інструментів |
+|---|---|---|
+| Шліцьовий вал (**Shaft Spline**) | `shaft_spline.insert` | ТВЕРДЕ ТІЛО (**SOLID**) › СТВОРЕННЯ (**CREATE**) |
+
+## `storage.*`
+
+| Команда | Ідентифікатор | Панель інструментів |
+|---|---|---|
+| Видалити файл плагіна (**Delete Plugin File**) | `storage.delete_blob` | – |
+| Читати дані плагіна (**Read Plugin Data**) | `storage.get` | – |
+| Список даних плагіна (**List Plugin Data**) | `storage.list` | – |
+| Оновити дані плагіна (**Patch Plugin Data**) | `storage.patch` | – |
+| Встановити дані плагіна (**Set Plugin Data**) | `storage.set` | – |
+
+## `tab.*`
+
+| Команда | Ідентифікатор | Панель інструментів |
+|---|---|---|
+| Застосувати макет вигляду (**Apply View Layout**) | `tab.layout.apply` | – |
+| Список збережених макетів вигляду (**List Saved View Layouts**) | `tab.layout.list` | – |
+| Видалити збережений макет вигляду (**Remove Saved View Layout**) | `tab.layout.remove` | – |
+| Перейменувати збережений макет вигляду (**Rename Saved View Layout**) | `tab.layout.rename` | – |
+| Зберегти макет вигляду (**Save View Layout**) | `tab.layout.save` | – |
+| Показати вигляд (**Show View**) | `tab.view.activate` | – |
+| Показати вигляд поруч (**Show View Beside**) | `tab.view.beside` | – |
+| Закрити вигляд (**Close View**) | `tab.view.close` | – |
+| Закрити інші вигляди (**Close Other Views**) | `tab.view.close_others` | – |
+| Закрити вигляди праворуч (**Close Views to the Right**) | `tab.view.close_right` | – |
+| Згорнути вигляди (**Collapse Views**) | `tab.view.collapse` | – |
+| Дублювати вигляд (**Duplicate View**) | `tab.view.duplicate` | – |
+| Однакові розміри (**Equal Sizes**) | `tab.view.equal_sizes` | – |
+| Показати вигляди разом (**Show Views Together**) | `tab.view.layout` | – |
+| Зв’язати камери між виглядами (**Link Cameras Between Views**) | `tab.view.link` | – |
+| Список виглядів (**List Views**) | `tab.view.list` | – |
+| Перемістити вигляд (**Move View**) | `tab.view.move` | – |
+| Перемістити вигляд у вікно (**Move View to Window**) (Ctrl+Alt+W) | `tab.view.move_to_window` | – |
+| Відкрити інший вигляд (**Open Another View**) (Ctrl+T) | `tab.view.open` | – |
+| Відкрити вигляд у новому вікні (**Open View in New Window**) (Ctrl+Alt+O) | `tab.view.pop_out` | – |
+| Перейменувати вигляд (**Rename View**) (F2) | `tab.view.rename` | – |
+| Повторно відкрити закритий вигляд (**Reopen Closed View**) (Ctrl+Shift+T) | `tab.view.reopen` | – |
+| Скинути всі камери (**Reset All Cameras**) | `tab.view.reset_cameras` | – |
+| Чисте вікно (Презентація) (**Clean Window (Present)**) (F11) | `tab.window.clean` | – |
+| Закрити вікно (**Close Window**) | `tab.window.close` | – |
+| Показати вікно (**Show Window**) | `tab.window.focus` | – |
+| Список вікон (**List Windows**) | `tab.window.list` | – |
+| Перемістити вікно на дисплей (**Move Window to Display**) | `tab.window.move_to_display` | – |
+| Отримати параметри вікна (**Get Window Options**) | `tab.window.options` | – |
+| Перейменувати вікно (**Rename Window**) | `tab.window.rename` | – |
+| Встановити параметри вікна (**Set Window Options**) | `tab.window.set_options` | – |
+
+## `ui.*`
+
+| Команда | Ідентифікатор | Панель інструментів |
+|---|---|---|
+| Налаштувати панель програми... (**Customize App Bar...**) | `ui.appBarCustomize` | – |
+| Скинути панель програми (**Reset App Bar**) | `ui.appBarReset` | – |
+| Увімкнути/вимкнути асистента (**Toggle Assistant**) (Ctrl+Shift+A) | `ui.assistant` | – |
+| ОК у діалоговому вікні (**Dialog OK**) | `ui.dialog_ok` | – |
+| Пошук команд (**Search Commands**) (S) | `ui.palette` | – |
+| Показати/приховати вибір (**Show/Hide Selection**) (V) | `ui.toggle_visibility` | – |

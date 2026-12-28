@@ -1,0 +1,108 @@
+### Move and copy about world axes
+
+Open **Move/Copy Sketch Entities** (M) and select the curves or points to move. Enable
+the **3D manipulator** to use world X, Y and Z. Drag an arrow to move along its axis or
+a ring to rotate about it. The dialog accepts distances and angles for each axis.
+Enable **Create Copy** to move a copy and retain the source geometry.
+
+Enable **Move anchor** to change where the arrows and rings sit without moving the
+selected geometry or changing its preview. Place the anchor on a line with a click,
+drag it along an axis, or enter its coordinates. With sketch **Snap** on, it can snap
+to line ends, midpoints and grid spacing along a line. Turn **Move anchor** off to move
+or rotate the geometry about the new anchor.
+
+Moving supported planar geometry out of its sketch plane turns it into 3D curves.
+Complete circles and arc segments keep their exact geometry. Planar constraints and
+filled profiles no longer apply to geometry that leaves the plane. A spatial copy
+keeps those constraints and profiles on the original. **Cancel** discards the preview.
+
+Scripts call `sketch.move` with `spatial.translate` and `spatial.center` in world
+millimetres and `spatial.rotation` in degrees about X, then Y, then Z. Use the
+`spatial` form on its own, without the sketch-relative `translate`, `z`, `angle`
+or `center` fields.
+
+```json
+{"command":"sketch.move","params":{"entities":["l1"],"copy":true,"spatial":{"translate":[0,0,10],"rotation":[0,45,0],"center":[0,0,0]}}}
+```
+
+### Drawing in 3D
+
+Enable **3D Sketch** in the Sketch Palette to draw lines, arcs, splines and points off the plane.
+An [equation curve](equation-curves.md) takes a third rule, **z(t)**, there too.
+
+A 3D sketch has two kinds of spline. **3D Spline** passes through every point you click.
+**3D Control Point Spline** starts on the first point you click and ends on the last; the points
+between are control points that pull the curve towards them without lying on it. A dashed
+polygon joins the control points. Drag a control point to reshape the curve, as you drag a fit
+point: the curve stays smooth along its whole length. The Control Point Spline tool on the Sketch
+tab draws the same curve when a click leaves the sketch plane. Pipe, Sweep and Loft follow either
+kind of spline as a path or a rail.
+
+**3D Sketch**, in the menu of the Model tab's Sketch panel, starts such a sketch in one step: it
+asks for no plane, turns 3D Sketch on and starts 3D Line, and the view stays as it is. In that
+sketch **Line**, on the Sketch tab, in a menu or on its key, starts 3D Line again. The sketch
+rests on the XY origin plane of the active component. With a 3D tool, a click in empty space lands
+on the XY, YZ or ZX plane that faces the view, through the last point placed: turn the view to a
+side to draw on that side. The label beside the cursor names the plane. (A sketch on a plane you
+picked, with 3D Sketch turned on afterwards, keeps that plane for such clicks.) To land elsewhere,
+press Tab in 3D Line for another plane (see below), snap to a vertex, edge or face of the model or
+to a point already drawn in 3D, or finish the line, click one of its points and drag the X, Y or Z
+arrow.
+
+**3D Line** draws in a plane. A click that snaps to nothing lands on that plane, at any angle,
+as a line does in a flat sketch. In a sketch started with 3D Sketch it is the plane facing the
+view, as above, until you press Tab; on a plane you picked it starts parallel to that plane. It
+passes through the last point you clicked, or through the sketch origin before the first. Press Tab to
+step it through XY, YZ and ZX: draw the segments that lie in one plane, press Tab where the path
+turns into the next, and carry on. They are the active component's planes, so in a component you
+turned they turn with it. The status bar and a label beside the cursor name the plane.
+Once you have pressed Tab the plane stays as it is after each point and while you orbit, pan or
+zoom, until you press Tab again or start the tool again. In a flat sketch, and in every other tool, Tab does what it did before.
+
+**Fillet** rounds the corner where two 3D lines share an end point, for the bends of a tube or
+pipe path: pick the two lines and give the radius. Both lines are shortened and a 3D arc in
+their plane joins them, tangent to both. The radius is a dimension with its own parameter, so
+you can change it later. A constraint that held the sharp corner (a fixed point, a dimension to
+it, a third curve joined there) holds a 3D point that stays at the corner on both lines. Fillet
+takes no other 3D curve, and Chamfer takes none. Scripts call `sketch.fillet` with the two lines
+as `a` and `b`.
+
+**3D Blend Curve**, in the same menu, joins an end of one 3D curve to an end of another with a
+smooth curve that is tangent to both. Click near an end of the first curve, then near an end of
+the second; the curve the second click would make shows before you click. The ends can belong
+to a 3D line, arc or spline, or to a model edge that **Include 3D Geometry** brought into the
+sketch. The result is a 3D control point spline of four control points, joined to both ends, so
+its ends go with the curves' ends, but its inner control points stay where they were made: after
+you move a joined end or change the direction of one of the curves, delete the blend and make it
+again, or make it from a script with `continuity`. Scripts call `sketch.blend_curve3d` with the
+two ends as `a` and `b`, each a curve's id and `.start` or `.end`, such as `w1.end`. With
+`continuity` set to `g1`, `g2`, `g3` or `g4` the blend follows its curves: when one of them moves
+or turns it is made again from them, as long as its ends stay on theirs, and its inner control
+points are theirs to set. A constraint on one of them, or on the blend as a curve (a tangency,
+say), takes the blend over for good: it keeps its shape from then on. Above `g1` it is one curve
+of degree 5, 7 or 9 that also matches each curve's curvature where it meets it (an arc's 1/R
+towards its centre), then the curvature's rate and the twist out of its plane (torsion), then one
+more derivative: for rails and boundary curves of smooth surfaces.
+
+Enable **Select 3D sketch curve points** in **Preferences > Sketch** to show and select drawn
+3D curve points as construction references after finishing the sketch. This option is off by default.
+For example, choose **Offset Plane**, select its base plane, then select a spline point in
+the **Through point** field. The plane follows that point when the curve is edited. Interior
+points work as well as endpoints, and references use their full 3D positions. Hole placement
+continues to use planar sketch points; drawn 3D curve points are not Hole targets.
+While placing these points, you can snap to points on other visible sketches. For a bridge
+line, start Line and click an endpoint on each source sketch; each endpoint uses its source
+plane, even when that plane differs from the active sketch. These snaps capture positions;
+they do not create associative links to the source points.
+New 3D geometry follows its sketch's component placement, including the selected occurrence
+and pending position changes. Click a drawn fit point to show its move triad; its arrows move
+along world X, Y and Z. With a drawn 3D curve picked, **Move/Copy Sketch Entities** shows its
+triad at the centre of the curve's bounding box (the middle of a line). Scripts also supply world coordinates to `sketch.line3d`,
+`sketch.arc3d`, `sketch.spline3d`, `sketch.spline3d.control_point`, `sketch.point3d` and
+`sketch.move3d`. Activate the desired occurrence before
+editing an explicit sketch belonging to a component with multiple placements.
+
+Older drawn or detached 3D wires keep their saved world positions. Included and surface-linked
+wires with an explicit component marker keep that meaning after the link is broken. Old files
+whose links became lost after an incorrectly scoped cross-component refresh may require a
+fresh link once the source is available; their stored point values are preserved on opening.

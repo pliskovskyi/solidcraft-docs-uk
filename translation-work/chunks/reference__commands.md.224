@@ -1,0 +1,314 @@
+### Delete Sheet Fill
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| fill | exact fill id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.fill.delete`
+
+**Parameters:**
+
+```
+fill: exact fill id. Removes that fill in one drawing undo step.
+```
+
+</details>
+
+<a id="command-drawing.fill.inspect"></a>
+
+<a id="inspect-sheet-fill"></a>
+
+### Inspect Sheet Fill
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.fill.inspect`
+
+**Parameters:**
+
+```
+fill?: exact fill id, else all fills in the open drawing. Reports complete boundary identity, paint and current, lost-boundary or failed status without changing saved geometry.
+```
+
+</details>
+
+<a id="command-drawing.fill.profiles"></a>
+
+<a id="list-fill-profiles"></a>
+
+### List Fill Profiles
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| sketch | exact sheet-sketch id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.fill.profiles`
+
+**Parameters:**
+
+```
+sketch: exact sheet-sketch id. Lists certified complete outer-and-hole curve identities and counts uncertified profiles. Incomplete or inexact source conversion refuses. Read-only; ordinary sketch inspection remains available separately.
+```
+
+</details>
+
+<a id="command-drawing.pattern.import"></a>
+
+<a id="import-fill-pattern"></a>
+
+### Import Fill Pattern
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| kind | pat with source | Yes |  |
+| units | mm\|inches | No |  |
+| scale | positive multiplier | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.pattern.import`
+
+**Parameters:**
+
+```
+kind: pat with source, units?: mm|inches, scale?: positive multiplier; or kind: builtin with pattern: lines_45|cross_hatch. Stores independent pattern snapshots. Duplicate names retain distinct ids. Import is complete or refused, in one drawing undo step.
+```
+
+</details>
+
+<a id="command-drawing.pattern.inspect"></a>
+
+<a id="inspect-fill-pattern"></a>
+
+### Inspect Fill Pattern
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.pattern.inspect`
+
+**Parameters:**
+
+```
+pattern?: exact pattern id, else all snapshots in the open drawing. Lengths are paper millimetres; angles are radians; signed gaps and zero dots remain explicit.
+```
+
+</details>
+
+<a id="command-drawing.pattern.delete"></a>
+
+<a id="delete-fill-pattern"></a>
+
+### Delete Fill Pattern
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| pattern | exact pattern id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.pattern.delete`
+
+**Parameters:**
+
+```
+pattern: exact pattern id. Refuses while any fill references it. Removes an unused snapshot in one drawing undo step.
+```
+
+</details>
+
+<a id="command-drawing.revision.add"></a>
+
+<a id="add-revision"></a>
+
+### Add Revision
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| set | {revision?, description?, designer?, checker?, date?, hidden?}: the new row's texts | No | the revision, when not given, the next one: after the highest the drawing has given; a date is saved as YYYY-MM-DD, read in the order of the drawing's `dates`, other text such as TBC as typed, and so is a date that isn't one day there, with a warning |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.revision.add`
+
+**Parameters:**
+
+```
+set?: {revision?, description?, designer?, checker?, date?, hidden?}: the new row's texts (the revision, when not given, the next one: after the highest the drawing has given; a date is saved as YYYY-MM-DD, read in the order of the drawing's `dates`, other text such as TBC as typed, and so is a date that isn't one day there, with a warning) → {row: its id, rows, next}. One undo step.
+```
+
+</details>
+
+<a id="command-drawing.revision"></a>
+
+<a id="add-drawing-revision"></a>
+
+### Add Drawing Revision
+
+**Command group:** DRAWING REVIEW › REVISION
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.revision`
+
+**Parameters:**
+
+```
+as drawing.revision.add: set?: {revision?, description?, designer?, checker?, date?, hidden?} → {row, rows, next}. The ribbon's button opens a window for the row's texts (the date today, Drawn the name last given there). One undo step.
+```
+
+</details>
+
+<a id="command-drawing.revision.tag.add"></a>
+
+<a id="add-revision-tag"></a>
+
+### Add Revision Tag
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| row | a row's id | Yes |  |
+| sheet | id or name | Yes |  |
+| at | [x, y] on paper | Yes |  |
+| text | shown in place of the row's revision | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.revision.tag.add`
+
+**Parameters:**
+
+```
+row: a row's id; sheet: id or name; at: [x, y] on paper; size_mm?: its side, 1 to 50 (default 8.3, for a 2.5 mm revision); text?: shown in place of the row's revision → {tag, rows, next, tags: [{tag, row, sheet, at, size_mm, shows, lost}]}. Drawn on the sheet as a triangle round what it shows, its place the centroid.
+```
+
+</details>
+
+<a id="command-drawing.revision.tag.edit"></a>
+
+<a id="edit-revision-tag"></a>
+
+### Edit Revision Tag
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| tag | a tag's id | Yes |  |
+| set | {sheet?, at?, size_mm?, text?: text, or null to show the row's revision again} | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.revision.tag.edit`
+
+**Parameters:**
+
+```
+tag: a tag's id; set: {sheet?, at?, size_mm?, text?: text, or null to show the row's revision again} → as tag.add. One undo step, none when nothing changes.
+```
+
+</details>
+
+<a id="command-drawing.revision.tag.delete"></a>
+
+<a id="delete-revision-tag"></a>
+
+### Delete Revision Tag
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| tag | a tag's id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.revision.tag.delete`
+
+**Parameters:**
+
+```
+tag: a tag's id → as tag.add. A row's delete leaves its tags, showing the revision they had; a sheet's delete takes the tags on it.
+```
+
+</details>
+
+<a id="command-drawing.revise"></a>
+
+<a id="issue-revision"></a>
+
+### Issue Revision
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.revise`
+
+**Parameters:**
+
+```
+row?: a row's id, issued as it reads; set?: without `row`, the texts of a new revision to add and issue (as drawing.revision.add takes them) → {row, rows, next, issued: the issued history, the oldest first, version?: {path, change}, what it was issued against}. One undo step. A row is issued once; its copy keeps what it read when the row is edited, hidden or deleted. Nothing is filled in for you: no date, checker or approval.
+```
+
+</details>
+
+<a id="command-drawing.revision.edit"></a>
+
+<a id="edit-revision"></a>
+
+### Edit Revision
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| row | a row's id | Yes |  |
+| set | {revision?, description?, designer?, checker?, date?: each as typed (a revision is one line; a date as drawing.revision.add takes one); hidden?: left out of the revision table} | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.revision.edit`
+
+**Parameters:**
+
+```
+row: a row's id; set: {revision?, description?, designer?, checker?, date?: each as typed (a revision is one line; a date as drawing.revision.add takes one); hidden?: left out of the revision table} → {row, rows, next, changed: [fields], warnings?: a change to an issued row, whose copy keeps what it read}. One undo step, none when nothing changes.
+```
+
+</details>
+
+<a id="command-drawing.revision.delete"></a>
+
+<a id="delete-revision"></a>
+
+### Delete Revision
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| row | a row's id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.revision.delete`
+
+**Parameters:**
+
+```
+row: a row's id → {row, rows, next, tags_lost?: the revision tags bound to it, which keep the revision they showed}. A revision that was issued is not given out again; one that never was can be. One undo step.
+```
+
+</details>
+
+<a id="command-drawing.table.add"></a>
+
+<a id="add-table"></a>

@@ -1,0 +1,263 @@
+### Morph
+
+**Command group:** SURFACE › MODIFY
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | solid or surface body name | Yes |  |
+| faces | [[x,y,z]] | No | optional points on specific faces, default: whole body |
+| base | body name carrying the base reference surface | Yes |  |
+| base_face | [x,y,z] | No |  |
+| control | body name carrying the target reference surface | Yes |  |
+| control_face | [x,y,z] | No |  |
+| projection | normal\|direction | No | default normal |
+| direction | [dx,dy,dz] | No |  |
+| map_mode | normal_to_normal\|translate | No | default normal_to_normal |
+| scale | number or expr | No | default 1 |
+| tolerance | length or expr | No | default 0.01 mm |
+| flip_u | bool | No |  |
+| flip_v | bool | No |  |
+| swap_uv | bool | No |  |
+| keep_original | bool | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `surface.morph`
+
+**Parameters:**
+
+```
+body: solid or surface body name; faces?: [[x,y,z]] (optional points on specific faces, default: whole body); base: body name carrying the base reference surface; base_face?: [x,y,z]; control: body name carrying the target reference surface; control_face?: [x,y,z]; projection?: normal|direction (default normal); direction?: [dx,dy,dz]; map_mode?: normal_to_normal|translate (default normal_to_normal); scale?: number or expr (default 1); tolerance?: length or expr (default 0.01 mm); flip_u?: bool; flip_v?: bool; swap_uv?: bool; keep_original?: bool
+```
+
+</details>
+
+<a id="surface--forms"></a>
+
+## SURFACE › FORMS
+
+<a id="command-form.edit_face"></a>
+
+<a id="convert-to-freeform"></a>
+
+### Convert to Freeform
+
+**Command group:** SURFACE › FORMS
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| face | [x,y,z] a point on the face \| {"name": face name} | Yes |  |
+| body | name | No |  |
+| locks | as surface.edit_face's | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.edit_face`
+
+**Parameters:**
+
+```
+face: [x,y,z] a point on the face | {"name": face name}; body?: name; locks?: as surface.edit_face's; freeform?: true (Convert to freeform: needed for an analytic face, else refused not_spline). Opens Form mode with the face's control net as the cage (an analytic face on its exact NURBS form; a closed face's seam points one point): drag, Smooth and Freeze its points; the cage's topology stays the net's. Finish Form adds the Edit Face (surface.edit_face) with each point's move, the neighbours following; Cancel Form changes nothing
+```
+
+</details>
+
+<a id="command-form.blend.import"></a>
+
+<a id="import-blender-forms"></a>
+
+### Import Blender Forms
+
+**Command group:** SURFACE › FORMS
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| path | .blend file | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.blend.import`
+
+**Parameters:**
+
+```
+path: .blend file; objects?: exact names (default all supported mesh objects, maximum 16). Open editable cages with units, transforms and creases; Finish saves staged Forms, Cancel discards the import. Unsupported objects are reported.
+```
+
+</details>
+
+<a id="command-form.blend.export"></a>
+
+<a id="export-blender-forms"></a>
+
+### Export Blender Forms
+
+**Command group:** SURFACE › FORMS
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| path | .blend destination | Yes |  |
+| surface | false | No | editable quad cages with subdivision and creases |
+| features | saved feature ids | No | cages require Forms |
+| name | current editor object name | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.blend.export`
+
+**Parameters:**
+
+```
+path: .blend destination; surface?: false (editable quad cages with subdivision and creases) or true (evaluated CAD triangle meshes, no subdivision modifier); features?: saved feature ids (cages require Forms); name?: current editor object name; tolerance?, operation?, targets?: active Form fitting/Finish options. Default: current editor and staged Forms, otherwise saved Forms for cages or current bodies for surfaces. Export never finishes the live editor.
+```
+
+</details>
+
+<a id="command-form.pipe"></a>
+
+<a id="form-pipe"></a>
+
+### Form Pipe
+
+**Command group:** SURFACE › FORMS
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| diameter |  | No |  |
+| section_density | 1..12 | No |  |
+| path_samples | 1..20 | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.pipe`
+
+**Parameters:**
+
+```
+sketch and optional curves, or body and optional edges: source path; diameter?, section_density?:1..12, path_samples?:1..20. Overrides replace the segment list; zero diameter/samples inherit globals. start?, end?: soft|flat|round|point|open (soft), shape of the free ends; closed loops and junction ends ignore them. Round and Point reach one radius beyond the end of the path with their controls (the surface about 0.44 and 0.85 of a radius at one section segment); Soft and Flat end at it. regenerate?: false, required to replace a sculpted pipe cage.
+```
+
+</details>
+
+<a id="command-form.extrude"></a>
+
+<a id="form-extrude"></a>
+
+### Form Extrude
+
+**Command group:** SURFACE › FORMS
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| symmetric | false | No |  |
+| segments | 3..256 around the profile | No | 16 |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.extrude`
+
+**Parameters:**
+
+```
+sketch and optional curves, or body and optional edges: one closed, flat profile of at most 128 curves that does not cross itself; distance?: mm along the normal of the profile's plane, either way (20); symmetric?: false; segments?: 3..256 around the profile (16); layers?: 1..64 along the distance (2), at most 1875 cage faces in all; corner_angle?: degrees, 1..180 (30), a sharper turn of the profile stays a sharp edge; caps?: true, close both ends. regenerate?: false, required to replace a sculpted cage.
+```
+
+</details>
+
+<a id="command-form.surface"></a>
+
+<a id="form-surface"></a>
+
+### Form Surface
+
+**Command group:** SURFACE › FORMS
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | existing CAD source | Yes |  |
+| face | existing CAD source | Yes |  |
+| segments | [U,V] | No | 2,2 |
+| continuity | 0\|1 | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.surface`
+
+**Parameters:**
+
+```
+body, face: existing CAD source; segments?: [U,V] (2,2); continuity?:0|1. Edit interior guide points while retaining the source rim; Finish replaces that face in its solid. A retained-repair tool preview requires reattach:{swap,reverse_u,reverse_v} and unchanged guide counts.
+```
+
+</details>
+
+<a id="command-form.prototype.create"></a>
+
+<a id="create-form"></a>
+
+### Create Form
+
+**Command group:** SURFACE › FORMS
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| primitive | box\|cylinder\|quadball\|sphere\|pipe\|face\|torus\|tube | No |  |
+| dimensions | [x,y,z] mm | No |  |
+| segments | [x,y,z] | No |  |
+| radii | [major,minor] | No |  |
+| path | [[x,y,z]] | No |  |
+| size | 40 mm | No |  |
+| spans | 2 | No |  |
+| levels | 0..4 | No | 3 |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.create`
+
+**Parameters:**
+
+```
+result?: solid|surface, what Finish makes (the Model tab's button starts solid, the Surface tab's surface; omitted, a closed cage makes a solid and an open one a surface; solid refuses an open cage at Finish); primitive?: box|cylinder|quadball|sphere|pipe|face|torus|tube; dimensions?: [x,y,z] mm; segments?: [x,y,z]; radii?: [major,minor]; path?: [[x,y,z]]; size?: 40 mm; spans?: 2; levels?: 0..4 (3). Begin an editable Form session. Finish Form saves fitted CAD and editable source.
+```
+
+</details>
+
+<a id="sheet-metal--create"></a>
+
+## SHEET METAL › CREATE
+
+<a id="command-sheet.flange"></a>
+
+<a id="flange"></a>
+
+### Flange
+
+**Command group:** SHEET METAL › CREATE
+
+Create a sheet metal base, bend an existing edge into a wall, or build a contour from an open sketch. The sheet metal rule supplies the material thickness and bend settings so the folded and flat versions describe the same part.
+
+<a id="before-you-start-26"></a>

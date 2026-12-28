@@ -1,0 +1,2816 @@
+[
+{
+"file": "code-signing-policy.md",
+"i": 0,
+"name": "code-signing-policy.md.000",
+"len": 2275
+},
+{
+"file": "dev/architecture.md",
+"i": 0,
+"name": "dev__architecture.md.000",
+"len": 5269
+},
+{
+"file": "dev/command-guides.md",
+"i": 0,
+"name": "dev__command-guides.md.000",
+"len": 5035
+},
+{
+"file": "dev/commands.md",
+"i": 0,
+"name": "dev__commands.md.000",
+"len": 7551
+},
+{
+"file": "dev/contributing.md",
+"i": 0,
+"name": "dev__contributing.md.000",
+"len": 7749
+},
+{
+"file": "dev/contributing.md",
+"i": 1,
+"name": "dev__contributing.md.001",
+"len": 8282
+},
+{
+"file": "dev/contributing.md",
+"i": 2,
+"name": "dev__contributing.md.002",
+"len": 9014
+},
+{
+"file": "dev/contributing.md",
+"i": 3,
+"name": "dev__contributing.md.003",
+"len": 6431
+},
+{
+"file": "dev/contributing.md",
+"i": 4,
+"name": "dev__contributing.md.004",
+"len": 10974
+},
+{
+"file": "dev/contributing.md",
+"i": 5,
+"name": "dev__contributing.md.005",
+"len": 4941
+},
+{
+"file": "dev/control-protocol.md",
+"i": 0,
+"name": "dev__control-protocol.md.000",
+"len": 497
+},
+{
+"file": "dev/control-protocol.md",
+"i": 1,
+"name": "dev__control-protocol.md.001",
+"len": 9469
+},
+{
+"file": "dev/control-protocol.md",
+"i": 2,
+"name": "dev__control-protocol.md.002",
+"len": 9238
+},
+{
+"file": "dev/control-protocol.md",
+"i": 3,
+"name": "dev__control-protocol.md.003",
+"len": 9433
+},
+{
+"file": "dev/control-protocol.md",
+"i": 4,
+"name": "dev__control-protocol.md.004",
+"len": 8432
+},
+{
+"file": "dev/control-protocol.md",
+"i": 5,
+"name": "dev__control-protocol.md.005",
+"len": 5099
+},
+{
+"file": "dev/control-protocol.md",
+"i": 6,
+"name": "dev__control-protocol.md.006",
+"len": 10363
+},
+{
+"file": "dev/control-protocol.md",
+"i": 7,
+"name": "dev__control-protocol.md.007",
+"len": 4110
+},
+{
+"file": "dev/control-protocol.md",
+"i": 8,
+"name": "dev__control-protocol.md.008",
+"len": 8357
+},
+{
+"file": "dev/control-protocol.md",
+"i": 9,
+"name": "dev__control-protocol.md.009",
+"len": 7482
+},
+{
+"file": "dev/control-protocol.md",
+"i": 10,
+"name": "dev__control-protocol.md.010",
+"len": 3984
+},
+{
+"file": "dev/control-protocol.md",
+"i": 11,
+"name": "dev__control-protocol.md.011",
+"len": 13432
+},
+{
+"file": "dev/control-protocol.md",
+"i": 12,
+"name": "dev__control-protocol.md.012",
+"len": 3261
+},
+{
+"file": "dev/control-protocol.md",
+"i": 13,
+"name": "dev__control-protocol.md.013",
+"len": 11477
+},
+{
+"file": "dev/control-protocol.md",
+"i": 14,
+"name": "dev__control-protocol.md.014",
+"len": 10472
+},
+{
+"file": "dev/control-protocol.md",
+"i": 15,
+"name": "dev__control-protocol.md.015",
+"len": 10731
+},
+{
+"file": "dev/control-protocol.md",
+"i": 16,
+"name": "dev__control-protocol.md.016",
+"len": 9699
+},
+{
+"file": "dev/control-protocol.md",
+"i": 17,
+"name": "dev__control-protocol.md.017",
+"len": 9249
+},
+{
+"file": "dev/control-protocol.md",
+"i": 18,
+"name": "dev__control-protocol.md.018",
+"len": 1675
+},
+{
+"file": "dev/control-protocol.md",
+"i": 19,
+"name": "dev__control-protocol.md.019",
+"len": 6868
+},
+{
+"file": "dev/control-protocol.md",
+"i": 20,
+"name": "dev__control-protocol.md.020",
+"len": 9566
+},
+{
+"file": "dev/control-protocol.md",
+"i": 21,
+"name": "dev__control-protocol.md.021",
+"len": 9277
+},
+{
+"file": "dev/control-protocol.md",
+"i": 22,
+"name": "dev__control-protocol.md.022",
+"len": 9508
+},
+{
+"file": "dev/control-protocol.md",
+"i": 23,
+"name": "dev__control-protocol.md.023",
+"len": 9235
+},
+{
+"file": "dev/control-protocol.md",
+"i": 24,
+"name": "dev__control-protocol.md.024",
+"len": 9231
+},
+{
+"file": "dev/control-protocol.md",
+"i": 25,
+"name": "dev__control-protocol.md.025",
+"len": 9269
+},
+{
+"file": "dev/control-protocol.md",
+"i": 26,
+"name": "dev__control-protocol.md.026",
+"len": 2352
+},
+{
+"file": "dev/control-protocol.md",
+"i": 27,
+"name": "dev__control-protocol.md.027",
+"len": 8566
+},
+{
+"file": "dev/control-protocol.md",
+"i": 28,
+"name": "dev__control-protocol.md.028",
+"len": 2622
+},
+{
+"file": "dev/features.md",
+"i": 0,
+"name": "dev__features.md.000",
+"len": 443
+},
+{
+"file": "dev/features.md",
+"i": 1,
+"name": "dev__features.md.001",
+"len": 9628
+},
+{
+"file": "dev/features.md",
+"i": 2,
+"name": "dev__features.md.002",
+"len": 8868
+},
+{
+"file": "dev/features.md",
+"i": 3,
+"name": "dev__features.md.003",
+"len": 8686
+},
+{
+"file": "dev/features.md",
+"i": 4,
+"name": "dev__features.md.004",
+"len": 1815
+},
+{
+"file": "dev/features.md",
+"i": 5,
+"name": "dev__features.md.005",
+"len": 11289
+},
+{
+"file": "dev/features.md",
+"i": 6,
+"name": "dev__features.md.006",
+"len": 8795
+},
+{
+"file": "dev/features.md",
+"i": 7,
+"name": "dev__features.md.007",
+"len": 7701
+},
+{
+"file": "dev/features.md",
+"i": 8,
+"name": "dev__features.md.008",
+"len": 2979
+},
+{
+"file": "dev/kernel.md",
+"i": 0,
+"name": "dev__kernel.md.000",
+"len": 1637
+},
+{
+"file": "dev/kicad-import.md",
+"i": 0,
+"name": "dev__kicad-import.md.000",
+"len": 1837
+},
+{
+"file": "dev/kicad-import.md",
+"i": 1,
+"name": "dev__kicad-import.md.001",
+"len": 16331
+},
+{
+"file": "dev/kicad-import.md",
+"i": 2,
+"name": "dev__kicad-import.md.002",
+"len": 6518
+},
+{
+"file": "dev/kicad-import.md",
+"i": 3,
+"name": "dev__kicad-import.md.003",
+"len": 6261
+},
+{
+"file": "dev/libraries.md",
+"i": 0,
+"name": "dev__libraries.md.000",
+"len": 7600
+},
+{
+"file": "dev/libraries.md",
+"i": 1,
+"name": "dev__libraries.md.001",
+"len": 7327
+},
+{
+"file": "dev/local-libraries.md",
+"i": 0,
+"name": "dev__local-libraries.md.000",
+"len": 7110
+},
+{
+"file": "dev/local-libraries.md",
+"i": 1,
+"name": "dev__local-libraries.md.001",
+"len": 8123
+},
+{
+"file": "dev/local-libraries.md",
+"i": 2,
+"name": "dev__local-libraries.md.002",
+"len": 6375
+},
+{
+"file": "dev/naming.md",
+"i": 0,
+"name": "dev__naming.md.000",
+"len": 7036
+},
+{
+"file": "dev/naming.md",
+"i": 1,
+"name": "dev__naming.md.001",
+"len": 8104
+},
+{
+"file": "dev/oracle.md",
+"i": 0,
+"name": "dev__oracle.md.000",
+"len": 9558
+},
+{
+"file": "dev/oracle.md",
+"i": 1,
+"name": "dev__oracle.md.001",
+"len": 9788
+},
+{
+"file": "dev/oracle.md",
+"i": 2,
+"name": "dev__oracle.md.002",
+"len": 8023
+},
+{
+"file": "dev/oracle.md",
+"i": 3,
+"name": "dev__oracle.md.003",
+"len": 613
+},
+{
+"file": "dev/plugins.md",
+"i": 0,
+"name": "dev__plugins.md.000",
+"len": 7573
+},
+{
+"file": "dev/plugins.md",
+"i": 1,
+"name": "dev__plugins.md.001",
+"len": 8637
+},
+{
+"file": "dev/plugins.md",
+"i": 2,
+"name": "dev__plugins.md.002",
+"len": 8609
+},
+{
+"file": "dev/plugins.md",
+"i": 3,
+"name": "dev__plugins.md.003",
+"len": 12650
+},
+{
+"file": "dev/plugins.md",
+"i": 4,
+"name": "dev__plugins.md.004",
+"len": 1641
+},
+{
+"file": "dev/schemas.md",
+"i": 0,
+"name": "dev__schemas.md.000",
+"len": 8019
+},
+{
+"file": "dev/schemas.md",
+"i": 1,
+"name": "dev__schemas.md.001",
+"len": 8028
+},
+{
+"file": "dev/schemas.md",
+"i": 2,
+"name": "dev__schemas.md.002",
+"len": 3462
+},
+{
+"file": "dev/step-import.md",
+"i": 0,
+"name": "dev__step-import.md.000",
+"len": 3060
+},
+{
+"file": "dev/step-import.md",
+"i": 1,
+"name": "dev__step-import.md.001",
+"len": 10180
+},
+{
+"file": "dev/step-import.md",
+"i": 2,
+"name": "dev__step-import.md.002",
+"len": 9314
+},
+{
+"file": "dev/step-import.md",
+"i": 3,
+"name": "dev__step-import.md.003",
+"len": 8554
+},
+{
+"file": "dev/step-import.md",
+"i": 4,
+"name": "dev__step-import.md.004",
+"len": 8291
+},
+{
+"file": "dev/step-import.md",
+"i": 5,
+"name": "dev__step-import.md.005",
+"len": 1190
+},
+{
+"file": "dev/testing.md",
+"i": 0,
+"name": "dev__testing.md.000",
+"len": 7635
+},
+{
+"file": "dev/testing.md",
+"i": 1,
+"name": "dev__testing.md.001",
+"len": 7543
+},
+{
+"file": "dev/ui-kit.md",
+"i": 0,
+"name": "dev__ui-kit.md.000",
+"len": 12786
+},
+{
+"file": "dev/ui-kit.md",
+"i": 1,
+"name": "dev__ui-kit.md.001",
+"len": 3070
+},
+{
+"file": "dev/ui-kit.md",
+"i": 2,
+"name": "dev__ui-kit.md.002",
+"len": 9723
+},
+{
+"file": "dev/ui-kit.md",
+"i": 3,
+"name": "dev__ui-kit.md.003",
+"len": 5141
+},
+{
+"file": "dev/ui-kit.md",
+"i": 4,
+"name": "dev__ui-kit.md.004",
+"len": 9932
+},
+{
+"file": "dev/ui-kit.md",
+"i": 5,
+"name": "dev__ui-kit.md.005",
+"len": 9877
+},
+{
+"file": "dev/ui-kit.md",
+"i": 6,
+"name": "dev__ui-kit.md.006",
+"len": 9223
+},
+{
+"file": "dev/ui-kit.md",
+"i": 7,
+"name": "dev__ui-kit.md.007",
+"len": 6353
+},
+{
+"file": "dev/ui-kit.md",
+"i": 8,
+"name": "dev__ui-kit.md.008",
+"len": 8317
+},
+{
+"file": "dev/ui-kit.md",
+"i": 9,
+"name": "dev__ui-kit.md.009",
+"len": 892
+},
+{
+"file": "dev/ui-kit.md",
+"i": 10,
+"name": "dev__ui-kit.md.010",
+"len": 11375
+},
+{
+"file": "dev/ui-kit.md",
+"i": 11,
+"name": "dev__ui-kit.md.011",
+"len": 6602
+},
+{
+"file": "dev/ui-kit.md",
+"i": 12,
+"name": "dev__ui-kit.md.012",
+"len": 7872
+},
+{
+"file": "dev/ui-kit.md",
+"i": 13,
+"name": "dev__ui-kit.md.013",
+"len": 4777
+},
+{
+"file": "dev/ui-kit.md",
+"i": 14,
+"name": "dev__ui-kit.md.014",
+"len": 5203
+},
+{
+"file": "dev/ui-kit.md",
+"i": 15,
+"name": "dev__ui-kit.md.015",
+"len": 7900
+},
+{
+"file": "guide/agent-chat.md",
+"i": 0,
+"name": "guide__agent-chat.md.000",
+"len": 4519
+},
+{
+"file": "guide/agent-chat.md",
+"i": 1,
+"name": "guide__agent-chat.md.001",
+"len": 7829
+},
+{
+"file": "guide/agent-chat.md",
+"i": 2,
+"name": "guide__agent-chat.md.002",
+"len": 5996
+},
+{
+"file": "guide/agent-chat.md",
+"i": 3,
+"name": "guide__agent-chat.md.003",
+"len": 8391
+},
+{
+"file": "guide/agent-chat.md",
+"i": 4,
+"name": "guide__agent-chat.md.004",
+"len": 3594
+},
+{
+"file": "guide/agent-chat.md",
+"i": 5,
+"name": "guide__agent-chat.md.005",
+"len": 8531
+},
+{
+"file": "guide/agent-chat.md",
+"i": 6,
+"name": "guide__agent-chat.md.006",
+"len": 8772
+},
+{
+"file": "guide/agent-chat.md",
+"i": 7,
+"name": "guide__agent-chat.md.007",
+"len": 8877
+},
+{
+"file": "guide/agent-chat.md",
+"i": 8,
+"name": "guide__agent-chat.md.008",
+"len": 5561
+},
+{
+"file": "guide/assemblies.md",
+"i": 0,
+"name": "guide__assemblies.md.000",
+"len": 3866
+},
+{
+"file": "guide/assemblies.md",
+"i": 1,
+"name": "guide__assemblies.md.001",
+"len": 12119
+},
+{
+"file": "guide/assemblies.md",
+"i": 2,
+"name": "guide__assemblies.md.002",
+"len": 9081
+},
+{
+"file": "guide/assemblies.md",
+"i": 3,
+"name": "guide__assemblies.md.003",
+"len": 9545
+},
+{
+"file": "guide/assemblies.md",
+"i": 4,
+"name": "guide__assemblies.md.004",
+"len": 10031
+},
+{
+"file": "guide/assemblies.md",
+"i": 5,
+"name": "guide__assemblies.md.005",
+"len": 10470
+},
+{
+"file": "guide/assemblies.md",
+"i": 6,
+"name": "guide__assemblies.md.006",
+"len": 10508
+},
+{
+"file": "guide/assemblies.md",
+"i": 7,
+"name": "guide__assemblies.md.007",
+"len": 9552
+},
+{
+"file": "guide/assemblies.md",
+"i": 8,
+"name": "guide__assemblies.md.008",
+"len": 8354
+},
+{
+"file": "guide/assemblies.md",
+"i": 9,
+"name": "guide__assemblies.md.009",
+"len": 14201
+},
+{
+"file": "guide/assemblies.md",
+"i": 10,
+"name": "guide__assemblies.md.010",
+"len": 3505
+},
+{
+"file": "guide/assemblies.md",
+"i": 11,
+"name": "guide__assemblies.md.011",
+"len": 7533
+},
+{
+"file": "guide/cli-reference.md",
+"i": 0,
+"name": "guide__cli-reference.md.000",
+"len": 8470
+},
+{
+"file": "guide/cli-reference.md",
+"i": 1,
+"name": "guide__cli-reference.md.001",
+"len": 5917
+},
+{
+"file": "guide/design-approach.md",
+"i": 0,
+"name": "guide__design-approach.md.000",
+"len": 7544
+},
+{
+"file": "guide/equation-curves.md",
+"i": 0,
+"name": "guide__equation-curves.md.000",
+"len": 8713
+},
+{
+"file": "guide/equation-curves.md",
+"i": 1,
+"name": "guide__equation-curves.md.001",
+"len": 1821
+},
+{
+"file": "guide/features.md",
+"i": 0,
+"name": "guide__features.md.000",
+"len": 3715
+},
+{
+"file": "guide/features.md",
+"i": 1,
+"name": "guide__features.md.001",
+"len": 9369
+},
+{
+"file": "guide/features.md",
+"i": 2,
+"name": "guide__features.md.002",
+"len": 9609
+},
+{
+"file": "guide/features.md",
+"i": 3,
+"name": "guide__features.md.003",
+"len": 9176
+},
+{
+"file": "guide/features.md",
+"i": 4,
+"name": "guide__features.md.004",
+"len": 9126
+},
+{
+"file": "guide/features.md",
+"i": 5,
+"name": "guide__features.md.005",
+"len": 9307
+},
+{
+"file": "guide/features.md",
+"i": 6,
+"name": "guide__features.md.006",
+"len": 7236
+},
+{
+"file": "guide/features.md",
+"i": 7,
+"name": "guide__features.md.007",
+"len": 7360
+},
+{
+"file": "guide/features.md",
+"i": 8,
+"name": "guide__features.md.008",
+"len": 4269
+},
+{
+"file": "guide/features.md",
+"i": 9,
+"name": "guide__features.md.009",
+"len": 9278
+},
+{
+"file": "guide/files.md",
+"i": 0,
+"name": "guide__files.md.000",
+"len": 10766
+},
+{
+"file": "guide/files.md",
+"i": 1,
+"name": "guide__files.md.001",
+"len": 9167
+},
+{
+"file": "guide/files.md",
+"i": 2,
+"name": "guide__files.md.002",
+"len": 9062
+},
+{
+"file": "guide/files.md",
+"i": 3,
+"name": "guide__files.md.003",
+"len": 6596
+},
+{
+"file": "guide/files.md",
+"i": 4,
+"name": "guide__files.md.004",
+"len": 9428
+},
+{
+"file": "guide/files.md",
+"i": 5,
+"name": "guide__files.md.005",
+"len": 5699
+},
+{
+"file": "guide/files.md",
+"i": 6,
+"name": "guide__files.md.006",
+"len": 8429
+},
+{
+"file": "guide/files.md",
+"i": 7,
+"name": "guide__files.md.007",
+"len": 6006
+},
+{
+"file": "guide/files.md",
+"i": 8,
+"name": "guide__files.md.008",
+"len": 7416
+},
+{
+"file": "guide/files.md",
+"i": 9,
+"name": "guide__files.md.009",
+"len": 6400
+},
+{
+"file": "guide/files.md",
+"i": 10,
+"name": "guide__files.md.010",
+"len": 4308
+},
+{
+"file": "guide/getting-started.md",
+"i": 0,
+"name": "guide__getting-started.md.000",
+"len": 8011
+},
+{
+"file": "guide/install-reference.md",
+"i": 0,
+"name": "guide__install-reference.md.000",
+"len": 8084
+},
+{
+"file": "guide/install-reference.md",
+"i": 1,
+"name": "guide__install-reference.md.001",
+"len": 8084
+},
+{
+"file": "guide/install-reference.md",
+"i": 2,
+"name": "guide__install-reference.md.002",
+"len": 1062
+},
+{
+"file": "guide/local-models.md",
+"i": 0,
+"name": "guide__local-models.md.000",
+"len": 3341
+},
+{
+"file": "guide/managed-deployment.md",
+"i": 0,
+"name": "guide__managed-deployment.md.000",
+"len": 1038
+},
+{
+"file": "guide/managed-deployment.md",
+"i": 1,
+"name": "guide__managed-deployment.md.001",
+"len": 11215
+},
+{
+"file": "guide/managed-deployment.md",
+"i": 2,
+"name": "guide__managed-deployment.md.002",
+"len": 8646
+},
+{
+"file": "guide/managed-deployment.md",
+"i": 3,
+"name": "guide__managed-deployment.md.003",
+"len": 3947
+},
+{
+"file": "guide/mcp.md",
+"i": 0,
+"name": "guide__mcp.md.000",
+"len": 4120
+},
+{
+"file": "guide/mcp.md",
+"i": 1,
+"name": "guide__mcp.md.001",
+"len": 5847
+},
+{
+"file": "guide/mcp.md",
+"i": 2,
+"name": "guide__mcp.md.002",
+"len": 7726
+},
+{
+"file": "guide/mcp.md",
+"i": 3,
+"name": "guide__mcp.md.003",
+"len": 8813
+},
+{
+"file": "guide/mcp.md",
+"i": 4,
+"name": "guide__mcp.md.004",
+"len": 6881
+},
+{
+"file": "guide/mcp.md",
+"i": 5,
+"name": "guide__mcp.md.005",
+"len": 6352
+},
+{
+"file": "guide/mcp.md",
+"i": 6,
+"name": "guide__mcp.md.006",
+"len": 6406
+},
+{
+"file": "guide/mcp.md",
+"i": 7,
+"name": "guide__mcp.md.007",
+"len": 8238
+},
+{
+"file": "guide/mcp.md",
+"i": 8,
+"name": "guide__mcp.md.008",
+"len": 3362
+},
+{
+"file": "guide/mcp.md",
+"i": 9,
+"name": "guide__mcp.md.009",
+"len": 14274
+},
+{
+"file": "guide/mcp.md",
+"i": 10,
+"name": "guide__mcp.md.010",
+"len": 12656
+},
+{
+"file": "guide/mcp.md",
+"i": 11,
+"name": "guide__mcp.md.011",
+"len": 13540
+},
+{
+"file": "guide/mcp.md",
+"i": 12,
+"name": "guide__mcp.md.012",
+"len": 9006
+},
+{
+"file": "guide/mcp.md",
+"i": 13,
+"name": "guide__mcp.md.013",
+"len": 2939
+},
+{
+"file": "guide/mcp.md",
+"i": 14,
+"name": "guide__mcp.md.014",
+"len": 8245
+},
+{
+"file": "guide/mcp.md",
+"i": 15,
+"name": "guide__mcp.md.015",
+"len": 8104
+},
+{
+"file": "guide/mcp.md",
+"i": 16,
+"name": "guide__mcp.md.016",
+"len": 4701
+},
+{
+"file": "guide/mcp.md",
+"i": 17,
+"name": "guide__mcp.md.017",
+"len": 5505
+},
+{
+"file": "guide/mcp.md",
+"i": 18,
+"name": "guide__mcp.md.018",
+"len": 5038
+},
+{
+"file": "guide/mcp.md",
+"i": 19,
+"name": "guide__mcp.md.019",
+"len": 7045
+},
+{
+"file": "guide/mcp.md",
+"i": 20,
+"name": "guide__mcp.md.020",
+"len": 4974
+},
+{
+"file": "guide/network-share.md",
+"i": 0,
+"name": "guide__network-share.md.000",
+"len": 2936
+},
+{
+"file": "guide/parameters.md",
+"i": 0,
+"name": "guide__parameters.md.000",
+"len": 4577
+},
+{
+"file": "guide/parameters.md",
+"i": 1,
+"name": "guide__parameters.md.001",
+"len": 11927
+},
+{
+"file": "guide/parameters.md",
+"i": 2,
+"name": "guide__parameters.md.002",
+"len": 3348
+},
+{
+"file": "guide/plastic.md",
+"i": 0,
+"name": "guide__plastic.md.000",
+"len": 3772
+},
+{
+"file": "guide/sheet-metal.md",
+"i": 0,
+"name": "guide__sheet-metal.md.000",
+"len": 8425
+},
+{
+"file": "guide/sheet-metal.md",
+"i": 1,
+"name": "guide__sheet-metal.md.001",
+"len": 1196
+},
+{
+"file": "guide/sheet-metal.md",
+"i": 2,
+"name": "guide__sheet-metal.md.002",
+"len": 9251
+},
+{
+"file": "guide/sheet-metal.md",
+"i": 3,
+"name": "guide__sheet-metal.md.003",
+"len": 11266
+},
+{
+"file": "guide/sheet-metal.md",
+"i": 4,
+"name": "guide__sheet-metal.md.004",
+"len": 9224
+},
+{
+"file": "guide/sheet-metal.md",
+"i": 5,
+"name": "guide__sheet-metal.md.005",
+"len": 9253
+},
+{
+"file": "guide/sheet-metal.md",
+"i": 6,
+"name": "guide__sheet-metal.md.006",
+"len": 9266
+},
+{
+"file": "guide/sheet-metal.md",
+"i": 7,
+"name": "guide__sheet-metal.md.007",
+"len": 6491
+},
+{
+"file": "guide/shortcuts.md",
+"i": 0,
+"name": "guide__shortcuts.md.000",
+"len": 7862
+},
+{
+"file": "guide/shortcuts.md",
+"i": 1,
+"name": "guide__shortcuts.md.001",
+"len": 5995
+},
+{
+"file": "guide/sketching.md",
+"i": 0,
+"name": "guide__sketching.md.000",
+"len": 4084
+},
+{
+"file": "guide/sketching.md",
+"i": 1,
+"name": "guide__sketching.md.001",
+"len": 6086
+},
+{
+"file": "guide/sketching.md",
+"i": 2,
+"name": "guide__sketching.md.002",
+"len": 9294
+},
+{
+"file": "guide/sketching.md",
+"i": 3,
+"name": "guide__sketching.md.003",
+"len": 9666
+},
+{
+"file": "guide/sketching.md",
+"i": 4,
+"name": "guide__sketching.md.004",
+"len": 10277
+},
+{
+"file": "guide/sketching.md",
+"i": 5,
+"name": "guide__sketching.md.005",
+"len": 8362
+},
+{
+"file": "guide/sketching.md",
+"i": 6,
+"name": "guide__sketching.md.006",
+"len": 8064
+},
+{
+"file": "guide/sketching.md",
+"i": 7,
+"name": "guide__sketching.md.007",
+"len": 13463
+},
+{
+"file": "guide/sketching.md",
+"i": 8,
+"name": "guide__sketching.md.008",
+"len": 8380
+},
+{
+"file": "guide/timeline-2d.md",
+"i": 0,
+"name": "guide__timeline-2d.md.000",
+"len": 7804
+},
+{
+"file": "guide/timeline-2d.md",
+"i": 1,
+"name": "guide__timeline-2d.md.001",
+"len": 5574
+},
+{
+"file": "guide/troubleshooting.md",
+"i": 0,
+"name": "guide__troubleshooting.md.000",
+"len": 8899
+},
+{
+"file": "guide/troubleshooting.md",
+"i": 1,
+"name": "guide__troubleshooting.md.001",
+"len": 8686
+},
+{
+"file": "guide/troubleshooting.md",
+"i": 2,
+"name": "guide__troubleshooting.md.002",
+"len": 2939
+},
+{
+"file": "guide/ui-tour.md",
+"i": 0,
+"name": "guide__ui-tour.md.000",
+"len": 6619
+},
+{
+"file": "guide/updates.md",
+"i": 0,
+"name": "guide__updates.md.000",
+"len": 8152
+},
+{
+"file": "guide/updates.md",
+"i": 1,
+"name": "guide__updates.md.001",
+"len": 7672
+},
+{
+"file": "guide/window-reference.md",
+"i": 0,
+"name": "guide__window-reference.md.000",
+"len": 8115
+},
+{
+"file": "guide/window-reference.md",
+"i": 1,
+"name": "guide__window-reference.md.001",
+"len": 8904
+},
+{
+"file": "guide/window-reference.md",
+"i": 2,
+"name": "guide__window-reference.md.002",
+"len": 7828
+},
+{
+"file": "guide/window-reference.md",
+"i": 3,
+"name": "guide__window-reference.md.003",
+"len": 8734
+},
+{
+"file": "guide/window-reference.md",
+"i": 4,
+"name": "guide__window-reference.md.004",
+"len": 6173
+},
+{
+"file": "guide/window-reference.md",
+"i": 5,
+"name": "guide__window-reference.md.005",
+"len": 11018
+},
+{
+"file": "guide/window-reference.md",
+"i": 6,
+"name": "guide__window-reference.md.006",
+"len": 2816
+},
+{
+"file": "introduction.md",
+"i": 0,
+"name": "introduction.md.000",
+"len": 2010
+},
+{
+"file": "reference/commands.md",
+"i": 0,
+"name": "reference__commands.md.000",
+"len": 8942
+},
+{
+"file": "reference/commands.md",
+"i": 1,
+"name": "reference__commands.md.001",
+"len": 1623
+},
+{
+"file": "reference/commands.md",
+"i": 2,
+"name": "reference__commands.md.002",
+"len": 16116
+},
+{
+"file": "reference/commands.md",
+"i": 3,
+"name": "reference__commands.md.003",
+"len": 69
+},
+{
+"file": "reference/commands.md",
+"i": 4,
+"name": "reference__commands.md.004",
+"len": 3762
+},
+{
+"file": "reference/commands.md",
+"i": 5,
+"name": "reference__commands.md.005",
+"len": 7517
+},
+{
+"file": "reference/commands.md",
+"i": 6,
+"name": "reference__commands.md.006",
+"len": 2868
+},
+{
+"file": "reference/commands.md",
+"i": 7,
+"name": "reference__commands.md.007",
+"len": 7673
+},
+{
+"file": "reference/commands.md",
+"i": 8,
+"name": "reference__commands.md.008",
+"len": 12855
+},
+{
+"file": "reference/commands.md",
+"i": 9,
+"name": "reference__commands.md.009",
+"len": 8009
+},
+{
+"file": "reference/commands.md",
+"i": 10,
+"name": "reference__commands.md.010",
+"len": 8914
+},
+{
+"file": "reference/commands.md",
+"i": 11,
+"name": "reference__commands.md.011",
+"len": 7253
+},
+{
+"file": "reference/commands.md",
+"i": 12,
+"name": "reference__commands.md.012",
+"len": 8816
+},
+{
+"file": "reference/commands.md",
+"i": 13,
+"name": "reference__commands.md.013",
+"len": 8182
+},
+{
+"file": "reference/commands.md",
+"i": 14,
+"name": "reference__commands.md.014",
+"len": 7362
+},
+{
+"file": "reference/commands.md",
+"i": 15,
+"name": "reference__commands.md.015",
+"len": 8440
+},
+{
+"file": "reference/commands.md",
+"i": 16,
+"name": "reference__commands.md.016",
+"len": 4971
+},
+{
+"file": "reference/commands.md",
+"i": 17,
+"name": "reference__commands.md.017",
+"len": 8260
+},
+{
+"file": "reference/commands.md",
+"i": 18,
+"name": "reference__commands.md.018",
+"len": 8515
+},
+{
+"file": "reference/commands.md",
+"i": 19,
+"name": "reference__commands.md.019",
+"len": 4859
+},
+{
+"file": "reference/commands.md",
+"i": 20,
+"name": "reference__commands.md.020",
+"len": 8731
+},
+{
+"file": "reference/commands.md",
+"i": 21,
+"name": "reference__commands.md.021",
+"len": 3222
+},
+{
+"file": "reference/commands.md",
+"i": 22,
+"name": "reference__commands.md.022",
+"len": 16191
+},
+{
+"file": "reference/commands.md",
+"i": 23,
+"name": "reference__commands.md.023",
+"len": 63
+},
+{
+"file": "reference/commands.md",
+"i": 24,
+"name": "reference__commands.md.024",
+"len": 8854
+},
+{
+"file": "reference/commands.md",
+"i": 25,
+"name": "reference__commands.md.025",
+"len": 4912
+},
+{
+"file": "reference/commands.md",
+"i": 26,
+"name": "reference__commands.md.026",
+"len": 8556
+},
+{
+"file": "reference/commands.md",
+"i": 27,
+"name": "reference__commands.md.027",
+"len": 14936
+},
+{
+"file": "reference/commands.md",
+"i": 28,
+"name": "reference__commands.md.028",
+"len": 81
+},
+{
+"file": "reference/commands.md",
+"i": 29,
+"name": "reference__commands.md.029",
+"len": 6636
+},
+{
+"file": "reference/commands.md",
+"i": 30,
+"name": "reference__commands.md.030",
+"len": 7167
+},
+{
+"file": "reference/commands.md",
+"i": 31,
+"name": "reference__commands.md.031",
+"len": 4772
+},
+{
+"file": "reference/commands.md",
+"i": 32,
+"name": "reference__commands.md.032",
+"len": 8343
+},
+{
+"file": "reference/commands.md",
+"i": 33,
+"name": "reference__commands.md.033",
+"len": 7532
+},
+{
+"file": "reference/commands.md",
+"i": 34,
+"name": "reference__commands.md.034",
+"len": 7696
+},
+{
+"file": "reference/commands.md",
+"i": 35,
+"name": "reference__commands.md.035",
+"len": 6698
+},
+{
+"file": "reference/commands.md",
+"i": 36,
+"name": "reference__commands.md.036",
+"len": 7081
+},
+{
+"file": "reference/commands.md",
+"i": 37,
+"name": "reference__commands.md.037",
+"len": 6863
+},
+{
+"file": "reference/commands.md",
+"i": 38,
+"name": "reference__commands.md.038",
+"len": 2851
+},
+{
+"file": "reference/commands.md",
+"i": 39,
+"name": "reference__commands.md.039",
+"len": 11817
+},
+{
+"file": "reference/commands.md",
+"i": 40,
+"name": "reference__commands.md.040",
+"len": 7458
+},
+{
+"file": "reference/commands.md",
+"i": 41,
+"name": "reference__commands.md.041",
+"len": 8962
+},
+{
+"file": "reference/commands.md",
+"i": 42,
+"name": "reference__commands.md.042",
+"len": 10808
+},
+{
+"file": "reference/commands.md",
+"i": 43,
+"name": "reference__commands.md.043",
+"len": 6092
+},
+{
+"file": "reference/commands.md",
+"i": 44,
+"name": "reference__commands.md.044",
+"len": 8948
+},
+{
+"file": "reference/commands.md",
+"i": 45,
+"name": "reference__commands.md.045",
+"len": 8664
+},
+{
+"file": "reference/commands.md",
+"i": 46,
+"name": "reference__commands.md.046",
+"len": 8862
+},
+{
+"file": "reference/commands.md",
+"i": 47,
+"name": "reference__commands.md.047",
+"len": 5823
+},
+{
+"file": "reference/commands.md",
+"i": 48,
+"name": "reference__commands.md.048",
+"len": 4984
+},
+{
+"file": "reference/commands.md",
+"i": 49,
+"name": "reference__commands.md.049",
+"len": 8735
+},
+{
+"file": "reference/commands.md",
+"i": 50,
+"name": "reference__commands.md.050",
+"len": 6649
+},
+{
+"file": "reference/commands.md",
+"i": 51,
+"name": "reference__commands.md.051",
+"len": 8961
+},
+{
+"file": "reference/commands.md",
+"i": 52,
+"name": "reference__commands.md.052",
+"len": 7630
+},
+{
+"file": "reference/commands.md",
+"i": 53,
+"name": "reference__commands.md.053",
+"len": 8838
+},
+{
+"file": "reference/commands.md",
+"i": 54,
+"name": "reference__commands.md.054",
+"len": 7823
+},
+{
+"file": "reference/commands.md",
+"i": 55,
+"name": "reference__commands.md.055",
+"len": 6530
+},
+{
+"file": "reference/commands.md",
+"i": 56,
+"name": "reference__commands.md.056",
+"len": 8961
+},
+{
+"file": "reference/commands.md",
+"i": 57,
+"name": "reference__commands.md.057",
+"len": 7268
+},
+{
+"file": "reference/commands.md",
+"i": 58,
+"name": "reference__commands.md.058",
+"len": 8934
+},
+{
+"file": "reference/commands.md",
+"i": 59,
+"name": "reference__commands.md.059",
+"len": 1937
+},
+{
+"file": "reference/commands.md",
+"i": 60,
+"name": "reference__commands.md.060",
+"len": 8850
+},
+{
+"file": "reference/commands.md",
+"i": 61,
+"name": "reference__commands.md.061",
+"len": 8180
+},
+{
+"file": "reference/commands.md",
+"i": 62,
+"name": "reference__commands.md.062",
+"len": 6232
+},
+{
+"file": "reference/commands.md",
+"i": 63,
+"name": "reference__commands.md.063",
+"len": 8137
+},
+{
+"file": "reference/commands.md",
+"i": 64,
+"name": "reference__commands.md.064",
+"len": 7252
+},
+{
+"file": "reference/commands.md",
+"i": 65,
+"name": "reference__commands.md.065",
+"len": 8887
+},
+{
+"file": "reference/commands.md",
+"i": 66,
+"name": "reference__commands.md.066",
+"len": 8417
+},
+{
+"file": "reference/commands.md",
+"i": 67,
+"name": "reference__commands.md.067",
+"len": 7365
+},
+{
+"file": "reference/commands.md",
+"i": 68,
+"name": "reference__commands.md.068",
+"len": 7074
+},
+{
+"file": "reference/commands.md",
+"i": 69,
+"name": "reference__commands.md.069",
+"len": 7887
+},
+{
+"file": "reference/commands.md",
+"i": 70,
+"name": "reference__commands.md.070",
+"len": 8575
+},
+{
+"file": "reference/commands.md",
+"i": 71,
+"name": "reference__commands.md.071",
+"len": 8707
+},
+{
+"file": "reference/commands.md",
+"i": 72,
+"name": "reference__commands.md.072",
+"len": 8329
+},
+{
+"file": "reference/commands.md",
+"i": 73,
+"name": "reference__commands.md.073",
+"len": 7116
+},
+{
+"file": "reference/commands.md",
+"i": 74,
+"name": "reference__commands.md.074",
+"len": 7310
+},
+{
+"file": "reference/commands.md",
+"i": 75,
+"name": "reference__commands.md.075",
+"len": 8983
+},
+{
+"file": "reference/commands.md",
+"i": 76,
+"name": "reference__commands.md.076",
+"len": 8913
+},
+{
+"file": "reference/commands.md",
+"i": 77,
+"name": "reference__commands.md.077",
+"len": 7178
+},
+{
+"file": "reference/commands.md",
+"i": 78,
+"name": "reference__commands.md.078",
+"len": 8889
+},
+{
+"file": "reference/commands.md",
+"i": 79,
+"name": "reference__commands.md.079",
+"len": 8444
+},
+{
+"file": "reference/commands.md",
+"i": 80,
+"name": "reference__commands.md.080",
+"len": 8463
+},
+{
+"file": "reference/commands.md",
+"i": 81,
+"name": "reference__commands.md.081",
+"len": 7774
+},
+{
+"file": "reference/commands.md",
+"i": 82,
+"name": "reference__commands.md.082",
+"len": 8649
+},
+{
+"file": "reference/commands.md",
+"i": 83,
+"name": "reference__commands.md.083",
+"len": 7983
+},
+{
+"file": "reference/commands.md",
+"i": 84,
+"name": "reference__commands.md.084",
+"len": 6412
+},
+{
+"file": "reference/commands.md",
+"i": 85,
+"name": "reference__commands.md.085",
+"len": 6266
+},
+{
+"file": "reference/commands.md",
+"i": 86,
+"name": "reference__commands.md.086",
+"len": 8033
+},
+{
+"file": "reference/commands.md",
+"i": 87,
+"name": "reference__commands.md.087",
+"len": 8726
+},
+{
+"file": "reference/commands.md",
+"i": 88,
+"name": "reference__commands.md.088",
+"len": 6951
+},
+{
+"file": "reference/commands.md",
+"i": 89,
+"name": "reference__commands.md.089",
+"len": 7848
+},
+{
+"file": "reference/commands.md",
+"i": 90,
+"name": "reference__commands.md.090",
+"len": 7149
+},
+{
+"file": "reference/commands.md",
+"i": 91,
+"name": "reference__commands.md.091",
+"len": 7948
+},
+{
+"file": "reference/commands.md",
+"i": 92,
+"name": "reference__commands.md.092",
+"len": 8947
+},
+{
+"file": "reference/commands.md",
+"i": 93,
+"name": "reference__commands.md.093",
+"len": 5563
+},
+{
+"file": "reference/commands.md",
+"i": 94,
+"name": "reference__commands.md.094",
+"len": 4882
+},
+{
+"file": "reference/commands.md",
+"i": 95,
+"name": "reference__commands.md.095",
+"len": 4221
+},
+{
+"file": "reference/commands.md",
+"i": 96,
+"name": "reference__commands.md.096",
+"len": 9100
+},
+{
+"file": "reference/commands.md",
+"i": 97,
+"name": "reference__commands.md.097",
+"len": 8749
+},
+{
+"file": "reference/commands.md",
+"i": 98,
+"name": "reference__commands.md.098",
+"len": 8128
+},
+{
+"file": "reference/commands.md",
+"i": 99,
+"name": "reference__commands.md.099",
+"len": 6833
+},
+{
+"file": "reference/commands.md",
+"i": 100,
+"name": "reference__commands.md.100",
+"len": 3356
+},
+{
+"file": "reference/commands.md",
+"i": 101,
+"name": "reference__commands.md.101",
+"len": 8127
+},
+{
+"file": "reference/commands.md",
+"i": 102,
+"name": "reference__commands.md.102",
+"len": 8071
+},
+{
+"file": "reference/commands.md",
+"i": 103,
+"name": "reference__commands.md.103",
+"len": 8079
+},
+{
+"file": "reference/commands.md",
+"i": 104,
+"name": "reference__commands.md.104",
+"len": 7341
+},
+{
+"file": "reference/commands.md",
+"i": 105,
+"name": "reference__commands.md.105",
+"len": 7932
+},
+{
+"file": "reference/commands.md",
+"i": 106,
+"name": "reference__commands.md.106",
+"len": 8651
+},
+{
+"file": "reference/commands.md",
+"i": 107,
+"name": "reference__commands.md.107",
+"len": 3743
+},
+{
+"file": "reference/commands.md",
+"i": 108,
+"name": "reference__commands.md.108",
+"len": 9633
+},
+{
+"file": "reference/commands.md",
+"i": 109,
+"name": "reference__commands.md.109",
+"len": 8139
+},
+{
+"file": "reference/commands.md",
+"i": 110,
+"name": "reference__commands.md.110",
+"len": 8185
+},
+{
+"file": "reference/commands.md",
+"i": 111,
+"name": "reference__commands.md.111",
+"len": 6489
+},
+{
+"file": "reference/commands.md",
+"i": 112,
+"name": "reference__commands.md.112",
+"len": 8405
+},
+{
+"file": "reference/commands.md",
+"i": 113,
+"name": "reference__commands.md.113",
+"len": 6959
+},
+{
+"file": "reference/commands.md",
+"i": 114,
+"name": "reference__commands.md.114",
+"len": 4083
+},
+{
+"file": "reference/commands.md",
+"i": 115,
+"name": "reference__commands.md.115",
+"len": 9220
+},
+{
+"file": "reference/commands.md",
+"i": 116,
+"name": "reference__commands.md.116",
+"len": 8976
+},
+{
+"file": "reference/commands.md",
+"i": 117,
+"name": "reference__commands.md.117",
+"len": 8257
+},
+{
+"file": "reference/commands.md",
+"i": 118,
+"name": "reference__commands.md.118",
+"len": 8542
+},
+{
+"file": "reference/commands.md",
+"i": 119,
+"name": "reference__commands.md.119",
+"len": 8078
+},
+{
+"file": "reference/commands.md",
+"i": 120,
+"name": "reference__commands.md.120",
+"len": 7780
+},
+{
+"file": "reference/commands.md",
+"i": 121,
+"name": "reference__commands.md.121",
+"len": 8457
+},
+{
+"file": "reference/commands.md",
+"i": 122,
+"name": "reference__commands.md.122",
+"len": 8435
+},
+{
+"file": "reference/commands.md",
+"i": 123,
+"name": "reference__commands.md.123",
+"len": 8692
+},
+{
+"file": "reference/commands.md",
+"i": 124,
+"name": "reference__commands.md.124",
+"len": 7965
+},
+{
+"file": "reference/commands.md",
+"i": 125,
+"name": "reference__commands.md.125",
+"len": 8508
+},
+{
+"file": "reference/commands.md",
+"i": 126,
+"name": "reference__commands.md.126",
+"len": 8505
+},
+{
+"file": "reference/commands.md",
+"i": 127,
+"name": "reference__commands.md.127",
+"len": 8531
+},
+{
+"file": "reference/commands.md",
+"i": 128,
+"name": "reference__commands.md.128",
+"len": 8648
+},
+{
+"file": "reference/commands.md",
+"i": 129,
+"name": "reference__commands.md.129",
+"len": 8902
+},
+{
+"file": "reference/commands.md",
+"i": 130,
+"name": "reference__commands.md.130",
+"len": 8323
+},
+{
+"file": "reference/commands.md",
+"i": 131,
+"name": "reference__commands.md.131",
+"len": 7904
+},
+{
+"file": "reference/commands.md",
+"i": 132,
+"name": "reference__commands.md.132",
+"len": 1310
+},
+{
+"file": "reference/commands.md",
+"i": 133,
+"name": "reference__commands.md.133",
+"len": 8419
+},
+{
+"file": "reference/commands.md",
+"i": 134,
+"name": "reference__commands.md.134",
+"len": 8478
+},
+{
+"file": "reference/commands.md",
+"i": 135,
+"name": "reference__commands.md.135",
+"len": 8803
+},
+{
+"file": "reference/commands.md",
+"i": 136,
+"name": "reference__commands.md.136",
+"len": 6656
+},
+{
+"file": "reference/commands.md",
+"i": 137,
+"name": "reference__commands.md.137",
+"len": 8642
+},
+{
+"file": "reference/commands.md",
+"i": 138,
+"name": "reference__commands.md.138",
+"len": 8164
+},
+{
+"file": "reference/commands.md",
+"i": 139,
+"name": "reference__commands.md.139",
+"len": 7939
+},
+{
+"file": "reference/commands.md",
+"i": 140,
+"name": "reference__commands.md.140",
+"len": 5606
+},
+{
+"file": "reference/commands.md",
+"i": 141,
+"name": "reference__commands.md.141",
+"len": 7960
+},
+{
+"file": "reference/commands.md",
+"i": 142,
+"name": "reference__commands.md.142",
+"len": 7867
+},
+{
+"file": "reference/commands.md",
+"i": 143,
+"name": "reference__commands.md.143",
+"len": 7386
+},
+{
+"file": "reference/commands.md",
+"i": 144,
+"name": "reference__commands.md.144",
+"len": 2768
+},
+{
+"file": "reference/commands.md",
+"i": 145,
+"name": "reference__commands.md.145",
+"len": 9701
+},
+{
+"file": "reference/commands.md",
+"i": 146,
+"name": "reference__commands.md.146",
+"len": 8854
+},
+{
+"file": "reference/commands.md",
+"i": 147,
+"name": "reference__commands.md.147",
+"len": 8654
+},
+{
+"file": "reference/commands.md",
+"i": 148,
+"name": "reference__commands.md.148",
+"len": 8749
+},
+{
+"file": "reference/commands.md",
+"i": 149,
+"name": "reference__commands.md.149",
+"len": 8974
+},
+{
+"file": "reference/commands.md",
+"i": 150,
+"name": "reference__commands.md.150",
+"len": 8513
+},
+{
+"file": "reference/commands.md",
+"i": 151,
+"name": "reference__commands.md.151",
+"len": 8977
+},
+{
+"file": "reference/commands.md",
+"i": 152,
+"name": "reference__commands.md.152",
+"len": 8295
+},
+{
+"file": "reference/commands.md",
+"i": 153,
+"name": "reference__commands.md.153",
+"len": 6803
+},
+{
+"file": "reference/commands.md",
+"i": 154,
+"name": "reference__commands.md.154",
+"len": 6892
+},
+{
+"file": "reference/commands.md",
+"i": 155,
+"name": "reference__commands.md.155",
+"len": 13571
+},
+{
+"file": "reference/commands.md",
+"i": 156,
+"name": "reference__commands.md.156",
+"len": 8349
+},
+{
+"file": "reference/commands.md",
+"i": 157,
+"name": "reference__commands.md.157",
+"len": 5842
+},
+{
+"file": "reference/commands.md",
+"i": 158,
+"name": "reference__commands.md.158",
+"len": 8355
+},
+{
+"file": "reference/commands.md",
+"i": 159,
+"name": "reference__commands.md.159",
+"len": 8849
+},
+{
+"file": "reference/commands.md",
+"i": 160,
+"name": "reference__commands.md.160",
+"len": 8971
+},
+{
+"file": "reference/commands.md",
+"i": 161,
+"name": "reference__commands.md.161",
+"len": 8909
+},
+{
+"file": "reference/commands.md",
+"i": 162,
+"name": "reference__commands.md.162",
+"len": 7519
+},
+{
+"file": "reference/commands.md",
+"i": 163,
+"name": "reference__commands.md.163",
+"len": 8717
+},
+{
+"file": "reference/commands.md",
+"i": 164,
+"name": "reference__commands.md.164",
+"len": 7616
+},
+{
+"file": "reference/commands.md",
+"i": 165,
+"name": "reference__commands.md.165",
+"len": 8812
+},
+{
+"file": "reference/commands.md",
+"i": 166,
+"name": "reference__commands.md.166",
+"len": 8879
+},
+{
+"file": "reference/commands.md",
+"i": 167,
+"name": "reference__commands.md.167",
+"len": 8168
+},
+{
+"file": "reference/commands.md",
+"i": 168,
+"name": "reference__commands.md.168",
+"len": 8316
+},
+{
+"file": "reference/commands.md",
+"i": 169,
+"name": "reference__commands.md.169",
+"len": 8663
+},
+{
+"file": "reference/commands.md",
+"i": 170,
+"name": "reference__commands.md.170",
+"len": 8478
+},
+{
+"file": "reference/commands.md",
+"i": 171,
+"name": "reference__commands.md.171",
+"len": 8950
+},
+{
+"file": "reference/commands.md",
+"i": 172,
+"name": "reference__commands.md.172",
+"len": 8317
+},
+{
+"file": "reference/commands.md",
+"i": 173,
+"name": "reference__commands.md.173",
+"len": 8264
+},
+{
+"file": "reference/commands.md",
+"i": 174,
+"name": "reference__commands.md.174",
+"len": 8871
+},
+{
+"file": "reference/commands.md",
+"i": 175,
+"name": "reference__commands.md.175",
+"len": 8545
+},
+{
+"file": "reference/commands.md",
+"i": 176,
+"name": "reference__commands.md.176",
+"len": 8297
+},
+{
+"file": "reference/commands.md",
+"i": 177,
+"name": "reference__commands.md.177",
+"len": 7511
+},
+{
+"file": "reference/commands.md",
+"i": 178,
+"name": "reference__commands.md.178",
+"len": 8773
+},
+{
+"file": "reference/commands.md",
+"i": 179,
+"name": "reference__commands.md.179",
+"len": 8852
+},
+{
+"file": "reference/commands.md",
+"i": 180,
+"name": "reference__commands.md.180",
+"len": 4602
+},
+{
+"file": "reference/commands.md",
+"i": 181,
+"name": "reference__commands.md.181",
+"len": 8695
+},
+{
+"file": "reference/commands.md",
+"i": 182,
+"name": "reference__commands.md.182",
+"len": 7948
+},
+{
+"file": "reference/commands.md",
+"i": 183,
+"name": "reference__commands.md.183",
+"len": 4015
+},
+{
+"file": "reference/commands.md",
+"i": 184,
+"name": "reference__commands.md.184",
+"len": 10261
+},
+{
+"file": "reference/commands.md",
+"i": 185,
+"name": "reference__commands.md.185",
+"len": 4968
+},
+{
+"file": "reference/commands.md",
+"i": 186,
+"name": "reference__commands.md.186",
+"len": 7657
+},
+{
+"file": "reference/commands.md",
+"i": 187,
+"name": "reference__commands.md.187",
+"len": 8692
+},
+{
+"file": "reference/commands.md",
+"i": 188,
+"name": "reference__commands.md.188",
+"len": 8542
+},
+{
+"file": "reference/commands.md",
+"i": 189,
+"name": "reference__commands.md.189",
+"len": 8042
+},
+{
+"file": "reference/commands.md",
+"i": 190,
+"name": "reference__commands.md.190",
+"len": 1682
+},
+{
+"file": "reference/commands.md",
+"i": 191,
+"name": "reference__commands.md.191",
+"len": 8308
+},
+{
+"file": "reference/commands.md",
+"i": 192,
+"name": "reference__commands.md.192",
+"len": 8387
+},
+{
+"file": "reference/commands.md",
+"i": 193,
+"name": "reference__commands.md.193",
+"len": 6335
+},
+{
+"file": "reference/commands.md",
+"i": 194,
+"name": "reference__commands.md.194",
+"len": 8848
+},
+{
+"file": "reference/commands.md",
+"i": 195,
+"name": "reference__commands.md.195",
+"len": 8517
+},
+{
+"file": "reference/commands.md",
+"i": 196,
+"name": "reference__commands.md.196",
+"len": 7207
+},
+{
+"file": "reference/commands.md",
+"i": 197,
+"name": "reference__commands.md.197",
+"len": 8283
+},
+{
+"file": "reference/commands.md",
+"i": 198,
+"name": "reference__commands.md.198",
+"len": 8625
+},
+{
+"file": "reference/commands.md",
+"i": 199,
+"name": "reference__commands.md.199",
+"len": 8385
+},
+{
+"file": "reference/commands.md",
+"i": 200,
+"name": "reference__commands.md.200",
+"len": 8668
+},
+{
+"file": "reference/commands.md",
+"i": 201,
+"name": "reference__commands.md.201",
+"len": 8737
+},
+{
+"file": "reference/commands.md",
+"i": 202,
+"name": "reference__commands.md.202",
+"len": 8927
+},
+{
+"file": "reference/commands.md",
+"i": 203,
+"name": "reference__commands.md.203",
+"len": 7744
+},
+{
+"file": "reference/commands.md",
+"i": 204,
+"name": "reference__commands.md.204",
+"len": 8532
+},
+{
+"file": "reference/commands.md",
+"i": 205,
+"name": "reference__commands.md.205",
+"len": 8248
+},
+{
+"file": "reference/commands.md",
+"i": 206,
+"name": "reference__commands.md.206",
+"len": 8585
+},
+{
+"file": "reference/commands.md",
+"i": 207,
+"name": "reference__commands.md.207",
+"len": 7393
+},
+{
+"file": "reference/commands.md",
+"i": 208,
+"name": "reference__commands.md.208",
+"len": 8846
+},
+{
+"file": "reference/commands.md",
+"i": 209,
+"name": "reference__commands.md.209",
+"len": 8881
+},
+{
+"file": "reference/commands.md",
+"i": 210,
+"name": "reference__commands.md.210",
+"len": 7716
+},
+{
+"file": "reference/commands.md",
+"i": 211,
+"name": "reference__commands.md.211",
+"len": 8769
+},
+{
+"file": "reference/commands.md",
+"i": 212,
+"name": "reference__commands.md.212",
+"len": 8058
+},
+{
+"file": "reference/commands.md",
+"i": 213,
+"name": "reference__commands.md.213",
+"len": 8886
+},
+{
+"file": "reference/commands.md",
+"i": 214,
+"name": "reference__commands.md.214",
+"len": 8891
+},
+{
+"file": "reference/commands.md",
+"i": 215,
+"name": "reference__commands.md.215",
+"len": 5933
+},
+{
+"file": "reference/commands.md",
+"i": 216,
+"name": "reference__commands.md.216",
+"len": 8459
+},
+{
+"file": "reference/commands.md",
+"i": 217,
+"name": "reference__commands.md.217",
+"len": 8824
+},
+{
+"file": "reference/commands.md",
+"i": 218,
+"name": "reference__commands.md.218",
+"len": 8540
+},
+{
+"file": "reference/commands.md",
+"i": 219,
+"name": "reference__commands.md.219",
+"len": 5193
+},
+{
+"file": "reference/commands.md",
+"i": 220,
+"name": "reference__commands.md.220",
+"len": 9770
+},
+{
+"file": "reference/commands.md",
+"i": 221,
+"name": "reference__commands.md.221",
+"len": 7848
+},
+{
+"file": "reference/commands.md",
+"i": 222,
+"name": "reference__commands.md.222",
+"len": 6132
+},
+{
+"file": "reference/commands.md",
+"i": 223,
+"name": "reference__commands.md.223",
+"len": 8765
+},
+{
+"file": "reference/commands.md",
+"i": 224,
+"name": "reference__commands.md.224",
+"len": 8247
+},
+{
+"file": "reference/commands.md",
+"i": 225,
+"name": "reference__commands.md.225",
+"len": 8903
+},
+{
+"file": "reference/commands.md",
+"i": 226,
+"name": "reference__commands.md.226",
+"len": 8147
+},
+{
+"file": "reference/commands.md",
+"i": 227,
+"name": "reference__commands.md.227",
+"len": 5606
+},
+{
+"file": "reference/commands.md",
+"i": 228,
+"name": "reference__commands.md.228",
+"len": 7159
+},
+{
+"file": "reference/commands.md",
+"i": 229,
+"name": "reference__commands.md.229",
+"len": 7938
+},
+{
+"file": "reference/commands.md",
+"i": 230,
+"name": "reference__commands.md.230",
+"len": 8114
+},
+{
+"file": "reference/commands.md",
+"i": 231,
+"name": "reference__commands.md.231",
+"len": 8809
+},
+{
+"file": "reference/commands.md",
+"i": 232,
+"name": "reference__commands.md.232",
+"len": 8918
+},
+{
+"file": "reference/commands.md",
+"i": 233,
+"name": "reference__commands.md.233",
+"len": 8917
+},
+{
+"file": "reference/commands.md",
+"i": 234,
+"name": "reference__commands.md.234",
+"len": 8834
+},
+{
+"file": "reference/commands.md",
+"i": 235,
+"name": "reference__commands.md.235",
+"len": 8645
+},
+{
+"file": "reference/commands.md",
+"i": 236,
+"name": "reference__commands.md.236",
+"len": 8933
+},
+{
+"file": "reference/commands.md",
+"i": 237,
+"name": "reference__commands.md.237",
+"len": 8623
+},
+{
+"file": "reference/commands.md",
+"i": 238,
+"name": "reference__commands.md.238",
+"len": 8229
+},
+{
+"file": "reference/commands.md",
+"i": 239,
+"name": "reference__commands.md.239",
+"len": 8086
+},
+{
+"file": "reference/commands.md",
+"i": 240,
+"name": "reference__commands.md.240",
+"len": 8606
+},
+{
+"file": "reference/commands.md",
+"i": 241,
+"name": "reference__commands.md.241",
+"len": 7157
+},
+{
+"file": "reference/commands.md",
+"i": 242,
+"name": "reference__commands.md.242",
+"len": 8792
+},
+{
+"file": "reference/commands.md",
+"i": 243,
+"name": "reference__commands.md.243",
+"len": 8871
+},
+{
+"file": "reference/commands.md",
+"i": 244,
+"name": "reference__commands.md.244",
+"len": 1940
+},
+{
+"file": "reference/glossary.md",
+"i": 0,
+"name": "reference__glossary.md.000",
+"len": 8427
+},
+{
+"file": "reference/glossary.md",
+"i": 1,
+"name": "reference__glossary.md.001",
+"len": 8691
+},
+{
+"file": "reference/glossary.md",
+"i": 2,
+"name": "reference__glossary.md.002",
+"len": 8604
+},
+{
+"file": "reference/glossary.md",
+"i": 3,
+"name": "reference__glossary.md.003",
+"len": 8512
+},
+{
+"file": "reference/glossary.md",
+"i": 4,
+"name": "reference__glossary.md.004",
+"len": 8521
+},
+{
+"file": "reference/glossary.md",
+"i": 5,
+"name": "reference__glossary.md.005",
+"len": 8716
+},
+{
+"file": "reference/glossary.md",
+"i": 6,
+"name": "reference__glossary.md.006",
+"len": 8510
+},
+{
+"file": "reference/glossary.md",
+"i": 7,
+"name": "reference__glossary.md.007",
+"len": 8272
+},
+{
+"file": "reference/glossary.md",
+"i": 8,
+"name": "reference__glossary.md.008",
+"len": 8896
+},
+{
+"file": "reference/glossary.md",
+"i": 9,
+"name": "reference__glossary.md.009",
+"len": 8830
+},
+{
+"file": "reference/glossary.md",
+"i": 10,
+"name": "reference__glossary.md.010",
+"len": 7701
+}
+]

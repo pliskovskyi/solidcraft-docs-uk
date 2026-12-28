@@ -1,0 +1,310 @@
+### Add Annotation Plane
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| component | id | No | default 0, the root |
+| name |  | No |  |
+| on | {plane: "XY"\|"XZ"\|"YZ"\|a construction plane's name} \| {view: front\|back\|top\|bottom\|right\|left}\| {face: a planar face} | Yes | a fixed plane square to that view, through the origin, Z up; by persistent name; the plane follows it |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `annotation.plane.add`
+
+**Parameters:**
+
+```
+component?: id (default 0, the root); name?; on: {plane: "XY"|"XZ"|"YZ"|a construction plane's name} | {view: front|back|top|bottom|right|left} (a fixed plane square to that view, through the origin, Z up) | {face: a planar face} (by persistent name; the plane follows it); offset_mm? along its normal → the plane. A Browser item, not a timeline feature: it never rebuilds anything. One undo step.
+```
+
+</details>
+
+<a id="command-annotation.plane.edit"></a>
+
+<a id="edit-annotation-plane"></a>
+
+### Edit Annotation Plane
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| plane | id | Yes |  |
+| set | {name?, hidden?} | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `annotation.plane.edit`
+
+**Parameters:**
+
+```
+plane: id; set: {name?, hidden?} → what changed. One undo step if changed.
+```
+
+</details>
+
+<a id="command-annotation.plane.delete"></a>
+
+<a id="delete-annotation-plane"></a>
+
+### Delete Annotation Plane
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| plane | id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `annotation.plane.delete`
+
+**Parameters:**
+
+```
+plane: id → removed, with its dimensions, frames, datums and the notes on it, and needs_attention: frames elsewhere in the component that name its datums' letters. One undo step.
+```
+
+</details>
+
+<a id="command-annotation.plane.list"></a>
+
+<a id="list-annotation-planes"></a>
+
+### List Annotation Planes
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| component | id | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `annotation.plane.list`
+
+**Parameters:**
+
+```
+component?: id → planes: [{plane, component, name, on, status (ok|lost), why?, frames, datums, dimensions, hidden}]. Read-only.
+```
+
+</details>
+
+<a id="command-annotation.frame.edit"></a>
+
+<a id="edit-model-feature-control-frame"></a>
+
+### Edit Model Feature Control Frame
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| frame | id | Yes |  |
+| set | {controls?, at?, characteristic?, tolerance_mm?, diameter?, material?, projected_height_mm? (0 removes it), datums?} | Yes |  |
+| dry_run |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `annotation.frame.edit`
+
+**Parameters:**
+
+```
+frame: id; set: {controls?, at?, characteristic?, tolerance_mm?, diameter?, material?, projected_height_mm? (0 removes it), datums?}; dry_run? → what changed. The frame after the change keeps the add rules. One undo step if changed.
+```
+
+</details>
+
+<a id="command-annotation.frame.delete"></a>
+
+<a id="delete-model-feature-control-frame"></a>
+
+### Delete Model Feature Control Frame
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| frame | id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `annotation.frame.delete`
+
+**Parameters:**
+
+```
+frame: id → removed. One undo step.
+```
+
+</details>
+
+<a id="command-annotation.frame.inspect"></a>
+
+<a id="inspect-model-feature-control-frame"></a>
+
+### Inspect Model Feature Control Frame
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| frame | id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `annotation.frame.inspect`
+
+**Parameters:**
+
+```
+frame: id → the saved record, its text, the faces and edges it references by persistent name, its status (a lost reference reads lost and is kept) and why it needs attention. Read-only.
+```
+
+</details>
+
+<a id="command-annotation.datum.edit"></a>
+
+<a id="edit-model-datum-feature"></a>
+
+### Edit Model Datum Feature
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| datum | id | Yes |  |
+| set | {controls?, at?, letters?} | Yes |  |
+| dry_run |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `annotation.datum.edit`
+
+**Parameters:**
+
+```
+datum: id; set: {controls?, at?, letters?}; dry_run? → what changed, and needs_attention: the frames that name its old letters, which no datum has now. Frames are never changed by it. One undo step if changed.
+```
+
+</details>
+
+<a id="command-annotation.datum.delete"></a>
+
+<a id="delete-model-datum-feature"></a>
+
+### Delete Model Datum Feature
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| datum | id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `annotation.datum.delete`
+
+**Parameters:**
+
+```
+datum: id → removed, and needs_attention: the frames that name its letters, which stay and need attention. One undo step.
+```
+
+</details>
+
+<a id="command-annotation.datum.inspect"></a>
+
+<a id="inspect-model-datum-feature"></a>
+
+### Inspect Model Datum Feature
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| datum | id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `annotation.datum.inspect`
+
+**Parameters:**
+
+```
+datum: id → the saved record, its references, its status, the frames that name its letters. Read-only.
+```
+
+</details>
+
+<a id="command-annotation.standard"></a>
+
+<a id="set-annotation-standard"></a>
+
+### Set Annotation Standard
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| component | id | No | default 0 |
+| standard | iso\|asme | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `annotation.standard`
+
+**Parameters:**
+
+```
+component?: id (default 0); standard: iso|asme → the component's GD&T standard, and needs_attention: frames it now refuses. Unset, a design in inches or feet reads as ASME and any other as ISO. One undo step if changed.
+```
+
+</details>
+
+<a id="command-annotation.choices"></a>
+
+<a id="annotation-choices"></a>
+
+### Annotation Choices
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| component | id | No |  |
+| pick | surface\| size | Yes | a face or an edge; a size dimension |
+| characteristic |  | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `annotation.choices`
+
+**Parameters:**
+
+```
+component?: id; pick: surface (a face or an edge) | size (a size dimension); characteristic → as drawing.gdt.choices: the component's standard, each characteristic with why_not, the options with why_not, needs_datum, the component's datum letters and the next free one. Or, in place of pick, plane: id; controls (as annotation.frame.add); datums?: [{letters}], in the frame's order (default: whichever of the component's fits) → the same for the picked face, edge or dimension itself, read off the exact model: shape (flat_face|cylinder_face|cone_face|sphere_face|torus_face|freeform_face|straight_edge|round_edge|diameter|width|unknown), and on a choice that doesn't fit it why_not and rule (shape_mismatch|self_datum|angle_mismatch|no_datum_axis|zone_shape, as annotation.check names them), or unchecked: why that can't be told. annotation.frame.add still accepts a choice a rule objects to; it refuses only a why_not without a rule. Read-only.
+```
+
+</details>
+
+<a id="command-annotation.list"></a>
+
+<a id="list-annotations"></a>
+
+### List Annotations
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| component | id | No |  |
+| plane | id | No |  |
+| kind | frame\|datum\|dimension | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `annotation.list`
+
+**Parameters:**
+
+```
+component?: id; plane?: id; kind?: frame|datum|dimension → items: [{kind, id, plane or sketch, component, record, text, references: [{kind: face|edge, body, name, path}], status, attention, frames}]: every frame, datum and plane dimension, then every dimension of an ordinary sketch that has a tolerance or is exact (sketch: the sketch's id; not with plane given), with the faces and edges it references by persistent name. attention says why one is on no face. Read-only.
+```
+
+</details>
+
+<a id="command-annotation.check"></a>
+
+<a id="check-annotations"></a>

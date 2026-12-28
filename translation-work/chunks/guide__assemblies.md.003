@@ -1,0 +1,128 @@
+The check behind it, `inspect.clearance`, does all of that in one call for any number of bodies,
+which suits scripts and agents checking a whole assembly:
+
+```json
+{"command": "inspect.clearance", "params": {"clearance": 1, "nearest": 2, "skip_within": "component"}}
+```
+
+It returns `overlaps` (pairs sharing at least `min_volume`, 0.01 mm³ by default, with the shared
+volume, area, box and centre), `near` (pairs closer than `clearance`, with the distance and the
+two nearest points; a contact sharing less than `min_volume` is listed here at 0 with its
+`overlap_mm3`), `nearest` (each body's `nearest` closest checked bodies, omitting pairs in
+`unchecked`) and `unchecked` (pairs whose overlap could not be worked out, with the reason and
+the non-boolean minimum `distance_mm` when computable).
+`against` limits the check to pairs with one
+body in `bodies` and the other in `against` (a call that leaves no pair, such as one body in `bodies`
+with no `against`, checks nothing, and the reply's `note` says so; `inspect.interference` does the same), and `skip_within` leaves out pairs inside one
+occurrence (`"occurrence"`) or one placed component, its subcomponents included
+(`"component"`): the parts of a bought component that touch by design. Distances are measured on
+the exact faces and edges; the meshes only rule out pairs that are too far apart, and the pairs
+left are checked in parallel. `inspect.interference` remains for the overlaps alone: it clears
+pairs whose meshes stay apart without intersecting them, intersects the rest in parallel, and
+returns after `budget_s` seconds (default 240) at most, listing the pairs it had no time for as
+not checked. `against: "*"` checks `bodies` against every other body. Each overlap
+says whether it is meant to be there (`intent`): `unintended`, or `intended:` and why, when a
+Combine takes both bodies, a screw sits in its tapped hole, or the pair was declared with a reason
+(`exclude_pairs: [["Bush", "Housing", "press fit"]]`, kept for the session).
+
+**Reviewing clashes over time.** An assembly is checked many times while it is being designed. The
+design can keep what you decided about each clash, so the next check only has to show what is
+different. There is no window for this yet; it works from commands, scripts and agents.
+
+```json
+{"command": "assembly.clash_review.set", "params": {"a": "Clash", "b": "Plate", "state": "accepted", "reason": "press fit"}}
+{"command": "assembly.clash_review.save_check", "params": {"clearance": 0.5}}
+{"command": "inspect.clearance", "params": {"review": true}}
+```
+
+`set` decides on a pair: `accepted` (the two are meant to meet), `to_fix` or `open`. Accepted is the
+same as **Mark intended**, so contacts marked before are accepted ones. As there, each side is a body
+or an occurrence, which means every body in it; a decision for the two bodies counts over one for an
+occurrence they are in. `save_check` checks the whole design and saves what it finds. With
+`review: true` the check says of each pair what became of it since:
+
+| State | Meaning |
+|---|---|
+| `new` | Not in the saved check, and nothing decided |
+| `changed` | Another volume, gap or place than the one decided on (or saved, when nothing was decided) |
+| `open`, `to_fix`, `accepted` | As it was, with this decision; `open` also when nothing was decided |
+| `fixed` | In the saved check, and measured clear now, or one of the two bodies is gone |
+| `not_checked` | In the saved check, and not measured by this one, with the reason |
+
+A pair is changed when the volume or gap differs by more than 1 % (and by more than the check's
+`min_volume` or `tolerance`), when the overlap is at another place of one of the bodies, or when the
+bodies moved against each other, both by more than 0.1 mm. So a cube that slides 5 mm along a plate
+is changed although it shares the same volume, and so is a bar turned in its frame until it hits the
+other two sides, while two parts that move together, or a shaft that turns in its bearing, are not.
+A changed pair keeps its decision and reason in view, and stays changed, also when the check is
+saved again, until you decide on it again.
+
+The check only reads. `set` and `save_check` are one undo step each. A renamed body keeps its
+decision, and so does each copy of a part. A body that is suppressed or whose feature fails, a
+check of other bodies or with a smaller clearance, or one that could not finish never makes a pair
+`fixed`. `assembly.clash_review.list` lists every decision.
+
+In the Interference window, **Copy as CSV** under the results puts the overlapping, too close and
+unchecked pairs on the clipboard, with volume, distance and location in millimetres.
+
+Mesh bodies (STL, 3MF and OBJ imports) are not checked by either command: each is listed in
+`unchecked` as `{a: name, b: null, reason: "mesh body: not checked"}`, so `count: 0` or an empty
+`overlaps` is not mistaken for "no overlap" when a mesh body was in the design. A pair with an
+open body (a surface body or an open shell) that touches or lies inside the other body is listed
+the same way, with the reason `open body: not checked`, since an open body encloses no volume.
+
+**Gear**, **Rack and Pinion** and **Screw** (on the **ASSEMBLE** panel) are motion links whose
+ratio comes from the parts rather than a typed number:
+
+- **Gear** (`joint.gear {a, b, ra, rb}`) couples two joints that turn. Joint 2 turns ra/rb as far
+  as joint 1, the other way round; **Internal gear** (one of them is a ring gear) turns both the
+  same way. Pick the round face of each gear, such as its pitch cylinder, or type the radii. Tooth
+  counts work as well as radii, since only their proportion counts. Picking a gear's face also
+  chooses the joint that gear turns on.
+- **Rack and Pinion** (`joint.rack_pinion {a, b, radius}`) couples a joint that turns with one
+  that slides: the rack travels the pinion's pitch radius times its turn in radians (r·θ). Either
+  joint may drive the other. In `joint.list` the ratio is given per degree, as for any link between
+  an angle and a distance.
+- **Screw** (`joint.screw {joint, pitch}`, or `{a, b, pitch}` for a revolute joint and a slider)
+  advances `pitch` per turn. A cylindrical joint is a screw on its own: its turn drives its travel.
+  The thread is right-handed; **Reverse** makes it left-handed.
+
+A radius or pitch may be an expression of the design's parameters, and a picked face is found
+again whenever the design changes. Change the parameter or the gear's diameter, and the ratio
+follows. The new link leaves the driven joint where it is, so teeth modelled in mesh stay in mesh.
+**Reverse** turns the driven joint the other way, for joints whose axes point opposite ways.
+Redefining a link (`link: i`, such as turning it the other way with **Reverse**) also leaves the
+driven joint where it is, so the gears stay in mesh at the pose they are in. These
+couplings are motion links, so they work in closed loops, with contact sets and in motion studies:
+a rack can push the piston of a slider-crank, or a pinion can steer through a rack and its tie
+rods. Drive the joint that drives the coupling (joint 1, the pinion, or the screw's turn), not the
+driven one. A joint follows one link at most, and a coupling that would drive its own driver is
+refused. `joint.list` lists each coupling's definition under `links` with an `error` when it can't
+be worked out (the picked face is gone); the link then keeps its last ratio.
+
+**Cam** (`joint.cam {a, b, profile}`, on the **ASSEMBLE** panel) makes a follower ride a cam. The
+cam turns on a revolute joint (a); the follower is a slider (b, a translating follower such as a
+valve tappet) or a revolute joint (b, an oscillating follower such as a rocker arm). The profile
+is the cam's outline in a plane square to its axis: a closed profile of a sketch in the cam's
+component, or the cam's edges picked on its body (one click on an edge takes the closed loop it is
+on in that plane). The follower is:
+
+- a **Knife edge**: a point on the cam;
+- a **Roller** of a radius, typed or taken from the roller's round face (picking that face also
+  says where the roller is);
+- a **Flat face** square to a slider's line, such as a bucket tappet.
+
+A translating follower's line runs along its slider's axis, through its **Tip** when one is picked
+(its knife's point or its roller's centre), so a follower offset from the cam's axis rides the
+right flank. An oscillating follower needs its tip, or its roller's face, to know its arm. The
+follower rides the cam from the side it is on (**Other side** takes the other one). The follower's
+travel over a turn of the cam is worked out from the profile and kept with the link, one value a
+degree with a smooth curve between them that never overshoots its samples. It is worked out again
+whenever the design changes: change the cam's sketch, a parameter or the roller, and the follower
+follows. Like the gears, the new link leaves the follower where it is (model it touching the cam),
+and the cam is a motion link: it drives in **Drive Joints**, plays in motion studies, works in
+closed loops (a tappet can be the piston of a slider-crank) and stops at contact sets. The profile
+may also be on the grounded part, with the follower's guide on a turret that the cam joint turns.
+`joint.list` gives a cam's link `lift` (the follower's lowest and highest values and its rise)
+instead of a ratio. A profile that is not closed, a line or an arm that misses the cam somewhere,
+a follower that would jump, and axes that are not square or parallel are refused.

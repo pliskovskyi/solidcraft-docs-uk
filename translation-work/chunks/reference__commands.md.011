@@ -1,0 +1,92 @@
+#### Tips and common mistakes
+
+- **Do** raise the center above the face for a shallower seat. With a 0.500 in ball and the center 0.1 in above the top face, the seat is 0.15 in deep and about 0.46 in across.
+- **Don’t** put the center below the face for a ball seat. The pocket then goes deeper than half the ball and is narrower at the top than inside: an undercut a ball end mill can’t cut.
+- **Do** use Diameter when the print gives a ball diameter. Switching Size converts the value for you.
+- **Do** type the unit with the number when the print uses another unit. In a millimetre design, typing 0.5 in enters 12.7 mm.
+- **Don’t** forget a ball seat cut this way is a full sphere shape. For a drilled seat with a drill point or a flat bottom, use [Hole](#command-solid.hole).
+
+<a id="see-also-5"></a>
+
+#### See also
+
+[Cylinder](#command-solid.cylinder) and [Box](#command-solid.box) place the same way. [Revolve](#command-solid.revolve) makes a ball end that blends into a turned profile.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| radius | expr | Yes |  |
+| diameter | expr | Yes |  |
+| center | [x,y,z] | No | numbers in mm or length expressions; default: the origin |
+| operation | new\|join\|cut\|intersect\|new_component | No | new_component: the new body in a new component under the active one, which stays active; the feature belongs to that component |
+| component_name | string | No | with new_component: the component's name; default Component1, Component2… |
+| new_component | bool | No | true: as operation new_component; false, in timeline.redefine: take the feature out of the component it started |
+| touching |  | No |  |
+| keep_removed | bool | No | as solid.extrude's |
+| targets | [body] | No |  |
+| name | string | No | the feature's name in the timeline; default: a numbered name such as Fillet1 |
+| body_name | string | No | the new body's name: the first of body_names |
+| body_names | [string] or one string | No | the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them |
+| all_bodies_touched | bool | No | the window's All. True with no targets: a Join, Cut or Intersect takes no default of the command's own, such as the body a profile's face is on or only the shown bodies, and changes every body it touches at each rebuild, hidden or not; a command with no such default works as without it |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `solid.sphere`
+
+**Parameters:**
+
+```
+radius | diameter: expr; center?: [x,y,z] (numbers in mm or length expressions; default: the origin); operation?: new|join|cut|intersect|new_component (new_component: the new body in a new component under the active one, which stays active; the feature belongs to that component), component_name?: string (with new_component: the component's name; default Component1, Component2…), new_component?: bool (true: as operation new_component; false, in timeline.redefine: take the feature out of the component it started), touching?, keep_removed?: bool (as solid.extrude's), targets?: [body]; name?: string (the feature's name in the timeline; default: a numbered name such as Fillet1); body_name?: string (the new body's name: the first of body_names); body_names?: [string] or one string (the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them). A body name has at most 128 characters and no control character (a line break, a tab); all_bodies_touched?: bool (the window's All. True with no targets: a Join, Cut or Intersect takes no default of the command's own, such as the body a profile's face is on or only the shown bodies, and changes every body it touches at each rebuild, hidden or not; a command with no such default works as without it)
+```
+
+</details>
+
+<a id="command-solid.torus"></a>
+
+<a id="torus"></a>
+
+### Torus
+
+**Command group:** SOLID › CREATE
+
+Make a ring with a round section: an O-ring, a round handle, or, with Cut, a round-bottom groove around a shaft or boss. You set two radii and the center point.
+
+<a id="before-you-start-6"></a>
+
+#### Before you start
+
+- You don’t need a sketch or a body. A torus can start a new design.
+- The ring lies flat around the Z axis, centered on the point.
+- Both sizes are radii, not diameters. Major radius runs from the center to the middle of the ring’s section. Minor radius is the radius of the section itself.
+- To model an O-ring from its inside diameter (ID) and cross-section (CS): Major radius = ID ÷ 2 + CS ÷ 2, and Minor radius = CS ÷ 2.
+
+<a id="options-6"></a>
+
+#### Options
+
+| Choice in the dialog | Meaning | Example or reason to choose it |
+|---|---|---|
+| Point | A vertex, edge, face or point for the center. Leave it empty to use X, Y and Z. | The center of a boss’s end face. |
+| Major radius | From the center of the ring to the middle of its section. It starts at 20 mm. | 0.5625 in for an O-ring 1.000 in ID × 0.125 in CS. |
+| Minor radius | The radius of the round section. It starts at 5 mm. Keep it smaller than Major radius. | 0.0625 in for a 0.125 in cross-section. |
+| Placement, X, Y, Z | Placement is always Center. X, Y and Z set the center when no point is picked. | 0, 0, 0. |
+| Operation | It starts at New Body. New Body makes a separate body. Join adds it to a body it touches. Cut takes it out. Intersect keeps only the material inside both. | New Body for an O-ring. Cut for a round-bottom groove. |
+
+<a id="try-it-model-an-o-ring"></a>
+
+#### Try it: model an O-ring
+
+1. In a new design, click Torus.
+2. For an O-ring 1.000 in ID × 0.125 in CS, set Major radius to 0.5625 in and Minor radius to 0.0625 in.
+3. Leave X, Y and Z at 0 and Operation at New Body. Click OK.
+4. The ring lies flat around the Z axis: 1.000 in inside, 1.250 in outside, 0.125 in thick.
+
+<a id="tips-and-common-mistakes-6"></a>
+
+#### Tips and common mistakes
+
+- **Do** halve the sizes on the print. An O-ring is called out by ID and cross-section diameter; the dialog wants radii.
+- **Don’t** use a Cut torus for an O-ring gland. A standard gland has a flat bottom and square walls sized from the O-ring maker’s table; sketch it and use [Revolve](#command-solid.revolve) instead.
+- **Do** type the unit with the number when the print uses another unit. In a millimetre design, typing 0.5625 in enters 14.2875 mm.
+
+<a id="see-also-6"></a>

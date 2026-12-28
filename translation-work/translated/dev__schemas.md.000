@@ -1,0 +1,86 @@
+# Схеми команд
+
+Кожна команда має схему вхідних та вихідних даних (JSON Schema 2020-12), які генеруються за допомогою `schemars` із двох типів Rust:
+
+- **контракт**: тип параметрів, що перевіряється перед обробником (див. `crates/engine/src/schema/mod.rs`); якщо рівень перевірки сесії встановлено як попередження або суворий, про неправильно написаний ключ або значення неправильного типу буде повідомлено, або ж їх буде відхилено, замість того, щоб мовчки проігнорувати;
+- **тип відповіді**: те, що повертає успішний виклик.
+
+`engine.describe` та інструмент MCP `describe_command` обслуговують обидва типи, тому агенти та скрипти зчитують точні параметри команди, а не вгадують їх із текстового опису.
+
+## Коли перевірка завершується невдало
+
+Тести у `crates/engine/tests/unit/schema/coverage_tests.rs` підказують, що робити. Команда без схем наразі викликає лише попередження (тест виводить список); це стане обов’язковою вимогою, щойно зменшиться черга PR, тому додавайте обидві схеми для нових команд уже зараз. Встановіть `SOLIDCRAFT_SCHEMA_RULE_STRICT=1`, щоб перевірка на відсутність схеми завершувалася помилкою вже сьогодні.
+
+- **"`x.y` has no input or output schema"** (або «no input schema», «no output schema»): нова команда. Додайте те, чого їй бракує, як описано нижче. Не додавайте її до `schema/unconverted.txt`: цей список містить лише ті команди, які існували до запровадження цього правила.
+- **"`x.y` has its schemas now: remove its line from unconverted.txt"**: ви конвертували стару команду. Видаліть рядок із нею.
+- **"`x.y` is a planned! placeholder, which needs no line in unconverted.txt"**: видаліть рядок із нею.
+- **"unconverted.txt names commands that don't exist"**: команду було видалено або перейменовано. Видаліть рядок із нею.
+- **"unconverted.txt must be sorted, each id once"**: зберігайте список у байтовому порядку (`LC_ALL=C sort`).
+- **"`x.y` ran with an unknown key in strict"** або **"`x.y` should refuse with …"**: вона має контракт, але її `run` не є `crate::checked!("x.y", <its handler>)` (крок 5): обгортка відсутня або вказує ідентифікатор іншої команди.
+
+## Написання контракту
+
+### 1. Перелічіть ключі, які зчитує обробник
+
+Ключі контракту — це виключно ті ключі, які зчитує обробник, не більше і не менше. Перегляньте обробник і все, куди він передає `p`:
+
+- прямі зчитування: `p.get("k")`, `params::expr(p, "k")`, `req_expr`, `str_`, `num`, `bool_`, `vec3`, `string_list` тощо;
+- `features::add_feature` (кожна команда побудови елемента) зчитує `name`, `body_name`, `body_names` та `participants`: візьміть їх за допомогою [`FeatureCommon`](#shared-types). Те, що змінює `participants`, залежить від елемента, а для деяких він не змінює нічого в результаті: перевірте, де обчислюється елемент (`crates/doc/src/eval.rs`). `participants` бере свій опис із `FeatureCommon`, спільного для всіх елементів, тому вкажіть, що він робить для конкретного елемента, в іншому місці: там, де він та інший ключ перевизначають одне одного (параметр `targets` примітива поступається йому; параметр `targets` видавлювання (**Extrude**) перевизначає його), в описі цього ключа; там, де він не має ефекту, у підсумку або в описі ключа, який він, здавалося б, мав змінити (параметр `bodies` обмежувального твердого тіла (**solid**)). Елемент, який не створює тіло (**body**) (масштабування), натомість сам оголошує `name` та `participants`, оскільки `body_name` та `body_names` нічого б не зробили; допоміжна вісь, точка або площина (**plane**) «сплющує» `ConstructionCommon` або `PlaneCommon`, які містять лише ці два параметри. Він зберігає `participants`, оскільки `timeline.redefine` повертає власні параметри елемента назад, хоча для масштабування це також нічого не змінює; про це сказано в його власному описі. Для примітивів (паралелепіпед, циліндр, сфера, тор, конус) `add_feature` також зчитує `targets`; новий примітив має приєднатися до зіставлення `primitive` у `add_feature_in`, а його контракт оголошує `targets`. Команди, які об'єднують тіла, зчитують `operation` (і зазвичай `targets`) у своїх власних обробниках;
+- ключі, що зчитуються навколо команди: `frames::to_local` зчитує `body` (та `face_body`) для команд, які приймають виділені об'єкти;
+- `live`, для команди з `.live(…)` (на сьогодні це `sketch.drag` та `sketch.edit_text`): виклик із `live: true` переходить до live-виконавця, якого `checked!` не обгортає, тому live-виклики ще не перевіряються. `sketch.drag` та `sketch.edit_text` мають свої контракти (де `live` оголошено як необов'язковий `bool`), і їхні live-виклики не перевіряються. Нова команда, яка потребує live-виконавця, отримує свій контракт у такий самий спосіб; зазначте в її pull request, що її live-виклики не перевіряються.
+
+Ключ, який обробник зчитує лише в певних ситуаціях (ключі тонкої стінки з `thin: true`), усе одно є полем; у його описі вказано, коли він застосовується. Контракти не перевіряють комбінації ключів (`sketch` із `face`); це робить обробник.
+
+### 2. Помістіть його в модуль для файлу його команди
+
+Контракти для `cmd/features.rs` знаходяться у `schema/features.rs`, для `cmd/inspect.rs` — у `schema/inspect.rs` і так далі, кожен зі своїми тестами у файлі поруч із ним (`schema/features_tests.rs`). Для першого контракту файлу команди створіть модуль і додайте його рядок `pub mod`, відсортований, у розділі «The contracts, by command file» у `schema/mod.rs`. Новий модуль починається так (залиште імпорти, які він використовує):
+
+```rust
+//! Contracts and result types for the commands in `cmd/wedge.rs`.
+
+use schemars::JsonSchema;
+use serde::{Deserialize, Serialize};
+
+use super::types::{FeatureCommon, LengthExpr, OperationParam, PointExpr3, StringList, feature_common, present};
+
+// …the parameters and reply types…
+
+#[cfg(test)]
+#[path = "wedge_tests.rs"]
+mod tests;
+```
+
+### 3. Напишіть тип параметрів
+
+```rust
+/// Add a wedge primitive.
+#[derive(Debug, Deserialize, JsonSchema)]
+#[schemars(deny_unknown_fields)]
+pub struct WedgeParams {
+    /// Size along X.
+    pub length: LengthExpr,
+    /// Size along Y.
+    pub width: LengthExpr,
+    /// Height at the thick end, along Z.
+    pub height: LengthExpr,
+    /// The wedge's minimum corner. Default: the origin.
+    #[serde(default, deserialize_with = "present", skip_serializing_if = "Option::is_none")]
+    #[schemars(with = "PointExpr3")]
+    pub corner: Option<PointExpr3>,
+    /// How the wedge combines with existing bodies. Default: new.
+    #[serde(default)]
+    pub operation: Option<OperationParam>,
+    /// The bodies a join, cut or intersect works on. Default: every body in the feature's
+    /// component, not its sub-components (an intersect removes those the wedge doesn't meet).
+    /// Ignored when `participants` lists bodies.
+    #[serde(default)]
+    pub targets: Option<StringList>,
+    #[serde(flatten, deserialize_with = "feature_common")]
+    pub common: FeatureCommon,
+}
+```
+
+- **Описи — це документація.** Doc-коментар структури — це підсумок команди, а doc-коментар кожного поля — це його опис у схемі, тому не пишіть у цих рядках нічого іншого. Вкажіть одиниці вимірювання (**units**) або форму, значення за замовчуванням (`Default: …`) і випадки, коли ключ ігнорується. Пишіть для того, хто має лише схему. Перевіряйте, що робить кожне значення там, де обчислюється елемент (`crates/doc/src/eval.rs` та ядро), а не лише те, як його зчитує обробник: обмеження, яке накладається під час обчислення (параметр `minor` тора має бути меншим за його `major`), або ключ, який він ігнорує, мають бути в описі. Наприклад, параметр `factor` масштабування не має ефекту, якщо задано `factors`, хоча він усе одно має обчислюватися.
+- **Обов'язковий чи необов'язковий** залежить від обробника: ключ, без якого він не може обійтися, є звичайним полем; будь-який інший — це `#[serde(default)] Option<T>`.
+- **`null`:** загальні зчитувачі (`str_`, `num`, `bool_`, `expr`, `string_list`) зчитують `null` як відсутній, що відповідає звичайному `#[serde(default)] Option<T>`. Зчитувачі, які самі аналізують `p.get(k)` (`features::feature_sketch`, `features::profiles`, списки вибору), відхиляють `null`; для таких ключів використовуйте `#[serde(default, deserialize_with = "present", skip_serializing_if = "Option::is_none")]` разом із `#[schemars(with = "T")]`. Тоді ключ може бути відсутнім, але не `null`, схема не має гілки `null`, а `skip_serializing_if` зупиняє публікацію `schemars` значення `default: null`, яке сама схема відхилила б.
+- **Використовуйте спільний тип** для кожного значення, якому він підходить (див. нижче), замість `String` або `f64`: спільні типи приймають саме те, що приймають зчитувачі обробників, видають повідомлення обробників і публікують відповідну схему.

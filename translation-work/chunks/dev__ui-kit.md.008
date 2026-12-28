@@ -1,0 +1,84 @@
+## Navigation board dimensions
+
+`Navbar_Bar` / `Navbar_Settings` and their dark boards own this composition.
+`navigation_bar_view::paint_row` paints both callers; the editor supplies selection,
+canvas availability and drag interactions. Its stage publishes `prefs:navbar:stage`;
+`prefs:navbar:bar` exposes the positioned bar inside it. Existing `nav:*` and editor
+slot/tile/add/appearance targets retain their identities.
+
+| Board specimen | Logical points / state | Authority |
+| --- | --- | --- |
+| Bar 1, 6 | Regular: 32 button, 18 icon, 7 button radius, 40 outer height, 10 bar radius. Compact: 26 / 16 / 6 / 34 / 9 | `NavigationMetrics::for_size`, `height` |
+| Bar 1 | Border 1, padding 3, gap 2, bottom offset 7; separator width 1 + two 4 margins, height 18 | `NAV_BORDER/PADDING/GAP/BOTTOM/SEPARATOR/SEPARATOR_HEIGHT` |
+| Bar 2 | Menu padding left 7 / right 6, gap 5, chevron 12; medium text 12.5 | `NAV_MENU_LEFT/RIGHT/GAP`, `NAV_CHEVRON/TEXT` |
+| Bar 3 | Hover / press and open / latched; focus outline 2 with offset 1 | `navigation_visual`, `navigation_fill`, `NAV_FOCUS_WIDTH/OFFSET`; `nav_hover`, `nav_press`, `selected_bg`, `form_primary` |
+| Bar 5 | Menu width follows its content and available viewport; row density, headings, padding, radius and shadow follow the shared menu's theme tokens and frame | `Item`, `Menu::popup`, `Menu::frame`, `Container::menu_frame` |
+| Bar 6 | Left / Centre / Right, 12 edge inset | `Position`, `NAV_EDGE`; legacy bottom / bottom_left / bottom_right deserialize as centre / left / right |
+| Bar 7 | More button follows the selected size; its shared menu measures content width; value text drops before labels and overflow | `NavigationMetrics`, `nav_bar_layout::measure`, `Menu::popup` |
+| Bar 8 | Idle fade 45%, hidden 0%, restored 100%; hide-mode fade in 120ms | `navigation_opacity`, `NAV_IDLE_OPACITY/FADE_SECONDS` |
+| Bar 9 | Tooltip delay 800ms, gap 6, padding (8,5), radius 6; 12 medium text, 11 mono key, 15 key line height | `NAV_TOOLTIP_DELAY/POPUP_GAP`, `navigation_tooltip`; `nav_tip/tip_ink/tip_key_border` |
+| Bar 10 | Render's product view hides Selection mode, which its pick filter sets; Render's result and flat canvases hide Orbit, Spin, Look at, Projection, Visual style and Selection mode, retaining Home and Display; an open sketch hides Selection mode | `Slot::available`, `canvas_caps`, `navigation_bar_view::shows` |
+| Bar 11 | Context menu width follows its content and available viewport; bar has Customise / Hide / Reset, slot has Remove | `Item`, `Menu::context_items`, `nav_bar::context_items` |
+| Settings 1, 8 | Stage height 96, radius 8, padding 12 inside its 1 border; a miniature of the 3D view (the view's gradient and grid colours); the bar follows the chosen anchor (side and top or bottom edge) live, and the slot count sits beside it on the side facing the view's middle | `NAV_STAGE_HEIGHT/RADIUS/INSET`, `navigation_stage`, `editor_layout` |
+| Settings 5 | Position is one picker of six anchors on a miniature of the view (`prefs:navbar:anchor:0..5`, top row then bottom row); the separator source is a dashed chip at the end of the Available heading, apart from the button tiles | `navigation_anchor_picker`, `navigation_separator_source` |
+| Settings 1–3 | Standard settings section and full-width detail card; actions stay on one line, with name truncation before icon-only actions | `settings_section`, `settings_card`, `inspector_header_layout` |
+| Settings 4, 5 | Marker 2×24 radius 1; ghost 70%, dragged tile 55%, hidden slot 40% and dashed border | `insertion_marker_with_ink`, `NAV_MARKER_HEIGHT/GHOST_OPACITY/TILE_DRAG_OPACITY/HIDDEN_OPACITY` |
+| Settings 6 | Enabled Add buttons answer with “Remove a slot to add another.” at the 16-slot cap | Pure list operations in `navigation_bar.rs`; `warning` |
+| Settings 7 | Standard form label column, control height, segment typography and fills; kit dropdown fallback at narrow widths | `settings_form`, `row`, `segmented`, default `Segments` |
+| Settings controls | Standard checkbox, Normal buttons, icon buttons, divider and hints. Custom tile content height 30 + two 1 borders = 32 outer; Add 22 | `checkbox`, `button`, `icon_button_at`, `divider`, `Text::Hint`, `NAV_TILE_HEIGHT/ADD` |
+
+The custom tiles use CSS content-box sizing. Their rendered outer height is
+32 points, including the two border pixels around their declared height of 30.
+Editor menu slots also include a transparent one-point border, unlike live menu
+buttons. Their geometry and icon padding include it while reusing the same painter.
+Ordinary choice rows use the app's standard segmented control and its narrow-width dropdown fallback.
+
+Colours shared with the boards use `dialog_body` (window/popup), `dialog_footer`
+(inspector), `dialog_border`, `dialog_rule`, `control_border`, `form_ink`, `form_dim`
+and `selected_bg`. Additional `nav_*` roles above, plus `nav_field`,
+`nav_viewport` and `nav_dim`, have light/dark defaults in
+`crates/theme/src/palettes.rs`. They are ordinary `solidcraft-theme/1` colour keys:
+import, export and palette cache identity all include them through `theme_files.rs`.
+Files omitting them retain their base palette, including older exported themes.
+Semantic selection/action ink reuses measured `form_primary`, and the slot-cap notice
+reuses measured `warning`; neither has a navigation-specific duplicate. The colour-vision
+groups measure them together against the dialog ground. Remaining navigation colours
+are neutral surfaces/ink, with explicit reasons in `NO_MEANING`. Popup elevation comes
+from `Container::menu_frame`, not a navigation-owned shadow: its (0,14) offset, 36 blur
+and app-bar colour at 18% replace the board's (0,4), 16 blur and 10%/30% shadow.
+
+The default is Regular/Centre; saved Compact values stay Compact. `slots` remains
+a plain list of IDs; optional `slot_options: {"visual_style":{"shows":"icon_and_value"}}`
+stores menu presentation independently of global button labels. Missing Visual style
+options mean Icon only, and missing Selection mode options Icon and value; Display has no current value and remains Icon only.
+The menus that hold a setting (a slot with `value_icons`) show its icon on the button: Visual style the
+style's, Selection mode the mode's (`SELECTION_MODE_ICONS`).
+
+Board regression checks live in the existing test modules:
+
+- `navigation_bar_tests.rs`: `navigation_board_metrics_and_state_colors_are_shared_in_both_themes`,
+  `navigation_board_popup_width_includes_its_border_and_padding`,
+  `navigation_board_position_aliases_migrate_and_editor_alignment_follows_position`,
+  `navigation_board_drops_menu_value_text_before_folding_slots`.
+- `theme_files.rs`: `navigation_board_colours_are_themeable_and_roundtrip_on_both_bases`.
+- `prefs.rs`: `navigation_bar_preview_stage_follows_position_live`; the existing narrow-width
+  regression also checks unelided text bounds at 1600, 880, 640, 600 and 480 points.
+  The existing drag regression covers removal into empty stage space as well as outside the stage.
+- The existing pointer/state, shared-painter, context-menu and canvas-availability tests
+  follow the board's changed states, editing borders, menu split and hidden slots.
+  The tool-cursor regression uses its Navigation preference because Display no longer lists it.
+  `tool_cursor.rs::navigation_preference_restores_tool_badge_on_cancel_and_defaults` covers
+  the relocated setting's snapshot and page defaults.
+  Runtime icon discovery visits More at narrow width, retaining Preferences page coverage.
+
+## Type
+
+The kit sets type through `ui_kit::type_face`: the weights (`medium`, `semibold`, `bold`,
+`RichTextExt`), the family and fallback names a host installs its faces under, the script checks
+and the on-demand CJK font state. It holds no font data. Host contract: before the kit draws, the
+context's fonts bind the weight families. A host with faces of its own binds them in its
+definitions (SolidCraft's look, `solidcraft_look::fonts`, installs IBM Plex at four weights; `with_weight_families`
+binds any it leaves out); a host with none calls `type_face::install_weight_families(ctx)` once,
+which replaces the definitions with egui's defaults, and the kit draws every weight with those
+faces. Without either, egui finds no face for the weight families and draws no glyphs for
+weighted text.

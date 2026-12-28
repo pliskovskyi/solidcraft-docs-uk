@@ -1,0 +1,140 @@
+### Propagate Changes
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| path | the design that changed | Yes | .sc |
+| root | a folder scanned recursively for the designs above it | Yes | see inspect.where_used |
+| dry_run | bool | No | default true: evaluate each update in memory, report what it would do and write nothing |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `assembly.propagate`
+
+**Parameters:**
+
+```
+path: the design that changed (.sc); root: a folder scanned recursively for the designs above it (see inspect.where_used); dry_run?: bool (default true: evaluate each update in memory, report what it would do and write nothing); max_depth?: levels of parents, 1 to 256 (default 32) → steps [{path, depth, status, updated, unchanged, warnings, saved, error?}] in bottom-up order (children before parents, each design once), direct, transitive, saved, problems, scanned, truncated, unreadable?, unreadable_count? (designs under root whose links could not be read, so a parent may be missing; left out when none), warnings. Without dry_run each design above `path` is opened on its own, its links updated as component.update_links does (so a design is read after the designs it links were saved), and saved; the design open in this session is not replaced or changed, and is skipped (status skipped) when it is one of them, as is a design another tab or app has open or one a newer SolidCraft saved, or one with a link an importer plugin reads (its code runs only with the user's go: use component.update_links in the app). A dry run opens each design in a session of its own and shows its steps as a real run would find them (status planned, or failed or skipped with the reason; warnings carry joint conflicts and features that would fail), each design read as it is on disk. A design with a link it cannot read, or whose update makes a feature fail that did not fail before, is not saved and is named in steps (status failed); the designs that link a failed or skipped design are not updated either (status skipped, named in a warning), the others go on. A signed design loses its signature's coverage when saved (a warning says so). A cancelled run may already have saved the first designs in bottom-up order: a dry run shows what is left. The folders must be allowed for writing as well as reading
+```
+
+</details>
+
+<a id="command-assembly.constraint.edit"></a>
+
+<a id="edit-constraint"></a>
+
+### Edit Constraint
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| constraint | id\|name | Yes | a joint made with assembly.constraint.create |
+| type | a rule as assembly.constraint.create takes it | No | the references it has must fit it; the gap carries over |
+| offset | the gap | No | mm or an expression |
+| angle | an angle rule's angle | No |  |
+| flip | true turns b over | No | from the new rule's way after a type change, else from how it faces now |
+| name |  | No |  |
+| suppressed |  | No |  |
+| quiet |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `assembly.constraint.edit`
+
+**Parameters:**
+
+```
+constraint: id|name (a joint made with assembly.constraint.create); type?: a rule as assembly.constraint.create takes it (the references it has must fit it; the gap carries over); offset?: the gap (mm or an expression); angle?: an angle rule's angle; flip?: true turns b over (from the new rule's way after a type change, else from how it faces now); name?; suppressed?; quiet?; center_faces?: a mate between two planar faces only: true brings the two faces' centres together, false leaves b where it is in the plane (refused for any other rule or reference). Changed as joint.edit changes a joint: its values start again where its parts are → conflicts, errors, dof, fixed as joint.edit
+```
+
+</details>
+
+<a id="command-assembly.intended_contact.add"></a>
+
+<a id="mark-contact-intended"></a>
+
+### Mark Contact Intended
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| reason | why the two are meant to touch or overlap | Yes | not blank, at most 500 characters |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `assembly.intended_contact.add`
+
+**Parameters:**
+
+```
+a, b: a body's name, or an occurrence's id or name (every body under it); reason: why the two are meant to touch or overlap (not blank, at most 500 characters) → contact {a, b: {body? | occurrence?, name, found}, reason}, replaced (the pair was saved already and took the new reason), count. Saved in the design: inspect.interference then gives the pair the intent "intended: declared (reason)" and inspect.clearance lists it under `intended`, apart from the clashes to fix. One undo step
+```
+
+</details>
+
+<a id="command-assembly.intended_contact.remove"></a>
+
+<a id="remove-intended-contact"></a>
+
+### Remove Intended Contact
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `assembly.intended_contact.remove`
+
+**Parameters:**
+
+```
+a, b: the pair as saved, in either order: a body by the name saved, an occurrence by its id or its name (each side is read first as add reads it, a body's name before an occurrence's; a side the design no longer has is named by what was saved, so a broken contact can be removed) → removed {a, b, reason}, count. One undo step
+```
+
+</details>
+
+<a id="command-assembly.intended_contact.list"></a>
+
+<a id="list-intended-contacts"></a>
+
+### List Intended Contacts
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `assembly.intended_contact.list`
+
+**Parameters:**
+
+```
+→ contacts: [{a, b: {body? | occurrence?, name, found}, reason}] in the order saved; a side whose body or occurrence the design no longer has is found: false and matches nothing
+```
+
+</details>
+
+<a id="command-assembly.clash_review.set"></a>
+
+<a id="decide-on-clash"></a>
+
+### Decide on Clash
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| state | "accepted"\| "to_fix" \| "open" | Yes | meant to meet: the pair becomes an intended contact, as assembly.intended_contact.add saves it; not settled |
+| reason | why | No | at most 500 characters; needed to accept a pair; left out, a pair decided the same way before keeps its reason |
+| clearance | mm | No | gaps below this are saved with the decision; default the last saved check's, else 0 |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `assembly.clash_review.set`
+
+**Parameters:**
+
+```
+a, b: a body's name, or an occurrence's id or name (every body under it); state: "accepted" (meant to meet: the pair becomes an intended contact, as assembly.intended_contact.add saves it) | "to_fix" | "open" (not settled); reason?: why (at most 500 characters; needed to accept a pair; left out, a pair decided the same way before keeps its reason); clearance?: mm (gaps below this are saved with the decision; default the last saved check's, else 0) → decision {a, b: {body? | occurrence?, name, found}, state, reason?}, replaced (the pair had a decision before), removed? (a pair whose part is gone can only be set to open, which takes its decision out), findings (how many overlaps and gaps the two sides have now), count. The overlap or gap the pair has now is saved with the decision: inspect.clearance with review: true says "changed" once it is another one, until the pair is decided again. A decision for two bodies counts over one for an occurrence they are in. One undo step
+```
+
+</details>
+
+<a id="command-assembly.clash_review.save_check"></a>
+
+<a id="save-clash-check"></a>

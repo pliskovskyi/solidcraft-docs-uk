@@ -1,0 +1,64 @@
+### Insert Gear
+
+**Command group:** SOLID › INSERT
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| module |  | Yes | mm |
+| teeth |  | Yes | 6..1000 |
+| pressure_angle |  | No | deg, default 20 |
+| face_width |  | No | mm |
+| profile_shift |  | No |  |
+| backlash |  | No | mm |
+| flank_points |  | No | 2..64, default 8: the profile accuracy |
+| clearance |  | No | 0..0.6 of the module, default 0.25: how far the roots lie below the dedendum line |
+| backlash_direction |  | No | thinner, the default: the backlash comes off the teeth; thicker: it is added, for a mate that carries the clearance |
+| internal |  | No | bool: a ring with its teeth inward; no profile shift |
+| rim_thickness |  | No | mm, internal only, default 2 × module |
+| bore_diameter |  | No | mm, external only: an axle hole |
+| bore_offset |  | No | mm: the hole's centre along +X |
+| helix_angle |  | No | deg, -45..45, default 0: teeth twisted over the face width, positive right-hand |
+| double_helical |  | No | bool, external only: two mirrored halves |
+| name |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `gear.insert`
+
+**Parameters:**
+
+```
+module (mm), teeth (6..1000), pressure_angle? (deg, default 20), face_width? (mm), profile_shift?, backlash? (mm), flank_points? (2..64, default 8: the profile accuracy), clearance? (0..0.6 of the module, default 0.25: how far the roots lie below the dedendum line), backlash_direction? (thinner, the default: the backlash comes off the teeth; thicker: it is added, for a mate that carries the clearance), internal? (bool: a ring with its teeth inward; no profile shift), rim_thickness? (mm, internal only, default 2 × module), bore_diameter? (mm, external only: an axle hole), bore_offset? (mm: the hole's centre along +X), helix_angle? (deg, -45..45, default 0: teeth twisted over the face width, positive right-hand), double_helical? (bool, external only: two mirrored halves), name? → component, occurrence, name, pitch/base/tip/root diameters
+```
+
+</details>
+
+<a id="command-parts.fastener"></a>
+
+<a id="insert-fastener"></a>
+
+### Insert Fastener
+
+**Command group:** SOLID › INSERT
+
+Read the [solid features guide](../guide/features.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `parts.fastener`
+
+**Parameters:**
+
+```
+the Insert Part dialog's command (same as parts.insert): family, size? (default with at or picks: the size the first hole was made for), length?, at?|picks?|point?+direction? (from the shank's tip toward the head)|placements? (many free poses, no joints), parent?, flip?, name?, material?, auto_length? (length from the hole's stack), min_engagement_d?, washer_thickness_mm?, through_bolt?
+```
+
+</details>
+
+<a id="command-file.insert_step"></a>
+
+<a id="insert-step"></a>

@@ -1,0 +1,135 @@
+At **Curvature (G2)**, **Radius** sets the same contact setback as a circular fillet of that radius,
+and it keeps the value typed when you switch Continuity. Where two
+planes meet at a right angle, the setback equals the entered value. On a curved
+face, the setback can differ even at a right angle. Curvature varies across the round.
+Reduce and Taper to Fit are unavailable for this type.
+
+On a straight edge between planes, the G2 section has the same area as the circular
+section. With perpendicular ends, both rounds therefore remove the same volume at a
+convex edge or add the same volume at a concave edge. With sloped ends the volumes
+can differ.
+
+Scripts and MCP use the same command, for example on a 20 mm box:
+```json
+{"command": "solid.fillet", "params": {"edges": [[20, 0, 10]], "radius": 2, "type": "curvature"}}
+```
+`type: "g2"` is an alias. Existing fillets still default to circular, constant-radius G1 blends.
+
+**Two distances** gives each adjacent face its own setback on straight edges between
+planes and circular rims between a cylinder and its cap. The conic is tangent to both
+faces and becomes circular when the distances are equal. Distance 1 starts on the
+more upward-facing face. **Flip sides** exchanges the two setbacks.
+
+To round several edges at different radii in one fillet (where rounding them one after another
+cannot meet at their shared corners), scripts give `edge_radii`: one radius per picked edge, in
+the order of `edges`. `radius` stays the nominal radius (usually the first). It takes a constant,
+exact, rolling-corner, mitred fillet of the picked edges alone (`tangent_chain: false`); with any
+other option, or a count that does not match the edges, the command is refused, saying why:
+```json
+{"command": "solid.fillet", "params": {"edges": [[20, 0, 10], [40, 15, 10]], "radius": 1, "edge_radii": [1, "3 mm"], "tangent_chain": false}}
+```
+
+Where three or more rounded edges meet at a corner, the Fillet dialog shows **Corners**: **Ball**
+(the default, a piece of the rolling ball's sphere, tangent (G1) to each round) or **Smooth
+patch** (`corner: "g2"`: the corner is set back along each edge and filled with a
+curvature-continuous (G2) patch, so reflections run through it without a kink). A smooth patch
+takes **Constant radius** and **Exact** fit. Its **Setback** is how far along each edge from the
+corner the patch starts, one distance for every corner (`setbacks`); left empty, it is 1.5 × the
+radius.
+
+Draft leans the faces you pick by an angle to the direction of pull, about the line where each one
+crosses the neutral plane. The angle is added to the wall's own slope: a wall that already leans 5°,
+drafted 2° more, ends at 7°. To end at a known slope, give the difference. With **Tangent** on, the
+angle is measured from the direction of pull instead.
+
+In **Modify → Draft**, turn on **Tangent** to fill an undercut under a round. Pick the curved
+face and a neutral plane that touches or cuts the part. Draft finds the reflect lines where
+the new walls meet the round at the requested slope. It extends those walls to the plane,
+adds the missing material and keeps the part on the far side of the plane. The contact lines
+move when you edit the angle. At 0° they follow the silhouette.
+
+Use a version that supports **Tangent** to edit and export the design. If an older version
+offers **Undo** because it kept the saved shape, close without saving and reopen the original
+in a supporting version. Saving the recovered shape can leave a fixed copy in History
+that still replaces the drafted body after a rebuild.
+
+If you already saved the recovery, use the original file if available. Otherwise, work on
+a copy in a version that supports **Tangent**. For a body named Roll, for example,
+[suppress](timeline-2d.md#suppressing-features) **Roll Saved Model**, then the **Remove Roll**
+step immediately before it. Check any later features that depend on the saved copy.
+Before exporting, change the draft angle, confirm the final body changes, then restore
+the intended angle.
+
+Use the outer cylindrical faces of a convex, uniform extrusion with a line-and-arc profile,
+a whole sphere or a ring torus. Pull perpendicular to the plane, across the extrusion or
+along the ring axis. Other shapes, including freeform faces, are refused. Scripts can set
+`pull` to the opposite plane normal to fill the other side. This example pulls up from XY.
+
+```json
+[
+  {"command": "solid.cylinder", "params": {"base": [0, 0, 10], "axis": "X", "radius": 10, "height": 20}},
+  {"command": "solid.draft", "params": {"faces": [[10, 10, 10]], "neutral": "XY", "angle": "5 deg", "tangent": true}}
+]
+```
+
+Parting Draft drafts every wall of a body away from a parting plane, on both sides, without the
+need to pick faces. It is meant for a pattern or a casting that splits at a parting line. Walls
+are the faces that run along the direction of pull, which is square to the parting plane: flat
+sides, and the round sides of bosses and holes whose axis runs along the pull. Tops and bottoms,
+which face along the pull, are left alone. Outside rounds the parting plane cuts through the
+middle (a boss's side, a bent tube, a ring lying in the plane) already draw from the sand, so
+Parting Draft leaves them as they are. It leaves a groove turned into a shaft, parted through
+the shaft's axis, as it is too. A hole whose axis lies in the parting plane has natural draft too,
+since each half is open at the parting line; a long or small one is often cored when cast. Parting
+Draft leaves it as drawn, and a groove or ball socket the plane cuts through the middle too, and
+says which features may need a core ("Bore may need a core"). A groove round a post, parted
+through its middle, doesn't draw: each half of it leans back at the parting plane, and no core
+along an axis frees it, so it's refused as a round that can't follow the drafted walls, with the
+advice to move Parting Draft before the groove in the History.
+Certain shapes are refused, including a face with negative draft
+(an undercut: it widens away from the parting plane, so the mold half can't pull off), a hole or inside round that may need a core (one across the pull, off the parting plane),
+and a round that can't follow the drafted walls. The refusal, shown in the dialog, names the faces
+and says how to deal with them. **Keep undrafted** leaves a face exactly
+as drawn, which suits a cored bore or a machined face.
+
+**Angle** applies to both sides unless you enter a second angle in **Other side**.
+The first angle then applies on the side the plane normal points to. The second applies
+on the opposite side. Both angles must be greater than 0° and less than 45°.
+Clear **Other side** to use one angle again. Use **Parting Draft** when the two mold halves
+need different angles. For different angles on faces on the same side of the plane, use
+**Draft** on each set of faces separately.
+
+**Method** sets where the walls keep the size you designed. **Enlarge at parting line** (the
+default) adds material. Each side needs its height × tan(its angle) of growth per wall at the
+parting plane to keep its far end at full size. Both sides grow by the larger amount so they
+meet without a step. The side that needs less growth keeps the extra material at its far end.
+With one angle, the taller side sets the growth. **Shrink at far ends** keeps the outline at the
+parting plane and removes material toward the far ends.
+
+Holes go the other way. With **Enlarge at parting line**, a hole keeps its drawn size at the far
+end of the side that sets the growth and gets smaller toward the parting plane. For example,
+with one angle of 1.62°, an R2 hole through the taller side, 30 mm tall,
+is R1.152 at the parting plane. With **Shrink at far ends**, a hole keeps its size at the parting
+plane and gets larger toward the far ends. **Split body** splits the part into two bodies at the
+parting plane, one for each side, named ‹body› (pos) and ‹body› (neg) unless you name them. It is not available when the
+parting plane lies on a face of the part (a flat-back pattern), since there is only one side to
+draft.
+
+Scripts and MCP use `solid.parting_draft`. This example drafts a block crossing XY at 3° above
+the plane and 12° below it. Omit `angle2` to use `angle` on both sides.
+```json
+{"command": "solid.parting_draft", "params": {"plane": "XY", "angle": 3, "angle2": 12}}
+```
+The reply lists the body's faces by what was done with each: `kept`, `drafted`, `kept_taper`,
+`natural_draft` and `left_alone`.
+
+Feature references to faces and edges are stored by name, so an upstream edit that moves geometry
+keeps them on the right face (see [Persistent naming](../dev/naming.md)). When a reference can't
+be found, the feature warns instead of silently picking another face.
+
+**Plane Along Path** accepts one sketch curve (including a drawn 3D wire) or model edge.
+Pick the path in the viewport and enter **Position (0 to 1)**: 0 starts the path, 1 ends it,
+and 0.5 places the plane halfway along its length. The plane is perpendicular to the path's
+local segment. Preview does not change the design; OK creates one editable timeline feature.
+The plane follows later path edits. Curved paths use their sampled polyline; absolute distance,
+reference-object placement and multi-curve chains are not yet available in this dialog.

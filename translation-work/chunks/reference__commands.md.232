@@ -1,0 +1,503 @@
+### Projected View
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.view.projected.planned`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.view.section.planned"></a>
+
+<a id="section-view-1"></a>
+
+### Section View
+
+**Command group:** DRAWING LAYOUT › VIEWS
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.view.section.planned`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.view.detail.planned"></a>
+
+<a id="detail-view-1"></a>
+
+### Detail View
+
+**Command group:** DRAWING LAYOUT › VIEWS
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.view.detail.planned`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.views.align"></a>
+
+<a id="align-views"></a>
+
+### Align Views
+
+**Command group:** DRAWING LAYOUT › ARRANGE
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.views.align`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.image"></a>
+
+<a id="insert-image"></a>
+
+### Insert Image
+
+**Command group:** DRAWING LAYOUT › INSERT
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.image`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.line"></a>
+
+<a id="drawing-line"></a>
+
+### Drawing Line
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.line`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.resources"></a>
+
+<a id="browse-drawing-resources"></a>
+
+### Browse Drawing Resources
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.resources`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.dimension"></a>
+
+<a id="drawing-dimension"></a>
+
+### Drawing Dimension
+
+**Command group:** DRAWING ANNOTATE › MEASURE
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.dimension`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.hole_callout.planned"></a>
+
+<a id="hole-callout-1"></a>
+
+### Hole Callout
+
+**Command group:** DRAWING ANNOTATE › MEASURE
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.hole_callout.planned`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.note"></a>
+
+<a id="drawing-note"></a>
+
+### Drawing Note
+
+**Command group:** DRAWING ANNOTATE › NOTES
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.note`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.leader"></a>
+
+<a id="leader-note"></a>
+
+### Leader Note
+
+**Command group:** DRAWING ANNOTATE › NOTES
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.leader`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.datum"></a>
+
+<a id="datum-feature"></a>
+
+### Datum Feature
+
+**Command group:** DRAWING ANNOTATE › GD&T
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.datum`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.centre_mark"></a>
+
+<a id="center-mark"></a>
+
+### Center Mark
+
+**Command group:** DRAWING ANNOTATE › SYMBOLS
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.centre_mark`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.centre_line"></a>
+
+<a id="center-line"></a>
+
+### Center Line
+
+**Command group:** DRAWING ANNOTATE › SYMBOLS
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.centre_line`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.annotations.align"></a>
+
+<a id="align-annotations"></a>
+
+### Align Annotations
+
+**Command group:** DRAWING ANNOTATE › ARRANGE
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.annotations.align`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.annotations.space"></a>
+
+<a id="space-annotations"></a>
+
+### Space Annotations
+
+**Command group:** DRAWING ANNOTATE › ARRANGE
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.annotations.space`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.parts_list"></a>
+
+<a id="parts-list"></a>
+
+### Parts List
+
+**Command group:** DRAWING PARTS › ASSEMBLY
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.parts_list`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.balloon"></a>
+
+<a id="balloon"></a>
+
+### Balloon
+
+**Command group:** DRAWING PARTS › ASSEMBLY
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.balloon`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.update.planned"></a>
+
+<a id="update-drawing-1"></a>
+
+### Update Drawing
+
+**Command group:** DRAWING REVIEW › CHANGES
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.update.planned`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.check.planned"></a>
+
+<a id="check-drawing-1"></a>
+
+### Check Drawing
+
+**Command group:** DRAWING REVIEW › CHANGES
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.check.planned`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.view.auxiliary.planned"></a>
+
+<a id="auxiliary-view-1"></a>
+
+### Auxiliary View
+
+**Command group:** DRAWING LAYOUT › VIEWS
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.view.auxiliary.planned`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.view.pictorial"></a>
+
+<a id="pictorial-view"></a>
+
+### Pictorial View
+
+**Command group:** DRAWING LAYOUT › VIEWS
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.view.pictorial`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.view.draft"></a>
+
+<a id="draft-view"></a>
+
+### Draft View
+
+**Command group:** DRAWING LAYOUT › VIEWS
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.view.draft`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.view.flat_pattern"></a>
+
+<a id="flat-pattern-view-1"></a>
+
+### Flat Pattern View
+
+**Command group:** DRAWING LAYOUT › VIEWS
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.view.flat_pattern`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.view.move_to_sheet.planned"></a>
+
+<a id="move-to-sheet"></a>
+
+### Move to sheet
+
+**Command group:** DRAWING LAYOUT › ARRANGE
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.view.move_to_sheet.planned`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.view.copy_to_sheet.planned"></a>
+
+<a id="copy-to-sheet"></a>
+
+### Copy to sheet
+
+**Command group:** DRAWING LAYOUT › ARRANGE
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.view.copy_to_sheet.planned`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.sheet_sketch"></a>
+
+<a id="sheet-sketch"></a>
+
+### Sheet Sketch
+
+**Command group:** DRAWING LAYOUT › INSERT
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.sheet_sketch`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.hatch"></a>
+
+<a id="hatch"></a>
+
+### Hatch
+
+**Command group:** DRAWING LAYOUT › INSERT
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.hatch`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.dimension.from_model.planned"></a>
+
+<a id="model-dimensions-1"></a>
+
+### Model Dimensions
+
+**Command group:** DRAWING ANNOTATE › MEASURE
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.dimension.from_model.planned`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.dimension.chain"></a>
+
+<a id="chain-1"></a>
+
+### Chain
+
+**Command group:** DRAWING ANNOTATE › MEASURE
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.dimension.chain`
+
+No parameter description is provided by the command registry.
+
+</details>
+
+<a id="command-drawing.dimension.suggest"></a>
+
+<a id="suggest"></a>

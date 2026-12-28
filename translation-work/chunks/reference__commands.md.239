@@ -1,0 +1,224 @@
+### Save Clear Coat
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name |  | Yes |  |
+| set | numerical setup patch | No |  |
+| expected_revision |  | Yes |  |
+| coat | {weight:0..1,roughness:0.045..1,ior:1..3} | Yes |  |
+| replace | false | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.coat.bind`
+
+**Parameters:**
+
+```
+name; set?: numerical setup patch; body_index/body_name: exact render.scene identity; expected_revision; coat:{weight:0..1,roughness:0.045..1,ior:1..3}; replace?:false. Stores up to the existing 64 target bound as stable definition/feature/component/occurrence bindings for CPU/GPU. Even zero-weight coats require opaque targets. Same-target Glass refuses. One undo; no geometry, engineering material or appearance mutation.
+```
+
+</details>
+
+<a id="command-render.coat.unbind"></a>
+
+<a id="remove-clear-coat"></a>
+
+### Remove Clear Coat
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name |  | Yes |  |
+| target | exact saved definition/feature/component/occurrence_path | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.coat.unbind`
+
+**Parameters:**
+
+```
+name; target: exact saved definition/feature/component/occurrence_path; expected_revision. Removes only that stable coat assignment in one undo, without device or file access.
+```
+
+</details>
+
+<a id="command-render.optics.bind"></a>
+
+<a id="save-optical-binding"></a>
+
+### Save Optical Binding
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name | CPU or GPU setup | Yes |  |
+| set | complete numerical setup patch | No |  |
+| expected_revision |  | Yes |  |
+| optics | {ior,absorption_per_mm:[r,g,b],boundary:closed_mesh\|closed_box\|thin_sheet,thickness_mm,shadow_transmission,subsurface?:{scattering_per_mm,anisotropy},model?:{roughness:0..1,dispersion?:{abbe_number:5..200},thin_film?:{ior:1..3,thickness_nm:0..100000}}} | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.optics.bind`
+
+**Parameters:**
+
+```
+name: CPU or GPU setup; set?: complete numerical setup patch; body_index and body_name: exact captured target; expected_revision; optics:{ior,absorption_per_mm:[r,g,b],boundary:closed_mesh|closed_box|thin_sheet,thickness_mm,shadow_transmission,subsurface?:{scattering_per_mm,anisotropy},model?:{roughness:0..1,dispersion?:{abbe_number:5..200},thin_film?:{ior:1..3,thickness_nm:0..100000}}}; replace?:false. The optional model adds isotropic rough transmission, three-band dispersion and one lossless coherent film. CPU models require explicit Path; rough sheets require straight transmitted shadows off. See docs/render-glass-material-models.md. Stores stable definition/feature/occurrence identity in one undo without modifying engineering geometry/materials. CPU Path consumes at most 128 certified optical targets; the legacy non-Path producer retains eight. Without options.path, sheets and axis-aligned boxes retain the existing transport. Explicit progressive options.path enables exact closed-mesh certification, bounded nested convex-parent media, Beer/Snell/Fresnel and thin transmitted shadows; touching or unproven boundaries and closed transmitted-shadow connections refuse explicitly. Existing subsurface parameters may be consumed on certified closed Path media with denoising explicitly off; scalar free-flight/HG walks and separate Beer absorption are supported without refracting-boundary next-event approximation. A zero scattering rate preserves transport. GPU nested media require separate job.options.nested_media and producer certification. Unresolved or incompatible targets refuse atomically.
+```
+
+</details>
+
+<a id="command-render.optics.unbind"></a>
+
+<a id="remove-optical-binding"></a>
+
+### Remove Optical Binding
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name | saved setup | Yes |  |
+| target | exact saved definition/feature/component/occurrence_path | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.optics.unbind`
+
+**Parameters:**
+
+```
+name: saved setup; target: exact saved definition/feature/component/occurrence_path; expected_revision. Removes only that optical assignment in one undo without a device or file access.
+```
+
+</details>
+
+<a id="command-render.result.regrade"></a>
+
+<a id="regrade-linear-master"></a>
+
+### Regrade Linear Master
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| job | exact completed JobId | No | default selected result |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.result.regrade`
+
+**Parameters:**
+
+```
+job?: exact completed JobId (default selected result); presentation: {exposure_ev?,tone_map?,finishing?,backdrop?,background?,transparent_background?}. Queues cancellable nondestructive PNG presentation from that retained native FLOAT32 master, not from PNG. Captured geometry/camera/lighting and source EXR remain unchanged; no path tracing, denoising, external EXR import or automatic file writes. Returns a distinct job with source identity and original-master digest. Existing frame retention and export rules still apply.
+```
+
+</details>
+
+<a id="command-render.camera.set"></a>
+
+<a id="set-render-camera"></a>
+
+### Set Render Camera
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.camera.set`
+
+**Parameters:**
+
+```
+camera: complete Render Camera snapshot (target, yaw, pitch, distance, fov; roll defaults to 0 and up to z). Validates the same finite mm/radian bounds as saved render intent, preserves explicit roll/up and changes only transient view state. No model evaluation, setup save, renderer, dirty flag or undo step. Design view.apply retains its separate up-axis policy.
+```
+
+</details>
+
+<a id="command-render.camera.get"></a>
+
+<a id="inspect-render-camera"></a>
+
+### Inspect Render Camera
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.camera.get`
+
+**Parameters:**
+
+```
+No parameters. Returns the explicitly defined current view camera, or null if the session has no camera override. No camera is fitted, no job is started and no saved setup or engineering document is changed.
+```
+
+</details>
+
+<a id="command-render.camera.fit"></a>
+
+<a id="frame-render-subject"></a>
+
+### Frame Render Subject
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.camera.fit`
+
+**Parameters:**
+
+```
+aspect?: the picture's width over its height, 0.000001 to 1000000 (default 1). Fits the current camera to the visible product bounds through the shared Camera::fit contract, moving back for a picture taller than wide so its sides hold the product too; changes only view state, not a saved setup, rendering job, stage or engineering geometry.
+```
+
+</details>
+
+<a id="command-render.preset.resolve"></a>
+
+<a id="review-native-studio"></a>
+
+### Review Native Studio
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| id | NATIVE-STUDIO-001..025 | Yes |  |
+| name |  | Yes |  |
+| set | typed CPU/GPU setup patch | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.preset.resolve`
+
+**Parameters:**
+
+```
+id: NATIVE-STUDIO-001..025; name; set?: typed CPU/GPU setup patch; expected_revision?:u64. Resolves original built-in HDR/rig/passive ground with conservative geometry clearance, returns all replacements and preserved fields without mutation. Unbound SCENE-* concepts are not accepted.
+```
+
+</details>
+
+<a id="command-render.preset.apply"></a>
+
+<a id="apply-native-studio"></a>
+
+### Apply Native Studio
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `render.preset.apply`
+
+**Parameters:**
+
+```
+Same reviewed input as render.preset.resolve, expected_revision required, replace_lighting_and_environment:true and replace_stage:true when an existing stage would change. Re-resolves the complete candidate and publishes one undo or no mutation; camera, optical bindings, geometry and engineering materials are preserved.
+```
+
+</details>
+
+<a id="command-render.quality.prepare"></a>
+
+<a id="review-fixed-sampling-budget"></a>

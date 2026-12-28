@@ -1,0 +1,84 @@
+### Edit Drawing Dimension
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| dimension | its id | Yes |  |
+| set | {offset_mm?: signed, as add's, on the view's own axes (positive above or left, and a turned view turns those sides with it; an ordinate set uses the other side, or moves closer, where its own would lie over another view or off the paper), text?: centred or {at: [x, y]}, decimals?: 0..6, text_height?: the height its text is set at, in millimetres, 1 to 50, or null to set it at the drawing's again, length_format?: decimal or fractional_inch, or null to write its length as the drawing does again, fraction_denominator?: 2, 4, 8, 16, 32 or 64 (alone, the fraction of a fractional one), alternate_unit?: drawing (the drawing's again), none, or {unit, decimals, place}, override_text?: its text ({value} is its measured number as it reads alone, {{ and }} a brace each; without {value} it is shown instead of the number), or null to show the number again; first_end?, second_end?: as add's, each filled_arrow, closed_arrow, open_arrow, oblique, dot, open_circle or none, or null for its sheet's; tolerance?: {plus, minus}, {upper, lower}, {fit: "H7"}, or null to remove it; role?: normal, auxiliary (in parentheses) or exact (boxed), an auxiliary or exact one without a tolerance; direction?, reading?: a linear or length dimension's, reading? and other_side?: an angle's, diameter?: a radial dimension's, direction?: a chain's, a set's or a silhouettes one's, targets?: a set's {remove?: [numbers from 0, each once], add?: [corners or centre annotations, as add's]}, taken out first, then added after the rest, the set kept as one dimension; a drag (not a set's yet), instead of offset_mm and text: text_to_mm?: [x, y], where its text's centre goes, or line_through_mm?: [x, y], a point its line, arc or leader (a baseline set's nearest line, the end of an ordinate set's leaders) passes through, each in paper mm from the sheet's lower-left corner, as inspect's layout} | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.dimension.edit`
+
+**Parameters:**
+
+```
+dimension: its id; set: {offset_mm?: signed, as add's, on the view's own axes (positive above or left, and a turned view turns those sides with it; an ordinate set uses the other side, or moves closer, where its own would lie over another view or off the paper), text?: centred or {at: [x, y]}, decimals?: 0..6, text_height?: the height its text is set at, in millimetres, 1 to 50, or null to set it at the drawing's again, length_format?: decimal or fractional_inch, or null to write its length as the drawing does again, fraction_denominator?: 2, 4, 8, 16, 32 or 64 (alone, the fraction of a fractional one), alternate_unit?: drawing (the drawing's again), none, or {unit, decimals, place}, override_text?: its text ({value} is its measured number as it reads alone, {{ and }} a brace each; without {value} it is shown instead of the number), or null to show the number again; first_end?, second_end?: as add's, each filled_arrow, closed_arrow, open_arrow, oblique, dot, open_circle or none, or null for its sheet's; tolerance?: {plus, minus}, {upper, lower}, {fit: "H7"}, or null to remove it; role?: normal, auxiliary (in parentheses) or exact (boxed), an auxiliary or exact one without a tolerance; direction?, reading?: a linear or length dimension's, reading? and other_side?: an angle's, diameter?: a radial dimension's, direction?: a chain's, a set's or a silhouettes one's, targets?: a set's {remove?: [numbers from 0, each once], add?: [corners or centre annotations, as add's]}, taken out first, then added after the rest, the set kept as one dimension; a drag (not a set's yet), instead of offset_mm and text: text_to_mm?: [x, y], where its text's centre goes, or line_through_mm?: [x, y], a point its line, arc or leader (a baseline set's nearest line, the end of an ordinate set's leaders) passes through, each in paper mm from the sheet's lower-left corner, as inspect's layout} → {dimension, changed: [fields]}. For cylinder, faces and silhouettes dimensions, a drag can refuse a line between the measured ends. If so, place it past an end. What it measures stays, a set's targets aside: to measure something else, add a new one; a set its view can't measure after the change, or a target on a part the view doesn't draw, is refused. One undo step, none when nothing changes; no model is evaluated.
+```
+
+</details>
+
+<a id="command-drawing.dimension.repair"></a>
+
+<a id="repair-drawing-dimension"></a>
+
+### Repair Drawing Dimension
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.dimension.repair`
+
+**Parameters:**
+
+```
+dimension: its id, one that reads lost or ambiguous; slot: which of its references, a or b (a linear dimension's corners, an angle's lines, the faces of silhouettes or of faces), edge (a length's or a radial one's), face (a cylinder's, a sphere's or a cone's), origin (a set's), a chain's point or a set's target by its number from 0, circle (a pitch one's), or a or b (a dimension between centres' ends, an angle's lines between centre lines), one that no longer finds the one thing it names; pick: what that reference names now, {edge}, {corner} or {face} (an angle's axis takes a face of its cylinder or cone, its edge an edge), each as add takes it but without path (it keeps its own), or for a deleted centre annotation another of the same view by its id, {centre: {mark}, {line_end: {line, end: a or b}}, {line}, {circle} or {radius: {circle, hole}}}, as add names them; a candidate inspect lists of the slot's kind passes back as it stands → what drawing.dimension.inspect answers for it. Saved by name; its id, view, place and settings stay, and one the view can't measure is refused. One undo step; no model is evaluated.
+```
+
+</details>
+
+<a id="command-drawing.dimension.attach"></a>
+
+<a id="attach-drawing-dimension"></a>
+
+### Attach Drawing Dimension
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| dimension | its id | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.dimension.attach`
+
+**Parameters:**
+
+```
+dimension: its id; slot: which of its references, as repair names them, and a length's two ends `a` (its first end as measured) and `b`; pick: what that reference goes onto, {edge}, {corner} or {face}, each as add takes it, path? included; dry_run?: true to answer what it would make, changing nothing → what drawing.dimension.inspect answers for it. A reference that reads moves as well as a lost or ambiguous one, and it is named as add names a pick. A corner for a length's end makes it a linear dimension from its other end, measured the way the length was (an aligned, projected length along the line its view showed); two silhouettes of one cylinder make its cylinder dimension, as add has it. Its id, view, place and settings stay; one its view can't measure, or on a part it doesn't draw, is refused in add's words. Saved by name. One undo step, none when nothing changes; no model is evaluated.
+```
+
+</details>
+
+<a id="command-drawing.dimension_spacing.set"></a>
+
+<a id="set-dimension-spacing"></a>
+
+### Set Dimension Spacing
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.dimension_spacing.set`
+
+**Parameters:**
+
+```
+offset_mm?: how far a new dimension's line sits from what it measures, on paper, when add is given no offset or drag: more than 0, at most 5000 (default 10) → {spacing: {offset_mm}, own: whether the drawing keeps a spacing of its own (false: the default, saved as nothing), changed: [fields]}. A dimension already placed keeps its offset. With no offset it changes nothing and answers the spacing. One undo step if changed.
+```
+
+</details>
+
+<a id="command-drawing.dimension.inspect"></a>
+
+<a id="inspect-drawing-dimension"></a>

@@ -1,0 +1,193 @@
+### Toggle Radius / Diameter
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| diameter | bool | No | default: the other one |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.toggle_diameter`
+
+**Parameters:**
+
+```
+constraint: a circle's or an arc's radius or diameter dimension id, or the distance from a point or line to a construction line, centreline or axis (shown as a diameter: twice the distance); diameter?: bool (default: the other one). The circle stays the same size: its parameter is halved or doubled (a plain value is rewritten, an expression becomes `(e) / 2` or `2 * (e)`); refused when anything else uses that parameter; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="command-sketch.glyphs"></a>
+
+<a id="constraint-glyphs"></a>
+
+### Constraint Glyphs
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.glyphs`
+
+**Parameters:**
+
+```
+Returns every constraint with where to draw its glyph (sketch coordinates); sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="command-sketch.snap"></a>
+
+<a id="snap-inference"></a>
+
+### Snap Inference
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| at | [x,y] | Yes |  |
+| from | [x,y] | No | previous click |
+| radius | mm | No | snap distance, default 1 |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.snap`
+
+**Parameters:**
+
+```
+at: [x,y], from?: [x,y] (previous click), radius?: mm (snap distance, default 1): what a click there would snap to and infer
+```
+
+</details>
+
+<a id="command-sketch.snap.next"></a>
+
+<a id="next-snap"></a>
+
+### Next Snap
+
+**Default keyboard shortcut:** CloseBracket
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.snap.next`
+
+**Parameters:**
+
+```
+no parameters → step: 1; while a sketch tool places a point, the window holds its snap on the next curve, crossing, midpoint or point, going outwards from the cursor and round to the nearest again; the click places the point there. Never edits the design
+```
+
+</details>
+
+<a id="command-sketch.snap.previous"></a>
+
+<a id="previous-snap"></a>
+
+### Previous Snap
+
+**Default keyboard shortcut:** OpenBracket
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.snap.previous`
+
+**Parameters:**
+
+```
+no parameters → step: -1; as sketch.snap.next, the other way round. Never edits the design
+```
+
+</details>
+
+<a id="command-sketch.group.ungroup"></a>
+
+<a id="ungroup"></a>
+
+### Ungroup
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.group.ungroup`
+
+**Parameters:**
+
+```
+group: id. Turns the group back into plain geometry, its axis staying as a plain construction line. Its held constraints that hold where the geometry is now drive again (a free group's dimensions that are plain numbers scale with it first); the others (a turned group's horizontals, a resized group's dimensions driven by parameters) are removed. Returns curves (the former members), restored and dropped (constraint ids); sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="command-sketch.group.properties"></a>
+
+<a id="group-properties"></a>
+
+### Group Properties
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| group | id | Yes |  |
+| scale | fixed\|free | No |  |
+| name |  | No | empty removes it |
+| add | [curve ids] | No |  |
+| remove | [member ids] | No |  |
+| show_constraints | bool | No | draw the constraints and dimensions the group holds while it is closed, faded; default as it is, and hidden on a new group |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.group.properties`
+
+**Parameters:**
+
+```
+group: id; scale?: fixed|free; name? (empty removes it); add?: [curve ids]; remove?: [member ids]; show_constraints?: bool (draw the constraints and dimensions the group holds while it is closed, faded; default as it is, and hidden on a new group). Captures the group's shape again from where its curves are now; held constraints no longer inside it are released as Ungroup releases them (`dropped` lists those removed). Refused while the group is open (sketch.group.open), except show_constraints given alone, which changes nothing else. Returns as sketch.group.make; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="command-sketch.group.open"></a>
+
+<a id="edit-group-contents"></a>
+
+### Edit Group Contents
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.group.open`
+
+**Parameters:**
+
+```
+group: id. Opens the group to edit its curves in place, without ungrouping it: the group stays where it is (its axis, and everything outside the group, is held where it is while it is open), the constraints it held drive again (those that no longer hold where the geometry is, as after a turn or a resize, are removed: `dropped`), and its curves can be trimmed, filleted, dimensioned, dragged one by one, deleted, and drawn to. One group is open at a time: another open group is closed first (`closed`). Finishing the sketch closes it. Returns group, restored, dropped, closed?; sketch?: id or name (default: the sketch being edited). A group stays open only while its sketch is edited, so `sketch` must be the sketch being edited: edit that sketch first
+```
+
+</details>
+
+<a id="command-sketch.group.close"></a>
+
+<a id="close-group"></a>
+
+### Close Group
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.group.close`
+
+**Parameters:**
+
+```
+group?: id (default the sketch's open group). Captures the open group's new shape into the same group, relative to its axis, which did not move: the curves drawn while it was open join it (`added`; projected curves, offset outputs, patterns spanning outside the group and text on a path outside the group stay outside: `left_out`), and the constraints wholly inside it are held again. Constraints from outside onto its axis or its points stay as they are. A group left with no curve goes with its axis (`removed`). Returns group, held, added, left_out?, removed?, dof; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="command-sketch.constraint.pierce"></a>
+
+<a id="pierce"></a>

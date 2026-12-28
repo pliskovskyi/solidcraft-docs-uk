@@ -1,0 +1,121 @@
+### Compact workspace composition
+
+`Panel::workspace` accepts `WorkspaceOptions::compact` to display the minimum
+dock width while retaining the remembered width. Compact widths do not resize
+the saved preference; returning to a wider floating layout restores it.
+
+`Container::gap` and `Container::frame` supply the layout policy for every adaptive
+surface. Compact has no gaps or shadows between edge-bound panels; floating uses
+the shared card spacing and frame. `Panel` bounds draggable compact sheets to the workspace. The shared frame rounds
+all corners away from the right dock and only the left corners while right-docked;
+the footer inherits that frame's bottom corners. Both layouts retain drag offsets. Browser uses the same content renderer and width in both modes,
+with a square, flush ribbon join in Compact. Non-workspace surfaces keep their roles.
+`DockEdges` declares touching edges. The container measures content-hugging cards
+before rounding their exposed corners, and aligns touching outlines onto a single
+border strip without changing logical panel allocations. The application bar has
+an independent surface role.
+The saved `Prefs::layout` is changed through `view.layout`; `ui.set` may still make a
+transient automation override.
+With the universal host enabled, the model render domain fills the area below the application bar in both layout modes,
+including behind ribbon, docked and floating chrome. Paint/input footprints remain
+separate: transparent styling does not expose controls to picking. The usable
+region follows actual occupied edges, retains short-panel gaps and floating-panel
+holes, and supplies explicit Fit/Centre and measured navbar/compass placement.
+This contour also includes actually painted persistent surfaces outside the host,
+such as the active sketch palette. Closing one releases its footprint; transient
+menus shield input without changing fitting or control placement.
+Ordinary panel operations preserve the camera and its framing. Fit may change
+zoom; explicit Look At/`view.normal_to` centring preserves zoom, distance,
+orientation and selected focus. If the selection cannot fit at the current zoom,
+only its focus moves to stable usable space; it does not trigger a zoom-out.
+
+Universal title/tab drags offer explicit dock, split and tab targets. Their landing
+preview uses the same prepared geometry as the final transaction, including
+affected neighbours and insertion index. Releasing outside a valid target cancels;
+floating placement is an explicit action or command. Previewing never changes the
+committed usable region or the render projection.
+
+## File/start presentation
+
+`FileView` owns File surfaces and controls. It accepts translated strings, existing
+icon ids and `PreviewArt` pictures; callers retain commands, document state,
+persistence, thumbnail jobs and recovery decisions.
+
+- `page`, `content` and `rail` own the page background, responsive insets and
+  full-height rail fill/clip. `navigation` also supports the narrow navigation menu.
+  Callers supply layout rectangles, scrolling and entry order.
+- `nav_row` accepts a stable id, label, shortcut, selection and enabled state.
+  `back_to` accepts a translated `{name}` template, paints the document name
+  semibold and reuses the mirrored chevron and outlined keycap. `separator`
+  supplies grouped rules. Disabled rows cannot activate.
+- `title`, `subtitle`, `detail` and `section` own typography. `section` accepts a
+  token-based heading/body gap: `space_12` for New, `space_10` for Recent/Samples.
+  Callers retain semantic section order and the larger `file_section_gap`.
+- `grid` provides responsive columns with 14 pt gutters and no trailing row gap.
+  `action_tile` supplies an 84 pt card with 44 pt original artwork and vertically
+  centered label/subtitle. `tile_min_width` informs responsive columns.
+- `recent_list` owns the rounded border and zero row gap. `recent_row` accepts a
+  `RecentRow`, paints internal separators, medium names and workspace dots, and
+  retains title/path at narrow widths. Callers handle unavailable-file actions.
+- `sample_grid(ui, id, &[SampleCard])` measures each row's tallest content and
+  stretches cards to equal bottoms without clipping descriptions. Responses stay
+  in sample order, with stable `{id}:{index}` ids. Artwork inputs remain unchanged.
+- `recovery_banner` accepts `RecoveryMessage` segments for a bold title, normal
+  message, monospace filename and normal suffix. Actions align right or wrap below
+  at narrow widths. Discard is optional for summaries; the return value is
+  `(recover_response, optional_discard_response)`. `recovery_review` uses the same
+  geometry with per-design Discard. Callers provide truthful metadata.
+
+### File previews
+
+`file_preview(ui, id, rect, art, hovered, opacity)` is the only way the app pictures a
+file or a part. Recent rows, sample cards, parts library cards, the parts dialog and the
+loading card all use it, and any new browser, picker or panel that shows files must too.
+It draws:
+
+- a backdrop and an isometric ground grid in the theme's 3D view colours
+  (`viewport_top`, `viewport_bottom`, `grid`, `grid_major`);
+- the cut-out picture, and the shadow of its footprint, when `art` is there (without it,
+  the grid alone: the caller adds its placeholder icon);
+- the lift while `hovered`: the model springs off the grid, its shadow softens and the
+  grid lights up around it in the accent. It asks for frames only while it moves, and
+  stays still when egui's animation time is zero.
+
+`hovered` is the whole card's pointer or keyboard focus, not only the picture's. The host
+decodes pixels into a `PreviewImage` and keeps the `PreviewTextures` it loads; `art()`
+gives the handle to draw. Pictures come from `solidcraft_engine::thumbnail`, which draws
+every one from the same isometric orthographic view, so the grid fits them all. A host
+does not draw its own backdrop, scale the picture or animate it.
+
+The exported `file_*` colour tokens provide readable light/dark foreground and
+background pairs, including File-specific secondary text. Thumbnails retain the
+neutral `file_image_tint`; icon and text colours do not change their pixels.
+Spacing, dimensions, fonts and radii come from `theme::Tokens`.
+
+Gallery and geometry tests cover these components. To capture the actual File
+view using public temporary fixtures, set `SOLIDCRAFT_FILE_EVIDENCE` to an output
+directory and run `file_view_application_evidence_in_both_themes_and_widths` with
+`--ignored`. It produces desktop and 420 pt narrow PNGs in both themes.
+
+`button_at(ui, id, rect, label, Button::Primary/Normal)` places the same shared
+native button used by `button` inside a bounded, centred layout. It preserves
+stable identity, enabled state and exact caller-owned geometry. Recovery actions
+use this component rather than custom button painters. The recovery well renders
+the existing restore artwork through its construction accent ramp.
+
+
+### Theme corner radii
+
+Theme files may override `radius_sm`, `radius_md`, `radius_lg`, `radius_xl`,
+`control_radius` and `sketch_mode_radius` in an optional `radii` object (integer
+UI points, 0–32). Missing entries retain the base palette's shape. Light and dark
+variants of a family should use identical values. Import/export and preferences
+retain these overrides; colour vision modes leave them alone.
+
+Use `Tokens` for decorative UI corners, including hover, selection, focus,
+image thumbnails, popups and nested surfaces. Small legacy accents derive their
+radius from the small token so the default appearance stays unchanged. Expanded
+outlines use `Tokens::outset_radius` so square corners stay square. `Container`
+continues to own outer surface chrome and square dock contacts. Functional
+geometry (circles, model selection boxes, plot clipping, manipulator handles
+and the artwork inside icons) retains its own shape.

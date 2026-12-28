@@ -1,0 +1,191 @@
+### Manage Plastic Rules
+
+**Command group:** PLASTIC › SETUP
+
+Read the [plastic parts guide](../guide/plastic.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name |  | Yes | library or new rule; a new one starts from `from`, default ABS (1.5mm) |
+| from |  | No |  |
+| material |  | No |  |
+| thickness |  | No |  |
+| nominal_radius |  | No |  |
+| clearance |  | No |  |
+| knife_edge |  | No |  |
+| reveal_height |  | No |  |
+| thickness_variation |  | No |  |
+| draft |  | No |  |
+| max_thickness |  | No |  |
+| min_thickness |  | No |  |
+| min_draft |  | No | expressions; `Thickness` is the rule's |
+| active | bool | No | rule for bodies without one |
+| delete | bool | No | a design rule; a library rule goes back to the library values |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `plastic.manage_rules`
+
+**Parameters:**
+
+```
+name (library or new rule; a new one starts from `from`, default ABS (1.5mm)); from?; material?; thickness?, nominal_radius?, clearance?, knife_edge?, reveal_height?, thickness_variation?, draft?, max_thickness?, min_thickness?, min_draft? (expressions; `Thickness` is the rule's); active?: bool (rule for bodies without one); delete?: bool (a design rule; a library rule goes back to the library values)
+```
+
+</details>
+
+<a id="command-plastic.assign_rule"></a>
+
+<a id="assign-plastic-rule"></a>
+
+### Assign Plastic Rule
+
+**Command group:** PLASTIC › SETUP
+
+Read the [plastic parts guide](../guide/plastic.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| bodies | [names] | Yes |  |
+| rule | name | Yes | empty: no rule |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `plastic.assign_rule`
+
+**Parameters:**
+
+```
+bodies: [names]; rule: name (empty: no rule) — plastic features on these bodies take its draft and clearance as defaults
+```
+
+</details>
+
+<a id="other-commands-sketch"></a>
+
+## Other commands: sketch
+
+<a id="command-sketch.edit"></a>
+
+<a id="edit-sketch"></a>
+
+### Edit Sketch
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| sketch | id or name | Yes |  |
+| view | open Model view id | No |  |
+| restore_marker | nonnegative timeline position | No |  |
+| null |  | Yes | end |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.edit`
+
+**Parameters:**
+
+```
+sketch: id or name; view?: open Model view id; restore_marker?: nonnegative timeline position, null (end) or false. A position or null: temporarily roll to this sketch and restore that position on Finish or Cancel; Finish groups the edit into one Undo step. Omitted: the same with the current position when features come after the sketch, so they rebuild once at Finish rather than after every sketch command. false: leave the timeline in place (later features rebuild after every sketch command)
+```
+
+</details>
+
+<a id="command-sketch.draw.dimensioned"></a>
+
+<a id="draw-dimensioned-sketch-geometry"></a>
+
+### Draw Dimensioned Sketch Geometry
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.draw.dimensioned`
+
+**Parameters:**
+
+```
+command: sketch creation command, params: object, dimensions: object of role to numeric or expression value, or `name = expression` (also `#name = expression`), which defines the user parameter `name` as sketch.dimension does (the reply's `defined` lists the names) (optional with as_drawn or locate), as_drawn?: bool (also dimension every other role of the shape at its size as drawn; a radius or diameter given takes the place of the other, as an edge polygon's side length does its radius, a circle otherwise takes its diameter, and a size the sketch already determines, such as the angle of a line inferred horizontal, is left out), locate?: bool (then place the shape from the sketch origin until nothing of it is left free: horizontal and vertical distances from the origin to its points, centres first, each kept only where it removes freedom, so a shape anchored to the origin or to placed geometry gets none; a point on an axis goes onto that axis instead of a 0 distance; the reply's located lists them); creates geometry and all driving dimensions atomically in one undo step. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.delete"></a>
+
+<a id="delete-sketch-entities"></a>
+
+### Delete Sketch Entities
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| entities | [curve, point, constraint, group, 3D curve or link ids] | Yes | a link's id deletes its curves and points; a group's id or its axis line ungroups the group; its last member takes the group and its axis with it; every member of the group open for Edit Group Contents closes it first, so the curves drawn in it go too |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.delete`
+
+**Parameters:**
+
+```
+entities: [curve, point, constraint, group, 3D curve or link ids] (a link's id deletes its curves and points; a group's id or its axis line ungroups the group; its last member takes the group and its axis with it; every member of the group open for Edit Group Contents closes it first, so the curves drawn in it go too); preserve_projection_link?: bool (default false: break what remains of a partially deleted projection into normal geometry; but true when the delete takes the last piece cut from a projected edge: that edge's hidden source goes too, and the link stays for its other edges). With true, leave deleted source edges out and keep the rest linked where identifiable; otherwise break it off (listed in `broken_links` with why). Deleting part of a sketch pattern releases it: the copies left stay as ordinary geometry (listed in `released_patterns`); sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="command-sketch.detach_point"></a>
+
+<a id="detach-sketch-point"></a>
+
+### Detach Sketch Point
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| curve | curve id | Yes |  |
+| point | point ref | Yes |  |
+| offset | [dx, dy] | No |  |
+| distance | mm along real curve | No |  |
+| constraint | id | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.detach_point`
+
+**Parameters:**
+
+```
+curve: curve id, point: point ref, offset?: [dx, dy], distance?: mm along real curve, constraint?: id; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="command-sketch.unlink_curve_group"></a>
+
+<a id="unlink-curve-from-constraint-group"></a>
+
+### Unlink Curve From Constraint Group
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| curve | curve id | Yes |  |
+| kind | equal \| parallel | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.unlink_curve_group`
+
+**Parameters:**
+
+```
+curve: curve id, kind: equal | parallel; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="command-sketch.move_point"></a>
+
+<a id="drag-sketch-point"></a>

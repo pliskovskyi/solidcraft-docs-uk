@@ -1,0 +1,125 @@
+### Which files the agent can reach
+
+Tool calls read, write and delete files only inside the server's folders:
+
+- the folder of the open design (the `--in` design, the design open in the app, or whatever
+  the agent last opened or saved), when it lies strictly inside your home folder (or the temporary
+  folder) and not in a hidden folder, or on Windows at least two folders below the root of another
+  local drive (neither your home drive nor the system drive) outside system and hidden folders.
+  Home itself, a folder above it (`/`, `/home`, `/Users`, a drive's root), a top-level folder on
+  another drive, Windows system folders, hidden folders such as `~/.config`, and folders elsewhere
+  don't count. Hidden files and folders inside the design's folder (`.env`, `.git`, `AppData`) are
+  out of reach too;
+- on the same terms, every folder the agent opened or saved a design file in during this
+  server's run (`open`, `save`, or `doc.open`, `file.save` and `file.save_as` through `execute`
+  or `batch`, with the path given in full) and, headless, every folder a design was open in,
+  until the server stops (the 16 most recent). So after a new design, an opened STEP file or a
+  save-as elsewhere, the agent can still save beside the design it worked on. Such a call
+  succeeded only because its folder was already one of the agent's, so no folder joins just
+  because the agent names it;
+- SolidCraft's own recovery folder, so `doc.recovery_list`, `doc.recover` and
+  `doc.recovery_discard` work out of the box (discarding deletes only real recovery entries);
+- the server's own scratch folder (a new private `solidcraft-mcp-*` folder in the temporary
+  folder), where `screenshot` without a `path` goes;
+- bridged with `--connect` and no `--allow-path`, the one file a `screenshot` or `finalize_part`
+  has just had the app write, to read it back into the reply. The app checks the write against its
+  own open design's folder, which the server does not learn;
+- every `--allow-path DIR` (repeat it for more). A folder named here is reached in full,
+  hidden files included. A folder that does not exist (or can't be resolved) is left out and
+  stderr says so (`allow-path DIR ignored: it doesn't exist`); the server still starts. In a
+  server that decides paths itself (not bridged to the app with `--connect`), a refused path
+  under it names that `--allow-path` in the error. A folder that does not exist yet is not
+  accepted: create it, then name it. `--require-allow-path` makes the server refuse to start
+  when every `--allow-path` is unusable. When bridged with `--connect` and at least one
+  `--allow-path`, commands targeting an active design whose saved file lies outside this session's
+  folders are refused instead of editing another session's design (use `document.list` /
+  `document.activate`, or `doc.open` / `file.new` with `new_tab: true`, to work on a design inside
+  your own folders).
+
+The CLI removes its own scratch folder if it is empty when the MCP command returns, including
+after a startup error. On Windows the folder also goes when the server is stopped any other way
+(a client that ends it, a closed terminal), if it is empty then. A nonempty scratch folder is
+kept, so saved files are not deleted.
+
+The working folder the server was started in does not count by itself, so `~/.ssh`, `~/.aws`,
+`~/.bashrc` and other dotfiles are never in reach by default. stderr lists the folders at
+start-up and says when the `--in` design's folder was left out; `--allow-path` adds it back.
+
+Paths are resolved before they are compared, so `..` and symlinks that lead out are refused
+(saving through a link writes the file it points to, so the link's target is what counts), and
+a new file must go into a folder that exists (a missing folder inside an allowed one is reported as missing; it is not created and does not call for a wider `--allow-path`). On Windows a path must be on a local drive
+(`C:\…` or `\\?\C:\…`): UNC, device and NT paths in any spelling (`\\server\share`,
+`//server/share`, `\\?\UNC\…`, `\??\…`, `\\.\…`), drive-relative paths (`C:file`), a `:` in a
+file name (alternate data streams), reserved device names with any extension (`NUL`, `CON`,
+`COM1.txt`, …) and short 8.3 names (`PROGRA~1`) are refused before any file system call, and the
+resolved path is checked again, so a link or junction that leads to a share is refused too. This
+includes a `sketch.text` font given as a file path and the font file a design's text names when
+the design is opened; installed fonts named by family still work. Font reads, and only those,
+may also use the installed-font folders (the system's, the user's and those in
+`SOLIDCRAFT_FONT_DIRS`) on every system.
+The server spells its own folders (scratch, recovery) with long names, so they work when the
+temporary folder's path has a short name (`…\NAME~1.XYZ\AppData\Local\Temp`, as Windows often
+gives when the user folder's name is long).
+A refused path is a tool error saying why.
+
+A KiCad board's component models are read from the board's folder (in reach, because the agent
+opened the board there) and from KiCad's own 3D model library on this machine: the installed
+`3dmodels` folder, and the folders the shell's and KiCad's own `KICAD<n>_3DMODEL_DIR` and
+`KISYS3DMOD` variables name. Nothing else outside the agent's folders opens that way: only model
+files (`.wrl`, `.wrz`, `.step`, `.stp`, `.stpz`) inside those folders, with links and `..` resolved
+first. A model in any other folder is refused with the folder named in the board's `warnings`;
+add it with `--allow-path`.
+
+A hard link inside an allowed folder can't be told apart from an ordinary file, so a hard link
+to a file elsewhere is reachable through it; don't keep such links in a folder you allow.
+
+```sh
+solidcraft-cli mcp --allow-path ~/designs --allow-path ~/exports
+solidcraft-cli mcp --allow-any-path   # no limit (the behaviour before this option existed)
+```
+
+When a `save` (or any other call) is refused with `… outside the folders this agent may use …`,
+add the folder to the server's `args` in your MCP client's configuration (the `mcpServers`
+entries below, or what `solidcraft-cli mcp setup` wrote), for example
+`"args": ["mcp", "--allow-path", "/Users/NAME/Documents/Designs"]`, and restart the client.
+An agent should ask you to do that rather than save through the app's control port, which
+knows nothing of these folders.
+
+Bridged, the server sends its folders with every request (`allow_paths`, and the folders the
+agent opened or saved a design in as `design_folders`, see
+[control-protocol.md](control-protocol.md)) and the app adds its own recovery folder and the
+folder of the design open in it, under the same rules, so give absolute paths: a relative one
+resolves against the app's working folder, not the server's. The app's own
+file dialogs are never limited.
+
+### Compact output
+
+Compact output is for agents that pay for every byte. It is off by default, and then every tool
+behaves as described below. Any one of these turns it on:
+
+- **Preferences › AI › Agents through MCP › Compact output** in the app, for every server bridged
+  to it (`--connect`, and the agents its chat starts). The server asks the app (`mcp.options` on
+  the [control channel](control-protocol.md)) when the agent first lists or calls a tool, and
+  keeps the answer for the session, so the tools it listed keep their shape: a change applies to
+  agent sessions started after it. An app that is not running yet is asked again on the next call.
+- `solidcraft-cli mcp --compact`.
+- The environment variable `SOLIDCRAFT_MCP_COMPACT=1` (`true`, `yes` and `on` work too; `0`,
+  `false`, `no`, `off` or empty leave it off; any other value is an error at start-up).
+
+The command line can only turn it on: with the preference on, a server started without
+`--compact` is compact too. With it on:
+
+- `inspect_design` summarises each sketch (`id`, `name`, `plane`, the number of `points`,
+  `curves`, `constraints` and `profiles`, `dof`, `status`, `visible`) instead of returning its
+  contents: a sketch of 720 points is some 4 KB in the summary and over 80 KB in full. `sketches`
+  takes a list of sketch names or ids to return in full (as `execute` `sketch.inspect` gives
+  them), `true` for all of them, or `false` / `"summary"` (the default). `bodies` (a list of
+  names) keeps only those bodies and measures only them, and `limit` and `offset` then page that
+  list (a `batch` step leaves the list out, and its paging with it); `"names"` and `false` work as
+  without compact output. An unknown sketch or body name is an error that lists the names there are.
+- Tool results that are JSON are compact, not pretty-printed.
+
+```sh
+solidcraft-cli mcp --connect 127.0.0.1:7878 --compact
+SOLIDCRAFT_MCP_COMPACT=1 solidcraft-cli mcp --connect 127.0.0.1:7878
+```

@@ -1,0 +1,121 @@
+## Airfoil coordinate files
+
+Wing sections are published as plain-text coordinate files (`.dat`): a name line, then `x y`
+pairs with the chord running from 0 to 1, in one of two layouts. **Selig** files hold one loop from
+the trailing edge over the upper side to the leading edge and back; **Lednicer** files give the two
+point counts, then the upper and the lower side, each from the leading edge. `sketch.insert_airfoil`
+reads either, told apart by the content (`format` overrides it), and draws the section into a
+sketch as one fit point spline through every point of the file, scaled to `chord` in millimetres.
+The spline is not closed round: the trailing edge stays sharp, and when the file leaves it open a
+straight line closes the gap, so the sketch has one profile to extrude or loft. `pivot` names the
+share of the chord that `at` places and `angle` turns about (0.25 for the quarter-chord line),
+`flip` mirrors the section across its chord line, and `tolerance` says how close two points must be
+to become one. Real files vary, and the reader takes what they do (CRLF, `#` comments, counts
+written as `61.0`, a leading edge written twice, an `x` a hair above 1); what it can't read it
+refuses with the file's name and line, and never reads a placeholder as 0.
+
+The reply says what came in: the name, the layout, the point count, whether the trailing edge is
+open or closed and its gap, how far at most a merged point is from the curve (0 unless points
+merged within the tolerance), and how far at most the spline bows from the straight lines between
+the file points, which shows an overshoot at the nose as a number. A sketch per section and a loft between them make a
+wing. `angle` turns counter-clockwise in the sketch plane, so on the planes below, whose sketch `y`
+points up (+Z), a positive angle lowers the leading edge: the usual washout at the tip.
+
+```json
+{"commands": [
+  {"command": "sketch.insert_airfoil", "params": {"path": "mh45.dat", "chord": 180, "pivot": 0.25, "plane": {"origin": [0, 0, 0], "x_dir": [1, 0, 0], "y_dir": [0, 0, 1]}, "name": "Root"}},
+  {"command": "sketch.finish", "params": {}},
+  {"command": "sketch.insert_airfoil", "params": {"path": "mh45.dat", "chord": 120, "pivot": 0.25, "angle": 2, "plane": {"origin": [0, 400, 0], "x_dir": [1, 0, 0], "y_dir": [0, 0, 1]}, "name": "Tip"}},
+  {"command": "sketch.finish", "params": {}},
+  {"command": "solid.loft", "params": {"sections": [{"sketch": "Root"}, {"sketch": "Tip"}], "body_name": "Wing"}}
+]}
+```
+
+## Unified design and Linked design
+
+There are two ways of working, and they mix freely:
+
+- **Unified design:** one `.sc` file holds everything, its parts, assemblies and drawings. This is
+  the default, and how SolidCraft has always saved.
+- **Linked design:** parts, assemblies and drawings are files of their own that link each other. A
+  part is saved as `.scprt`, an assembly as `.scasm`, and a drawing as `.scdwg`.
+
+The extension is only a label and a starting point. A `.scprt` and a `.scasm` are the same design
+file as a `.sc`, byte for byte: any of them may hold bodies, components, links to other `.sc`,
+`.scprt` or `.scasm` files, and drawings, and renaming one to another loses nothing. **Save As**
+offers all three; it starts on the type of the file open.
+
+Each kind opens at its own starting point, and so do **New Part** and **New Assembly**: a `.scasm`
+opens in Assemble mode, a `.scprt` in modelling on the Model tab, each with the Browser in front,
+and a `.scdwg` on its drawing's sheet. A `.sc` opens as it always has. The starting point locks
+nothing: **Finish** leaves Assemble mode as usual, and every command works in every kind of file.
+
+A `.scdwg` drawing file keeps one drawing beside the part or assembly it draws, and names that file
+relative to its own folder. Opening it (File > Open, a double-click, dragging it in, `solidcraft
+bracket.scdwg` or `doc.open`) opens the design it draws, in the tab that already has it open if there
+is one, with the drawing open in Drawing. Saving the design then writes the drawing back to its
+`.scdwg`, not into the design's own file. Saving the design to another file (**Save As** outside
+Drawing, or **Save a Copy**) does not change the `.scdwg`, which still draws the original: the new
+file holds the drawing itself. In Drawing, **Save As** writes the drawing to a new
+`.scdwg`. `drawing.save_file` moves a drawing of a design into a `.scdwg` of its own; the design's
+file leaves it out from its next save. In the web app a drawing opened from a `.scdwg` is saved with
+its design.
+
+## Opening a file while SolidCraft runs
+
+Opening a design from your file manager, or with `solidcraft part.sc`, while SolidCraft is already
+running opens it in that window, as File > Open does, and no second app starts. The two launches
+talk through a socket in your settings folder (a named pipe on Windows) that only you can reach;
+nothing listens on the network, and only file paths are sent, with whether they open read-only.
+If the running window does not answer within a moment, the new launch starts normally.
+`solidcraft --new-instance part.sc` always starts a separate app.
+
+`solidcraft --read-only part.sc` opens the design read-only, as **Open Read-Only** does (see
+[Designs in shared or synced folders](#designs-in-shared-or-synced-folders)): you can change it,
+and Save asks for a new file. It covers every file named on that command line, in a new window or
+in the running one. A design that another SolidCraft has open opens without asking. A SolidCraft
+from before this option doesn't take read-only files from a new launch; that launch opens them in
+a window of its own. STEP, mesh and other imported files always open as new, unsaved designs, so
+the option changes nothing for them. Without a file it does nothing.
+
+## Large files
+
+SolidCraft opens STEP, IGES and the other CAD files it imports up to **512 MB**, and design files
+up to **256 MB**. Mesh files (3MF, STL, OBJ, PLY) and point cloud files (PLY, PCD, E57, XYZ, PTS,
+ASC) follow the limit for import files: a point cloud file is read up to 1 GB, and more when that
+limit is raised.
+A larger file is refused before it is read, and the message says how to raise the limit. For a
+packed STEP file (`.stpZ`, `.step.gz`) the limit counts what it unpacks to. In the
+desktop app you can raise both:
+
+- **Preferences › General › File size limits** sets each limit in MB, from its default up to
+  16 GB (16384 MB). **STEP and import** also controls how much data the FreeCAD reader can
+  keep while opening a file. Even a small compressed file can reach that limit. When you
+  can raise it, **Open import settings** in the error takes you to the highlighted field.
+  The setting is kept between runs; Restore page defaults on the General page puts back 512 MB
+  and 256 MB.
+- **`--max-file-size SIZE`** at launch (`solidcraft --max-file-size 2GB big-assembly.step`) raises
+  both limits for that run only, over the preference, without saving anything. SIZE is a number
+  with MB or GB (`2GB`, `1.5GB`, `1500MB`; 1 GB is 1024 MB), at most 16GB. A size below a default
+  leaves that limit at its default. A size the app can't read stops it from starting, with the
+  reason. `solidcraft-cli` takes the same flag with any command.
+
+Neither setting changes the **64 MB** limit for DXF and SVG drawings inserted into a sketch. A
+larger drawing is refused with its size and that limit.
+
+Before you raise them:
+
+- **Memory:** a file is read whole, and what is built from it is held in memory beside it. Expect
+  several times the file's size in RAM, more for finely detailed parts, and a long open and a slow
+  view for an assembly with hundreds of thousands of faces.
+- **Saving:** a design keeps the text of a STEP import, compressed. A design that grows past the
+  design limit is still saved (and autosaved), and the save says that the file is over the limit and
+  how to raise it to open the file again. An import whose compressed text doesn't fit in a design file is refused when
+  it is imported; raise the design file limit too, or
+  open the file with `--max-file-size`, which raises both. Opening that design again needs the
+  same limits.
+- **Web app:** the browser version keeps 512 MB and 256 MB: a browser tab can't hold larger files.
+  Its Preferences show a note instead of the setting.
+
+The control channel sets the same preference with `ui.prefs {"max_step_file_mb": 2048,
+"max_design_file_mb": 1024}`.

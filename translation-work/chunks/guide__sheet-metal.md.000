@@ -1,0 +1,116 @@
+# Sheet metal
+
+MODEL → MODIFY offers Convert to Sheet Metal. The SHEET METAL tab is always available (it is highlighted
+and selected when the active body is a sheet), and builds parts from a sheet of constant thickness under a **sheet metal rule**
+(thickness, bend radius, K-factor), set in **Sheet Metal Rules** (`sheet.manage_rules`).
+
+- [**Flange**](../reference/commands.md#command-sheet.flange): a base flange from a sketch profile, a contour flange from an open
+  sketch of lines and circular arcs, or an edge flange from a part edge. A contour flange along an ellipse, a conic or a
+  spline is not supported yet ([#15743](https://github.com/tangency-labs/solidcraft/issues/15743)): the free-form panel it
+  would make has no closed-form flat, so the flange is refused, naming the curve.
+- **Tab** (`sheet.tab`) adds a flat piece of material to a sheet from a closed sketch on one of
+  its flat faces.
+- [**Hem**](../reference/commands.md#command-sheet.hem) returns a sheet edge back toward the sheet; no new sketch is required.
+- **Fold** (`sheet.fold`) bends the sheet along a sketch line, by any angle up to 180°. At 180° the side
+  that moves lies back over the side that stays, parallel to it, twice the bend radius away. A
+  fold of 180° has no mould line, so its `position` is centerline, start or end.
+- **Jog** (`sheet.jog`) steps a flat panel across a line: it bends, runs straight for a short wall
+  and bends back, in one feature.
+- **Unfold / Refold** (`sheet.unfold`, `sheet.refold`) for working on the flat part.
+- **Convert** (`sheet.convert`) turns surfaces into sheet metal: the faces of a solid or of a
+  surface body. Every face becomes a panel, however thin the body (a thin plate's six faces are
+  six panels, parted by rips), with no face fixed; sharp edges are cut open but the ones picked
+  as bends. The sheet is the rule's, as your tooling makes it: the rule's thickness, its bends at
+  the rule's radius and its corners with the rule's reliefs, whatever a vendor's file has. A
+  cylinder modeled between two flat faces is a bend, at the rule's radius, while its inside
+  radius is short of 10^0.7 (about 5) of the rule's thicknesses, and a roll from there; other
+  cylinders and cones are rolls. A roll keeps its own radius. The line between the two is where
+  DIN 6935's correction of the neutral fiber, 0.65 + 0.5·lg(R/T), reaches 1. A bend is
+  developed with the rule's K-factor, your press brake's; a roll is formed, and is developed
+  with its neutral fiber at mid-thickness (K 0.5), where DIN 6935 puts it from that ratio on.
+  A roll's flat pattern has its lines where it
+  starts and ends and halfway between, and the DXF draws them on a `ROLL` layer. The sheet is
+  every face of the body but the ones skipped (`skip`), or the faces picked (`face`, `faces`) and
+  every face a bend joins to them. A surface body has no thickness of its own: its faces are the
+  sheet's surface, with the rule's thickness on the side `direction` says. Panels whose material
+  would overlap (a thin block's two sides, each the rule's thickness in) are refused, naming them.
+  A free-form (B-spline) face is not supported yet
+  ([#15743](https://github.com/tangency-labs/solidcraft/issues/15743)): its flat has no closed
+  form, so it is refused, naming where it is. Skip it to leave it out.
+- **Recognize Sheet Metal** (`sheet.recognize`) takes a body that is sheet metal already (a
+  shelled part, a plate, a part from another system, of one even thickness) as one sheet, read
+  from one of its sides (see **Recognize Sheet Metal** below).
+- **Create Flat Pattern** (`sheet.flat_pattern`) shows the flat part with its bend lines and a
+  bend table, and exports it as DXF or a bend-table CSV through the save picker.
+
+A **jog** makes two bends of opposite turn along one line, so the far side ends up parallel to
+where it was, `offset` away. `measure` says what the offset is between: `outside` (outer face to
+outer face, the default), `inside` (inner face to inner face) or `faces` (a face to the same
+face). `angle` (default 90 deg) turns both bends, `position` puts the line at the `start`,
+`middle` or `end` of the whole jog, from the line toward the side that moves, and `flip` steps
+the other way. Which side stays is decided once, as the jog is made, the way a fold decides it
+(`stays`: `left` or `right` of the line as drawn, or `fixed`, a point on the sheet on that
+side, else the side with more of the sheet joined to it), and kept: only the side is stored, not
+the point. A `fixed` point off the sheet is refused. The two bends are cut out of the sheet like a fold, so the flat pattern keeps its
+size and the bend table lists one bend up and one down. An offset too small for the two bends is
+refused with the smallest that fits.
+
+```json
+{"command": "sheet.jog", "params": {"points": [[50, 0, 2], [50, 60, 2]], "fixed": [100, 30, 2], "offset": "20 mm", "measure": "outside"}}
+```
+
+Bends follow the rule's K-factor, so flat lengths match what a press brake will make. Tests
+check flat lengths against hand-computed bend allowances.
+
+### Unfolding from a press brake chart
+
+Many shops have a chart that gives the bend deduction or the bend allowance for each thickness
+and bend radius, not a K-factor. A rule can take that value instead: in Sheet Metal Rules, set
+**Unfold** to **Bend Deduction** or **Bend Allowance**, and type the chart's value for a 90° bend
+in the row that replaces K Factor. With a command, `unfold_method` is `k_factor` (the default),
+`deduction` or `allowance`, and `unfold_value` is the 90° value, a length or an expression:
+
+```json
+{"command":"sheet.manage_rules","params":{"name":"Steel 2 mm","thickness":"2 mm",
+ "bend_radius":"2 mm","unfold_method":"deduction","unfold_value":"3.5 mm"}}
+```
+
+The rule works the K-factor out from the 90° value, and every bend of the rule unfolds from that
+K-factor, at any angle. At 90°, the bend allowance is BA = π/2 · (R + K·T), and the bend
+deduction is BD = 2·(R + T) − BA, for bend radius R and thickness T. So K = (2·BA/π − R)/T. The
+example above gives BA = 8 − 3.5 = 4.5 mm and K = 0.4324. `sheet.rules` lists the K-factor each
+rule works out to. A value that would make K less than 0 or more than 1 is refused, and the
+message gives the range the value must be in for that thickness and radius. The chart's value
+is for one thickness and radius, so make one rule for each line of the chart you use.
+
+Changing **Unfold** in the dialog keeps the part as it is. Going to Bend Deduction or Bend
+Allowance fills the 90° row with the value the rule's K-factor gives, for you to type the chart's
+value over. Going between the two converts the value. Going back to K Factor puts the K-factor
+the 90° value works out to in the K Factor row.
+
+### A bend with its own K-factor
+
+A part's bends are not always made alike: a door flange bent at 45° with another tool, or a part
+converted from a system that applied a bend deduction at each angle. An edge flange can give its
+bends a K-factor of their own, in place of the rule's. From a script or the assistant:
+
+```json
+{"command":"sheet.flange","params":{"type":"edge","edges":[[50,0,2]],"height":"20 mm",
+ "angle":"30 deg","bend_allowance":"2.5 mm"}}
+```
+
+`k_factor` takes a K-factor from 0 to 1. `bend_allowance` takes the flat length of the bend at
+its own angle θ, and the bend unfolds by K = (BA/θ − R)/T, θ in radians: here
+(2.5 / 0.5236 − 2) / 2 = 1.387 for a 2 mm sheet with a 2 mm radius. A measured allowance may give
+a K-factor outside 0 to 1, and it is taken as measured. Give one or the other. The folded part
+does not change, only the flat. The bend table lists each bend's allowance and, in the CSV, the
+K-factor each bend unfolds by; the other bends of the part keep the rule's. The Flange dialog has
+no row for these two values yet: it keeps the ones a flange has when you edit it, and both are
+listed under the feature in Parameters.
+
+Picking a material and gauge from the standard library gives the rule a new thickness, so the
+rule goes back to **K Factor**, with the pick's K-factor. Set **Unfold** again and type the
+chart's value for the new thickness. A rule pack holds K-factors only: a rule that unfolds from
+a 90° value is exported with the K-factor it works out to, so the pack gives the same flat
+pattern. A rule whose thickness, radius or 90° value is a design's parameter has no K-factor
+outside that design: the export leaves it out and names it.

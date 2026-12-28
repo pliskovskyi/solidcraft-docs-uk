@@ -1,0 +1,158 @@
+### opaque path lighting
+
+Indirect diffuse and specular illumination computed by tracing finite light paths between opaque surfaces. Shown as **Indirect lighting (opaque surfaces)** in Sampling.
+
+- **In SolidCraft:** optional CPU `job.options.path` / runtime `raytrace.path`, enabled explicitly in Sampling.
+- **Don't use:** ambient occlusion, glass, full optical parity.
+- **For translators:** this describes light transport; it is unrelated to a modelling path or physical material density.
+
+### operations panel
+
+The panel in the view's bottom-right corner that lists each long operation under way, with its
+progress and a button that cancels it.
+
+An operation is work that takes long enough to run beside the window: opening or inserting a file,
+a feature dialog's OK computing, an undo or a history marker move recomputing the timeline, an
+agent's command. A new one goes on top; one that ends fades out.
+
+- **In SolidCraft:** the `ui.operations` control method; the `operations_panel` preference.
+- **Don't use:** job, task, activity.
+- **Elsewhere:** progress panel, background tasks.
+- **For translators:** an operation is work under way, not a feature's *operation* (join, cut,
+  intersect).
+
+### Overhang Analysis
+
+A view that highlights the parts of downward-facing surfaces that are steeper than a chosen
+angle from vertical before 3D printing.
+
+- **In SolidCraft:** Inspect › Check › Overhang; `inspect.overhang` takes the build direction as
+  `direction` and the angle limit as `angle`. The build plate is at the lowest point along
+  the build direction. Contact with that plate is excluded.
+- **For translators:** the tilt of a surface relative to the direction in which the printed part
+  grows. A vertical wall is at 0° and a horizontal underside is at 90°.
+
+### parameter namespace
+
+A user parameter group whose name becomes a dot-separated prefix of its members' expression names.
+
+An ordinary parameter group only organizes rows in the Parameters table without changing how expressions refer to them; a parameter namespace opts in so its members are named by full dot path (for example `servo.width` or `servo.mounting.hole`), and child groups inherit the setting.
+
+- **In SolidCraft:** `parameters.group.create` (`namespace: true`), `parameters.group.rename`, `parameters.group.delete`, `parameters.group.assign`; the `user_parameter_groups` design-file key; **Use group name in expressions** in the Parameters dialog.
+- **Don't use:** parameter prefix group, dot folder, scoped parameter folder.
+- **Elsewhere:** parameter namespace, hierarchical parameters, scoped parameters.
+- **For translators:** a parameter group whose name is part of each member's formula identifier, distinct from an ordinary parameter group that only folds rows visually.
+
+### part number
+
+A design property that holds the identifier an organisation gives a design.
+
+- **In SolidCraft:** the `part_number` design property, shown in Design Properties and set with
+  `document.metadata.set`.
+- **Don't use:** part number for a standard part's size.
+- **For translators:** see *Words with more than one meaning*, "part".
+
+### path depth
+
+The maximum number of shaded surfaces in a rendering path, starting with the first visible surface. A depth of 1 uses direct lighting only; higher values allow more light bounces. This does not count CAD mesh vertices.
+
+- **In SolidCraft:** CPU `path.max_depth` is 1–16; longer paths are truncated.
+- **For translators:** a count, not a geometric depth in millimetres or timeline depth.
+
+### pattern extent
+
+The distance from the first pattern instance to the last along one direction of a rectangular
+pattern. With Quantity and Extent the spacing is worked out from it; with Spacing and Extent
+the quantity is.
+
+- **In SolidCraft:** `solid.pattern.rectangular`'s `extent1` and `extent2`, chosen by the
+  direction's Distance Type (`distance1`, `distance2`).
+- **Don't use:** span, length (for the setting); total length is fine in a sentence.
+- **For translators:** a length along the row, not an extrude's Extent (how far it reaches).
+
+### pattern instance
+
+One copy that a pattern makes of its features, bodies or sketch entities.
+
+The first instance is the original.
+
+- **In SolidCraft:** `solid.pattern.rectangular`, `solid.pattern.circular`, `solid.pattern.path`,
+  `sketch.pattern.rectangular`, `sketch.pattern.circular`; the `count` and `spacing` parameters
+  ("between instances").
+- **Don't use:** instance for an occurrence; element, item.
+- **Elsewhere:** instance, element, occurrence.
+- **For translators:** not an occurrence of a component.
+
+### Perpendicular Arc
+
+An arc of the Line tool's chain that starts at a right angle to the line before it.
+
+With **Arc start follows the pointer** on and **Draw** set to **Arc**, the pointer leaving the
+chain's last point to one side starts one, and leaving it straight ahead starts a *Tangent Arc*.
+
+- **In SolidCraft:** `direction` (`left`, `right`) in `sketch.arc.tangent`,
+  `sketch.line.segment_kind` ("Switch Line and Arc"), the `line_arc_by_direction` setting.
+- **Don't use:** normal arc, square arc (in the interface).
+- **Elsewhere:** line/arc toggle, polyline arc segment.
+- **For translators:** "perpendicular" is said of how the arc starts, not of the whole arc.
+
+### personal sheet metal rule
+
+A sheet metal rule kept in the user's preferences instead of a design, ready to add to any design.
+
+Picking one in Sheet Metal Rules fills the rule manager, and its OK copies the rule into the
+design, which then keeps a copy of its own. It is an app setting, not part of a design.
+
+- **In SolidCraft:** Sheet Metal Rules › Personal rules (`sheet.manage_rules`); the
+  `personal_sheet_rules` key of the stored preferences.
+- **Don't use:** preset, template, library rule.
+- **Elsewhere:** rule library, sheet metal style library.
+- **For translators:** "personal" as in the user's own, not private or confidential.
+
+### pitch circle diameter (PCD)
+
+The diameter of a drawing's pitch circle: the circle through the centres of three or more holes,
+drawn as a centre line.
+
+A pitch circle dimension names its circle, not the holes, so it follows the holes as the model
+moves them, and is lost while the circle is deleted. Its text starts as the drawing's text for new
+ones, `{value} PCD` unless the drawing sets its own, and is the dimension's own to edit after that.
+
+- **In SolidCraft:** `drawing.dimension.add` with `kind: {pitch: {circle}}`; the drawing's
+  `pitch_text`, set by `drawing.center_style.set`.
+- **Don't use:** bolt circle diameter, BCD (for the dimension itself).
+- **Elsewhere:** bolt circle, pitch circle diameter, PCD.
+- **For translators:** "pitch" as the spacing of holes round a circle, not a thread's pitch or a
+  view's tilt.
+
+### pose (of a flexible occurrence)
+
+The arrangement of the components inside one flexible occurrence of a linked subassembly.
+
+Two flexible occurrences of one linked subassembly can have different poses. A rigid occurrence
+shows the *saved pose*: the arrangement that the linked design was saved with.
+
+- **In SolidCraft:** the `assembly.poses` key of the design file.
+- **Don't use:** position, configuration, state.
+- **Elsewhere:** position, positional representation.
+- **For translators:** not the position of the occurrence itself.
+
+### press-in hardware
+
+A nut, stud or standoff that is pressed into a punched hole in sheet metal and holds there without welding or a loose nut.
+
+- **In SolidCraft:** `sheet.hardware` cuts its mounting hole and records it in a Hole's `hardware` (`kind`: `nut`, `flush_nut`, `stud`, `standoff`; `thread`; `length`; `part`); sizes in `docs/hardware-catalogue.md`.
+- **Don't use:** insert, and a maker's product names.
+- **For translators:** a fastener fixed in the sheet itself, not a loose screw or a standard part inserted as a component (`parts.fastener`).
+### print face
+
+The flat face of a body that lies on the print bed when the body is sent to a slicer.
+
+A body has one print face at most. The export turns a copy of the body so this face points down
+at Z = 0, with the centre of mass over the origin; the design itself does not move.
+
+- **In SolidCraft:** `body.print_face`; the `print_faces` of a design; the `print_faces` and
+  `warnings` of a `file.send_to_slicer` reply.
+- **Don't use:** bottom face, base face (both say where a face is now, not where it is printed).
+- **Elsewhere:** place on face, lay flat, bed face.
+- **For translators:** the face the part stands on while it prints, not the printer's bed.

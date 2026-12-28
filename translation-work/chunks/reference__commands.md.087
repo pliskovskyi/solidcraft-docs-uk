@@ -1,0 +1,237 @@
+### Edit Canvas
+
+**Command group:** SKETCH › INSERT
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| canvas | id or name | Yes |  |
+| center |  | No |  |
+| width |  | No |  |
+| height | mm \| null | No | null resets to the image's aspect |
+| angle | deg | No |  |
+| opacity |  | No |  |
+| flip |  | No |  |
+| visible |  | No |  |
+| name |  | No |  |
+| locked |  | No | a locked canvas refuses center, width, height, angle, flip, Calibrate and Delete |
+| anchor | {sketch: id, bottom_left, bottom_right: point ids, top_left?: point id} \| null | No | the sketch points the image's corners follow; without top_left the height follows the image; an anchored canvas refuses center, width, height, angle, Calibrate and Straighten |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `canvas.edit`
+
+**Parameters:**
+
+```
+canvas: id or name; center?, width?, height?: mm | null (null resets to the image's aspect), angle?: deg, opacity?, flip?, visible?, name?, locked? (a locked canvas refuses center, width, height, angle, flip, Calibrate and Delete); anchor?: {sketch: id, bottom_left, bottom_right: point ids, top_left?: point id} | null (the sketch points the image's corners follow; without top_left the height follows the image; an anchored canvas refuses center, width, height, angle, Calibrate and Straighten)
+```
+
+</details>
+
+<a id="sketch--inspect"></a>
+
+## SKETCH › INSPECT
+
+<a id="command-inspect.curvature_comb"></a>
+
+<a id="curvature-comb-analysis"></a>
+
+### Curvature Comb Analysis
+
+**Command group:** SKETCH › INSPECT
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| curves | [sketch curve ids, flat or 3D] | No | sketch?: id\|name, default active |
+| edges | [[x,y,z] points on body edges: the edge whose exact curve passes nearest] | No |  |
+| faces | [[x,y,z] points on faces] with count?: isoparametric curves each way | No | default 4; combs along the face's iso grid |
+| scale | comb length per unit curvature | No | default auto: the longest tooth a fifth of the combs' size |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `inspect.curvature_comb`
+
+**Parameters:**
+
+```
+curves?: [sketch curve ids, flat or 3D] (sketch?: id|name, default active) | edges?: [[x,y,z] points on body edges: the edge whose exact curve passes nearest] | faces?: [[x,y,z] points on faces] with count?: isoparametric curves each way (default 4; combs along the face's iso grid); density?: teeth per curve, 2…2000 (default 40; on an edge or an iso curve exactly that many, evenly spaced along its parameter); scale?: comb length per unit curvature (default auto: the longest tooth a fifth of the combs' size); length?: a multiplier on the automatic scale, 0.01…100 (default 1; ignored with `scale`); add?: true keeps the combs shown and adds these, every comb again at one scale (with nothing picked it draws those shown again with this call's options, or turns the analysis on with none); clear?: true turns the analysis off. Every comb of a call shares one scale, so tooth lengths compare across curves; the viewport draws them. The curvature is exact: from each sketch curve (3D ones drawn or linked), edge curve (line, circle, ellipse, B-spline, NURBS, intersection curve) or face surface's own derivatives, never from the display mesh; a face's teeth are the surface's normal curvature along each iso curve, along the surface normal. → combs: [{curve, teeth: [[foot, tip]], envelope: [tip], max_curvature, min_radius}] (those shown, with `add`), scale, joins?: [{curves: [a, b], at, angle_deg, curvature_jump_per_mm}] (where two of the curves and edges meet end to end: 0 degrees is tangent, no jump as well is curvature-continuous; omitted when none meet), missing?: [English messages naming each missing saved pick and why it could not be drawn] (with `add`, omitted when empty)
+```
+
+</details>
+
+<a id="command-inspect.minimum_radius"></a>
+
+<a id="minimum-radius-analysis"></a>
+
+### Minimum Radius Analysis
+
+**Command group:** SKETCH › INSPECT
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| curves | [sketch curve ids, flat or 3D] | No | sketch? |
+| edges | [[x,y,z]…] | No |  |
+| faces | [[x,y,z]…] | No | default: every face of every shown body; hidden bodies are left out, and no pick finds them |
+| unmeasured | how many faces could not be read and are left out of min_radius | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `inspect.minimum_radius`
+
+**Parameters:**
+
+```
+curves?: [sketch curve ids, flat or 3D] (sketch?) | edges?: [[x,y,z]…] | faces?: [[x,y,z]…] (default: every face of every shown body; hidden bodies are left out, and no pick finds them); the smallest radius of curvature of each and where it is; unmeasured: how many faces could not be read and are left out of min_radius; joins: where two of the curves and edges meet end to end, as inspect.curvature_comb gives them
+```
+
+</details>
+
+<a id="command-inspect.isocurve"></a>
+
+<a id="isocurve-analysis"></a>
+
+### Isocurve Analysis
+
+**Command group:** SKETCH › INSPECT
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| faces | [[x,y,z]…] points on faces | Yes | 1…100 |
+| add | true keeps the faces already shown | No |  |
+| clear | true turns the analysis off. | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `inspect.isocurve`
+
+**Parameters:**
+
+```
+faces: [[x,y,z]…] points on faces (1…100); count?: whole number of curves each way, 1…100 (default 8); add?: true keeps the faces already shown; clear?: true turns the analysis off. → each face's isoparametric curves, u = const and v = const of its surface, evenly spaced across it and cut to its trims, as points (`curves`) and per face (`faces`); the viewport draws them
+```
+
+</details>
+
+<a id="command-inspect.center_of_mass"></a>
+
+<a id="center-of-mass"></a>
+
+### Center of Mass
+
+**Command group:** SKETCH › INSPECT
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `inspect.center_of_mass`
+
+**Parameters:**
+
+```
+bodies?: [names] (default all): the centre of mass of each body and of all together (weighted by each body's material density), from the exact mass properties `inspect.measure` takes → center, volume, bodies: [{body, center, volume}], skipped: [{body, reason}] (bodies that enclose no volume or could not be measured)
+```
+
+</details>
+
+<a id="command-inspect.zebra"></a>
+
+<a id="zebra-analysis"></a>
+
+### Zebra Analysis
+
+**Command group:** SKETCH › INSPECT
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| stripes | number across the view | No | default 12 |
+| clear | true turns the analysis off | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `inspect.zebra`
+
+**Parameters:**
+
+```
+stripes?: number across the view (default 12); clear?: true turns the analysis off
+```
+
+</details>
+
+<a id="command-inspect.draft"></a>
+
+<a id="draft-analysis"></a>
+
+### Draft Analysis
+
+**Command group:** SKETCH › INSPECT
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| pull | [x,y,z] direction | No | default Z |
+| angle | degrees | No | default 1 |
+| clear | true turns the analysis off | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `inspect.draft`
+
+**Parameters:**
+
+```
+pull?: [x,y,z] direction (default Z); angle?: degrees (default 1); clear?: true turns the analysis off
+```
+
+</details>
+
+<a id="command-inspect.overhang"></a>
+
+<a id="overhang-analysis"></a>
+
+### Overhang Analysis
+
+**Command group:** SKETCH › INSPECT
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| angle_tolerance_deg | degrees added to the limit | No | default 0, capped with the limit at 90 |
+| clear | true turns the analysis off | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `inspect.overhang`
+
+**Parameters:**
+
+```
+direction?: X, Y, Z or [x,y,z] build direction (default +Z); angle?: limit in degrees from vertical, 0…90 (default 45); angle_tolerance_deg?: degrees added to the limit (default 0, capped with the limit at 90); clear?: true turns the analysis off
+```
+
+</details>
+
+<a id="command-inspect.environment_map"></a>
+
+<a id="environment-map-analysis"></a>

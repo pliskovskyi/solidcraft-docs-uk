@@ -1,0 +1,151 @@
+### Delete
+
+**Command group:** SOLID › MODIFY
+
+**Default keyboard shortcut:** Delete
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| feature | id\|name | Yes |  |
+| features | [id\|name] | Yes |  |
+| groups | [timeline folder ids] | Yes | a folder goes with all its features, joints and nested folders; one undo step; a sketch takes its dependent features with it |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `timeline.delete`
+
+**Parameters:**
+
+```
+feature: id|name | features: [id|name] | groups: [timeline folder ids] (a folder goes with all its features, joints and nested folders; one undo step; a sketch takes its dependent features with it) → deleted: [feature ids]; joints?: [joint ids]; groups?: [folder ids deleted]; failing?: [{feature, error}] (later features that worked and now fail); warnings?: [{feature, warning}] (the features whose warning the delete gave, changed or ended: the warning now, null when it ended); failing_joints?: [{joint, name, why}] (joints and mates that solved and now cannot, a lost face or origin)
+```
+
+</details>
+
+<a id="command-parameters.change"></a>
+
+<a id="change-parameters"></a>
+
+### Change Parameters
+
+**Command group:** SOLID › MODIFY
+
+Read the [parameters and expressions guide](../guide/parameters.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| delete | name | Yes |  |
+| changes | {name: expression, …} | Yes | existing parameters, checked together and rebuilt once, all or nothing |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `parameters.change`
+
+**Parameters:**
+
+```
+name, expression (number or text), value?: another name for expression (read when expression is not given as a number or text), unit?: a unit expressions know (mm, in, deg, kg, mm³, m²…; every one is listed in docs/book/src/guide/parameters.md), "" or text (new parameters default to their value's kind's unit, a length the design's units; a text parameter's expression is its text, quotes round it optional, or a words expression it is built from, which it follows: 'STRIP-' + number(k, 0); sketch texts' words are built from it), comment?, favorite?: bool, new_name?: rename (references follow; an expression `new = value` renames to `new` and sets value, or sets `new` when the expression is just `new`); or delete: name; or changes: {name: expression, …} (existing parameters, checked together and rebuilt once, all or nothing) → changed?: {name: value} (with changes), recomputed: features rebuilt, restored: features whose earlier result for the same inputs was reused (e.g. a value set back), warnings?: [{feature, warning}] (the features whose warning the change gave, changed or ended: the warning now, null when it ended), switched?: [{feature, name, suppressed}] (the configuration rules that switch a feature's suppression and read a parameter whose value changed run in their order, as on activation; driven parameters and restrictions wait for a configuration edit or activation), mate_warnings?: [one line for each assembly joint that held before and no longer does after the value changed: its name, the occurrences it joins and how far off it is, in the design's length unit; the change is kept; left out when every joint holds], lost_with_copies?: [{sketch, constraint, type}] (the sketch constraints and dimensions that were on copies a sketch pattern no longer makes: they went with the copies)
+```
+
+</details>
+
+<a id="command-material.assign"></a>
+
+<a id="physical-material"></a>
+
+### Physical Material
+
+**Command group:** SOLID › MODIFY
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| bodies | [names] | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `material.assign`
+
+**Parameters:**
+
+```
+bodies: [names]; material: name (Steel, Aluminum, ABS Plastic, …, or one made with material.create; `material.list`) | entry: a library entry's id (library.entry.list), copied into the design with its receipt in the same undo step (an old built-in material is named, not copied) → entry?, reused?
+```
+
+</details>
+
+<a id="command-appearance.assign"></a>
+
+<a id="appearance"></a>
+
+### Appearance
+
+**Command group:** SOLID › MODIFY
+
+**Default keyboard shortcut:** A
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| bodies | [names] | No |  |
+| faces | [[x,y,z] on faces] | No | body?: which body, default the nearest |
+| components | [names or ids, or occurrence names] | No |  |
+| name | inert copied look label | No | requires color, mutually exclusive with appearance |
+| pbr | {metallic:0..1, roughness:0.045..1, dielectric_ior:1..3} | No | all three required; requires color/appearance and opacity 1 |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `appearance.assign`
+
+**Parameters:**
+
+```
+bodies?: [names]; faces?: [[x,y,z] on faces] (body?: which body, default the nearest); components?: [names or ids, or occurrence names]; appearance?: library name or stable starter.* ID (appearance.library), or in the app a look's name or entry ID in the kept local library (a name several looks share is refused) | color: "#rrggbb" or [r, g, b] (0–255), opacity? (0–1, default 1); entry?: a library appearance entry's id (library.entry.list), in place of the look keys: its look, copied with its receipt (library.entry.status); name?: inert copied look label (requires color, mutually exclusive with appearance); pbr?: {metallic:0..1, roughness:0.045..1, dielectric_ior:1..3} (all three required; requires color/appearance and opacity 1); a starter ID or registered starter name resolves its recipe before color overrides; omitted pbr retains that response and pbr: null explicitly clears it. Unavailable glass recipes refuse through either selector. Other custom labels with an explicit color retain legacy scalar behavior. Neither appearance nor color (or color: null): clear, so the face follows its body, the body its component, the component its material; a clear at the exact point a face look is stored at (appearance.list) takes it away even where a rebuild left that point on no face
+```
+
+</details>
+
+<a id="solid--construct"></a>
+
+## SOLID › CONSTRUCT
+
+<a id="command-construct.plane.offset"></a>
+
+<a id="offset-plane"></a>
+
+### Offset Plane
+
+**Command group:** SOLID › CONSTRUCT
+
+Read the [solid features guide](../guide/features.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| centred | bool | No | a face base: false keeps the origin where the world origin falls on the face, as older Offset Planes have it |
+| reverse | bool | No | Reverse normal: the plane faces the other way, in the same place; default false |
+| name |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `construct.plane.offset`
+
+**Parameters:**
+
+```
+base: XY|XZ|YZ|construction plane name or id, a planar face {face: [x,y,z], body?, index?, path?} (the plane's origin at the face's middle), or a sketch {sketch: id or name} (its plane, the origin at the middle of its geometry); offset: expr, or through: a point ref (vertex, sketch point, construction point) the plane goes through, parallel to base; centred?: bool (a face base: false keeps the origin where the world origin falls on the face, as older Offset Planes have it); reverse?: bool (Reverse normal: the plane faces the other way, in the same place; default false); name?
+```
+
+</details>
+
+<a id="command-construct.plane.at_angle"></a>
+
+<a id="plane-at-angle"></a>

@@ -1,0 +1,168 @@
+### flexible occurrence
+
+An occurrence of a linked subassembly that has the joints of the linked design, so that its components move.
+
+Each occurrence of a linked subassembly is flexible or rigid on its own. A flexible occurrence
+has its own *pose*.
+
+- **In SolidCraft:** `flexible` on `component.insert_design`, `component.relink` and
+  `component.link_mode` (with `occurrence`); **Make Flexible** in the occurrence's menu; the
+  `flexible` key of a link's `tree` in the design file.
+- **Don't use:** adaptive, unlocked.
+- **Elsewhere:** flexible sub-assembly.
+- **For translators:** the occurrence is flexible, not the bodies in it.
+### folder
+
+One of the browser's fixed sections of a component: Bodies, Sketches, Construction, Joints; or a
+named container of features and joints that someone makes in the History.
+
+A fixed folder is part of every component and can't be renamed or removed. A History folder is made
+with New Folder, holds features next to each other in the History, and has no effect on the geometry.
+A container that someone makes for bodies, sketches or other browser items is a *group*.
+
+- **In SolidCraft:** the `folder` parameter of `browser.group`, `browser.order` and
+  `browser.visibility` (`bodies`, `sketches`, `construction`); History folders: `timeline.group` (New
+  Folder), `timeline.ungroup`, `timeline.rename_group`, `timeline.move_to_group` (Move to Folder), the
+  `timeline_groups` design-file key.
+- **Don't use:** feature folder, feature group; folder for a group of browser items.
+- **Elsewhere:** folder, group, node.
+- **For translators:** not a group and not a folder on disk.
+
+### Form Extrude
+
+A command that starts a Form from one closed, flat profile by moving the profile along the normal
+of its plane.
+
+The Form's cage follows the profile until it is sculpted, as a Form Pipe follows its path. Compare
+Extrude, which makes an exact solid from a profile; a Form Extrude makes a cage to sculpt.
+
+- **In SolidCraft:** `form.extrude` with `distance`, `symmetric`, `segments`, `layers`,
+  `corner_angle` and `caps`; a Form's saved `pipe` record carries `generator: {extrude: …}` beside
+  its source.
+- **Don't use:** Form sweep, cage extrude (for this command).
+- **Elsewhere:** extrude in a freeform or subdivision workspace.
+- **For translators:** not Extrude, and not the drag that extrudes faces or edges of a Form's cage.
+
+### frozen point
+
+A Form control point that edits of the Form's shape leave where it is.
+
+Freeze marks points, Unfreeze releases them. A drag, a soft selection or a projection holds them;
+an edit that would move or remove one is refused. Moving or scaling the whole Form takes them
+along, and so does a support that Match or a Form Surface follows.
+
+- **In SolidCraft:** `form.prototype.freeze` with `vertices`, `edges`, `faces`, `all` and
+  `freeze`; **Freeze**, **Unfreeze** and **Unfreeze all** in the Forms panel;
+  `form.prototype.inspect` and a Form's saved definition report the points as `frozen`.
+- **Don't use:** locked point, pinned point, fixed point (a Form Surface's rim is fixed by its
+  support).
+- **Elsewhere:** freeze, pin.
+- **For translators:** not a frozen (suppressed) feature or a frozen view; the point stays editable
+  by Unfreeze.
+
+### full round
+
+A fillet that replaces a whole end face with a round tangent to the original end and both sides.
+On a bar with parallel sides, the radius is half the distance between the sides.
+
+In SolidCraft, choose **Full round** in Fillet or use `solid.fillet` with `type: full_round`.
+The three face picks are a side, the end to round and the opposite side, in that order.
+
+### fullness
+
+How far a surface swells beyond the plain one: 0 is the plain surface, more is fuller, less is
+flatter.
+
+On a patch or a boundary surface it moves the middle and leaves the picked edges where they are.
+
+- **In SolidCraft:** the **Fullness** row of Patch and Boundary Surface; the `crown` parameter of
+  `surface.patch` and `surface.boundary`, from -0.9 to 3, and of `surface.loft`, one for each end.
+- **Don't use:** crown (in the window), tension, tangent weight.
+- **Elsewhere:** bulge, crown, tangent length, tangent magnitude.
+- **For translators:** how full or rounded the shape is, not how much of something is filled in, and
+  not a volume.
+
+### gather radius
+
+Radius of the surface neighbourhood used to estimate illumination from nearby photon hits.
+
+- **In SolidCraft:** Caustics `radius_mm`; smaller values preserve sharper details and require more photons to reduce noise.
+
+### group
+
+A named container that someone makes in the browser to keep items together. The container of
+features in the History is a *folder*, though its commands and parameters say `group`.
+
+A group changes only how items are listed. It has no effect on the geometry or the order in which
+features are computed.
+
+- **In SolidCraft:** `browser.group`, `browser.ungroup`, `browser.rename_group`; the `browser_groups`
+  design-file key. For a History folder: the `group` parameter key and the `groups` parameter of
+  `timeline.delete` and `timeline.suppress` (a folder with all its features).
+- **Don't use:** folder (for a group of browser items).
+- **Elsewhere:** folder, group.
+- **For translators:** not a rigid group (a joint), not a fixed browser *folder* and not a
+  *sketch group*.
+
+### identification colour
+
+A colour that distinguishes a feature, body or component in the modelling view.
+
+The design saves the colour separately from the *appearance* and *material*. Renders and
+exports ignore it.
+
+- **In SolidCraft:** **Identification Color** (`appearance.identification_color`) assigns the colour.
+  **Component Colors** (`inspect.colored_components`) shows or hides it in the view.
+
+### interleaved grooves
+
+The count of separate helical grooves a thread has wound side by side at an even spacing, each turn
+of the thread then advancing that many pitches.
+
+- **In SolidCraft:** the Thread dialog's Interleaved Grooves row; `solid.thread`'s `starts`
+  parameter and the thread's `starts` design-file key.
+- **Don't use:** starts (as a label: it reads as where the thread starts).
+- **Elsewhere:** number of starts, multi-start thread, multiple-start thread, number of leads.
+- **For translators:** a count of grooves wound together; not the turns of one groove along the
+  thread, and not the end the thread starts from.
+
+### Interpolate
+
+A Form edit that moves control points until the Form's surface passes through the places where
+the points were.
+
+A Form's surface lies inside its cage and misses its control points. Interpolate solves for the
+cage whose surface passes through them, and tells the largest deviation that remains.
+
+- **In SolidCraft:** `form.prototype.interpolate` with `vertices`; the `interpolate` of its reply
+  and of a `form.prototype.tool.preview` reply (`points`, `held`, `moved`, `largest_move`,
+  `before`, `deviation`); **Interpolate** in the Forms panel's alignment section.
+- **Don't use:** fit (Finish fits CAD surfaces to a Form), snap, pull (Pull moves points onto a
+  body), surface points (a choice of which points an edit moves).
+- **Elsewhere:** interpolating subdivision, limit-point fitting, pass through points, cage fitting.
+- **For translators:** the mathematical term, as in "the curve interpolates its points": the
+  surface passes through them. Not a blend between two shapes or two values.
+
+### item number
+
+The number that names a row of a bill of materials, the one a parts list and a balloon show.
+
+Until a bill of materials view is numbered, it is the row's place in the list and can change.
+Once the view is numbered it is saved with the row, kept when the row's part number changes, and
+a new row takes the next number at its level. A row listed under another reads as both numbers
+(2.1).
+
+- **In SolidCraft:** each `assembly.bom` row's `item`, with `provisional`, `locked` and
+  `duplicate`; `assembly.bom.renumber` and `assembly.bom.item.set`; the design file's
+  `assembly.item_numbers`.
+- **Don't use:** position, balloon number, find number; index.
+- **Elsewhere:** item number, item, find number, balloon number.
+- **For translators:** a label, not a quantity or a count; not a part number.
+
+### key parameter
+
+A named value marked with a star for frequent changes.
+
+- **In SolidCraft:** `parameters.favorite`; the Key parameters band and its compact fields and sliders.
+- **Don't use:** favourites as the name of a separate, duplicated list.
+- **For translators:** a frequently changed input, not a keyboard key or a database key.

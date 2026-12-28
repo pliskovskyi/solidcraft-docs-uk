@@ -1,0 +1,121 @@
+### Update Drawing
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.update`
+
+**Parameters:**
+
+```
+→ {waiting}: a deferred drawing's views may draw from the model as it is now, until that moves on; waiting: how many are out of date until they are drawn. Nothing is drawn here: the sheet page draws them, and for a deferred drawing so do drawing.scene and an export of their sheet. A drawing that isn't deferred follows the model already: its scenes and exports draw from the model at once, and waiting counts only what the sheet page hasn't drawn yet.
+```
+
+</details>
+
+<a id="command-drawing.scene.hit"></a>
+
+<a id="what-is-under-a-point"></a>
+
+### What Is Under a Point
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| sheet | id or name | Yes |  |
+| point_mm | [x, y] on paper | Yes |  |
+| band_mm | how near a box's edge counts as on it | No | default 0 |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.scene.hit`
+
+**Parameters:**
+
+```
+sheet: id or name; point_mm: [x, y] on paper; band_mm?: how near a box's edge counts as on it (default 0) → {hit: {object, kind, on_edge} or null}: of the boxes round the objects drawing.scene lists (a view's is its boundary, so one that can't be drawn is there too) that hold the point within the band, the smallest, then the topmost, with its kind as that list gives it. The drawing border is never hit. Read-only; a view of another configuration evaluates a copy of the design; the design is unchanged.
+```
+
+</details>
+
+<a id="command-drawing.scene.line"></a>
+
+<a id="line-under-a-point"></a>
+
+### Line Under a Point
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| sheet | id or name | Yes |  |
+| point_mm | [x, y] on paper | Yes |  |
+| band_mm | how far from a line the point may be | No | default 1 |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.scene.line`
+
+**Parameters:**
+
+```
+sheet: id or name; point_mm: [x, y] on paper; band_mm?: how far from a line the point may be (default 1); prefer_hidden?: on non-section views, prefer a hidden line in the band, including an exact edge covered by another body on an unbroken, non-detail view (default false) → {line: {view, occurrence, body, reference, source: {kind: edge, edge, tangent} or {kind: silhouette, face}, distance_mm} or null}: in the view drawing.scene.hit finds there (over the views alone), the nearest line within the band, of two as near the one drawn on top, named as drawing.view.snapshot names its lines; flat?: on a flat pattern view, which draws no model lines, {view, body, place: {edge: [x, y]}, {bend: [x, y]} or {hole: [x, y]} in the flat's own mm, as drawing.dimension.add's flat kinds take it, distance_mm}: its nearest straight edge, bend line or round cut-out within the band. The sheet's views out of date are drawn first, as the page draws them; a view that can't be drawn has no lines. Read-only; a view of another configuration evaluates a copy of the design; the design is unchanged.
+```
+
+</details>
+
+<a id="command-drawing.scene"></a>
+
+<a id="draw-sheet"></a>
+
+### Draw Sheet
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| sheet | id or name | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.scene`
+
+**Parameters:**
+
+```
+sheet: id or name → {sheet, scene: {size_mm, groups: [{object, kind: drawing_border|sheet_image|view|dimension|note|balloon|centre_mark|centre_line|parts_list|revision_table|revision_tag|fill|sketch|placed_symbol|title_block, items: [{kind: stroke, path, closed, width_mm} or {kind: fill, region} or {kind: picture, source, rect: {min, max}, opacity} or {kind: text, font, scale, origin, angle, slant, glyphs, text, clusters, rtl}]}], fonts?: [the fonts its text names, by id, with their glyphs and never their bytes]} in paint order: the sheet's drawing border (object: the sheet), then each image on it by id (object and source: the placement), then each view on it by id (object: the view; its hidden lines dashed, under its visible ones), then the dimensions, notes and balloons of those views by view and id (object: the dimension, note or balloon; lines, arrowheads and text, set in the drawing's font and language, in paper millimetres at any scale; a note's fields read as its sheet's title block's do, its leader to where it points now; a balloon's circle round its number in its parts list, its leader to its edge's middle), then centre marks and lines (automatic marks use the view as their object), then its parts lists and revision tables by id (object: the table; its lines and its words, where its place puts it), then the notes on the sheet by id, then each sheet sketch by id, then each placed symbol by id (object: the placement; its lines, fills and text, set as a note's, from its view's centre when it is anchored to a view), then its title block's lines (object: the sheet), views: [{view, status: drawn|placeholder|failed, reason?, stats?}], objects: [{object, kind, bounds_mm: {min, max}, boundary_mm?}], where the border, each placed image, each view, each dimension, each note and each table sit on paper (what draws nothing and has no boundary isn't one), dimensions: [{dimension, view, status: ok|overridden|ambiguous|suppressed|lost|unmeasurable, drawn, why?}], notes?: [{note, view?: none on the sheet, status, drawn, why?}], balloons?: [{balloon, view, status, row_status: ok|no_list|not_found|reference|no_row|unread, item?, drawn, why?}], tables: [{table, status: ok|failed, drawn, why?}], annotation_failures?: [{object, view, kind, reason}], auto_marks?: [{view, line, reference, bounds_mm}], each automatic centre mark and centre line drawn with the rim that drawing.auto_center_mark.exclude takes as reference, sketches: [{sketch, status: drawn|empty|failed, reason?}]}. A table that can't be read or laid out says why, and the rest of the sheet still draws; one with a word the drawing's fonts can't set leaves that word off and says why. A view with nothing to measure, or one that can't be drawn yet, is left out and says why, and so is a dimension that isn't found again or whose view isn't drawn; one whose text the drawing's font can't set keeps its lines and says why. A note whose reference is lost keeps its text, with no leader, and a lost balloon keeps its circle and number; one with no row keeps an empty circle and says why. Read-only; a view of another configuration evaluates a copy of the design; the design is unchanged. A deferred drawing draws only what drawing.update allows; out_of_date lists the views, dimensions, notes, balloons and sketches it shows as they last were.
+```
+
+</details>
+
+<a id="command-drawing.sheet.add"></a>
+
+<a id="add-sheet"></a>
+
+### Add Sheet
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| after | a sheet | No | id or name; default the last |
+| name |  | No |  |
+| size | {standard: a3} or {custom: {sides_mm: [w, h]}} | No |  |
+| orientation | landscape\|portrait | No |  |
+| dpi | 25..2400 | No |  |
+| documents | {source: id, component: id (0 the design)} | No |  |
+| excluded | {count?, print?} | No |  |
+| title_block_overrides | {cell: text} | No | none of these unless given |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `drawing.sheet.add`
+
+**Parameters:**
+
+```
+after?: a sheet (id or name; default the last); name?; size?: {standard: a3} or {custom: {sides_mm: [w, h]}}; orientation?: landscape|portrait; title_block?: a definition, "built-in" or null; dpi?: 25..2400; scale?: "paper:model" its views follow, or null for none; line_group?: 0.25, 0.35, 0.5, 0.7, 1, 1.4 or 2, or null for the drawing's; terminator?: how its dimension lines and leaders end, filled_arrow, closed_arrow, open_arrow, oblique, dot, open_circle or none, or null for filled_arrow (each defaulting to the sheet it follows); documents?: {source: id, component: id (0 the design)}; excluded?: {count?, print?}; title_block_overrides?: {cell: text} (none of these unless given) → sheet: the new sheet's id, sheets. One undo step.
+```
+
+</details>
+
+<a id="command-drawing.sheet.set"></a>
+
+<a id="sheet-settings"></a>

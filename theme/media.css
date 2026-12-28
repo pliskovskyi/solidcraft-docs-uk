@@ -1,0 +1,18 @@
+/* Screenshots come in the app's dark and light themes: show the one that matches the book's.
+   light and rust are the book's light themes; coal, navy and ayu its dark ones. */
+html.light img.dark-ui,
+html.rust img.dark-ui,
+html:not(.light):not(.rust) img.light-ui {
+    display: none;
+}
+
+/* Плашка про переклад: цей документ створено на основі оригінального англомовного посібника SolidCraft. */
+.uk-translation-note {
+    margin: 0 0 1.2em 0;
+    padding: 0.7em 1em;
+    border-left: 5px solid #3f8cff;
+    border-radius: 4px;
+    background: var(--quote-bg);
+    font-size: 0.95em;
+}
+.uk-translation-note a { font-weight: 600; }

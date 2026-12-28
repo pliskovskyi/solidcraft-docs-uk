@@ -1,0 +1,82 @@
+### List Joints
+
+Read the [components and joints guide](../guide/assemblies.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| quiet |  | No |  |
+| filters |  | Yes | a joint is kept when it passes every one given |
+| exclude_rigid |  | No |  |
+| exclude_rigid_groups |  | No | the rigid joints holding a component's contents together, as an imported assembly's placements |
+| moving_only |  | No | no rigid, suppressed or inactive joints |
+| occurrences | [id\|name] | No | an end at one of them or inside one; dof narrowed to them too |
+| dof_free_only |  | No | dof lists only occurrences that can still move |
+| summary |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `joint.list`
+
+**Parameters:**
+
+```
+quiet?, filters (a joint is kept when it passes every one given): kinds?: [types], exclude_rigid?, exclude_rigid_groups? (the rigid joints holding a component's contents together, as an imported assembly's placements), moving_only? (no rigid, suppressed or inactive joints), occurrences?: [id|name] (an end at one of them or inside one; dof narrowed to them too); dof_free_only? (dof lists only occurrences that can still move); summary? → joints (type, occurrences, values, limits, offset_xy: [x,y] in mm, angle: the fixed turn in deg that `values` start from, offset_axis_world: [x,y,z] (the world direction a positive offset is measured along); inactive?: true (it places nothing now, though suppressed is false: a part it joins is not placed, as when the active configuration suppresses it); expressions: {offset_x?, offset_y?, offset?, angle?, values?} when they were typed as expressions), origins, links, degrees of freedom, conflicts, floating: [{occurrences, joints}] (joint chains joined to nothing grounded: the solver holds one of each where the design has it, so driving them moves nothing), omitted?: {joints, by_type, floating, dof} (what the filters left out), summary?: {joints, by_type, suppressed, rigid_groups: [{component, name, joints, members}] (the 20 largest), more_rigid_groups?: {groups, joints}}
+```
+
+</details>
+
+<a id="command-joint.inspect"></a>
+
+<a id="inspect-joint"></a>
+
+### Inspect Joint
+
+Read the [components and joints guide](../guide/assemblies.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| joint | id\|name | No | default: every joint, narrowed by the filters joint.list takes: kinds?, exclude_rigid?, exclude_rigid_groups?, moving_only?, occurrences?; omitted?: what they left out |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `joint.inspect`
+
+**Parameters:**
+
+```
+joint?: id|name (default: every joint, narrowed by the filters joint.list takes: kinds?, exclude_rigid?, exclude_rigid_groups?, moving_only?, occurrences?; omitted?: what they left out) → joints: [{id, name, type, suppressed, visible, flip, offset (mm), offset_xy: [x,y] (mm), angle (deg), values: as joint.list gives them, dofs, expressions?: {offset?, angle?, values?}, a, b: {occurrence, occurrence_name, component, component_name, path (occurrence names from the top, `/` between), snap (as saved: type, pick, face, end, edge, corner, x, point, z, in the component's coordinates), references: [{role: face|end|x|edge|corner, name, role_in_feature?: (top, side:c1…), feature?: {id, name, type} (the feature that made the face; error when it is gone), sketch?: {id, name, curve, curve_type} (a face swept from a sketch curve), faces?: [an edge's two faces], unverified?: a name saved before exact names}], resolves, frame?: {origin, z, x} in the world, error?: why the origin is lost}, links: [{index, role: driver|driven, …as joint.list}], errors, conflicts, conflict_details?: [{joint, name, why, kind, message, joints: [{id, name}], occurrences: [{id, name}], origins: [{joint, side, occurrence, occurrence_name, references}]}] (the loop behind a conflict)}] (reads only: nothing changes)
+```
+
+</details>
+
+<a id="command-joint.solve"></a>
+
+<a id="solve-joints"></a>
+
+### Solve Joints
+
+Read the [components and joints guide](../guide/assemblies.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| quiet |  | No |  |
+| dof_free_only |  | No | dof lists only occurrences that can still move; omitted.dof counts the rest |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `joint.solve`
+
+**Parameters:**
+
+```
+re-place the occurrences from the joints; quiet?, dof_free_only? (dof lists only occurrences that can still move; omitted.dof counts the rest) → conflicts, errors, dof
+```
+
+</details>
+
+<a id="command-joint.sweep"></a>
+
+<a id="sweep-joint"></a>

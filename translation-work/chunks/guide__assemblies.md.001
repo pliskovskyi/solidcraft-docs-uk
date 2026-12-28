@@ -1,0 +1,150 @@
+## Components, placement and joints
+
+A component is placed by its **occurrences**. Paste creates another instance of the same
+component, and **Paste New** creates an independent copy. Move an occurrence with the move
+triad, then **Capture Position** to keep it or **Revert** to put it back. **Capture Position**
+also saves every joint's current values, and **Revert Position** puts the joints back to them,
+clamped to their limits, together with the parts, as one undo step. SolidCraft asks before the
+next command if a move wasn't captured. **Ground** fixes an occurrence in place, and
+**Unground** (the same row of **Placement** in the browser's context menu) frees it again.
+A joint solve that moves a part drops the part's move not captured, so the part is shown where
+its joints put it; an exploded view stays shown.
+
+The first occurrence placed directly in the design starts grounded with **New Component**,
+**Create Components from Bodies**, **Insert Design** or an import. Later occurrences, parts
+inside other components, standard parts and copies made with **Paste** or **Paste New** start free.
+
+If you drag a saved SolidCraft design from the **Parts library**, even the first occurrence
+starts free. To fix a base plate in place, right-click its occurrence in the Browser and choose
+**Placement › Ground**. This grounds only the occurrence you chose.
+
+You can ground any number of parts or leave them all free. Opening a design leaves grounding
+unchanged. Unground a part before using **Move**. In scripts, `component.create` accepts
+`grounded: true` or `false`.
+
+**Assemble mode: drag and spin parts into place.** Parts move loosely only in Assemble mode, so an
+assembly never moves when you didn't mean it to. Click **Assemble › Assemble Mode › Start**: the
+ribbon opens an **Assemble Mode** tab, as a sketch opens the Sketch tab, with Joint, Rigid Group,
+As-built Joint, Ground, Move, Explode and Drive, and **Finish** and **Cancel** at its right end where
+Finish Sketch is. Leave with **Finish** or Esc twice: everything you did in the mode becomes one
+undo step, and the ribbon goes back to the tab you started from. **Cancel** leaves it and puts
+every part back where it was when the mode began; Undo brings the work back. Starting a sketch or Annotate mode also leaves it, keeping what you did.
+While the mode is open, commands that make or change geometry (Extrude, Fillet, construction
+planes, sheet metal, Forms) are greyed with "Finish Assemble first"; components, joints, positions,
+the view, drawings and rendering still work. Outside the mode, a drag on a free part draws a
+selection box, and Move, Align and Joints still place parts from anywhere. A part that joints hold
+to something grounded still drags along its joints outside the mode: a hinge swings and a slider
+slides, so it never leaves its place. In the mode, Alt + left
+drag on a free part turns it about one steady axis: the world axis that points most at you, through
+the part's centre. Hold Shift too (Shift + Alt) to turn it about the face you grabbed: a flat
+face's normal through its centre, or a round face's own axis. The turn ring shows the axis and the
+angle, which sticks to multiples of 5°. The right button keeps the camera and the context menu. A
+camera preset that already uses Alt + left drag (Maya, HFSS, or Shift + Alt in Alias) keeps it. On
+Linux, some window managers (Xfce, older GNOME, some KDE setups) take Alt + drag to move the
+window; set their window-move key to Super, or the drag never reaches SolidCraft.
+
+**Drag a part to put it somewhere else.** In Assemble mode, press the left button on a part and
+drag: the part follows the pointer, the point you grabbed moving in the plane through it that
+faces the view, and stays where you let go, with its position captured. The whole drag is one
+step while the mode is open, and Escape during the drag puts the part back. The drag moves the outermost placement
+holding the part that is not grounded, whichever component is active: a part inside a free
+subassembly moves the whole subassembly, and a part inside a grounded one moves inside it. Moving a
+definition shared by several placements moves it in all of them, as Move does. A grounded part
+does not move, and a part that joints hold to something grounded moves only as far as its joints
+allow (below). Dragging any member of a chain joined to nothing grounded moves the whole chain,
+preserving its joint values. Shared nested definitions move in every instance; the selected
+instance follows the pointer even when its parent is rotated differently from the first one. A drag that starts on a part that can't move
+(grounded, or a body that is in no component) moves nothing, and the status line says why. A drag
+that starts on empty space, or with Shift, Ctrl (Cmd) or Alt held, draws a selection box instead. A drag over a selected part
+grabs that part, even where another part is in front of it: select a copy's row in the Browser
+to drag it off a grounded copy placed on top of it. Other uncaptured moves stay
+pending. Scripts and agents do the same with `occurrence.drag {occurrence or path, at, point}`,
+which moves the placement by `point - at` in world coordinates and answers the placements it
+`moved`.
+
+**Snap parts together in Assemble mode.** Choose **Assemble > Assemble Mode** to enter the mode
+(**Finish** or Esc twice leaves it). While you drag a free part (one no joint holds) in the mode,
+it snaps to the other parts: its corners, the middles of its straight edges, its faces' centers and the
+centers of its holes and round edges (a pin's end centers) land exactly on the same kinds of
+points of another part when you bring them within a few pixels. Center to center, center to middle
+and corner to corner all snap, and a hole's or pin's center also slides onto another part's
+parallel axis. A marker shows the point it snapped to, and letting go there keeps that position,
+in the drag's one undo step. While you drag or turn a part it is drawn see-through, so you can see
+the faces behind it. A flat face of the dragged part that comes within a few pixels of a flat face
+of another part that it faces and overlaps lands flush on it: both faces light up and the part goes
+on until the two lie in one plane. The **Snap** rows in the mode's options panel turn Centers,
+Middles, Corners, Axes and Faces on or off.
+
+**Align on the Assemble Mode tab.** **Align** opens the Align dialog for components, ready for
+From: pick a flat face on the part to move, then a flat face on another part, and the part holding
+the first face is the one that moves. It turns and moves so the first face lies flush on the
+second, facing it; tick **Flip** to put them back to back in one plane instead. Points, edges and
+planes work as in Align from the model. It is one undo step, made with `occurrence.align`
+(`from_face`, `to_face`, `flip`). Flat faces with round edges (discs, rings) meet flush by their
+rims, too.
+
+**Move a jointed part.** Select a face or a single assembly part, then choose **Assemble →
+Move**, **Move/Copy**, or right-click the selected face and choose **Move/Copy**: the panel
+opens on the part, the same as on a part no joint holds. Under **Constrained by joint** it names
+the joint that holds the part, which then moves only along that joint's free axes; a coordinate a
+parameter expression controls stays locked. To swing or slide a jointed part by hand, drag it in
+Assemble mode, or drag a part that joints hold to something grounded anywhere.
+
+**Joint motion handles.** For a jointed part the Move/Copy panel has a **Joint Handles** button:
+it closes the panel and shows handles for the joint's free axes in the view, for this move only;
+the next Move opens the panel again. A part inside a flexible linked subassembly, which Move/Copy
+can't place, gets the handles straight from **Assemble → Move**. Thick straight
+arrows move along the allowed axes; circular arrows turn about them. Grounded parts, rigid
+joints, fixed coordinates and coordinates controlled by parameter expressions have no handle.
+The handles appear only after Move is started and disappear when Measure or another command
+starts. A face selected for measurement does not open Move.
+If the part has no free joint value, **Joint Handles** shows a warning instead of handles, and
+so does Move on a grounded part.
+Check rigid joints, grounding, joint limits and parameter-driven values; OK or Escape
+dismisses the warning without changing those constraints.
+
+While dragging, a readout shows the actual distance or angle from the drag's starting pose,
+including when a joint limit or contact stops the part. Distances use the design's display
+units. Rotation uses 10° steps near the ring; pull the pointer outside the dashed guide to
+use 0.1° steps. Crossing the guide changes precision without jumping to another angle.
+Change both step sizes under **Preferences → Tools → Assembly Move**. Each drag is one
+undo step; Escape while dragging restores its starting pose. **Done** (or Escape when idle)
+closes the handles. The next Move opens the panel again.
+
+**Place a part from parameters.** `occurrence.move` takes its `translate` as numbers or as length
+expressions over the design's parameters (`"translate": ["0 mm", "tube_front_y", 0]`), as
+`solid.move` does for bodies. An occurrence moved by expressions that name a parameter keeps them
+(`expressed_moves` in `component.list`) and, whenever such a parameter changes, moves on by the
+difference, along the axes the move was given in (`space: local` or `world`), so an imported STEP
+part placed at a station follows the station. Other moves of it (a drag, another move) stay, and
+undo, saving and opening keep the expressions. Renaming a parameter carries into them, and
+deleting one they use is refused. A move by expressions is captured at once (`capture: false` is
+refused with them). If an expression stops working out (say a parameter becomes an angle), the
+part stays where it is until it works out again.
+
+The same holds for the `origin` a move turns about (a part that turns about a point that follows a
+parameter is carried by what the turn leaves behind when the point moves), for the translation
+column of a `matrix` (the last entry of each of the first three rows, or entries 4, 8 and 12 of a
+flat one; the rotation entries are numbers), and for the `matrix` of `file.insert_step`, which
+places the new part the same way. A grounded part stays put, as with `translate`. The turn's
+`angle`, the rotation entries of a `matrix` and an absolute placement (`to`, `to_matrix`) are
+worked out once, when the move is made.
+
+Paste New copies nested component definitions, sketches, feature histories and generated
+dimension parameters. Repeated child instances remain shared within the new copy. Materials,
+appearances and wholly internal joints/motion records receive copied references. Design-wide
+user parameters remain shared; retained external links and omitted cross-boundary motion
+records are reported. Unsupported destructive links refuse the entire copy. See
+[individual-instance and copy details](https://github.com/tangency-labs/solidcraft/blob/main/docs/occurrence-workflows.md).
+
+**Extract to File** (`component.extract`, under **Component** in a component's right-click menu) moves a component
+into a design of its own: its sketches, features, bodies, subcomponents and the joints among them
+go to the new `.sc` file at its origin, with the parameters they use, and the component
+becomes linked to that file, as **Insert Design** makes it. Its placements and the joints to the
+rest of the assembly stay. Components whose own history builds the same bodies are offered to
+become placements of the new link too (`component.copies`, `component.replace_with_link`).
+A component can leave when nothing outside uses its sketches or changes its bodies, none of its
+sketches attaches to a face of, or projects, a body outside the component and its subcomponents,
+no bodies were moved into or out of it, and none of its subcomponents is joined to the rest of the
+design.
+When it can't, the menu shows Extract greyed out, and hovering it says why.

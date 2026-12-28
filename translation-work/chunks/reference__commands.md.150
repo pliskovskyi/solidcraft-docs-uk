@@ -1,0 +1,244 @@
+### Update Form Tool Preview
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.tool.preview`
+
+**Parameters:**
+
+```
+Exactly one of topology, project, pull, smooth or interpolate: typed parameters of that Form command. Every update starts from the original tool source.
+```
+
+</details>
+
+<a id="command-form.prototype.tool.apply"></a>
+
+<a id="apply-form-tool"></a>
+
+### Apply Form Tool
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.tool.apply`
+
+**Parameters:**
+
+```
+No parameters. Ends the tool preview form.prototype.tool.begin opened and keeps its result as one action. Refused with no preview open, or after a repair while the replacement support preview is not refreshed and qualified → the Form editor's state: active: true, repair, placement, tool_preview, points: control points [[x,y,z]] in mm, faces, parameters, editing_feature, finish_options, parts, consumed_features, imported, hierarchy, pipe, pipe_segments, profile, matching, match_report, edge_creases, vertex_creases, symmetry, symmetry_plane, result (solid|surface|null), levels, triangles, undo and redo (how many Form edits each can step through), revision
+```
+
+</details>
+
+<a id="command-form.prototype.tool.cancel"></a>
+
+<a id="cancel-form-tool"></a>
+
+### Cancel Form Tool
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.tool.cancel`
+
+**Parameters:**
+
+```
+No parameters. Ends the tool preview form.prototype.tool.begin opened and puts the Form back as it was then, its undo and redo too. Refused with no preview open → the Form editor's state: active: true, repair, placement, tool_preview, points: control points [[x,y,z]] in mm, faces, parameters, editing_feature, finish_options, parts, consumed_features, imported, hierarchy, pipe, pipe_segments, profile, matching, match_report, edge_creases, vertex_creases, symmetry, symmetry_plane, result (solid|surface|null), levels, triangles, undo and redo (how many Form edits each can step through), revision
+```
+
+</details>
+
+<a id="command-form.prototype.insert_loop"></a>
+
+<a id="insert-form-edge-loop"></a>
+
+### Insert Form Edge Loop
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.insert_loop`
+
+**Parameters:**
+
+```
+Use edge: [a,b] and fraction?: interior 0..1 (0.5), or face: active hierarchical leaf and axis: U=0/V=1 for its midpoint. tolerance?: hierarchical CAD fit tolerance in mm. Insert an edge ring or open strip. fraction starts at edge[0] on a refined Form and at the lower vertex ID on an unrefined one. With mirror symmetry the mirrored loop is inserted too. Compatible mirrored strips retain source details. Faces refined to different depths take a cut only at exact aligned stations and existing fine seams: refine all faces along the loop equally for any other fraction. On a refined Form an edge that crosses the mirror plane takes only 0.5, and a loop whose mirrored loop cuts the same face in the other direction is refused.
+```
+
+</details>
+
+<a id="command-form.prototype.refine"></a>
+
+<a id="refine-form-faces"></a>
+
+### Refine Form Faces
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| faces | active logical IDs | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.refine`
+
+**Parameters:**
+
+```
+faces: active logical IDs; counts?: [U,V], powers of two 1..16. Shape-preserving local leaves over nested uniform evaluation and sparse hierarchical detail.
+```
+
+</details>
+
+<a id="command-form.prototype.insert_edge"></a>
+
+<a id="insert-form-edge"></a>
+
+### Insert Form Edge
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| face | active logical ID | Yes |  |
+| axis | 0 | No | split U |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.insert_edge`
+
+**Parameters:**
+
+```
+face: active logical ID; axis?: 0 (split U) or 1 (split V). Insert a local dyadic seam without changing the limit surface.
+```
+
+</details>
+
+<a id="command-form.prototype.insert_points"></a>
+
+<a id="insert-form-points"></a>
+
+### Insert Form Points
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.insert_points`
+
+**Parameters:**
+
+```
+points: [{edge:[a,b],fraction:0..1}], ordered chain on opposite logical face sides. Fractions start at the lower vertex ID on exact fitted CAD source curves, not arc length. tolerance?: active/saved Finish tolerance (0.01 mm). With mirror symmetry the mirrored chain is inserted too; where both chains cut one edge the point goes midway between the two positions, on an edge across the mirror plane to its middle. One undoable topology edit.
+```
+
+</details>
+
+<a id="command-form.prototype.extrude_drag"></a>
+
+<a id="extrude-form-by-dragging"></a>
+
+### Extrude Form by Dragging
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| displacement | [x,y,z] mm | Yes |  |
+| checkpoint | true | No |  |
+| surface | false | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.extrude_drag`
+
+**Parameters:**
+
+```
+faces? or boundary edges?; displacement:[x,y,z] mm; checkpoint?:true; surface?:false. Surface mode targets the original evaluated cap points plus displacement; the default moves raw cap controls. Later gesture frames use false and displacement from the original source. One undo step.
+```
+
+</details>
+
+<a id="command-form.prototype.project"></a>
+
+<a id="straighten-or-flatten-form"></a>
+
+### Straighten or Flatten Form
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| tool | straighten\|flatten | Yes |  |
+| vertices | distinct indices | Yes |  |
+| points | surface\|control | No |  |
+| direction | line direction or plane normal | No |  |
+| origin | mm | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.project`
+
+**Parameters:**
+
+```
+tool: straighten|flatten; vertices: distinct indices; points?: surface|control; direction?: line direction or plane normal; origin?: mm. Omitted direction uses least-squares fitting; omitted origin uses the centroid. One undoable edit, no reference association.
+```
+
+</details>
+
+<a id="command-form.prototype.pull"></a>
+
+<a id="pull-form-onto-body"></a>
+
+### Pull Form onto Body
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body | target body | Yes |  |
+| faces | its face indices | No | all |
+| vertices | Form point ids | No | all |
+| points | surface\|control | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.pull`
+
+**Parameters:**
+
+```
+body: target body; faces?: its face indices (all); vertices?: Form point ids (all); points?: surface|control; offset?: mm off the target's material (0), negative puts the Form that deep into it; direction?: "normal" or [x,y,z], move along that line either way to the nearest crossing (default: the nearest target point); max_distance?: mm, points that would land farther from where they are stay; clearance?: bool (true), raise the points where the evaluated Form between them does not keep the offset. Of symmetry partners the one nearest the target is pulled, the others follow. With a direction a picked face behind another face of the body is not reached; without one each point goes to the nearest point of the picked faces, whatever lies between. The reply's pull gives the skipped points with reasons and clearance: reached is true only when the offset is proved for the whole part the pull moves, rest judges the other part. One undoable edit, no reference association.
+```
+
+</details>
+
+<a id="command-form.prototype.smooth"></a>
+
+<a id="smooth-form"></a>
+
+### Smooth Form
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| mode | smooth\|even_out | No | even_out takes only the part of each step along the cage |
+| iterations | 1..100 | No | 1 |
+| points | control\|surface | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `form.prototype.smooth`
+
+**Parameters:**
+
+```
+vertices?: distinct indices, all points when empty; weights?: one 0..1 per vertex, scales strength; mode?: smooth|even_out (even_out takes only the part of each step along the cage); strength?: above 0, at most 1 (0.5); iterations?: 1..100 (1); points?: control|surface. Rim and crease points slide along the rim or crease as it is; their corners and sharp points stay. One undoable edit; refused when nothing moves.
+```
+
+</details>
+
+<a id="command-form.prototype.interpolate"></a>
+
+<a id="interpolate-form"></a>

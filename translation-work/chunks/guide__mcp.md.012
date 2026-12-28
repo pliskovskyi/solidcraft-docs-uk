@@ -1,0 +1,58 @@
+| `undo`, `redo` | `screenshot?` (default false, true in [Conjure mode](#conjure-mode)) | Undo / redo one change. |
+| `conjure_mode` | `enable?` (default true), `text_only?` (default false) | Switch this session into [Conjure mode](#conjure-mode), or back out with `enable: false`; `text_only: true` leaves out the picture after each step. |
+| `pending` | — | Bridged: the result of a request that was still running when its call returned (an error starting `still running:`), waiting up to 60 s for it; `done: false` while it runs (call again), `pending: null` when nothing runs. See [Long-running requests](#long-running-requests). |
+| `crash_reports` | `id?`, `limit?` | The crash reports on this computer, newest first; with `id`, the whole report (backtrace, command, recent commands, `design_path`/`replay_path`). See [crash-reports.md](crash-reports.md). |
+| `skill_reference` | `skill`, `file?` (default `reference.md`, or `SKILL.md` if absent) | Read a bundled skill document. Skills: `solidcraft-modeling`, `solidcraft-sheetmetal`, `solidcraft-mechanisms`, `solidcraft-editing`, `solidcraft-checking`, `solidcraft-reporting`. |
+| `running` | - | What the app is running or has queued, for every client (`control.running`, see [control-protocol.md](control-protocol.md#limits)): each request's connection and id, method, command id or a batch's step count, `running_s` and `queued`, never its parameters. Answers at once while the app is busy, also while another call from this client, such as a long `batch`, is still waiting for its reply: bridged, it is then asked on a connection of its own (its `self` marks no request) and its reply comes before that call's. Ask it when a call timed out before sending a change again. Headless, there is no app to ask: while a call from this client is still being handled it answers at once from what the server has read, each of this client's requests not yet answered with its `id`, `method` (and `tool` for a `tools/call`), `running_s` (since the server read it), `queued` and `self: true`; otherwise `{"running": []}`. |
+| `new_design` | `name?`, `new_tab?` | Start an empty design. With `new_tab: true` in the desktop app it opens in a tab of its own and becomes the active design, and the design that was open stays open; the reply names it (`document_id`). This client's later calls that name no `document` act on that design, even when another client or the person shows another tab, until the client turns to another tab ([several clients](#desktop-app-management)); without `new_tab`, every later call acts on the active design. `execute` `document.list` lists the open designs and which is active, and `execute` `document.activate {document_id}` shows one ([design tabs](control-protocol.md#design-tabs-and-the-active-design)). When `document.list` says `start_page: true`, the File / Start page covers the design: `document.activate` with the active design's id brings it into view before you tell the user it is on screen. |
+| `cancel` | `connection?`, `id?` | Bridged: cancel this server's request that was still running in the app when its call returned (`control.cancel`, see [Cancelling a request](#cancelling-a-request)). With `connection` (and `id`) from `running`, cancel that request of another client of the same app instead. Headless: an error, as nothing is ever left running. Not a `batch` step. |
+| `open` | `path`, `new_tab?`, `up?`, `names?`, `geometry?`, and for a KiCad board `thickness?`, `stackup?`, `components?`, `copper?`, `solder_mask?`, `silkscreen?`, `holes?`, `color?`, `representation?`, `component_bodies?`, `screenshot?` (default false, true in [Conjure mode](#conjure-mode)) | Open a `.sc` design (or a `.solidcraft` one from an earlier release), a STEP file (`.step`/`.stp`) as a new design holding its bodies (an Import base feature), a 3MF/STL file as mesh bodies, or a KiCad board (`.kicad_pcb`, or the project's `.kicad_pro`) with its copper, silkscreen and component models; the KiCad options are `doc.open`'s own, the same as `execute` with `doc.open` takes, and the reply's `warnings` name each component model that could not be read, and why. With `new_tab: true` in the desktop app the file opens in a tab of its own and the design that was open stays open. Unlike `new_design`, its reply does not name the design: `execute` `document.revision` gives the id of the design that is active, `document.list` shows which design is active (a person busy in a dialog or tool at the window gets the new tab behind the active one), and `execute` `document.activate {document_id}` shows it before you edit (and makes it this client's own tab, see [several clients](#desktop-app-management)). |
+| `save` | `path?`, `format?` (container, json), `cache?` (default true), `overwrite?` (default false), `also_export?` (stl, 3mf, step) | Save the design (to its current file without `path`). `cache` keeps the evaluated model in the file so the design opens without rebuilding (default true; plain JSON has no room for it; `cache: false` omits it from a container). For `cache_level`, `compression`, `linked_bodies` and `preview`, use `execute` `file.save`. A save over a design file that another program or computer changed since it was opened or saved is refused; `overwrite: true` replaces it. `also_export` also exports the design beside its file with the same name (`part.sc`: `part.stl`, `part.3mf`, `part.step`), replacing files already there; the reply's `also_exported` lists each and any error, which does not fail the save. Left out, the save follows the design's own choice (Design Properties, or `document.metadata.set` with `also_export`). |
+
+The `export` tool and an `export` step in `batch` take the same mesh options:
+
+- `quality` chooses `standard`, `fine` or `finest` (default `standard`). The chord tolerance is
+  2e-4, 5e-5 or 1e-5 of each body's bounding-box diagonal, with a minimum of 0.001 mm.
+- `chord` sets one chord tolerance for every body, in mm, from 0.001 to 1000 inclusive.
+  A coarser tolerance gives fewer triangles. For example,
+  `export {"path":"robot.urdf","chord":0.05}` requests a 0.05 mm tolerance for the link meshes.
+
+These options control meshes for STL, ASCII STL, OBJ, 3MF, 3MF-tagged, GLB, OpenUSD, Rhino,
+URDF and SDF. Set either `quality` or `chord`; setting both is refused. Omit the unused key.
+Exporter plugins do not take these options. See [URDF export](urdf.md) for link meshes and
+computed physical properties.
+
+`measure` with `items` reports each item under `items` (`length_mm`, `area_mm2` or `position`).
+A circle, arc, hole or other cylindrical face also gives `diameter`, `radius`, `center` and
+`axis`, with `circumference` when it goes all the way round, or `arc_length` and `angle_deg`
+for an arc; `round` says which (`circle`, `arc`, `cylinder`). A slot (a sketch profile of two
+half circles and two lines, or one half-cylinder end of a slot in a solid) gives `slot`:
+`width`, `center_distance` and `overall_length`. With one item these fields are repeated at
+the top level. With two items:
+
+- `min` (also `distance_mm`, with `from`, `to` and `delta`): the closest distance;
+- `max` (with `max_from`, `max_to`): the farthest distance, from a point to a whole solid body
+  on its exact edges and faces. For a mesh body, a body with a face the exact search can't
+  bound, and every other pair it is read from the display mesh, so it can come out a little
+  short on curved faces;
+- `center_distance` (with `center_from`, `center_to`): when an item is round, from its centre
+  or axis: axis to axis for parallel axes, the closest distance between the axes otherwise,
+  and axis to plane, line or point;
+- `measure`: the distance the Measure panel shows first (`center` where there is one, else `min`);
+- `angle_deg` between two planar faces or straight edges.
+
+With three or more items, all round (circle or arc edges, cylinder faces) and with parallel
+axes, as holes along a row or round a bolt circle, the reply has `spacing` instead, measured
+centre to centre in the plane through the first item's centre square to its axis:
+
+- `pattern`: `line` (the centres are on one line), `circle` (on one circle) or `none`;
+- `order`: the items (indices into `items`) in order along the row, from the end item given
+  first, or round the circle about the first item's axis, from the first item; for `none`, as given;
+- `gaps` (with `gap_points`, each gap's two centres): the distance between each neighbouring
+  pair in `order`; a circle has one more, from the last back to the first;
+- `span`: from the first centre in `order` to the last;
+- `even`, `pitch` and `odd_gaps`: whether every gap is the same; the gap when they are, else
+  the gap most of the others share (absent when no two are the same); and the gaps (indices
+  into `gaps`) that differ from it, as where a hole is left out of a row;
+- for a circle: `pcd` (the pitch-circle diameter), `pcd_center`, `angle_deg` (the angle at the
+  centre for each gap) and, when the gaps are even, `angle_pitch_deg`.

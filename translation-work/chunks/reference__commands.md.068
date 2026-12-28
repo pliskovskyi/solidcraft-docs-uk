@@ -1,0 +1,92 @@
+### Inscribed Polygon
+
+**Command group:** SKETCH › CREATE
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| center |  | Yes | a coordinate may be an expression over the design's parameters, such as ["-L/4", 0]: the point is then fixed and follows them |
+| radius |  | Yes | to vertices |
+| sides |  | Yes |  |
+| angle | deg | No |  |
+| connect | bool | No | default true: a new point landing exactly on an existing point, the origin too, is joined to it: merged into it when neither point is special (the origin, linked, fixed, placed by or named in expressions, owned by a pattern or offset), otherwise made coincident with it; a point placed by expressions is not joined; `sketch.point` with an `id` keeps its point and makes it coincident |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.polygon.inscribed`
+
+**Parameters:**
+
+```
+center (a coordinate may be an expression over the design's parameters, such as ["-L/4", 0]: the point is then fixed and follows them), radius (to vertices), sides, angle?: deg; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works; connect?: bool (default true: a new point landing exactly on an existing point, the origin too, is joined to it: merged into it when neither point is special (the origin, linked, fixed, placed by or named in expressions, owned by a pattern or offset), otherwise made coincident with it; a point placed by expressions is not joined; `sketch.point` with an `id` keeps its point and makes it coincident). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.polygon.circumscribed"></a>
+
+<a id="circumscribed-polygon"></a>
+
+### Circumscribed Polygon
+
+**Command group:** SKETCH › CREATE
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| center |  | Yes | a coordinate may be an expression over the design's parameters, such as ["-L/4", 0]: the point is then fixed and follows them |
+| radius |  | Yes | to edge midpoints |
+| diameter |  | Yes | to edge midpoints |
+| sides | number or expression | Yes | read when drawn, it does not follow a later change |
+| angle | deg | No |  |
+| connect | bool | No | default true: a new point landing exactly on an existing point, the origin too, is joined to it: merged into it when neither point is special (the origin, linked, fixed, placed by or named in expressions, owned by a pattern or offset), otherwise made coincident with it; a point placed by expressions is not joined; `sketch.point` with an `id` keeps its point and makes it coincident |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.polygon.circumscribed`
+
+**Parameters:**
+
+```
+center (a coordinate may be an expression over the design's parameters, such as ["-L/4", 0]: the point is then fixed and follows them), radius | diameter (to edge midpoints): number or expression (an expression naming a parameter is a dimension driven by it, so the polygon follows the parameter; on a sheet sketch the dimension keeps the expression and reads source parameters without defining any), sides: number or expression (read when drawn, it does not follow a later change), angle?: deg; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works; connect?: bool (default true: a new point landing exactly on an existing point, the origin too, is joined to it: merged into it when neither point is special (the origin, linked, fixed, placed by or named in expressions, owned by a pattern or offset), otherwise made coincident with it; a point placed by expressions is not joined; `sketch.point` with an `id` keeps its point and makes it coincident). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.polygon.edge"></a>
+
+<a id="edge-polygon"></a>
+
+### Edge Polygon
+
+**Command group:** SKETCH › CREATE
+
+Read the [sketching and constraints guide](../guide/sketching.md).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| p0 |  | Yes |  |
+| p1 | one edge | Yes |  |
+| sides |  | Yes |  |
+| connect | bool | No | default true: a new point landing exactly on an existing point, the origin too, is joined to it: merged into it when neither point is special (the origin, linked, fixed, placed by or named in expressions, owned by a pattern or offset), otherwise made coincident with it; a point placed by expressions is not joined; `sketch.point` with an `id` keeps its point and makes it coincident |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.polygon.edge`
+
+**Parameters:**
+
+```
+p0, p1: one edge, sides; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works; connect?: bool (default true: a new point landing exactly on an existing point, the origin too, is joined to it: merged into it when neither point is special (the origin, linked, fixed, placed by or named in expressions, owned by a pattern or offset), otherwise made coincident with it; a point placed by expressions is not joined; `sketch.point` with an `id` keeps its point and makes it coincident). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.slot.center_to_center"></a>
+
+<a id="center-to-center-slot"></a>

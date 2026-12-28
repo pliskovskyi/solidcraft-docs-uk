@@ -1,0 +1,217 @@
+## Other commands: storage
+
+<a id="command-storage.get"></a>
+
+<a id="read-plugin-data"></a>
+
+### Read Plugin Data
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| plugin | plugin id | No | required outside a plugin's run; a plugin reads only its own |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `storage.get`
+
+**Parameters:**
+
+```
+plugin?: plugin id (required outside a plugin's run; a plugin reads only its own) → name, plugin_version, format (null: none), plugin_format, read_only, document (main JSON or null), blobs: [{name, cache, bytes}]. A plugin reads a document larger than its 1 MiB result, and its files' bytes, through the storage interface (get-document, get-blob), as bytes
+```
+
+</details>
+
+<a id="command-storage.set"></a>
+
+<a id="set-plugin-data"></a>
+
+### Set Plugin Data
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `storage.set`
+
+**Parameters:**
+
+```
+document: any JSON, at most 16 MiB → replaces the running plugin's main document in the design, saved in its data_format; only from a plugin's own run; one undoable edit
+```
+
+</details>
+
+<a id="command-storage.patch"></a>
+
+<a id="patch-plugin-data"></a>
+
+### Patch Plugin Data
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| patch | an RFC 7396 merge patch | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `storage.patch`
+
+**Parameters:**
+
+```
+patch: an RFC 7396 merge patch → applied to the running plugin's main document; only from a plugin's own run; one undoable edit
+```
+
+</details>
+
+<a id="command-storage.delete_blob"></a>
+
+<a id="delete-plugin-file"></a>
+
+### Delete Plugin File
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| name |  | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `storage.delete_blob`
+
+**Parameters:**
+
+```
+name → deletes one of the running plugin's files in the design; only from a plugin's own run; one undoable edit
+```
+
+</details>
+
+<a id="command-storage.list"></a>
+
+<a id="list-plugin-data"></a>
+
+### List Plugin Data
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `storage.list`
+
+**Parameters:**
+
+```
+→ plugins: [{plugin, name, plugin_version, format, installed_version?, status: ready|migrate|missing|disabled|older, read_only, bytes}], the plugins that keep data in the open design; reads plugin manifests, runs no plugin code
+```
+
+</details>
+
+<a id="other-commands-sheet"></a>
+
+## Other commands: sheet
+
+<a id="command-sheet.bead"></a>
+
+<a id="bead"></a>
+
+### Bead
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| depth | expr | Yes |  |
+| width | expr | Yes | on the side it stands out of, width between the flanks' virtual sharps |
+| angle | expr | No | flanks, default 45 deg |
+| crown_width | expr | No |  |
+| base_radius | expr | No |  |
+| crown_radius | expr | No | inner, default: the rule's bend radius |
+| end_length | expr | No | each end's ramp, default 3 x depth |
+| margin | expr | No | warns nearer than this to edges, cut-outs, bends and beads; default 3 x thickness |
+| shape | trapezoid | No |  |
+| flip | bool | No | out of the other face |
+| name | string | No | the feature's name in the timeline; default: a numbered name such as Fillet1 |
+| body_name | string | No | the new body's name: the first of body_names |
+| body_names | [string] or one string | No | the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sheet.bead`
+
+**Parameters:**
+
+```
+sketch? (default: active or last sketch) + curves: straight sketch lines on a face of a planar panel of a sheet, one bead along each (its ends where the end ramps meet the face); depth, width: expr (on the side it stands out of, width between the flanks' virtual sharps); angle?: expr (flanks, default 45 deg) | crown_width?: expr; base_radius?, crown_radius?: expr (inner, default: the rule's bend radius); end_length?: expr (each end's ramp, default 3 x depth); margin?: expr (warns nearer than this to edges, cut-outs, bends and beads; default 3 x thickness); shape?: trapezoid; flip?: bool (out of the other face); body? (default: the one sheet whose planar panel the first centreline lies on) - formed beads (stiffening ribs) that keep the sheet's thickness: in the folded solid, listed in the flat pattern (beads) and drawn in the DXF (FORM_UP / FORM_DOWN); the flat blank stays flat; name?: string (the feature's name in the timeline; default: a numbered name such as Fillet1); body_name?: string (the new body's name: the first of body_names); body_names?: [string] or one string (the new bodies' names, in the order the feature makes them, after body_name when that is given too; an empty entry keeps the default name; a name another body already has stays with that body, and the new body takes a default name; with the history rolled back, a name a later feature's body has is numbered: `B (2)`; bodies past the last name take numbered names, for most features after the first name: `Rib`, `Rib (2)`, `Rib (3)`…; with keep_removed, the names go to the bodies of the removed material; a feature that makes no new body ignores them). A body name has at most 128 characters and no control character (a line break, a tab)
+```
+
+</details>
+
+<a id="command-sheet.measure_body"></a>
+
+<a id="measure-sheet-metal-body"></a>
+
+### Measure Sheet Metal Body
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| body |  | Yes |  |
+| face |  | No | as sheet.recognize |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sheet.measure_body`
+
+**Parameters:**
+
+```
+body; face? (as sheet.recognize) → thickness_mm (the body's own), bend_radii_mm (the inside radius of each bend modelled with its radius) and surface (a point on a face of the side that is the sheet's surface); a body of no one even thickness is refused, naming its thicknesses
+```
+
+</details>
+
+<a id="command-sheet.rule_library"></a>
+
+<a id="sheet-metal-standard-library"></a>
+
+### Sheet Metal Standard Library
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| material |  | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sheet.rule_library`
+
+**Parameters:**
+
+```
+material? → the standard library: common materials in standard gauges, each with its thickness (expression and mm), the gauge's chart, the material's hardness for the generic K-factor chart, its published minimum inside radius where there is one, and the ids of the published tables they come from (sources). The working radius is the tooling's. sheet.manage_rules {name, material, gauge} makes a rule of one
+```
+
+</details>
+
+<a id="command-sheet.rules"></a>
+
+<a id="list-sheet-metal-rules"></a>
+
+### List Sheet Metal Rules
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sheet.rules`
+
+**Parameters:**
+
+```
+→ rules with their expressions and values, and the active one
+```
+
+</details>
+
+<a id="command-sheet.export_dxf"></a>
+
+<a id="export-flat-pattern-as-dxf"></a>

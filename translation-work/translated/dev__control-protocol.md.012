@@ -1,0 +1,42 @@
+### Приклад: керування петлею та зчитування її кута (#17909)
+
+Локальний інструмент може встановлювати значення з'єднання та зчитувати його, зокрема й після того, як хтось перемістить це з'єднання у вікні. У цьому прикладі використовується тестова модель петлі з репозиторію:
+`apps/solidcraft-cli/tests/corpus/joints-hinge.solidcraft`. Вона має дві стулки, `LeafA` (зафіксована) та `LeafB`, з'єднані обертовим з'єднанням під назвою `Hinge`. Відкрийте тестову модель за її повним шляхом (перший запит містить [токен](#token) підключення), а потім задайте для петлі обмеження від 0 до 90°:
+
+```text
+{"id":1,"method":"engine.execute","params":{"command":"doc.open","params":{"path":"/path/to/solidcraft/apps/solidcraft-cli/tests/corpus/joints-hinge.solidcraft"}},"token":"…"}
+{"id":2,"method":"engine.execute","params":{"command":"joint.limits","params":{"joint":"Hinge","min":0,"max":90}}}
+```
+
+Щоб отримувати сповіщення про зміну кута, спершу підпишіться на них. Після кожної зміни проєкту, як-от керування з цього інструмента або натискання кнопки «ОК» (**OK**) у діалоговому вікні «Керування з'єднаннями» (**Drive Joints**) у вікні програми, надсилатиметься рядок `design.changed`:
+
+```text
+{"id":3,"method":"control.subscribe"}
+→ {"id":3,"ok":true,"result":{"document_id":"…","revision":7}}
+```
+
+Керуйте петлею за допомогою `joint.drive`. `value` вказується в градусах, або це може бути вираз, наприклад
+`"45 deg"`. `quiet: true` вимикає виведення звіту розв'язувача про ступені вільності. У відповіді повертається значення, на якому зупинилося з'єднання:
+
+```text
+{"id":4,"method":"engine.execute","params":{"command":"joint.drive","params":{"joint":"Hinge","value":45,"quiet":true}}}
+→ {"id":4,"ok":true,"result":{"joint":1,"moved":true,"values":[{"name":"angle","value":45.0,"unit":"deg","limits":[0.0,90.0]}],"requested":[{"name":"angle","value":45.0,"unit":"deg","limits":[0.0,90.0]}],"stopped_by_contact":null,"stopped_by_loop":null,"conflicts":[],"errors":[]}}
+{"event":"design.changed","params":{"document_id":"…","revision":8}}
+```
+
+Значення, що виходить за встановлені межі, приводиться до них. Тоді параметр `held` вказує, яке саме значення виявилося не таким, як запитувалося, і чому:
+
+```text
+{"id":5,"method":"engine.execute","params":{"command":"joint.drive","params":{"joint":"Hinge","value":120,"quiet":true}}}
+→ {"id":5,"ok":true,"result":{"joint":1,"moved":true,"values":[{"name":"angle","value":90.0,"unit":"deg","limits":[0.0,90.0]}],"requested":[{"name":"angle","value":120.0,"unit":"deg","limits":[0.0,90.0]}],"held":[{"name":"angle","requested":120.0,"value":90.0,"unit":"deg","why":"angle is held to its limits, 0 to 90 deg"}],"stopped_by_contact":null,"stopped_by_loop":null,"conflicts":[],"errors":[]}}
+```
+
+Команда `joint.inspect` лише зчитує проєкт, тому вона не додає крок скасування. Використовуйте її, щоб зчитати кут у будь-який момент, наприклад, після рядка `design.changed`. У `values` з'єднання міститься кут (інші поля тут пропущено):
+
+```text
+{"id":6,"method":"engine.execute","params":{"command":"joint.inspect","params":{"joint":"Hinge"}}}
+→ {"id":6,"ok":true,"result":{"joints":[{"id":1,"name":"Hinge","type":"revolute","dofs":["angle"],"values":[{"name":"angle","value":90.0,"unit":"deg","limits":[0.0,90.0]}],…}]}}
+```
+
+Поки у вікні відкрито діалог «Керування з'єднаннями», його попередній перегляд не змінює проєкт. `joint.inspect` і далі зчитує останнє встановлене значення, і жодна подія не надсилається, доки натискання «ОК» у діалоговому вікні не збереже новий кут.
+Ідентифікатор з'єднання `1` береться з тестової моделі. Номери ревізій наведено лише як приклад.

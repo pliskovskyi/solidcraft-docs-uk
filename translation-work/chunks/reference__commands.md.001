@@ -1,0 +1,23 @@
+#### Tips and common mistakes
+
+- **Do** check the operation before confirming. Automatic operation can join an addition or cut into an existing body; it is not a promise of a separate part.
+- **Do** use Through All for a cut that should follow later thickness changes.
+- **Don’t** expect an open outline to make a filled solid. Close it, or choose Thin Extrude for a wall.
+- **Don’t** assume a symmetric distance is the distance on each side. New symmetric extrusions use the total distance; older saved designs can retain their earlier convention.
+- A taper drafts both sides of a two-sided or symmetric extrude from the start plane; Taper Angle 2 gives the second of two sides its own. A thin wall on two sides or a Symmetric Offset is not tapered yet. A very steep taper can also be refused rather than creating an invalid result.
+
+<a id="examples-and-community-resources"></a>
+
+#### Examples and community resources
+
+<img src="../generated/bracket.png" alt="Bracket made with an extrusion and a second extrusion that cuts the holes">
+
+The bracket starts with a closed L-shaped profile; another extrusion removes the two holes. Its dimensions are controlled by design parameters.
+
+| Resource | What to explore | Author and licence |
+|---|---|---|
+| [Editable bracket recipe](https://github.com/tangency-labs/solidcraft/blob/main/examples/bracket.json) | A complete SolidCraft example using an extrusion, a fillet and a cut. | SolidCraft contributors; MIT OR Apache-2.0. |
+
+[Contribute a tip, demo, model or screenshot](../dev/command-guides.md) to add a reviewed resource beside this explanation.
+
+<a id="see-also"></a>

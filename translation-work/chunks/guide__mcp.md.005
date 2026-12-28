@@ -1,0 +1,77 @@
+### Conjure mode
+
+Call `conjure_mode {}` from any standard MCP session (or start with `--conjure`) to switch the session in memory into a closed visual + numeric agent loop built on SolidCraft's exact B-rep kernel, headless renderer, checkpoints, and step deltas. Calling `conjure_mode {}` replaces the active MCP toolset in memory and emits `notifications/tools/list_changed` and `notifications/prompts/list_changed` so the client drops the previous MCP tool list and loads Conjure mode:
+
+- **Automatic delta + screenshot on every mutation:** `call_command`, `execute`, `batch`, `set_parameter`, `undo`, `redo`, `open`, and `restore_checkpoint` automatically return kernel measurements (`delta` or `measurements`) and an isometric model render PNG (`source: "model"`, `grid: false`, `axes: true`). Pass `screenshot: false` on a call, call `conjure_mode {"text_only": true}`, or start with `--conjure --conjure-text-only`, to skip automatic images while keeping deltas, rollback, and Conjure tools.
+- **Automatic rollback + corrective hints:** if a mutating call or batch leaves a solid open/unmeasurable or introduces a newly failing feature, Conjure mode restores the pre-call checkpoint automatically and returns `rolled_back: true`, `failure_type`, `suggestion`, `current_measurements`, and a screenshot of the unchanged model. Silent no-op cuts/modifications that change zero bodies emit a `conjure_warning`.
+- **Focused Conjure toolset (`tools/list`):** exposes `find_commands`, `call_command`, `batch`, `inspect_design`, `measure`, `body_topology`, `screenshot`, `capture_views`, `cross_section`, `compare_picture`, `finalize_part`, `conjure_mode`, `pending`, `undo`, `redo`, `checkpoint`, `restore_checkpoint`, `open`, and `skill_reference` (plus `solidcraft-conjure` in `skill_reference`, and `conjure-part` / `conjure-edit` in `prompts/list`).
+
+```sh
+solidcraft-cli mcp --headless --conjure
+solidcraft-cli mcp --headless --conjure --conjure-text-only
+```
+
+`--step-log FILE` (or `SOLIDCRAFT_MCP_STEP_LOG=FILE`) appends one JSON line to `FILE` for every
+step that gets a `delta`, and for a step refused while a delta was asked for: what the step was
+and what it did, ready to train or evaluate a model on. Nothing leaves the machine.
+
+```json
+{"tool": "batch", "index": 3, "command": "solid.hole", "params": {"diameter": 5}, "delta": {"valid": true}}
+```
+
+Each line has `tool` (`execute` or `batch`; `call_command` logs as `execute`), `index` (the step's
+place in a batch), `command`, `params`, then `delta` or, for a refused step, `error`. An `execute`
+with `expect` adds `expect` and its `expectation` (`ok`, `measured`, `expected`, `mismatch`). A
+refused step followed by one that goes through is a failure and its fix. A line that cannot be
+written is dropped; the log never fails a step.
+
+### Structured results
+
+`solidcraft-cli mcp --structured` is for programs that call the tools, such as a Python client,
+rather than for chat clients. Every tool result then also carries its reply as data, in MCP's
+`structuredContent`:
+
+```json
+{"result": <the reply as JSON, or its text when the reply is a message>, "notes": ["<a notice>", "<the selection>"]}
+```
+
+`result` is read from the first text block, the one the tool itself returns; `notes` holds the
+text blocks the server adds after it and is left out when there are none. An image result keeps
+its image block, and its text block is the `result`. An error keeps `isError: true`, and keys an
+error already carries (`panel_error`, `plugin_error`) stay. The text blocks are unchanged, so the
+same tools, current and future, reach a program and an agent alike.
+
+It is off by default, and only the command line turns it on: some chat clients show the model both
+the text and the structured copy, which would double what it reads.
+
+### Desktop app management
+
+External MCP clients connected to the desktop app can also use:
+
+- `documents {}` lists tabs. `action: "switch"` selects `index`; `"close"` closes it
+  (the active tab if omitted); `"new"` opens an empty design.
+- `quit_app {}` exits cleanly, avoiding crash recovery on the next launch.
+- `preferences {}` reads the display and unit preferences: `default_units`, `theme`, `language`, `up_axis`, `ui_scale`, `zoom_to_cursor`, `smooth_wheel_zoom` and `show_frame_rate`. Named keys set them and return the updated values.
+- `agent_cursor {}` reads cursor settings; `show`, `speed` (1–5 or `"instant"`), and `follow_camera` change them.
+
+Several clients can share one window, each through its own `solidcraft-cli mcp` process. After a
+client makes a design with `new_design` and `new_tab: true` (or `file.new` with `new_tab: true`
+through `execute` or `call_command`), or shows one with `document.activate`, that tab is its own.
+A call to a tool that takes `document` and names none (`execute`, `batch`, `save`, `export`,
+`inspect_design` and the others that list it) then acts on that tab, not on a tab that another
+client or the person showed since. When that tab has been closed, such a call is refused and says
+so; it does not act on another design. Naming `document` targets that tab, as before.
+
+Until then, and after any other change of tab or of the design shown (`open`, `documents` `new` or
+`switch`, `view.next_tab`, `new_design` without `new_tab`, Edit in Place, a `batch` with such a
+step, a call that failed or is still running), its calls act on the tab shown, as before. So do
+`screenshot` and `compare_picture` without `document` (they show the window) and resources. Clients
+of one HTTP server (`--http`) share its session, so none has a tab of its own: their calls act on
+the tab shown.
+
+Closing or quitting with unsaved changes is refused and names the designs unless `force: true`
+explicitly discards them, including their recovery copies. These calls never open dialogs.
+`preferences` refuses every other key before changing any settings, so an AI client cannot change plugin access, graphics, file limits, signing or file paths, or use the interactive `open`, `button` and `stand_up` actions.
+Headless servers return an error
+saying they need the desktop app. Confined clients cannot start persistent `theme_follow` reads; use inline `theme_import` instead. These tools cannot be used as `batch` steps or wrapped in
+`execute`. The in-app Assistant does not offer them: its permission gate excludes app management.

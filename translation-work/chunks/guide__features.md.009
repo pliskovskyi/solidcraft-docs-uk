@@ -1,0 +1,119 @@
+## Axes and points on round edges and faces
+
+Wherever a 3D command takes an axis (Revolve, Surface Revolve, Circular Pattern, Plane at
+Angle, and Move's Rotate) you can pick a circular edge, which gives the axis through its centre
+along its normal, or a cylinder, cone or torus face, which gives that surface's axis. Hovering
+one in an axis input draws the axis as a dashed construction line, and the line stays drawn once
+the axis is picked. Flat faces and edges that are neither straight nor circular can't be picked
+there.
+
+Revolve, Surface Revolve, Circular Pattern and Plane at Angle keep the picked edge or face as a
+reference (`{edge: [x, y, z]}` or `{face: [x, y, z]}` from a script), found again by its
+persistent name every time the design is evaluated. If a parameter moves the cylinder, the
+feature turns about it where it is now. The axis always points the same way, with its largest
+component positive, so a rebuild that reverses the edge doesn't flip the turn. Straight edges
+picked as axes keep working as before, as a fixed line.
+
+Where a 3D command takes a point (the construction points, axes and planes built from points,
+Revolve and Extrude's To Object, a surface patch's pass-through points, and Move's pivot and
+points), a circular edge stands for its centre. A hovered circle shows a small star at its centre.
+A construction point keeps the edge, so it follows the circle's centre as the model changes.
+
+`timeline.inspect {feature}` returns a feature's `definition`: the fields `timeline.edit` changes,
+with their current values. `timeline.edit {feature, set}` merges `set` into that definition
+(objects are merged field by field, anything else replaces the value), rebuilds the feature and
+reports `recomputed` and `restored`. The feature's type cannot change, and sketch geometry is
+edited with the sketch commands. Expressions are text (`"30"`, `"30 mm"`, `"width / 2"`,
+`"45 deg"`); a bare number is a length in the design's units, or degrees for an angle.
+
+```json
+{"command": "timeline.inspect", "params": {"feature": "Slab"}}
+→ {"type": "extrude", "type_name": "ExtrudeFeature",
+   "definition": {"sketch": 1, "profiles": {"type": "all"}, "operation": "new_body",
+                  "extent": {"distance": "10", "direction": "positive"}},
+   "inputs": [{"label": "Distance", "param": "d1", "expression": "10", "unit": "mm"}], …}
+{"command": "timeline.edit", "params": {"feature": "Slab", "set": {"extent": {"distance": "12"}}}}
+```
+
+`inputs` lists the feature's named inputs. `parameters.change {name: "d1", expression}` sets one
+of those directly. Optional fields that are not set do not appear in the definition; they can
+still be added through `set`. The fields of the common features:
+
+| Feature | Fields |
+|---|---|
+| Extrude | `extent`: {`distance`, `direction`: positive\|negative\|symmetric, `distance2`, `start_offset`, `through_all`, `taper`, `taper2`, `to`, `to_offset`, `from`}; `operation`: new_body\|join\|cut\|intersect; `targets`; `profiles`; `sketch`; `thin`: {`curves`, `thickness`, `side`: center\|inside\|outside\|two_sides, `thickness2`} |
+| Revolve | `angle`, `angle2`, `symmetric`, `axis`, `to`, `operation`, `targets`, `profiles`, `sketch` |
+| Fillet | `radius`, `edges` (a point on each edge), `body`, `style`, `edge_radii` (one radius per edge) |
+| Chamfer | `distance`, `distance2` or `angle`, `flip`, `edges`, `body`, `corner` (mitre\|chamfer) |
+| Box | `length`, `width`, `height`, `corner`, `operation` |
+| Cylinder | `radius`, `height`, `base`, `axis`, `operation`, `references` (an `edge` point and a `distance` each, as a hole's) |
+| Hole | `diameter`, `depth`, `position`, `direction`, `hole` (simple, drilled, counterbore, countersink), `thread`, `to`, `references` (an `edge` point and a `distance` each), `far` (a counterbore or countersink on the far side) |
+| Shell | `thickness`, `faces`, `direction`, `body`, `tangent_chain` |
+| Draft | `angle`, `faces`, `neutral`, `pull`, `body`, `tangent` (fill undercuts from the reflect lines) |
+| Parting Draft | `plane`, `angle`, `angle2` (optional opposite angle), `method`: enlarge\|shrink, `split`, `body`, `exclude` (a point on each face to keep undrafted) |
+| Offset face | `distance`, `faces`, `body` |
+| Transform Face | `face`, `body`, `translate`, `rotate_axis`, `origin`, `angle` |
+| Pattern | `pattern` (its kind and counts/spacing), `features`, `bodies` |
+| Mirror | `plane`, `features`, `bodies`, `combine` |
+
+For any other feature, `timeline.inspect` shows the fields.
+
+A hole placed by length expressions keeps them in `at`, and one placed at a single sketch point
+follows that point; its `position` stays the point it was given when it was made. For such a hole
+`timeline.inspect` also returns `position_now`: where the expressions or the point place it now,
+after a parameter or the sketch changed.
+
+`timeline.inspect {features}` reads several features in one call: a list of feature ids, or
+`"all"` for every feature in timeline order. It replies with `document_id` and `revision`, as
+`document.revision` gives them, and with `features`, one item per feature. Each item is what
+`timeline.inspect {feature}` gives, plus `component`: the feature's component, 0 for the root.
+`missing` lists the ids that name no feature. The list takes ids only, not names, because a name
+is looked up in the active component.
+
+Where a command takes a face as a point (`face.delete`, `solid.shell`, `solid.draft`,
+`solid.offset_face`, `solid.transform_face`, `solid.split_face`, the `faces` of `solid.replace_face`, and the `face` of
+`sheet.convert`), a script can give the face's name instead, as `model.faces` lists it:
+`{"command": "face.delete", "params": {"faces": ["F2:side#1", "F2:side#2"], "body": "Plate"}}`.
+`model.faces` also lists a `point` on each face that picks it (the centroid of a face with a hole
+in it is in the hole, that of a half cylinder inside the cylinder) and, for a cylindrical face,
+its `cylinder`: `origin` and `axis` of its axis, and `radius`. A name that is more than one face
+(the pieces of a split face, or one face of several bodies) is refused; `body` says which body to
+look on.
+
+**Transform Face** rotates one face about a pivot, then translates it. The surrounding
+faces extend or trim to meet it. On a 10 mm cube, translating the top face up by 2 mm
+makes the cube 12 mm high; sliding the same face along its plane leaves the cube unchanged.
+The pivot defaults to the picked point. For example, to tilt the top of `Block` about
+its front edge and then raise it:
+
+```json
+{"command":"solid.transform_face","params":{"body":"Block","face":[5,5,10],"axis":[1,0,0],"origin":[0,0,10],"angle":"45 deg","translate":[0,0,2]}}
+```
+
+Select a face and choose **Transform Face** from its context menu or the command palette.
+To give Transform Face its own key, bind it in **Preferences → Shortcuts**.
+The **Move/Copy** shortcut still moves the whole body, even when a face is selected.
+
+Drag an arrow to translate along its axis, or drag a ring to rotate about that axis.
+To rotate around a different point, choose **Pivot → Pick on face**. On a flat
+face, click a marked corner, edge midpoint, or face center. The original face is shown
+while you pick. The handles move to the new pivot and the preview resumes. The point is
+saved as **Custom** coordinates, which you can also type or edit. **OK** applies the
+preview; **Esc** discards it.
+
+Press **Delete** on anything selected (bodies, faces, sketches, features, planes, components,
+canvases). It runs as one undoable step and lists the features that would go with it or fail.
+
+**Press Pull** (Q) on a flat face of a solid moves the whole face, as Offset Face does: the faces
+beside it follow, so a flat cut along a round pin stays on the round. To stand straight walls on the
+face's outline instead, use **Extrude** (E). A profile, a flat face of an open body, and flat faces of several bodies are extruded;
+a curved face is offset, an edge gets a fillet, and a fillet's or chamfer's face opens that
+feature. The script command `solid.press_pull` extrudes a flat face; `solid.offset_face` moves it.
+
+Face Extrude, face Revolve, and Press Pull retain linked generated profiles. When a modified planar face has no construction certificate, these internal profiles use the legacy named-face attachment and projection behavior so upstream edits still update the plane and outline. This compatibility path is private to those modeling tools: newly attached user sketches require a certified face or an explicitly fixed plane. Legacy internal attachments can follow the nearest matching face after topology changes; inspect their result after major upstream edits. Activate the intended occurrence before generating a face profile from a repeated component; capture a separately moved source position before creating a legacy profile across components.
+
+Negative Press Pull across supported aligned prismatic faces retains round through-holes,
+including after a joined extrusion and in a rotated component occurrence. The cut partitions
+the current material into axial sections, preserving the hole through undo, redo, and reopen.
+Walls that cannot be qualified as a parallel extrusion still use the general Boolean path
+and may report an unsupported coincident-surface operation atomically.

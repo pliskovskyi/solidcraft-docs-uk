@@ -1,0 +1,121 @@
+# Contributing to SolidCraft
+
+Agents: start from the router in [AGENTS.md](AGENTS.md), which points to a short skill in [`.agents/skills/`](.agents/skills/README.md) for each kind of work. This page stays the full human guide.
+
+SolidCraft is an open-source parametric 3D CAD app written in pure Rust.
+You sketch on a plane, constrain the sketch, turn profiles into solids, and
+change a parameter to watch the timeline rebuild. It runs as a desktop app (Windows, macOS, Linux), in
+the browser (wasm + WebGPU/WebGL2), headless from a CLI, and as an MCP server that AI agents can
+model with.
+
+Help is welcome, whether that's a one-line fix or owning a whole area. This page covers how to
+build it, how the code is laid out, the few rules that aren't negotiable, and where help is
+needed most.
+
+Before choosing a task, check the [command inventory](docs/features.md) and
+[roadmap](docs/roadmap-detail.md) for implemented capabilities and current priorities.
+
+Questions, ideas or want to say what you're working on? Join the [Discord](https://discord.gg/FtU4NQNVDH).
+
+## Kernel work goes in solidcore/
+
+Kernel work is welcome: booleans, fillets, chamfers, shell, offsets, sweeps and lofts, curves and
+surfaces, STEP/IGES import and export, tessellation. It goes in `solidcore/`, the vendored solidcore
+kernel, following [`solidcore/docs/layers.md`](solidcore/docs/layers.md) and
+`.agents/skills/solidcraft-layers/SKILL.md`. SolidCraft's own `crates/kernel`, `crates/smlib` and
+`crates/geom` only shrink toward the seam (ops, tess, record); please don't grow them.
+
+solidcore is a general kernel, usable by any CAD application the way OCCT is. Only kernel operations
+go in it. The test: **would any CAD app need this operation, or is it one SolidCraft feature?**
+
+- **Kernel operations go in solidcore:** B-rep, curves and surfaces, evaluation and measurement,
+  intersections, booleans, blends, shells and offsets, sweeps and lofts, sewing and healing,
+  tessellation, import and export. B-spline and NURBS curves and surfaces are kernel too, including
+  the fitting and evaluation of sketch splines: they stay in solidcore.
+- **Feature and product math goes in SolidCraft crates:** a cam profile, dogbone reliefs, weld
+  symbol marks, shaft spline teeth, a sheet-metal flat pattern, gear and thread tables, and the like.
+  It lives in a SolidCraft crate named for the feature, `crates/feature-<name>` (sheet metal in
+  `crates/feature-sheet-metal`, for example). A feature crate takes its plain values from
+  `cad-values`, its maths from the shared `crates/math` (it keeps no maths module of its own), and
+  reaches the kernel only through `kernel-api`, which `solidcore-ops` implements. It depends on no
+  `solidcore*` crate, so another kernel behind that interface never has to implement a feature or
+  bring our maths. Neither solidcore nor `kernel-api` grows a feature's own operation.
+
+The split:
+
+- **SolidCraft** is the application: commands, the timeline, sketches, the UI, file handling, and the
+  feature crates that hold each feature's math. A new feature builds on the operations the kernel
+  offers through `kernel-api`.
+- **solidcore** holds the kernel: evaluators, intersections, booleans, blends, shells, sweeps,
+  tessellation and the rest of the general geometry. If a feature needs an operation any CAD app
+  would need and solidcore does not have it yet, add it in `solidcore/` first, with its entry in
+  `kernel-api` and its implementation in `solidcore-ops`, then use it from the feature. Tell a
+  maintainer before adding an entry to the interface.
+
+Feature math that landed in `solidcore/` before this rule moves out with `git mv`, one area per
+pull request: a pure-move commit, then a commit with the glue, so every line keeps its history.
+
+Work started before 0.40 was written against the earlier kernel. It is still welcome: port it onto
+today's code, calling solidcore for the geometry, before it can land. Expect a substantial rework
+for anything that touched the kernel. Designs keep opening and rebuilding on the new kernel; where a
+result changes, the PR says so and why.
+
+A kernel pull request targets `main` like any other; there is no kernel branch, and the
+[tangency-labs/solidcore](https://github.com/tangency-labs/solidcore) repository is a mirror, so don't open pull requests there.
+A change that touches the kernel and the app is one pull request. A big feature in several steps goes
+as stacked pull requests into `main`, each one landing in order on top of the one before. When a
+series sets a shape (a type, an error shape, an API, a file format or a schema), its first pull request gets
+a design review before the later parts are accepted, so open it first and say it is the first of a series.
+Crashes and data loss are still taken first.
+
+A kernel pull request follows [`solidcore/docs/layers.md`](solidcore/docs/layers.md) (apps go through
+`solidcore-ops`; one implementation per job) and §7 of
+[`solidcore/docs/definitions-and-certificates.md`](solidcore/docs/definitions-and-certificates.md):
+
+- No acceptance is decided by sampled checks.
+- No test expectation is loosened and no test input is edited to make a result pass.
+- A refusal is a typed error that names the cause and, where one exists, the size that fits.
+- Every golden the change moves is explained in the pull request: the cases, the old and new values,
+  and why the new ones are right.
+
+Drawings work targets the `drawings` branch, not `main`.
+
+### Updating a PR that was moved from solidcore
+
+solidcore's open PRs were re-opened here on `moved/solidcore-N` branches in tangency-labs, so
+contributors without write access can't push to them. To update one:
+
+1. `git fetch https://github.com/tangency-labs/solidcraft moved/solidcore-N:moved/solidcore-N`, then
+   `git switch moved/solidcore-N`.
+2. Commit your changes on it and push it to your fork: `git push <your-fork> moved/solidcore-N`.
+3. Open a PR against `main` that says "Replaces #M" (M is the moved PR's number). The moved one
+   gets closed.
+
+## Get it running (about 10 minutes on a fast machine)
+
+You need [rustup](https://rustup.rs/). The repository pins Rust 1.99.1 in
+`rust-toolchain.toml`, the version CI builds with, and rustup installs it with rustfmt, clippy and
+the `wasm32-unknown-unknown` target the first time you run `cargo` here. The code itself builds on
+Rust 1.98 or newer (`rust-version` in Cargo.toml, required by the TypeScript parser in `craft-script`). For the web build
+you also need [`trunk`](https://github.com/trunk-rs/trunk)
+([documentation](https://trunk-rs.github.io/trunk/)).
+
+```sh
+git clone https://github.com/tangency-labs/solidcraft && cd solidcraft
+cargo run --release -p solidcraft -- --sample      # desktop app with a sample part
+cargo xtask test                                   # unit, engine and UI-scenario tests
+cargo xtask ci                                     # before pushing: runs what your change needs
+```
+
+SolidCraft is the product, repository, Cargo package and executable name.
+Build the desktop app with `cargo build --release -p solidcraft`, or the CLI with
+`cargo build --release -p solidcraft-cli`. Run the CLI with
+`cargo run --release -p solidcraft-cli -- commands` (or `target/release/solidcraft-cli commands`
+after building). The old name appears only in the compatibility shims listed in
+[docs/compatibility.md](docs/compatibility.md); don't add new uses of it.
+
+Web: `cd apps/solidcraft-web && trunk serve --release`, then open the printed URL (`?sample`
+opens the sample part, `?webgl` forces WebGL2). Saving and opening files in the browser needs
+HTTPS or localhost, because it uses the Origin Private File System.
+
+Windows from Linux: `cargo xwin build --release --target x86_64-pc-windows-msvc -p solidcraft`.

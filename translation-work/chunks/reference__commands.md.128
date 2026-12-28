@@ -1,0 +1,266 @@
+### 3D Brush
+
+**Default keyboard shortcut:** W
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| points | [[x,y,z]…] world fit points in mm | Yes |  |
+| diameter | brush diameter in mm | No | default 1 |
+| color | sRGB bytes [r,g,b] | No |  |
+| sketch | id or name | No | default: active |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.brush_3d`
+
+**Parameters:**
+
+```
+points: [[x,y,z]…] world fit points in mm; diameter?: brush diameter in mm (default 1); color?: sRGB bytes [r,g,b]; sketch?: id or name (default: active). Adds one freehand stroke and enables 3D Sketch.
+```
+
+</details>
+
+<a id="command-sketch.paste_ink"></a>
+
+<a id="paste-strokes"></a>
+
+### Paste Strokes
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| strokes | [{points: world fit points in mm, diameter: width in mm, color?: sRGB bytes}] | Yes |  |
+| sketch | target | No | default: active sketch, or a new sketch |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.paste_ink`
+
+**Parameters:**
+
+```
+strokes: [{points: world fit points in mm, diameter: width in mm, color?: sRGB bytes}]; sketch?: target (default: active sketch, or a new sketch). Pastes and selects the strokes in one undo step.
+```
+
+</details>
+
+<a id="command-sketch.erase_ink"></a>
+
+<a id="erase-stroke"></a>
+
+### Erase Stroke
+
+**Default keyboard shortcut:** Shift+W
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| strokes | [{sketch: id or name, wire: stroke id}] | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.erase_ink`
+
+**Parameters:**
+
+```
+strokes: [{sketch: id or name, wire: stroke id}]. Erases the strokes in one undo step.
+```
+
+</details>
+
+<a id="command-sketch.edit_ink"></a>
+
+<a id="edit-stroke"></a>
+
+### Edit Stroke
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| strokes | [{sketch: id or name, wire: stroke id}] | Yes |  |
+| diameter | width in mm | No |  |
+| color | sRGB bytes [r,g,b] | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.edit_ink`
+
+**Parameters:**
+
+```
+strokes: [{sketch: id or name, wire: stroke id}], diameter?: width in mm, color?: sRGB bytes [r,g,b]. Give at least one style change.
+```
+
+</details>
+
+<a id="command-sketch.move_ink"></a>
+
+<a id="move-brush-stroke"></a>
+
+### Move Brush Stroke
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| strokes | [{sketch: id or name, wire: stroke id}] | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.move_ink`
+
+**Parameters:**
+
+```
+strokes: [{sketch: id or name, wire: stroke id}]; one of by: [dx,dy,dz] or matrix: rigid world transform. One undo step.
+```
+
+</details>
+
+<a id="command-sketch.scale_ink"></a>
+
+<a id="scale-strokes"></a>
+
+### Scale Strokes
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| strokes | [{sketch: id or name, wire: stroke id}] | Yes |  |
+| factor | 0.01 to 100 | Yes |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.scale_ink`
+
+**Parameters:**
+
+```
+strokes: [{sketch: id or name, wire: stroke id}], factor: 0.01 to 100. Uniformly scales strokes and their thickness around the selection center in one undo step.
+```
+
+</details>
+
+<a id="command-sketch.offset.break"></a>
+
+<a id="break-offset-association"></a>
+
+### Break Offset Association
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| curve | derived offset curve id | Yes | retains geometry and makes its points editable |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.offset.break`
+
+**Parameters:**
+
+```
+curve: derived offset curve id (retains geometry and makes its points editable); sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works
+```
+
+</details>
+
+<a id="command-sketch.trim.path"></a>
+
+<a id="trim-along-path"></a>
+
+### Trim Along Path
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.trim.path`
+
+**Parameters:**
+
+```
+points: [[x,y]…] (2…2000 positions: a path drawn across the sketch). Every piece the path crosses is removed as `sketch.trim` removes the piece at that crossing, in the order the path crosses them; a piece crossed again after it is gone is not trimmed twice; offset copies are trimmed as `sketch.trim` trims them, keeping their distance; projected geometry, infinite lines, offset copies trim can't release and pieces trim refuses are passed over (why in `skipped`). dry_run?: bool (report without changing the design). One undo step → trimmed: [each trim's result], removed: [[[x,y]…]] (each removed piece as a polyline), released_patterns: ids of the sketch patterns it releases, as `sketch.trim` does; sketch?: id or name (the sketch to work in; with it the command works with no sketch open; default: the sketch being edited). A snap ("mid:<line>", "on:<curve>:x,y", "x:<a>+<b>:x,y", a model vertex or edge) is taken only in the sketch being edited, so give [x,y] in another sketch. While a drawing's sheet sketch is edited, `sketch` may only be that sketch's exact id. `enabled` in engine.commands describes the window's state: it is false while no sketch is open, and a call that names `sketch` still works. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+</details>
+
+<a id="command-sketch.break_link"></a>
+
+<a id="break-link"></a>
+
+### Break Link
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| link | link id | No | j1 |
+| entities | [curve or point ids]: linked geometry becomes normal sketch geometry | No |  |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.break_link`
+
+**Parameters:**
+
+```
+link?: link id (j1) | entities?: [curve or point ids]: linked geometry becomes normal sketch geometry
+```
+
+</details>
+
+<a id="command-sketch.auto_project"></a>
+
+<a id="auto-project-edges-on-reference"></a>
+
+### Auto-Project Edges on Reference
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| value | bool | No | default toggles |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.auto_project`
+
+**Parameters:**
+
+```
+value?: bool (default toggles): project a face's edges when a sketch is created on it
+```
+
+</details>
+
+<a id="command-sketch.references"></a>
+
+<a id="sketch-references"></a>
+
+### Sketch References
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| stale |  | Yes | shown where the source is now, but stored where it was: editing the sketch or Update References stores it |
+| pending |  | Yes | a placement it reads has an uncaptured move, which it follows once captured |
+| frozen |  | Yes |  |
+| lost |  | Yes | with the reason; it keeps its last geometry |
+| lost |  | Yes |  |
+| missing_edges |  | Yes | the source edges, by persistent name, its curves were projected from that are gone |
+| stale_curves |  | Yes | its curves whose edge is gone or whose geometry differs from the source now: Update References with reproject brings them up to date |
+
+<details>
+<summary>Automation details</summary>
+
+**Command ID:** `sketch.references`
+
+**Parameters:**
+
+```
+sketch?: id|name (default: the active sketch, else every sketch with links). Each link: its source, the occurrence placement it reads (path and name) and the placement of the sketch's component it was made in, its curves and points, hidden, frozen and status: current; stale (shown where the source is now, but stored where it was: editing the sketch or Update References stores it); pending (a placement it reads has an uncaptured move, which it follows once captured); frozen; lost (with the reason; it keeps its last geometry). Also: stale (what it stores differs from what its source gives now, a frozen projection too); lost; missing_edges (the source edges, by persistent name, its curves were projected from that are gone); stale_curves (its curves whose edge is gone or whose geometry differs from the source now: Update References with reproject brings them up to date)
+```
+
+</details>
+
+<a id="command-sketch.update_references"></a>
+
+<a id="update-references"></a>

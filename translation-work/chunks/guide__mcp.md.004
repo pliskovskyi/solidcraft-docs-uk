@@ -1,0 +1,66 @@
+### Core tools
+
+`solidcraft-cli mcp` lists eleven tools: `find_commands` and `call_command`, which reach every
+command, and `batch`, `run_script`, `measure`, `inspect_design`, `body_topology`, `screenshot`, `skill_reference`,
+`conjure_mode` and `pending` (when connected to the running desktop app for an external client, the six `assistant_*`
+tools are listed alongside them as well; headless sessions and the in-app Assistant omit them).
+`screenshot` is listed so that an agent asked for a picture of the design calls this server's
+tool: with it left out, agents that also had another server listing a `screenshot` (FieldCraft's)
+called that one instead. A `find_commands` search for a picture (`screenshot`, `image`, `render`,
+`picture`...) also names it in its reply's `screenshot`.
+Every other tool (`execute`, `list_commands`, `save`, `export`, ...) still answers
+when a client calls it by name, and `--all-tools` (or `SOLIDCRAFT_MCP_ALL_TOOLS=1`) lists them all,
+with the instructions that speak of them. An agent pays for the tool list and the instructions on
+every request, and most of the tools it never calls. Measured with Claude Sonnet 5.5 in Claude Code,
+the core listing and its instructions cost about 6,800 tokens against 18,900 for the full one.
+
+```sh
+solidcraft-cli mcp --all-tools
+```
+
+- `find_commands {query, limit?, detail?, fields?}` ranks the commands by the query's words (in the id
+  most, then the label, the toolbar tab and panel, the parameter notes) and gives the best five
+  (`limit`, at most 25): `{matches: [{id, label, planned?, input, types, doc}], total}` (or only the
+  keys named in `fields`). `input` is
+  the command's parameters as a signature read from its schema, such as
+  `{height: LengthExpr, length: LengthExpr, width: LengthExpr, corner?: PointExpr3, ...}` (`?` is
+  optional, `a|b` the choices, `T[]` a list), and `types` spells out each named type once
+  (`"LengthExpr": "num | str"`). `doc` is the first 400 characters of the parameter notes, all of
+  them with `detail: true`. For one known command id, use `describe_command`.
+- `call_command {id, params?}` checks `params` against the command's schema, as
+  `--param-check strict` does, and refuses a mismatch naming the field, without running anything.
+  Otherwise it runs the command as `execute` does with `verbose: false`. It is a `batch` step too
+  (`{"command": "call_command", "params": {"id", "params"}}`). It goes through the same path as
+  `execute`: the same folders, the same in-app permission prompts. With `id: "render.status"`,
+  `wait_s` (seconds, at most 300) makes the server ask again every half second until the job's
+  phase is `completed`, `cancelled` or `failed` (with no `job`: until the queue has nothing
+  running, waiting or `preparing`) or the time is up, reporting progress meanwhile; the reply is
+  then the status as without `wait_s`. A call cancelled while it waits is answered as any
+  cancelled call. Any other command with `wait_s` is refused, and so is `wait_s` in a `batch` step
+  (a batch runs its steps back to back): send the waiting `call_command` on its own.
+
+### Code mode (`run_script`)
+
+`run_script {source}` runs one TypeScript program inside SolidCraft ([RFC #32260](https://github.com/tangency-labs/solidcraft/issues/32260)), so an agent with only this MCP connection can build or edit a model with many commands, its own maths and loops, and checks, in one call. The runtime is QuickJS-NG with oxc stripping the types in place (so every line and column is the author's own), in `craft-script`; the binding to the commands is `solidcraft_engine::script_api`.
+
+- Every command a script can name is a function taking one object of parameters, with an optional second object of step options (`{expect: {volume_mm3?, tol?, bodies?, bbox?}}`). `cmd(id, params, options?)` reaches any command by id. A command error throws a `CommandError` (`command`, `error.message`) the script may catch.
+- Each command runs as a `batch` step runs: the same parameter check, the same refusals (no tab changes, layout changes or checkpoints inside a script), the same `engine.execute`. Each step that keeps an undo step gets a delta (`deltas: false` turns them off).
+- **Checked:** the run stops at the first wrong step: an uncaught command error, a step whose expectation does not hold, `expect({...})` that does not hold, or a step that leaves the design invalid (a feature that fails now and did not before, a body that no longer encloses a volume; `allow_invalid: true` carries on). Expectations and invalid steps can't be caught by the script. The reply names the step in `failed_step` (step, line, command, why, measured and expected), gives `error` with the line and `source_line`, and `output` with what the script had printed, and the design goes back to the checkpoint taken before the script (`rollback: false` keeps what ran), unless someone else changed the design meanwhile (`rollback_refused` says so).
+- `dry_run: true` runs and measures every step, returns `steps`, and goes back, unless someone else changed the design meanwhile. It refuses every command outside the open design (files, documents, app settings, plugins), so it never writes a file.
+- The sandbox has no file, network, process, module loader, clock or `Math.random`. `Math.sin` and the other transcendental functions are solidcore's deterministic ones. `**` is refused, since it would run the platform's `pow`: write `Math.pow`. Limits: an operation budget (deterministic), 256 MB of heap, a 1 MB stack, 20,000 command calls and two minutes, or the time `timeout_ms` gives (at most 600000, ten minutes; a command that is running when the time is up finishes first); a limit or a cancelled request ends the run with `type: "limit"` or `"cancelled"` and rolls back.
+- `engine.script_types {commands?: [ids or families]}` returns the TypeScript declarations (`.d.ts`) of the functions, generated from the same registry: each command's input schema as its parameter type and its output schema as its result type.
+- The bundled skill `solidcraft-modeling` has a guide with tested examples: `skill_reference {"skill": "solidcraft-modeling", "file": "code-mode.md"}`.
+
+### Step mode
+
+`--step-mode` (or `SOLIDCRAFT_MCP_STEP_MODE=1`) makes `delta` the default on `execute`,
+`call_command` and `batch`: every command that keeps an undo step comes back with what it did to
+the design (see **`delta`** under [Tools](#tools)), and a batch gives one per step. A call still
+turns it off with `delta: false`. It is for local models and the in-app assistant, where checking
+every step costs a little time and no tokens; a model paying per token leaves it off and asks for
+`delta: true` on the steps it wants to check. Bridged to the app, the app can turn it on too by
+answering `step_mode: true` in its `mcp.options` reply. Off by default.
+
+```sh
+solidcraft-cli mcp --step-mode
+```

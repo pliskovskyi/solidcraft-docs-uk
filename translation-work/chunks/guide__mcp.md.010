@@ -1,0 +1,78 @@
+
+**Plugin tools.** After the built-in tools, `tools/list` lists every installed, enabled plugin's
+entries as tools named `<plugin>.<entry>`, read afresh at each listing: a command entry with its
+declared inputs as arguments, and an importer as "Open .ext files with Plugin name" with `path`
+and `options`. Each has a `plugin` field (`{id, name, version, entry, kind, effect}`), and the
+plugin's own description reaches the agent between `<plugin-text>` markers, as plugin text. A
+call runs without the plugin's dialogs, under its existing grants, as one undo step; arguments are
+checked as strictly as a command's; a missing grant or a `read` entry's refused import is an error
+naming it, also as `structuredContent.plugin_error`. For revision-aware edits, use
+`execute` with the namespaced command's `expected_design` precondition
+([design revisions](plugins.md#design-revisions-and-notifications)). See [Plugins as tools for
+agents](plugins.md#plugins-as-tools-for-agents).
+
+Ordinary tool calls do not query plugin tools. A bridge queries `plugin.tools` only when the
+app advertises `plugin_tools: true` in `control.capabilities`; older apps keep their built-in
+tools without a plugin query. Plugin listings and plugin calls read the entries afresh.
+
+**The selection** goes with every tool reply (but `running` and `pending`, which only report on an earlier request, and a reply that says a request is still running): when the user has something selected, the reply ends with one more text block, `[Selected in SolidCraft right now: N item(s). ...]`, in the format the chat's Attach selection sends (faces and edges with the names and indices the tools take, features and bodies by name, at most 64 items and the rest counted). Nothing is added when nothing is selected. The server reads it with the app's `document.selection`; an app from before it adds nothing.
+
+**`expect`** on `batch` and `execute` turns the verify step into part of the build. An agent
+computes the volume, body count or bounding box a stage should produce before building it;
+instead of a `measure` call and a comparison by hand after every stage, it gives them to the
+call: `"expect": {"volume_mm3": 59824.9, "tol": 0.002, "bodies": 1, "bbox": {"min": [0, 0, 0],
+"max": [140, 90, 30]}}`. Every key is optional (at least one of `volume_mm3`, `bodies` and `bbox`);
+`tol` is relative to the expected volume (default 0.002, so 0.2 %), and each bounding-box
+coordinate must lie within 0.05 mm. Once the call has gone through, the server measures the
+design the way `measure` does (the total volume of the closed bodies, the body count and the
+box round every body) and the reply gains
+`"expectation": {"ok": bool, "measured": {"volume_mm3", "bodies", "bbox"}, "expected": {...}, "mismatch": ["volume: measured 59680, expected 59824.9 (-0.24 %)", ...]}`.
+On a mismatch the tool result is flagged `isError: true`, with the mismatch text as its first
+content block and the reply as the second, so the model notices; the design is kept as built
+(undoably, as ever), and the agent decides whether to undo, edit a feature (`timeline.edit`) or
+carry on. A batch that fails is not measured, and an `expect` the tool cannot use (an unknown key,
+a value of the wrong type, a negative `tol`, a `bbox` without three coordinates a side) is
+refused before anything runs. `expect` is an argument of the tool, not a key of a step: a step
+carrying one is treated as any step with a key the batch does not know. Volume and body count
+say nothing about which kernel built the design, which is the point: the check holds whatever
+builds it.
+
+**`delta`** on `execute` and `call_command` is step mode: the reply says what this one command did,
+so an agent can check a step before it takes the next one, without a `measure` call and a
+comparison by hand. The server reads the design before and after the command (`inspect.measure` and
+`document.inspect` with the timeline in summary) and adds
+`"delta": {"bodies": {"added": [...], "removed": [...], "changed": [...]}, "total": {"bodies", "volume_mm3", "volume_change_mm3"}, "valid", "problems": [...], "warnings": [...]}`.
+An added body has `name`, `closed`, `volume_mm3`, `area_mm2`, `faces`, `edges` and `bbox`; a changed
+body has its `name` and only the figures that moved, each with its new value and its change
+(`volume_mm3` and `volume_change_mm3`, `area_mm2` and `area_change_mm2`, `faces` and `faces_change`,
+`edges` and `edges_change`, the new `bbox`, `closed`). A body that could not be measured has its
+`error` instead. `problems` lists a body that no longer encloses a volume, a body that can no longer
+be measured and a feature that fails now and did not before (a parameter change can break a later
+feature); `valid` is true when there are none. `warnings` holds the command's own `warning`, `note`
+and `notice`, each feature whose warning a parameter change gave or changed (as `feature: warning`),
+and the measure's notes on the bodies it touched. When the command adds a solid body
+or moves or resizes one in a design of two or more solids, `hint` names the check of those bodies
+against the rest, for example `Box2 was added or moved; pictures cannot show whether parts overlap:
+check fit with inspect.interference {"against":"*","bodies":["Box2"]}` (more than eight bodies: the
+whole design, `inspect.interference {}`). The hint is read off the figures; nothing is intersected
+until the call is made. Each overlap that call finds has an `intent`: `unintended` (a mistake: move,
+resize or combine the bodies) or `intended: ` and why (`combined by <feature>` when a Combine takes
+both bodies, `thread engagement (M6)`, or `declared (<reason>)` after
+`exclude_pairs: [[a, b, "reason"]]`, which declares the overlap intended for the rest of the
+session). Figures are equal within the
+tolerance of `batch`'s `report` (relative 1e-9, absolute 1e-9) and given to six decimals. A command
+that keeps no undo step (a read, a view change) gets no `delta`, and a failed command gets none (it
+leaves the design as it was). A body keeps its measure once worked out, so on a design measured at
+the step before only the bodies the command made or changed are measured again.
+
+In `batch`, `delta: true` gives every step that keeps an undo step its own `delta`. Step N's
+"after" is step N+1's "before", so a step costs one read of the design (one `inspect.measure` and
+one timeline summary), and a body the step did not touch is not measured again. A step with no
+delta (a read, `edit.undo`) or one that opens or switches to another design makes the next delta
+read the design afresh. A run of parameter edits that `coalesce_parameters` sets together gets one
+delta, on its last step. Bridged to the app, a batch with `delta` sends its steps one by one, not as
+one request, so the design can be read between them; a batch with application layout steps and a
+rollback still goes as one request and gets no per-step delta, which `delta_note` says. With
+`timings: true`, each row's `delta_ms` is what its delta cost.
+| `inspect_design` | `measure?` (default true), `sketches?` (default true), `joints?` (`true`: the default, every joint; `"summary"`: every joint but the rigid joints holding an imported assembly's contents, which `joint_summary` counts; `false`: no joints), `timeline?` (`true`: the default; `"summary"`: each feature as `id`, `name` and `type`, with `error`, `warning`, `suppressed` and `rolled_back` only when it has them; `false`: no timeline), `bodies?` (`true`: the default; `"names"`: only the body names, nothing measured; `false`: no bodies), `limit?` (integer >= 1, default: all), `offset?` (integer >= 0, default 0); with [compact output](#compact-output) `sketches?` (names or ids, `true`, or `false` / `"summary"`: the default) and `bodies?` also takes a list of names | Its flags read a quoted `"true"` or `"false"` as the boolean, as every tool's do ([quoted booleans](#quoted-booleans)). On a design of hundreds of features and bodies, `timeline: "summary"`, `bodies: "names"` (or `false`), and `limit` / `offset` keep the reply small enough for an agent's tool output. With `limit` or `offset`, `bodies` and `timeline` are paged and the reply adds `bodies_total`, `bodies_truncated`, `timeline_total`, `timeline_truncated` (for the included lists), `offset` and `truncated`; omitted, the reply is unchanged. One `limit` and one `offset` apply to both lists: to page one alone, leave the other out (`false`). Design properties (`metadata`: project, author… and other tools' keys; set them with `execute` `document.metadata.set`), parameters, timeline (type, suppressed, rolled back, error, warning, timing), bodies (volume, area, centre of mass, bbox, face/edge/vertex counts, `visible`: false for a body hidden itself, by a placement above it, by its Browser folder or by an Isolate; `removed_later: true` while a sketch is being edited on a rolled-back timeline and a later feature deletes the body, which is then not shown), sketches (curves, points, constraints, profiles, DOF, solve status, visible), joints when the design has any (as `joint.inspect` gives them: each origin's occurrence, component and path, the snap as saved, the feature, face, edge or sketch curve (`sketch: {id, name, curve}`) its persistent names refer to, `resolves` and the `error` when it is lost; kind, offset, angle, flip, values, limits, expressions, motion links; `execute` `joint.inspect {joint}` gives one joint; with `joints: "summary"` the rigid joints that hold an imported assembly's contents together, one per placement, are left out, and `joint_summary` (`joints`, `by_type`, `suppressed`, `rigid_groups: [{component, name, joints, members}]`, the 20 largest, and `more_rigid_groups: {groups, joints}` counting the rest) counts them instead, or, when it can't be had, is `{omitted, error}`: what was left out and why: `execute` `joint.list` with `exclude_rigid_groups`, `moving_only`, `kinds`, `occurrences` or `dof_free_only` narrows the full list the same way), selection, undo depth. Hide helper sketches, bodies or construction planes with `execute` `browser.visibility` (`{items, visible}` or `{folder, visible}`), and joint glyphs with `{joints: [id or name], visible}` or `{folder: "joints", visible}` (a hidden joint still constrains and drives; `joint.list` reports each joint's `visible`). |
+| `measure` | `body?` or `items?`, `names_only?` (default false), `count_only?` (default false), `limit?` (integer >= 1, default: all), `offset?` (integer >= 0, default 0), `summary?` (default false), `within?`: {min, max}, `mode?`: intersects (default) or inside | Area (mm²), bbox, topology counts and `closed` per body. Volume (mm³), volume centre of mass, density and mass are reported only for closed, consistently oriented bodies (null or omitted for open surfaces). Volume/mass totals skip open bodies; `total.open_bodies_skipped` gives their count. A body that could not be measured at all is left out of every total and named, with the reason, in `unmeasured_bodies` and a warning (both omitted when every body measures). An assembly deeper than 64 levels or with more than 100,000 placements has bodies the placement walk never reaches: a reply over all bodies (or a `within` box) then says in `warnings` that they are left out of `body_count` and the totals, also with `count_only`, `names_only` and `summary`. Area and topology totals include all successfully measured bodies. With `items` (one or two selections as `execute` takes them: `face`, `edge`, `vertex`, `sketch_curve`, `profile`; or 3 to 64 round edges or cylinder faces, for their spacing), the picked geometry instead: faces and edges need only `type`, `body` and either `point` or `index` (from `model.faces` / `model.edges`). See below. `count_only: true` returns only `body_count` (matching `body` and `within`/`mode`) without listing or measuring bodies. `limit` and `offset` page the `bodies` list (adding `offset` and `truncated`, while `body_count` keeps the total matching count and `total` sums the returned page); omitted, the reply is unchanged. `count_only`, `limit` and `offset` are refused with `items`. `summary: true` keeps one short object per body (`name`, `volume_mm3`, `bbox: {min, max}`, `faces`, `closed`; a body that could not be measured keeps its `error`), `body_count` and `total.volume_mm3`, nothing else: what a stage check against computed numbers needs, at a fraction of the size. It applies to the bodies reply, not to `items`. With `within`, measure only bodies whose world-coordinate bounding boxes overlap or touch the specified box (mm); `mode: "inside"` requires complete containment. Totals cover only matching bodies. |
