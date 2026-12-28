@@ -1,275 +1,287 @@
-# Parameters and expressions
+<a id="parameters-and-expressions"></a>
 
-Every dimension and feature input is a **model parameter** (`d1`, `d2`, …). **User parameters**
-are ones you add yourself, with a unit, an expression and an optional comment. Change them in
-**Change Parameters** (`parameters.change`). The timeline rebuilds from the first feature that
-uses them. Called from a script or an agent, the command's reply lists the features that now fail
-(`errors`) and the features whose warning the change gave, changed or ended (`warnings`, each with
-its warning now, or `null` when it ended), such as an extrude whose sketch outline comes to cross
-itself. Rest the pointer on a parameter's name to read its comment, even while the table is too
-narrow to show it.
+# Параметри та вирази
 
-When creating or editing a sketch dimension, its value editor shows its model parameter
-name (`d1`, `d2`, …). Double-click another dimension to edit it: the current value is applied,
-as **Enter** does (if it is not valid, the box stays open with its error), and the clicked
-dimension opens with its value selected. Single-click another driving dimension to insert its
-name: when the value is just a number (such as `10` or `10 mm`) the name replaces it; otherwise
-it goes in at the cursor, replacing selected text and keeping what you typed, so typing `10 + `
-and clicking `d1` gives `10 + d1`. The name goes in a moment after the click, once it is clear
-the click was not the first of a double-click. Add arithmetic such as `/ 2` to build a dependent
-dimension. Press **Enter** to apply the expression or **Escape** to cancel the edit.
-Add and edit user parameters through the existing **Change Parameters** command.
+Кожен розмір і вхідне значення елемента є **параметром моделі** (`d1`, `d2`, …). **Користувацькі параметри**
+— це параметри, які ви додаєте самі, з одиницею, виразом і необов’язковим коментарем. Змінюйте їх у
+**Change Parameters** (`parameters.change`). Стрічка історії перебудовується від першого елемента, який
+їх використовує. Якщо команду викликано зі скрипту або агента, її відповідь перелічує елементи, які тепер не вдаються
+(`errors`), і елементи, чиє попередження ця зміна спричинила, змінила або завершила (`warnings`, кожне з
+поточним попередженням або `null`, коли воно завершилося), наприклад видавлювання, контур ескізу якого починає
+перетинати сам себе. Затримайте вказівник на назві параметра, щоб прочитати його коментар, навіть коли таблиця занадто
+вузька, щоб його показати.
 
-<img class="dark-ui" src="../media/parameters/dialog.png" alt="The Parameters dialog, numbered 1 to 5">
-<img class="light-ui" src="../media/parameters/dialog.light.png" alt="The Parameters dialog, numbered 1 to 5">
+Під час створення або редагування розміру ескізу його редактор значення показує назву параметра моделі
+(`d1`, `d2`, …). Двічі клацніть інший розмір, щоб редагувати його: поточне значення застосовується,
+як це робить **Enter** (якщо воно недійсне, поле залишається відкритим із помилкою), а клацнутий
+розмір відкривається з виділеним значенням. Один раз клацніть інший керувальний розмір, щоб вставити його
+назву: коли значення — це лише число (наприклад `10` або `10 mm`), назва замінює його; інакше
+вона вставляється в позиції курсора, замінюючи виділений текст і зберігаючи те, що ви ввели, тож введення `10 + `
+і клацання `d1` дає `10 + d1`. Назва вставляється за мить після клацання, коли стає зрозуміло,
+що це клацання не було першим у подвійному клацанні. Додайте арифметичні операції, наприклад `/ 2`, щоб побудувати залежний
+розмір. Натисніть **Enter**, щоб застосувати вираз, або **Escape**, щоб скасувати редагування.
+Додавайте й редагуйте користувацькі параметри через наявну команду **Change Parameters**.
 
-**1** Apply each change as you leave its field · **2** User parameters, and **Add parameter** ·
-**3** Model parameters, grouped by the sketch or feature they belong to · **4** An expression ·
-**5** The value it works out to
+<img class="dark-ui" src="../media/parameters/dialog.png" alt="Діалогове вікно Parameters, пронумероване від 1 до 5">
+<img class="light-ui" src="../media/parameters/dialog.light.png" alt="Діалогове вікно Parameters, пронумероване від 1 до 5">
 
-To reorder user parameters, drag a name onto another user parameter in the same section.
-Drop on the top half of the row to place it above, or the bottom half to place it below.
-The line shows where it will go. One **Undo** reverses the move. You can also use **Move up**
-or **Move down** in the row menu.
+**1** Застосовувати кожну зміну, коли ви залишаєте її поле · **2** Користувацькі параметри та **Add parameter** ·
+**3** Параметри моделі, згруповані за ескізом або елементом, якому вони належать · **4** Вираз ·
+**5** Значення, яке він обчислює
 
-If **Name** shows a sort arrow, click the heading until the arrow disappears to restore manual
-order. When **Select cell ranges** is on, dragging selects cells. Turn it off to drag names.
+Щоб змінити порядок користувацьких параметрів, перетягніть назву на інший користувацький параметр у тому самому розділі.
+Опустіть на верхню половину рядка, щоб розмістити вище, або на нижню половину, щоб розмістити нижче.
+Лінія показує, куди він потрапить. Одне **Undo** скасовує переміщення. Ви також можете скористатися **Move up**
+або **Move down** у меню рядка.
 
-## Organize user parameters with groups
+Якщо **Name** показує стрілку сортування, клацайте заголовок, доки стрілка не зникне, щоб відновити ручний
+порядок. Коли **Select cell ranges** увімкнено, перетягування виділяє комірки. Вимкніть його, щоб перетягувати назви.
 
-In **Named**, choose **New Parameter Group** and enter a group name. Use
-**Add parameter** inside a group to create and assign a parameter in one undo
-step, or use a numeric or text user parameter's row menu to assign it to a
-group or remove its assignment. A favorite appears in **Favorites** and keeps
-its assignment.
+<a id="organize-user-parameters-with-groups"></a>
 
-Click a group heading to collapse or expand it. Right-click a custom group's
-heading to create a subgroup, move the group, rename it or delete it. Move
-child groups first. Deleting an ordinary group keeps its parameters and returns
-them to **User Parameters** or **Favorites**. Empty groups are saved with the
-design. Expressions continue to refer to parameters by name across groups.
+## Упорядкування користувацьких параметрів за допомогою груп
 
-## Use a group name in expressions
+У **Named** виберіть **New Parameter Group** і введіть назву групи. Використовуйте
+**Add parameter** всередині групи, щоб створити й призначити параметр за один крок скасування,
+або скористайтеся меню рядка числового чи текстового користувацького параметра, щоб призначити його до
+групи або скасувати призначення. Обране з’являється у **Favorites** і зберігає
+своє призначення.
 
-Choose **New Parameter Group**, enter `servo` and select **Use group name in
-expressions**. Add `width` and `clearance` inside it. Type `servo.` in a value
-box to see its contents. Use arrows and Enter or Tab to choose a name, or
-click a suggestion. Escape dismisses the list. Try
-`servo.width + 2 * servo.clearance`. A subgroup inherits this setting, so
-`servo.mounting.width` and `servo.width` can have different values.
+Клацніть заголовок групи, щоб згорнути або розгорнути її. Клацніть правою кнопкою миші заголовок користувацької групи,
+щоб створити підгрупу, перемістити групу, перейменувати її або видалити. Спочатку перемістіть
+дочірні групи. Видалення звичайної групи зберігає її параметри й повертає
+їх до **User Parameters** або **Favorites**. Порожні групи зберігаються разом із
+проєктом. Вирази й надалі посилаються на параметри за назвою в різних групах.
 
-Names are case-sensitive. Use letters, digits and underscores, starting with
-a letter or underscore. Reserve unit, function and constant names, and keep
-`.x` and `.y` for sketch coordinates. A full parameter name fits in 64 UTF-8
-bytes with up to eight groups. Existing groups keep ordinary names such as
-`servo_width`. To convert a parameter, rename it to its full name in an
-existing namespace or choose that name from the row menu. Moving or renaming
-a namespace updates references in the design. Move its parameters out before
-deleting it. Update any external scripts separately.
+<a id="use-a-group-name-in-expressions"></a>
 
-Save the design to keep the hierarchy. Parameter CSV and JSON carry the full
-names. Create the corresponding namespaces before importing into another
-design. Older versions cannot evaluate these names.
+## Використання назви групи у виразах
 
-## Naming a value as you type it
+Виберіть **New Parameter Group**, введіть `servo` і виберіть **Use group name in
+expressions**. Додайте `width` і `clearance` всередині неї. Введіть `servo.` у поле
+значення, щоб побачити його вміст. Використовуйте стрілки та Enter або Tab, щоб вибрати назву, або
+клацніть пропозицію. Escape закриває список. Спробуйте
+`servo.width + 2 * servo.clearance`. Підгрупа успадковує це налаштування, тому
+`servo.mounting.width` і `servo.width` можуть мати різні значення.
 
-Any value input can name its value: type `width = 40` (or `#width = 40`) for a dimension, a
-value box while drawing a shape (a line's length, a rectangle's width and height, a circle's
-diameter: the shape is drawn at that size and its dimension uses the parameter), an extrude
-distance, a fillet radius, a hole diameter, a sheet metal rule, a joint's offset and so on.
-SolidCraft adds the user parameter `width` with the expression `40`, and the input uses
-`width` from then on, so editing it again shows `width`. A bare number reads as it would in that
-input (the design's units for a length, degrees for an angle), and the parameter keeps that
-unit. The right-hand side can be any expression, such as `width = depth * 2`. The command and
-its parameter are one undo step.
+Назви чутливі до регістру. Використовуйте літери, цифри та підкреслення, починаючи з
+літери або підкреслення. Зарезервуйте назви одиниць, функцій і констант, а
+`.x` і `.y` залиште для координат ескізу. Повна назва параметра вміщується в 64 UTF-8
+байти з до восьми групами. Наявні групи зберігають звичайні назви, такі як
+`servo_width`. Щоб перетворити параметр, перейменуйте його на повну назву в
+наявному просторі назв або виберіть цю назву з меню рядка. Переміщення або перейменування
+простору назв оновлює посилання в проєкті. Перед видаленням перемістіть його параметри назовні.
+Оновіть будь-які зовнішні скрипти окремо.
 
-Editing a value that already has its own parameter (a dimension's `d7`, a feature input's) with
-`height = 12` renames that parameter to `height`, references following, and sets it to 12; no
-other parameter is made. When the value is just a parameter's name (`width`), `width = 50` sets
-that parameter instead. A name that is already taken, a unit, function or constant name, or a
-value that refers to itself is refused with the reason, and nothing changes. A parameter's own
-expression and a configuration cell can't define another parameter.
+Збережіть проєкт, щоб зберегти ієрархію. CSV і JSON параметрів містять повні
+назви. Перед імпортуванням в інший проєкт створіть відповідні простори назв.
+Старіші версії не можуть обчислювати ці назви.
 
-Scripts, the control channel and MCP tools take the same form in any expression parameter
-(`"distance": "depth = 15"`); the result names what it made in `defined` (the first name) and
+<a id="naming-a-value-as-you-type-it"></a>
+
+## Надання імені значенню під час введення
+
+Будь-яке поле введення значення може назвати своє значення: введіть `width = 40` (або `#width = 40`) для розміру, поля
+значення під час малювання форми (довжини лінії, ширини й висоти прямокутника, діаметра кола:
+форма малюється з цим розміром, а її розмір використовує параметр), відстані видавлювання,
+радіуса скруглення, діаметра отвору, правила листового металу, зміщення з’єднання тощо.
+SolidCraft додає користувацький параметр `width` з виразом `40`, а поле введення відтоді використовує
+`width`, тому під час повторного редагування показує `width`. Просте число читається так, як читалося б у цьому
+полі введення (одиниці проєкту для довжини, градуси для кута), і параметр зберігає цю
+одиницю. Права частина може бути будь-яким виразом, наприклад `width = depth * 2`. Команда та
+її параметр є одним кроком скасування.
+
+Редагування значення, яке вже має власний параметр (`d7` розміру, поле введення елемента), за допомогою
+`height = 12` перейменовує цей параметр на `height`, оновлює посилання і задає йому значення 12; жоден
+інший параметр не створюється. Коли значення — це лише ім’я параметра (`width`), `width = 50` задає
+цей параметр. Ім’я, яке вже зайняте, ім’я одиниці, функції чи константи або
+значення, що посилається на саме себе, відхиляється із зазначенням причини, і нічого не змінюється. Власний
+вираз параметра та комірка конфігурації не можуть визначати інший параметр.
+
+Скрипти, канал керування та інструменти MCP приймають таку саму форму в будь-якому параметрі виразу
+(`"distance": "depth = 15"`); результат називає створене в `defined` (перше ім’я) та
 `definitions` (`[{name, expression, unit}]`).
 
-In the MANAGE tab's PARAMETERS section, click **Parameters** to open the user and model
-parameter editor. The **Configurations** button in CONFIGURATIONS opens the configuration table;
-**Configure** remains in the dropdown for configuring columns.
+У вкладці MANAGE, у розділі PARAMETERS, клацніть **Parameters**, щоб відкрити редактор користувацьких і модельних
+параметрів. Кнопка **Configurations** у CONFIGURATIONS відкриває таблицю конфігурацій;
+**Configure** залишається у спадному меню для налаштування стовпців.
 
-The **Filter** box lists the parameters whose name, expression, comment or group contains what
-you type, in any case. It also finds a name by the starts of its words, in order: `toodia`,
-`toofla` and `outdia` all find `tooth_outward_flange_diameter`. Underscores, hyphens and
-camelCase (`boltHoleDepth`) separate the words. Autocomplete offers parameters the same way.
-The bar with the filter, import and export stays at the top while the list scrolls under it.
+Поле **Filter** показує параметри, у яких ім’я, вираз, коментар або група містить те, що
+ви вводите, незалежно від регістру. Воно також знаходить ім’я за початками його слів, по порядку: `toodia`,
+`toofla` і `outdia` усі знаходять `tooth_outward_flange_diameter`. Підкреслення, дефіси та
+camelCase (`boltHoleDepth`) розділяють слова. Автодоповнення пропонує параметри так само.
+Панель із фільтром, імпортом та експортом залишається вгорі, поки список прокручується під нею.
 
-Press **Enter** in the new parameter's name, expression or comment field to add it. While the table is too narrow
-for its Unit and Comment columns, both fields sit below the new row.
-Valid entries return focus to the name field for the next parameter; invalid entries remain
-editable. In expression fields, type a parameter or dimension name for autocomplete,
-or press **Ctrl+Space** to open suggestions, including in an empty field.
-**Up/Down** selects an autocomplete suggestion,
-**Enter/Tab** accepts it, and **Escape** dismisses the suggestions. Accepting a suggestion
-does not also submit the parameter. When what you typed is already a complete name
-(`width`), longer names such as `width_extra` stay listed without a selection: **Enter**
-applies what you typed, and **Up/Down** picks one of them first. A unit right after a number
-(`10 mm`) is left alone; anywhere else a unit is a prefix like any other, so `rad` followed by
-**Enter** gives `radius`.
+Натисніть **Enter** у полі імені, виразу або коментаря нового параметра, щоб додати його. Коли таблиця занадто вузька
+для стовпців Unit і Comment, обидва поля розташовуються під новим рядком.
+Коректні записи повертають фокус у поле імені для наступного параметра; некоректні записи залишаються
+доступними для редагування. У полях виразів введіть ім’я параметра або розміру для автодоповнення
+або натисніть **Ctrl+Space**, щоб відкрити пропозиції, зокрема в порожньому полі.
+**Up/Down** вибирає пропозицію автодоповнення,
+**Enter/Tab** приймає її, а **Escape** закриває пропозиції. Приймання пропозиції
+не надсилає параметр автоматично. Коли введене вже є повним іменем
+(`width`), довші імена, як-от `width_extra`, залишаються у списку без вибору: **Enter**
+застосовує введене, а **Up/Down** спочатку вибирає одне з них. Одиниця одразу після числа
+(`10 mm`) лишається як є; в будь-якому іншому місці одиниця є префіксом, як і будь-який інший, тому `rad` з наступним
+**Enter** дає `radius`.
 
-Turn on **Preferences › Design › Step values with arrows and wheel** to adjust plain numbers.
-Use **Up/Down** in the field you are editing. For the mouse wheel, choose **On hover** to step
-the number under the pointer, or **Focused only** to require a click or **Tab** into that field first.
-With **Focused only**, scrolling over another field leaves its value alone.
+Увімкніть **Preferences › Design › Step values with arrows and wheel**, щоб коригувати прості числа.
+Використовуйте **Up/Down** у полі, яке редагуєте. Для коліщатка миші виберіть **On hover**, щоб змінювати з кроком
+число під вказівником, або **Focused only**, щоб спочатку вимагати клацання чи **Tab** у це поле.
+З **Focused only** прокручування над іншим полем не змінює його значення.
 
-In an expression field, each step changes the number by 1 in its written unit. For example,
-`20 mm` becomes `21 mm`. Hold **Shift** for 10 or **Alt/Option** for 0.1. The preview follows
-each step. An expression such as `width / 2` stays as typed. When suggestions are open, the
-arrow keys move through the list.
+У полі виразу кожен крок змінює число на 1 у записаній одиниці. Наприклад,
+`20 mm` стає `21 mm`. Утримуйте **Shift** для 10 або **Alt/Option** для 0.1. Попередній перегляд слідує
+за кожним кроком. Вираз на кшталт `width / 2` залишається введеним як є. Коли пропозиції відкриті,
+клавіші зі стрілками переміщують списком.
 
-Expressions are unit-aware: `2 * width + 5 mm`, `angle / 2`, `sqrt(area)`, `1 in + 3 mm`, using
-`+ - * / ^ %`, parentheses, `sin cos tan asin acos atan atan2 sinh cosh tanh asinh acosh atanh sqrt
-abs sign min max floor ceil round trunc mod exp ln log log10 pow hypot if lt le gt ge eq ne` (`log` is base 10;
-`if(condition, then, else)` takes `then` when the condition is not 0, and evaluates both branches; `lt`, `le`,
-`gt`, `ge`, `eq` and `ne` compare two values with the same units and give 1 or 0, so `if(gt(width, 30 mm), 2 mm, 1 mm)`
-is 2 mm when `width` is over 30 mm) and unit conversion. A number and the unit after it are one value: `10 mm / 2 mm` is 5
-and `90 deg / 1 rad` is π/2, and a fraction of numbers before a unit is one value too (`1/2 in`
-is half an inch; after a `/` only written without spaces: `1 in / 1/2 in` is 2, while
-`width / 10 / 2 mm` divides by 10 and then by 2 mm). A decimal comma works too: `2,5 mm` is
-`2.5 mm`, and `-(width-0,5)/2` is `-(width-0.5)/2` (directly in a function's parentheses the
-comma separates its arguments, so write `max(2.5, 3)` there). A mixed number is one value, as imperial sizes are written: `2 1/8"` and
-`3 7/16 in` are 2.125 in and 3.4375 in (a whole number, a space, then a proper fraction of whole
-numbers). Full-width digits, `．`, `，`, operators and parentheses, as Japanese, Chinese and
-Korean input methods type them, count as their ASCII forms: `１２．５ mm` is `12.5 mm` (units and
-parameter names keep their spelling, so a unit such as `mm` is typed in ASCII letters). A length where an angle is expected, or a mass where a length is (any value of
-another kind), is an error, not a silent conversion. Cycles are reported with their path
-(`a → b → a`), renaming a parameter updates every expression, dimension and feature input that
-uses it, and a parameter in use can't be deleted (the error lists its users).
+Вирази враховують одиниці: `2 * width + 5 mm`, `angle / 2`, `sqrt(area)`, `1 in + 3 mm`, з використанням
+`+ - * / ^ %`, дужок, `sin cos tan asin acos atan atan2 sinh cosh tanh asinh acosh atanh sqrt
+abs sign min max floor ceil round trunc mod exp ln log log10 pow hypot if lt le gt ge eq ne` (`log` має основу 10;
+`if(condition, then, else)` бере `then`, коли умова не дорівнює 0, і обчислює обидві гілки; `lt`, `le`,
+`gt`, `ge`, `eq` і `ne` порівнюють два значення з однаковими одиницями та дають 1 або 0, тому `if(gt(width, 30 mm), 2 mm, 1 mm)`
+дорівнює 2 mm, коли `width` більша за 30 mm) і перетворення одиниць. Число й одиниця після нього є одним значенням: `10 mm / 2 mm` дорівнює 5,
+а `90 deg / 1 rad` дорівнює π/2, і дріб із чисел перед одиницею також є одним значенням (`1/2 in`
+— це пів дюйма; після `/` — лише якщо записано без пробілів: `1 in / 1/2 in` дорівнює 2, тоді як
+`width / 10 / 2 mm` ділить на 10, а потім на 2 mm). Десяткова кома також працює: `2,5 mm` — це
+`2.5 mm`, а `-(width-0,5)/2` — це `-(width-0.5)/2` (безпосередньо в дужках функції
+кома розділяє її аргументи, тому там пишіть `max(2.5, 3)`). Мішане число є одним значенням, як записують імперські розміри: `2 1/8"` і
+`3 7/16 in` — це 2.125 in і 3.4375 in (ціле число, пробіл, потім правильний дріб із цілих
+чисел). Повноширинні цифри, `．`, `，`, оператори та дужки, які вводять японські, китайські та
+корейські методи введення, вважаються їхніми ASCII-формами: `１２．５ mm` — це `12.5 mm` (одиниці та
+імена параметрів зберігають своє написання, тому одиницю на кшталт `mm` вводять ASCII-літерами). Довжина там, де очікується кут, або маса там, де очікується довжина (будь-яке значення
+іншого виду), є помилкою, а не тихим перетворенням. Цикли повідомляються зі своїм шляхом
+(`a → b → a`), перейменування параметра оновлює кожен вираз, розмір і поле введення елемента, які
+його використовують, а параметр, що використовується, не можна видалити (помилка перелічує його користувачів).
 
-A text parameter (unit `text`) holds a text, such as a part number. When its expression names a
-parameter and also has a text in quotes or a `number()` in it, the text parameter is built from
-that expression and follows it. With a count `k` of 5, `"STRIP-" + k` reads `STRIP-5`, and so does
-`'STRIP-' + number(k, 0)`. This is the language a sketch text's words use: `+` joins quoted texts
-and parameters, and `number(value, decimals)` shows a number without its unit. `number()` takes
-an expression too, so `'STRIP-' + number(if(gt(k, 9), k, 0), 0)` works. The Parameters list shows
-the expression and the text it reads now, a rename follows into the expression, and a parameter
-it reads can't be deleted. Any other text, a bare name such as `k` included, stays the text as
-typed. To keep a text that looks like an expression, put quotes round all of it (`'"A" + k'`).
+Текстовий параметр (одиниця `text`) містить текст, наприклад номер деталі. Коли його вираз називає
+параметр, а також має текст у лапках або `number()` у ньому, текстовий параметр будується з
+цього виразу та слідує за ним. За лічильника `k` зі значенням 5, `"STRIP-" + k` читається як `STRIP-5`, так само як і
+`'STRIP-' + number(k, 0)`. Це мова, яку використовують слова тексту ескізу: `+` з’єднує тексти
+в лапках і параметри, а `number(value, decimals)` показує число без його одиниці. `number()` також приймає
+вираз, тому `'STRIP-' + number(if(gt(k, 9), k, 0), 0)` працює. Список Parameters показує
+вираз і текст, який він зараз читає, перейменування переходить у вираз, а параметр,
+який він читає, не можна видалити. Будь-який інший текст, включно з простим іменем на кшталт `k`, залишається текстом, як
+введено. Щоб зберегти текст, який виглядає як вираз, візьміть його весь у лапки (`'"A" + k'`).
 
-Masses, volumes and areas have units too: `50 g`, `0.5 kg`, `1 lb`, `500 ml`, `2 cm³`, `1 m³`,
-`3 mm²`, `1.5 m²` (`cm^3` works as well as `cm³`). A parameter can be a mass, a volume or an
-area, and a density times a volume is a mass: `7.85 g/cm³ * (10 mm)^3` is 7.85 g. A new mass
-parameter shows in kg, and a volume or an area in the cube or square of the design's length unit
-(`in³` and `in²` in an inch design). A bare number in a parameter is in its
-unit (`2` in a g parameter is 2 g), and otherwise in the unit its kind shows in: `kit + 1` beside a
-mass is 1 kg more, and `3` where a mass is expected is 3 kg. `l`, `L`, `t` and `oz` are not units
-(they are common names, or could be a mass or a volume), and neither is `m3` (an M3 screw).
+Маси, об’єми та площі теж мають одиниці: `50 g`, `0.5 kg`, `1 lb`, `500 ml`, `2 cm³`, `1 m³`,
+`3 mm²`, `1.5 m²` (`cm^3` працює так само, як `cm³`). Параметр може бути масою, об’ємом або
+площею, а густина, помножена на об’єм, є масою: `7.85 g/cm³ * (10 mm)^3` дорівнює 7.85 g. Новий параметр маси
+показується в kg, а об’єм або площа — у кубі або квадраті одиниці довжини проєкту
+(`in³` і `in²` у дюймовому проєкті). Просте число в параметрі має його
+одиницю (`2` у параметрі g — це 2 g), а в іншому разі — одиницю, у якій показується його вид: `kit + 1` поруч із
+масою на 1 kg більше, а `3` там, де очікується маса, — це 3 kg. `l`, `L`, `t` і `oz` не є одиницями
+(це поширені імена або можуть бути масою чи об’ємом), і `m3` також не є одиницею (гвинт M3).
 
-The units are:
-- lengths: `mm`, `cm`, `m`, `km`, `um` (or `µm`), `nm`, `in` (or `inch`, `"`), `ft` (or `'`),
-  `yd` and `mil`;
-- angles: `deg` (or `°`) and `rad`;
-- masses: `g`, `kg` and `lb`;
-- volumes: `ml`, `mm³`, `cm³`, `m³`, `in³` and `ft³`;
-- areas: `mm²`, `cm²`, `m²`, `in²` and `ft²`.
+Одиниці:
+- довжини: `mm`, `cm`, `m`, `km`, `um` (або `µm`), `nm`, `in` (або `inch`, `"`), `ft` (або `'`),
+  `yd` і `mil`;
+- кути: `deg` (або `°`) і `rad`;
+- маси: `g`, `kg` і `lb`;
+- об’єми: `ml`, `mm³`, `cm³`, `m³`, `in³` і `ft³`;
+- площі: `mm²`, `cm²`, `m²`, `in²` і `ft²`.
 
-No parameter can be named after a unit. When a design saved before these units opens, a
-parameter or feature input called `g`, `kg`, `lb`, `ml`, `mm³`, `cm³`, `m³`, `in³`, `ft³`, `mm²`, `cm²`, `m²`,
-`in²` or `ft²`
-is renamed (`g` becomes `g_param`), everything that uses it follows, and its comment says why.
-Its value doesn't change.
+Жоден параметр не можна назвати як одиницю. Коли відкривається проєкт, збережений до появи цих одиниць,
+параметр або поле введення елемента з іменем `g`, `kg`, `lb`, `ml`, `mm³`, `cm³`, `m³`, `in³`, `ft³`, `mm²`, `cm²`, `m²`,
+`in²` або `ft²`
+перейменовується (`g` стає `g_param`), усе, що його використовує, оновлюється, а його коментар пояснює чому.
+Його значення не змінюється.
 
-The design's units (Document Settings in the browser: mm, cm, m, in or ft) set how a bare number
-or unitless arithmetic expression typed into a length field is read. In an inch design `0.25`
-and `1 / 4` mean 0.25 in. A new user parameter given no unit (`parameters.add` or
-`parameters.import` without `unit`) is a length in the design's units, as the Parameters dialog
-makes it: `40/2` is 20 in. Operation dialogs start with lengths in the design's units, including
-secondary distances, wall thicknesses, gaps, offsets and radii. One is the exception: a new Solid
-Fillet's radius opens at the 2 mm the tool ships with, shown in the design's units ("0.07874 in" in
-an inch design), because a radius is bound by the faces beside its edges. Canvas handles and live
-sketch values use the same units as the operation. Angles, counts and scale factors keep their own
-units. Preferences selects the default units for new designs; existing designs use their own
+Одиниці проєкту (Document Settings у Browser: mm, cm, m, in або ft) задають, як читається просте число
+або безрозмірний арифметичний вираз, введений у поле довжини. У дюймовому проєкті `0.25`
+і `1 / 4` означають 0.25 in. Новий користувацький параметр без заданої одиниці (`parameters.add` або
+`parameters.import` без `unit`) є довжиною в одиницях проєкту, як його створює діалогове вікно Parameters:
+`40/2` — це 20 in. Діалогові вікна операцій починають із довжин в одиницях проєкту, включно з
+вторинними відстанями, товщинами стінок, зазорами, зміщеннями та радіусами. Є один виняток: радіус нового Solid
+Fillet відкривається зі значенням 2 mm, з яким постачається інструмент, показаним в одиницях проєкту ("0.07874 in" у
+дюймовому проєкті), оскільки радіус обмежений гранями поруч із його ребрами. Ручки на полотні та живі
+значення ескізу використовують ті самі одиниці, що й операція. Кути, кількості та коефіцієнти масштабування зберігають власні
+одиниці. Preferences вибирає типові одиниці для нових проєктів; наявні проєкти використовують власні
 Document Settings.
 
-Explicit units override that choice: `2 mm` is still two millimetres in an inch design.
-Parameter expressions such as `width / 2` remain driving expressions. Editing a saved feature
-preserves its physical size; an existing millimetre expression can still show `mm` so accepting
-an unchanged field cannot reinterpret it. Computed sizes and tolerances keep their full
-precision when written back into editable fields, independently of display precision.
+Явні одиниці мають перевагу над цим вибором: `2 mm` усе одно є двома міліметрами в дюймовому проєкті.
+Вирази параметрів, як-от `width / 2`, залишаються керівними виразами. Редагування збереженого елемента
+зберігає його фізичний розмір; наявний вираз у міліметрах усе ще може показувати `mm`, тому прийняття
+незміненого поля не може переінтерпретувати його. Обчислені розміри й допуски зберігають повну
+точність під час запису назад у редаговані поля, незалежно від точності відображення.
 
-By default, `parameters.export` writes user parameters to CSV or JSON for `parameters.import`.
-Import reads the `favorite` column or field too: `true` marks the parameter, `false` clears the mark, and a table without it leaves marks alone.
-For a report that also includes sketch dimensions, named driven dimensions and feature inputs,
-call `parameters.export` with `{"include_model": true}`. Add `"format": "json"` for JSON.
-Each row then includes its `source` (`user`, `sketch`, `driven` or `feature`), its `owner` (the
-sketch or feature name) and its `input` label where applicable. The value uses the row's unit.
-A driven dimension shows `(driven)` as its expression and gives its measured value.
+За замовчуванням `parameters.export` записує користувацькі параметри в CSV або JSON для `parameters.import`.
+Імпорт також читає стовпець або поле `favorite`: `true` позначає параметр, `false` знімає позначку, а таблиця без нього залишає позначки без змін.
+Для звіту, який також містить розміри ескізів, іменовані керовані розміри та поля введення елементів,
+викличте `parameters.export` з `{"include_model": true}`. Додайте `"format": "json"` для JSON.
+Кожен рядок тоді містить свій `source` (`user`, `sketch`, `driven` або `feature`), свій `owner` (ім’я
+ескізу або елемента) і свою мітку `input`, де застосовно. Значення використовує одиницю рядка.
+Керований розмір показує `(driven)` як свій вираз і надає своє виміряне значення.
 
-Use this report for inspection. For import, use the default export or keep only rows whose
-`source` is `user`. `parameters.import` ignores the `source` column and processes every row.
-A matching feature parameter name can change an existing input, and a read-only driven dimension
-can cause the entire import to fail.
+Використовуйте цей звіт для перевірки. Для імпорту використовуйте типовий експорт або залиште лише рядки, у яких
+`source` є `user`. `parameters.import` ігнорує стовпець `source` і обробляє кожен рядок.
+Збіг імені параметра елемента може змінити наявне поле введення, а доступний лише для читання керований розмір
+може спричинити збій усього імпорту.
 
-Without `include_model`, the reply counts the feature inputs and sketch dimensions it left out
-(`not_exported`), and when it wrote no parameter at all it says why (`note`), which the
-Parameters window shows.
+Без `include_model` відповідь рахує поля введення елементів і розміри ескізів, які вона пропустила
+(`not_exported`), а коли вона не записала жодного параметра, повідомляє чому (`note`), що
+показує вікно Parameters.
 
-In a CSV, a value that a spreadsheet would run as a formula is written with a `'` before it, so the
-spreadsheet shows it as text. That is a value that starts with `=`, `+`, `-` or `@`, their full-width
-forms, a tab or a line break, after any spaces and `'`; a plain number such as `-5` is left as it is.
-The import takes the `'` off again. A spreadsheet that saves the file again as CSV can drop the `'`
-(Excel does), so export again from SolidCraft instead of passing that file on. Earlier versions of
-SolidCraft wrote every value unchanged, so in a CSV from one of them, a value whose first character
-really was a `'` typed before a formula character (`'=x`) now imports without it (`=x`).
-**Configurations** (`config.*`) keep a table of rows, each with its own parameter values and
-suppressed features, physical materials and body appearances, switched with `config.activate`.
-The table's Library picker selects material or appearance values. Choose **Follow material**
-to clear an appearance override. Custom looks retain their colour and opacity across
-activation, undo and save/reopen. See
-[configuration commands and examples](https://github.com/tangency-labs/solidcraft/blob/main/docs/configurations.md).
+У CSV значення, яке електронна таблиця виконала б як формулу, записується з `'` перед ним, щоб
+електронна таблиця показувала його як текст. Це значення, яке починається з `=`, `+`, `-` або `@`, їхніх повноширинних
+форм, табуляції або розриву рядка, після будь-яких пробілів і `'`; просте число на кшталт `-5` лишається як є.
+Імпорт знову прибирає `'`. Електронна таблиця, яка знову зберігає файл як CSV, може відкинути `'`
+(Excel так робить), тому експортуйте з SolidCraft ще раз замість передавання цього файла далі. Попередні версії
+SolidCraft записували кожне значення без змін, тому в CSV від однієї з них значення, першим символом якого
+справді був `'`, введений перед символом формули (`'=x`), тепер імпортується без нього (`=x`).
+**Configurations** (`config.*`) зберігають таблицю рядків, кожен із власними значеннями параметрів і
+пригніченими елементами, фізичними матеріалами та зовнішнім виглядом тіл, які перемикаються за допомогою `config.activate`.
+Вибирач Library у таблиці вибирає значення матеріалу або зовнішнього вигляду. Виберіть **Follow material**,
+щоб очистити перевизначення зовнішнього вигляду. Власні вигляди зберігають свій колір і непрозорість під час
+активації, скасування та збереження/повторного відкриття. Див.
+[команди конфігурацій і приклади](https://github.com/tangency-labs/solidcraft/blob/main/docs/configurations.md).
 
-## Using what a driven dimension measures
+<a id="using-what-a-driven-dimension-measures"></a>
 
-A driven (reference) dimension only shows what the sketch measures. Give it a name
-(`sketch.toggle_driven` with `name`, or `name` when you place it with `sketch.dimension`) and that
-name is a read-only parameter: other expressions can use it, such as `width / 2`, and its value
-is what the dimension measures each time the sketch is solved. Nothing can set it.
+## Використання того, що вимірює довідковий розмір
 
-Later sketches and features can use it. So can the other dimensions of the same sketch, when
-they don't change what it measures: a slot's length set to half the measured span of the plate
-it sits in, for example. The sketch is solved again with the value it measures until that
-settles. A dimension that would change what it uses (the plate's own width set from its
-diagonal) would depend on itself, and is refused as a circular reference. Points placed by
-expressions, patterns, texts and equation curves of the sketch can't use its own driven
-dimensions.
+Довідковий (залежний) розмір лише показує, що вимірює ескіз. Дайте йому ім’я
+(`sketch.toggle_driven` з `name`, або `name`, коли ви розміщуєте його через `sketch.dimension`), і це
+ім’я стане параметром лише для читання: інші вирази можуть його використовувати, як-от `width / 2`, а його значення
+є тим, що розмір вимірює щоразу, коли ескіз розв’язується. Ніщо не може його задати.
 
-While a dimension's value is typed, clicking a named driven dimension inserts its name, as it
-does for a driving one. Clicking a driven dimension that has no name yet, in the sketch you are
-editing, asks for a name first, suggesting one from the sketch and what the dimension measures
-(`sketch1_length`, for example). Press Enter or OK to give the dimension that name and insert
-it, or Esc to go back to the value without it.
+Пізніші ескізи й елементи можуть його використовувати. Інші розміри того самого ескізу також можуть,
+якщо вони не змінюють те, що він вимірює: наприклад, довжину паза задано як половину виміряного прольоту пластини,
+у якій він розташований. Ескіз розв’язується знову зі значенням, яке він вимірює, доки це
+не стабілізується. Розмір, який змінив би те, що він використовує (власна ширина пластини, задана з її
+діагоналі), залежав би сам від себе, і його відхилено як циклічне посилання. Точки, розміщені
+виразами, масиви, тексти та криві рівнянь ескізу не можуть використовувати власні довідкові
+розміри.
 
-## Checking a design across a parameter's range
+Поки вводиться значення розміру, клацання іменованого довідкового розміру вставляє його ім’я так само,
+як і для задавального. Якщо клацнути довідковий розмір, який ще не має імені, в ескізі, який ви
+редагуєте, спершу буде запропоновано ввести ім’я; пропозиція формується з ескізу й того, що вимірює розмір
+(наприклад, `sketch1_length`). Натисніть Enter або OK, щоб надати розміру це ім’я і вставити
+його, або Esc, щоб повернутися до значення без нього.
 
-**Parameter Sweep** (`inspect.parameter_sweep`) rebuilds a copy of the design at each of a
-parameter's values and reports what no longer holds, so a design meant to be driven by its
-parameters (one template, many sizes) can be checked before it is trusted. The design itself is
-not changed.
+<a id="checking-a-design-across-a-parameters-range"></a>
+
+## Перевірка проєкту в діапазоні параметра
+
+**Parameter Sweep** (`inspect.parameter_sweep`) перебудовує копію проєкту для кожного зі
+значень параметра й повідомляє, що більше не виконується, тож проєкт, яким мають керувати його
+параметри (один шаблон, багато розмірів), можна перевірити, перш ніж довіряти йому. Сам проєкт
+не змінюється.
 
 ```json
 {"command": "inspect.parameter_sweep", "params": {"parameter": "Width", "from": 300, "to": 510, "steps": 21}}
 ```
 
-`values` lists the values instead (numbers or expressions). For each value it gives the rebuild's
-time and what changed from the design as it is now: features that fail (`failed`) or warn
-(`warned`), joints whose origin is no longer found (`joints_lost`) or turned over on its own part
-(`joints_flipped`, more than 90°), sketch planes that turned over (`sketches_flipped`) and sketch
-solves that fail or only hold by flipping a triangle's turn or an offset's side (`sketches_failed`).
-`summary` counts the values that show each.
+`values` натомість перелічує значення (числа або вирази). Для кожного значення він подає час
+перебудови й те, що змінилося відносно поточного стану проєкту: елементи, що завершуються помилкою (`failed`) або попереджають
+(`warned`), з’єднання, початок координат яких більше не знайдено (`joints_lost`) або які перевернулися на власній деталі
+(`joints_flipped`, понад 90°), площини ескізів, що перевернулися (`sketches_flipped`), і розв’язування ескізів,
+які завершуються помилкою або утримуються лише завдяки перевертанню напряму трикутника чи сторони зміщення (`sketches_failed`).
+`summary` підраховує значення, які показують кожне з них.
 
-Use **Compare Parameter Variants** when several parameters must change together. Each
-named variant starts from the same open design, so values from one variant never carry
-over to the next. For example, compare a pair of bracket sizes:
+Використовуйте **Compare Parameter Variants**, коли кілька параметрів мають змінюватися разом. Кожен
+іменований варіант починається з того самого відкритого проєкту, тому значення з одного варіанта ніколи не переносяться
+до наступного. Наприклад, порівняйте пару розмірів кронштейна:
 
 ```json
 {"command": "inspect.parameter_variants", "params": {"variants": [
@@ -278,9 +290,9 @@ over to the next. For example, compare a pair of bracket sizes:
 ]}}
 ```
 
-The command accepts up to 12 variants with up to 16 existing parameters each. It returns
-the baseline's volume, mass and body counts, then one result per variant in input order.
-The result reports new feature, joint or sketch regressions using the same checks as
-Parameter Sweep. A refused expression is an error for that variant; later variants still
-run. A variant with a rebuild regression has no metrics. Open bodies do not count toward
-volume or mass. The design and its undo history are unchanged.
+Команда приймає до 12 варіантів із до 16 наявними параметрами в кожному. Вона повертає
+об’єм, масу й кількість тіл базового стану, а потім по одному результату для кожного варіанта у вхідному порядку.
+Результат повідомляє про нові регресії елементів, з’єднань або ескізів, використовуючи ті самі перевірки, що й
+Parameter Sweep. Відхилений вираз є помилкою для цього варіанта; наступні варіанти все одно
+виконуються. Варіант із регресією перебудови не має метрик. Відкриті тіла не враховуються в
+об’ємі або масі. Проєкт і його історія скасувань не змінюються.

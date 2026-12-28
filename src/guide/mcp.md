@@ -1,42 +1,34 @@
-# SolidCraft and AI agents (MCP)
+<a id="solidcraft-and-ai-agents-mcp"></a>
 
-SolidCraft speaks the [Model Context Protocol](https://modelcontextprotocol.io) over stdio
-(JSON-RPC 2.0, one message per line; protocol revisions 2025-06-18, 2025-03-26 and 2024-11-05).
-An agent models exactly like a person does: every tool runs engine commands, the same ones the
-toolbar, palette, scripts and control channel use, and never opens a dialog.
+# SolidCraft та ШІ-агенти (MCP)
 
-Persistent headless and bridged sessions expose asynchronous product images through the
-ordinary `execute` tool: `render.preflight`, `render.start`, `render.status`,
-`render.cancel` and `render.export`. Keep the complete returned job ID; image bytes remain
-in the session until explicit PNG export. See [render jobs](render-jobs.md).
+SolidCraft підтримує [Model Context Protocol](https://modelcontextprotocol.io) через stdio
+(JSON-RPC 2.0, одне повідомлення на рядок; версії протоколу 2025-06-18, 2025-03-26 та 2024-11-05).
+Агент моделює точнісінько так само, як і людина: кожен інструмент виконує команди рушія — ті самі, які використовують панель інструментів, палітра, скрипти та канал керування, і ніколи не відкриває діалогових вікон.
 
-For sandboxed plugins and parametric timeline
-features that also use `run(command, args)`, see [RFC 0002](rfcs/0002-plugins.md). Desktop MCP in this
-document remains the reference implementation today.
+Постійні безграфічні сесії та сесії через міст надають доступ до асинхронних зображень продукту за допомогою звичайного інструмента `execute`: `render.preflight`, `render.start`, `render.status`, `render.cancel` та `render.export`. Зберігайте повний отриманий ідентифікатор завдання; байти зображення залишаються в сесії до явного експорту у форматі PNG. Див. [завдання рендерингу](render-jobs.md).
 
-## Choosing a mode
+Інформацію про плагіни в пісочниці та параметричні елементи на стрічці історії, які також використовують `run(command, args)`, див. у [RFC 0002](rfcs/0002-plugins.md). Настільний MCP, описаний у цьому документі, на сьогодні залишається еталонною реалізацією.
 
-If you only want an interactive chat docked inside the desktop window—with viewport selection pills,
-per-message undo, and built-in **Ask / Edits / All** approvals—use the in-app
-[Agent chat](agent-chat.md) panel instead of configuring an external MCP client.
+<a id="choosing-a-mode"></a>
 
-Use `solidcraft-cli mcp` (or `uvx solidcraft mcp`) directly when you want an external coding agent
-(Claude Code, Codex, Cursor, Claude Desktop, OpenCode, VS Code, Zed, etc.) or your own program to
-drive SolidCraft:
+## Вибір режиму
 
-| Mode | Command | When to use |
+Якщо вам потрібен лише інтерактивний чат, закріплений у вікні настільної програми — з плашками виділення у вікні перегляду, скасуванням для кожного повідомлення та вбудованими підтвердженнями **Запитати / Редагування / Усе** (**Ask / Edits / All**) — використовуйте вбудовану панель [Чат агента](agent-chat.md) замість налаштування зовнішнього MCP-клієнта.
+
+Використовуйте `solidcraft-cli mcp` (або `uvx solidcraft mcp`) безпосередньо, коли ви хочете, щоб зовнішній агент для написання коду (Claude Code, Codex, Cursor, Claude Desktop, OpenCode, VS Code, Zed тощо) або ваша власна програма керували SolidCraft:
+
+| Режим | Команда | Коли використовувати |
 |---|---|---|
-| **Auto (default)** | `uvx solidcraft mcp` or `solidcraft-cli mcp` | Everyday use with an external coding agent. Bridges to the running desktop app if **Preferences → Assistant → Agents through MCP → Let AI agents connect** is on; otherwise starts a headless session and upgrades to the app on the next call as long as no design work has happened yet. |
-| **Bridged (explicit)** | `solidcraft-cli mcp --connect 127.0.0.1:7878` | Watch an agent model live in a specific desktop window (`solidcraft --control 7878`), or start the MCP server before launching SolidCraft without falling back to headless. Supports window screenshots, selection context, and desktop app management tools. |
-| **Headless** | `solidcraft-cli mcp --headless` (or `--in part.sc`) | Deterministic automation, CI, multi-part batch generation, or machines without a desktop window. Runs in-process with no GUI; add `--structured` for programmatic clients and `--render-gpu` when headless GPU render jobs are needed. |
+| **Автоматичний (за замовчуванням)** (**Auto (default)**) | `uvx solidcraft mcp` або `solidcraft-cli mcp` | Для щоденного використання із зовнішнім агентом для написання коду. Створює міст до запущеної настільної програми, якщо ввімкнено **Налаштування → Асистент → Агенти через MCP → Дозволити підключення ШІ-агентів** (**Preferences → Assistant → Agents through MCP → Let AI agents connect**); інакше запускає безграфічну сесію і оновлює її до програми під час наступного виклику, якщо ще не було виконано жодної роботи над проєктом. |
+| **Через міст (явно)** (**Bridged (explicit)**) | `solidcraft-cli mcp --connect 127.0.0.1:7878` | Щоб спостерігати за моделюванням агента наживо в конкретному вікні настільної програми (`solidcraft --control 7878`), або запустити MCP-сервер до запуску SolidCraft без переходу в безграфічний режим. Підтримує знімки вікна, контекст виділення та інструменти керування настільною програмою. |
+| **Безграфічний** (**Headless**) | `solidcraft-cli mcp --headless` (або `--in part.sc`) | Детермінована автоматизація, CI, пакетна генерація багатьох деталей або машини без графічного інтерфейсу. Працює в тому ж процесі без GUI; додайте `--structured` для програмних клієнтів і `--render-gpu`, коли потрібні безграфічні завдання рендерингу на GPU. |
 
-## Start it
+<a id="start-it"></a>
 
-With [uv](https://docs.astral.sh/uv/) there is nothing to install first: `uvx solidcraft mcp` runs
-the MCP server over stdio from the `solidcraft` package on PyPI, whose wheel carries
-`solidcraft-cli` on Linux (x86_64, aarch64), macOS and Windows (elsewhere the package finds an
-installed `solidcraft-cli` on `PATH` or through `SOLIDCRAFT_CLI`) (`pip install solidcraft` installs the same `solidcraft`
-command). Any MCP client takes it as command `uvx`, args `["solidcraft", "mcp"]`:
+## Запуск
+
+З [uv](https://docs.astral.sh/uv/) не потрібно нічого попередньо встановлювати: `uvx solidcraft mcp` запускає MCP-сервер через stdio з пакета `solidcraft` на PyPI, wheel-архів якого містить `solidcraft-cli` для Linux (x86_64, aarch64), macOS та Windows (в інших випадках пакет знаходить встановлений `solidcraft-cli` у `PATH` або через `SOLIDCRAFT_CLI`) (`pip install solidcraft` встановлює ту саму команду `solidcraft`). Будь-який MCP-клієнт приймає це як команду `uvx`, аргументи `["solidcraft", "mcp"]`:
 
 ```json
 {
@@ -46,7 +38,7 @@ command). Any MCP client takes it as command `uvx`, args `["solidcraft", "mcp"]`
 }
 ```
 
-`uvx solidcraft <args>` is `solidcraft-cli <args>`, so every flag below works the same way.
+`uvx solidcraft <args>` — це те саме, що й `solidcraft-cli <args>`, тому кожен прапорець нижче працює аналогічно.
 Claude Code: `claude mcp add solidcraft -- uvx solidcraft mcp`.
 
 ```sh
@@ -70,11 +62,11 @@ solidcraft-cli mcp --connect 127.0.0.1:7878
 solidcraft-cli mcp --http 127.0.0.1:8765 --http-info-file ~/.cache/solidcraft-mcp.json --in assembly.sc --render-gpu
 ```
 
-### Streamable HTTP (`--http`)
+<a id="streamable-http---http"></a>
 
-`solidcraft-cli mcp --http <addr>` serves the standard MCP Streamable HTTP transport on `/mcp` so
-multiple local MCP clients (Claude Code sessions, Codex, Python scripts) can share **one**
-persistent warm SolidCraft session in RAM without reloading a large `.sc` assembly per client:
+### Потоковий HTTP (`--http`)
+
+`solidcraft-cli mcp --http <addr>` обслуговує стандартний транспорт потокового HTTP для MCP на `/mcp`, щоб кілька локальних клієнтів MCP (сеанси Claude Code, Codex, скрипти Python) могли спільно використовувати **один** постійний активний сеанс SolidCraft в оперативній пам'яті без перезавантаження великої збірки `.sc` для кожного клієнта:
 
 ```sh
 # Fixed loopback port + generated bearer token written to an info file
@@ -94,78 +86,30 @@ solidcraft-cli mcp --http 127.0.0.1:8765 --http-token-file ~/.config/solidcraft/
 SOLIDCRAFT_MCP_TOKEN="..." solidcraft-cli mcp --http 127.0.0.1:8765 --in assembly.sc
 ```
 
-Security model:
+Модель безпеки:
 
-- **Loopback only:** `--http` accepts only loopback bind addresses (`127.0.0.1:PORT`,
-  `127.0.0.1:0`, `[::1]:PORT`, or `localhost:PORT`). Non-loopback addresses (`0.0.0.0`, `[::]`,
-  LAN IPs) are refused at startup.
-- **Mandatory Bearer authentication:** every HTTP request must carry `Authorization: Bearer <token>`
-  (verified in constant time; missing or wrong tokens receive `401 Unauthorized`). Pass
-  `--http-token-file` or `SOLIDCRAFT_MCP_TOKEN` to supply a token explicitly; otherwise the server
-  generates a random 32-byte hex token from OS entropy and requires `--http-info-file` to write
-  `url`, `token` and `pid`. Generated tokens are never printed to stderr (MCP clients often record a
-  server's stderr in log files); stderr prints only the ready URL and the info-file path. On Unix
-  the info file is created with owner-only permissions (`0600`); on Windows it does not get an
-  owner-only ACL (it inherits its parent directory's permissions), so on shared Windows machines
-  place `--http-info-file` inside a user-private directory (for example under `%LOCALAPPDATA%` or
-  `%USERPROFILE%`).
-- **DNS rebinding protection:** requests with a non-loopback `Host` or `Origin` header are refused
-  with `403 Forbidden`.
-- **File scope:** `--allow-path`, `--require-allow-path` and `--allow-any-path` apply identically
-  to stdio mode.
+- **Тільки loopback:** `--http` приймає лише адреси прив'язки loopback-інтерфейсу (`127.0.0.1:PORT`, `127.0.0.1:0`, `[::1]:PORT` або `localhost:PORT`). Нелокальні адреси (`0.0.0.0`, `[::]`, IP-адреси локальної мережі) відхиляються під час запуску.
+- **Обов'язкова автентифікація Bearer:** кожен HTTP-запит повинен містити `Authorization: Bearer <token>` (перевіряється за постійний час; відсутні або неправильні токени отримують `401 Unauthorized`). Передайте `--http-token-file` або `SOLIDCRAFT_MCP_TOKEN`, щоб надати токен явно; інакше сервер генерує випадковий 32-байтовий шістнадцятковий токен з ентропії ОС і вимагає `--http-info-file` для запису `url`, `token` та `pid`. Згенеровані токени ніколи не виводяться у stderr (клієнти MCP часто записують stderr сервера у файли журналів); у stderr виводиться лише URL-адреса готовності та шлях до інформаційного файла. В Unix інформаційний файл створюється з дозволами лише для власника (`0600`); у Windows він не отримує ACL лише для власника (він успадковує дозволи батьківського каталогу), тому на спільних комп'ютерах з Windows розміщуйте `--http-info-file` у приватному каталозі користувача (наприклад, у `%LOCALAPPDATA%` або `%USERPROFILE%`).
+- **Захист від DNS-ребайндингу:** запити з нелокальним заголовком `Host` або `Origin` відхиляються з помилкою `403 Forbidden`.
+- **Область видимості файлів:** `--allow-path`, `--require-allow-path` та `--allow-any-path` застосовуються так само, як і в режимі stdio.
 
-Endpoints and multi-client serialization:
+Кінцеві точки та серіалізація для кількох клієнтів:
 
-- `POST /mcp` accepts JSON-RPC requests and notifications (up to 16 MiB). `initialize` creates a
-  new per-client `Mcp-Session-Id` returned in the response header; subsequent requests must send
-  that `Mcp-Session-Id`. By default the server keeps at most 256 sessions. A session ends on `DELETE`, or
-  when the 256 seats are taken and a new client initializes: sessions unused for a day end then,
-  and when there are none, the session unused the longest gives its seat. A request that still
-  carries an ended session's id gets `404 Not Found`, on which the client initializes again.
-  Requests return `200 OK` (`application/json`, or `text/event-stream` when
-  `Accept` requests SSE only); notifications return `202 Accepted`.
-- `DELETE /mcp` with `Mcp-Session-Id` closes that client's MCP session (`204 No Content`) without
-  shutting down the shared SolidCraft server or disrupting other connected clients.
-- `GET /mcp` returns `405 Method Not Allowed` (`Allow: POST, DELETE`) because this server does not
-  push unsolicited server-initiated SSE streams.
-- With `--http-session-designs`, each successful `initialize` starts a blank headless design.
-  Keep sending the same session ID to keep the design, undo history and save path. Use this flag
-  with `--headless --http ADDR`. It cannot be combined with `--in` or `--connect`. All clients
-  still use the server's allowed folders, so give different designs different filenames.
-  Save before closing the session. Deleting it, leaving it idle for one hour or stopping the
-  server discards its unsaved work. Eight designs can be open at once. A ninth client gets
-  `503 Service Unavailable` until a session ends. Calls still run one at a time.
-- By default all connected clients share the same
-  in-memory design session, and concurrent HTTP requests are dispatched serially in strict FIFO
-  order so the session is never corrupted. When multiple clients edit the same design, wrap
-  multi-step edits (such as sketch creation, geometry, `sketch.finish` and `solid.extrude`) in a
-  single atomic `batch` (default `rollback: true`) so another client's request cannot interleave
-  mid-sequence, and check `document.revision` when coordinating reads and writes across clients.
+- `POST /mcp` приймає запити та сповіщення JSON-RPC (до 16 МіБ). `initialize` створює новий `Mcp-Session-Id` для кожного клієнта, який повертається в заголовку відповіді; наступні запити повинні надсилати цей `Mcp-Session-Id`. За замовчуванням сервер зберігає не більше 256 сеансів. Сеанс завершується за допомогою `DELETE`, або коли всі 256 місць зайняті і новий клієнт ініціалізується: тоді завершуються сеанси, які не використовувалися протягом дня, а якщо таких немає, своє місце звільняє сеанс, який не використовувався найдовше. Запит, який все ще містить ідентифікатор завершеного сеансу, отримує `404 Not Found`, після чого клієнт ініціалізується знову. Запити повертають `200 OK` (`application/json` або `text/event-stream`, коли `Accept` запитує лише SSE); сповіщення повертають `202 Accepted`.
+- `DELETE /mcp` з `Mcp-Session-Id` закриває сеанс MCP цього клієнта (`204 No Content`) без зупинки спільного сервера SolidCraft або переривання роботи інших підключених клієнтів.
+- `GET /mcp` повертає `405 Method Not Allowed` (`Allow: POST, DELETE`), оскільки цей сервер не надсилає незапитані потоки SSE, ініційовані сервером.
+- З параметром `--http-session-designs` кожна успішна `initialize` запускає порожній проєкт у режимі без графічного інтерфейсу (headless). Продовжуйте надсилати той самий ідентифікатор сеансу, щоб зберегти проєкт, історію скасувань та шлях збереження. Використовуйте цей прапорець разом із `--headless --http ADDR`. Його не можна комбінувати з `--in` або `--connect`. Усі клієнти продовжують використовувати дозволені папки сервера, тому давайте різним проєктам різні імена файлів. Збережіть роботу перед закриттям сеансу. Видалення сеансу, залишення його в режимі очікування на одну годину або зупинка сервера призведе до втрати незбереженої роботи. Одночасно може бути відкрито вісім проєктів. Дев'ятий клієнт отримуватиме `503 Service Unavailable`, доки один із сеансів не завершиться. Виклики все одно виконуються по одному.
+- За замовчуванням усі підключені клієнти спільно використовують один і той самий сеанс проєкту в оперативній пам'яті, а паралельні HTTP-запити обробляються послідовно в строгому порядку FIFO, щоб сеанс ніколи не пошкодився. Коли кілька клієнтів редагують один і той самий проєкт, обгортайте багатоетапні зміни (такі як створення ескізу, геометрії, `sketch.finish` та `solid.extrude`) в єдиний атомарний `batch` (за замовчуванням `rollback: true`), щоб запит іншого клієнта не міг втрутитися посеред послідовності, і перевіряйте `document.revision` під час координації читання та запису між клієнтами.
 
-`execute` `view.pick` with `rays: [{origin, dir}…]` answers in every session, headless too:
-for each world ray, the body, face index, world `point`, outward `normal` and `depth` where it
-first meets the design's shown bodies, decided on their exact faces (`null` where it meets
-nothing; `all: true` lists every body it meets, nearest first). With `--headless`, or when
-automatic discovery starts a headless session, the engine answers; connected, the app does.
-`bodies: [names]` picks among those bodies only, headless and connected alike (a name that is no
-body is refused; `[]` meets none).
-Picking screenshot `pixels` requires a connection to the running SolidCraft app; `frame:
-"model"` chooses the pixels of a rendered model image and does not enable headless pixel picks.
-See `ui.pick` in the [control protocol](control-protocol.md) for pixel and ray parameters.
+`execute` `view.pick` з `rays: [{origin, dir}…]` відповідає в кожному сеансі, зокрема й без графічного інтерфейсу: для кожного світового променя повертається тіло, індекс грані, світова `point`, спрямована назовні `normal` та `depth` у місці, де він вперше перетинається з відображеними тілами проєкту, що визначається за їхніми точними гранями (`null`, якщо нічого не перетинає; `all: true` виводить список усіх тіл, які він перетинає, починаючи з найближчого). З параметром `--headless`, або коли автоматичне виявлення запускає сеанс без графічного інтерфейсу, відповідає рушій; при підключенні — програма. `bodies: [names]` вибирає лише серед цих тіл, як у режимі без графічного інтерфейсу, так і при підключенні (ім'я, яке не належить жодному тілу, відхиляється; `[]` не перетинає жодного). Вибір `pixels` на знімку екрана вимагає підключення до запущеної програми SolidCraft; `frame: "model"` вибирає пікселі відрендереного зображення моделі та не вмикає вибір пікселів у режимі без графічного інтерфейсу. Дивіться `ui.pick` у [протоколі керування](control-protocol.md) для ознайомлення з параметрами пікселів та променів.
 
-### Reuse a headless session from another program
+<a id="reuse-a-headless-session-from-another-program"></a>
 
-For a program that makes many parts, keep one `solidcraft-cli mcp --headless`
-process running and use its stdio connection for successive tool calls. The
-server holds one active design, including its parameters and history, until
-the process exits. Use `new_design` or `open` between independent jobs,
-and save each result before replacing the active design. Use separate server
-processes for independent concurrent jobs; do not interleave edits to different
-designs on one connection.
+### Повторне використання headless-сеансу з іншої програми
 
-For example, install the Python MCP SDK (`pip install mcp==2.3.0` for this example) in your application's
-environment and run this script with the CLI on your PATH. It creates two
-independent parts, measures them, and saves a design and STEP file for each:
+Для програми, яка створює багато деталей, залиште один процес `solidcraft-cli mcp --headless` запущеним і використовуйте його з'єднання stdio для послідовних викликів інструментів. Сервер утримує один активний проєкт, включно з його параметрами (**Parameters**) та стрічкою історії (**Timeline**), доки процес не завершиться. Використовуйте `new_design` або `open` між незалежними завданнями та зберігайте кожен результат перед заміною активного проєкту. Використовуйте окремі процеси сервера для незалежних паралельних завдань; не чергуйте редагування різних проєктів через одне з'єднання.
+
+Наприклад, встановіть Python MCP SDK (`pip install mcp==2.3.0` для цього прикладу) у середовищі вашого застосунку та запустіть цей скрипт, маючи CLI у вашій змінній PATH. Він створює дві незалежні деталі, вимірює їх і зберігає проєкт та файл STEP для кожної з них:
 
 ```python
 import asyncio
@@ -212,461 +156,241 @@ async def main():
 asyncio.run(main())
 ```
 
-Expected volumes are 100 and 200 mm³. The output directory is explicitly
-allowed; see [file access rules](#which-files-the-agent-can-reach).
-For sheet-metal jobs, call the flat-pattern and bend-table commands through
-`execute`, using `describe_command` to discover their inputs.
+Очікувані об’єми становлять 100 та 200 мм³. Вихідний каталог дозволено явно; див. [правила доступу до файлів](#which-files-the-agent-can-reach).
+Для завдань із листовим металом (sheet metal) викликайте команди розгортки (flat pattern) та таблиці згинів (bend table) через `execute`, використовуючи `describe_command`, щоб дізнатися їхні вхідні дані.
 
-The MCP protocol revision is negotiated at initialization. For production
-integrations, record the server version, pin the SolidCraft release used for
-your jobs, and test your command inputs and result handling before upgrading.
-Use `tools/list`, `list_commands` and `describe_command` to discover the
-available tools and command contracts. Check tool errors before proceeding.
-A negotiated MCP revision does not pin SolidCraft's command schemas or CAD
-results across releases. This example uses the process interface; it does not
-require Python bindings to the Rust engine.
+Версія протоколу MCP узгоджується під час ініціалізації. Для робочих інтеграцій фіксуйте версію сервера, закріплюйте випуск SolidCraft, який використовується для ваших завдань, і тестуйте вхідні дані команд та обробку результатів перед оновленням. Використовуйте `tools/list`, `list_commands` та `describe_command`, щоб дізнатися про доступні інструменти та контракти команд. Перевіряйте помилки інструментів, перш ніж продовжувати. Узгоджена версія MCP не фіксує схеми команд SolidCraft або результати CAD між різними випусками. Цей приклад використовує інтерфейс процесів; він не вимагає прив’язок Python до рушія Rust.
 
-### The app listens when turned on
+<a id="the-app-listens-when-turned-on"></a>
 
-The desktop app opens its control channel on `127.0.0.1:27878` (or the next free port when that
-one is taken) when Preferences > Assistant > Agents through MCP > "Let AI agents connect" is on. It is
-off for a new install; the setting and its port take effect at once. It is reachable from this
-computer only, and every connection must show the token made fresh for that launch, readable only
-by your user account ([control-protocol.md](control-protocol.md#token)). `solidcraft-cli mcp` with
-no arguments finds the app from each app's own token and process files: the running app started
-last ([control-protocol.md](control-protocol.md#finding-the-port)). The app still writes its port
-to `control/current.port` in the same folder, for programs that read it. `--control PORT` and `SOLIDCRAFT_CONTROL_PORT` still choose the port and apply
-even when the setting is off. With the setting off and no flag, the app listens on nothing.
+### Застосунок очікує на підключення, коли його ввімкнено
 
-Bridged, the server finds the app's control token in the token file the app wrote for that port
-([control-protocol.md](control-protocol.md#token)); `--token T` or `SOLIDCRAFT_CONTROL_TOKEN` give
-it explicitly when the app runs in a sandbox whose data folder the server can't see (prefer the
-variable: command-line arguments are visible to other users in the process list).
+Десктопний застосунок відкриває свій канал керування на `127.0.0.1:27878` (або на наступному вільному порту, якщо цей зайнятий), коли ввімкнено Налаштування (**Preferences**) > Помічник (**Assistant**) > Агенти через MCP (**Agents through MCP**) > «Дозволити підключення ШІ-агентів» (**"Let AI agents connect"**). Для нового встановлення цю функцію вимкнено; налаштування та його порт набувають чинності одразу. Він доступний лише з цього комп’ютера, і кожне з'єднання має надавати токен, створений заново для цього запуску, який може прочитати лише ваш обліковий запис користувача ([control-protocol.md](control-protocol.md#token)). Команда `solidcraft-cli mcp` без аргументів знаходить застосунок за допомогою власних файлів токенів і процесів кожного застосунку: запущений застосунок, який стартував останнім ([control-protocol.md](control-protocol.md#finding-the-port)). Застосунок усе ще записує свій порт у файл `control/current.port` у тій самій папці для програм, які його читають. `--control PORT` та `SOLIDCRAFT_CONTROL_PORT` усе ще вибирають порт і застосовуються, навіть якщо налаштування вимкнено. Якщо налаштування вимкнено і прапорець не вказано, застосунок нічого не прослуховує.
 
-A bridged server starts even when no app listens on that port yet, so an MCP client that
-launches it before the app (or after the app was closed) keeps its tools. The server's
-instructions then say the app was not running, and every tool call answers with an error that
-starts `no SolidCraft app is listening at HOST:PORT` and says how to start it
-(`solidcraft --control PORT`). The first call after the app starts connects to it, reading that
-launch's token. When the app quits or crashes mid-session, the next call says the same; a call
-that was running when it went away says the app did not answer and may have quit or crashed,
-after running the call or not, so inspect the design before sending a change again.
-A `batch` that could not be sent says the app is not running, so it is safe to send again.
-The app serves 16 connections at once, and every bridged server, CLI run or script connected to
-it holds one; a call past that says the app refused it without running it, so it is safe to send
-again once one of them has ended.
+У режимі мосту сервер знаходить токен керування застосунком у файлі токена, який застосунок записав для цього порту ([control-protocol.md](control-protocol.md#token)); `--token T` або `SOLIDCRAFT_CONTROL_TOKEN` задають його явно, коли застосунок працює в пісочниці, папку даних якої сервер не бачить (віддавайте перевагу змінній: аргументи командного рядка видимі для інших користувачів у списку процесів).
 
-stdout carries only protocol messages; errors go to stderr. Bridged screenshots are written to a
-temporary file by the app and read back by the server, so both must run on the same machine.
+Сервер у режимі мосту запускається, навіть якщо жоден застосунок ще не прослуховує цей порт, тому клієнт MCP, який запускає його до застосунку (або після того, як застосунок було закрито), зберігає свої інструменти. Тоді інструкції сервера повідомляють, що застосунок не було запущено, і кожен виклик інструмента відповідає помилкою, яка починається з `no SolidCraft app is listening at HOST:PORT`, і вказує, як його запустити (`solidcraft --control PORT`). Перший виклик після запуску застосунку підключається до нього, зчитуючи токен цього запуску. Коли застосунок завершує роботу або аварійно припиняє її посеред сеансу, наступний виклик повідомляє те саме; виклик, який виконувався, коли застосунок зник, повідомляє, що застосунок не відповів і, можливо, завершив роботу або зазнав збою, виконавши виклик чи ні, тому перевірте проєкт, перш ніж знову надсилати зміну. Команда `batch`, яку не вдалося надіслати, повідомляє, що застосунок не запущено, тому її безпечно надіслати знову. Застосунок обслуговує 16 з'єднань одночасно, і кожен сервер у режимі мосту, запуск CLI або скрипт, підключений до нього, утримує одне з них; виклик понад цей ліміт повідомляє, що застосунок відхилив його без виконання, тому його безпечно надіслати знову, щойно одне зі з'єднань завершиться.
 
-### Parameter checking
+stdout передає лише повідомлення протоколу; помилки спрямовуються у stderr. Знімки екрана в режимі мосту записуються застосунком у тимчасовий файл і зчитуються сервером, тому обидва мають працювати на одній машині.
 
-Commands with a typed parameter contract (every new command, and more of the older ones as they
-are converted; `describe_command` shows a command's schemas) can be checked as they are called.
-`--param-check off|warn|strict` sets the level for a headless session, including a script or
-recipe given with `--in`, and for calls bridged to the app; the default is `off`, which changes
-nothing, except that `call_command` and `batch` check what they are given before anything runs
-(see [Core tools](#core-tools) and `batch` below). `warn` runs the call and adds `param_warnings` to its result, such as ``unknown key
-`operaton`; did you mean `operation`?`` (a starting script's warnings go to stderr). `strict`
-refuses the call, and the design is left as it was. Bridged, the server asks the app once per
-connection whether it checks a request's own level (`control.capabilities` and `param_check` in
-[control-protocol.md](control-protocol.md)). If it does, every call and `batch` is sent with the
-level and the app checks it against its own commands, so a newer app's keys are not refused. At
-`strict`, a reply that doesn't say the app checked the call at that level is an error (it may
-have run unchecked: inspect the design), and the server checks the next calls itself.
-An older app is checked here instead, against the server's own commands' contracts, before
-anything is sent: `strict` sends nothing that breaks one, and a command the server has no
-contract for goes to the app unchecked. With such an app, use the server from the same release:
-an app newer than the server may take keys the server's contracts don't know yet, and `strict`
-would refuse them. At the default `off`, `call_command` and `batch` are also checked here, against
-the server's own contracts, whatever the app checks itself: a key that only a newer app knows is
-refused there too.
+<a id="parameter-checking"></a>
 
-### Which files the agent can reach
+### Перевірка параметрів
 
-Tool calls read, write and delete files only inside the server's folders:
+Команди з типізованим контрактом параметрів (кожна нова команда та дедалі більше старих у міру їх перетворення; `describe_command` показує схеми команди) можна перевіряти під час їх виклику. `--param-check off|warn|strict` встановлює рівень для headless-сеансу, включно зі скриптом або рецептом, переданим через `--in`, та для викликів, переданих мостом до застосунку; типовим є `off`, що нічого не змінює, за винятком того, що `call_command` та `batch` перевіряють отримані дані до початку будь-якого виконання (див. [Основні інструменти](#core-tools) та `batch` нижче). `warn` виконує виклик і додає `param_warnings` до його результату, наприклад ``unknown key `operaton`; did you mean `operation`?`` (попередження стартового скрипта спрямовуються у stderr). `strict` відхиляє виклик, і проєкт залишається таким, яким був. У режимі мосту сервер запитує застосунок один раз на з'єднання, чи перевіряє він власний рівень запиту (`control.capabilities` та `param_check` у [control-protocol.md](control-protocol.md)). Якщо так, кожен виклик і `batch` надсилаються з цим рівнем, і застосунок перевіряє його на відповідність власним командам, тому ключі новішого застосунку не відхиляються. На рівні `strict` відповідь, у якій не зазначено, що застосунок перевірив виклик на цьому рівні, є помилкою (він міг виконатися без перевірки: перевірте проєкт), і сервер перевіряє наступні виклики самостійно. Натомість старіший застосунок перевіряється тут, на відповідність контрактам власних команд сервера, перш ніж щось буде надіслано: `strict` не надсилає нічого, що порушує контракт, а команда, для якої сервер не має контракту, надсилається до застосунку без перевірки. З таким застосунком використовуйте сервер із того самого випуску: застосунок, новіший за сервер, може приймати ключі, яких контракти сервера ще не знають, і `strict` відхилив би їх. На типовому рівні `off` команди `call_command` та `batch` також перевіряються тут, на відповідність власним контрактам сервера, незалежно від того, що застосунок перевіряє самостійно: ключ, який знає лише новіший застосунок, відхиляється і там.
 
-- the folder of the open design (the `--in` design, the design open in the app, or whatever
-  the agent last opened or saved), when it lies strictly inside your home folder (or the temporary
-  folder) and not in a hidden folder, or on Windows at least two folders below the root of another
-  local drive (neither your home drive nor the system drive) outside system and hidden folders.
-  Home itself, a folder above it (`/`, `/home`, `/Users`, a drive's root), a top-level folder on
-  another drive, Windows system folders, hidden folders such as `~/.config`, and folders elsewhere
-  don't count. Hidden files and folders inside the design's folder (`.env`, `.git`, `AppData`) are
-  out of reach too;
-- on the same terms, every folder the agent opened or saved a design file in during this
-  server's run (`open`, `save`, or `doc.open`, `file.save` and `file.save_as` through `execute`
-  or `batch`, with the path given in full) and, headless, every folder a design was open in,
-  until the server stops (the 16 most recent). So after a new design, an opened STEP file or a
-  save-as elsewhere, the agent can still save beside the design it worked on. Such a call
-  succeeded only because its folder was already one of the agent's, so no folder joins just
-  because the agent names it;
-- SolidCraft's own recovery folder, so `doc.recovery_list`, `doc.recover` and
-  `doc.recovery_discard` work out of the box (discarding deletes only real recovery entries);
-- the server's own scratch folder (a new private `solidcraft-mcp-*` folder in the temporary
-  folder), where `screenshot` without a `path` goes;
-- bridged with `--connect` and no `--allow-path`, the one file a `screenshot` or `finalize_part`
-  has just had the app write, to read it back into the reply. The app checks the write against its
-  own open design's folder, which the server does not learn;
-- every `--allow-path DIR` (repeat it for more). A folder named here is reached in full,
-  hidden files included. A folder that does not exist (or can't be resolved) is left out and
-  stderr says so (`allow-path DIR ignored: it doesn't exist`); the server still starts. In a
-  server that decides paths itself (not bridged to the app with `--connect`), a refused path
-  under it names that `--allow-path` in the error. A folder that does not exist yet is not
-  accepted: create it, then name it. `--require-allow-path` makes the server refuse to start
-  when every `--allow-path` is unusable. When bridged with `--connect` and at least one
-  `--allow-path`, commands targeting an active design whose saved file lies outside this session's
-  folders are refused instead of editing another session's design (use `document.list` /
-  `document.activate`, or `doc.open` / `file.new` with `new_tab: true`, to work on a design inside
-  your own folders).
+<a id="which-files-the-agent-can-reach"></a>
 
-The CLI removes its own scratch folder if it is empty when the MCP command returns, including
-after a startup error. On Windows the folder also goes when the server is stopped any other way
-(a client that ends it, a closed terminal), if it is empty then. A nonempty scratch folder is
-kept, so saved files are not deleted.
+### До яких файлів агент має доступ
 
-The working folder the server was started in does not count by itself, so `~/.ssh`, `~/.aws`,
-`~/.bashrc` and other dotfiles are never in reach by default. stderr lists the folders at
-start-up and says when the `--in` design's folder was left out; `--allow-path` adds it back.
+Виклики інструментів читають, записують та видаляють файли лише всередині папок сервера:
 
-Paths are resolved before they are compared, so `..` and symlinks that lead out are refused
-(saving through a link writes the file it points to, so the link's target is what counts), and
-a new file must go into a folder that exists (a missing folder inside an allowed one is reported as missing; it is not created and does not call for a wider `--allow-path`). On Windows a path must be on a local drive
-(`C:\…` or `\\?\C:\…`): UNC, device and NT paths in any spelling (`\\server\share`,
-`//server/share`, `\\?\UNC\…`, `\??\…`, `\\.\…`), drive-relative paths (`C:file`), a `:` in a
-file name (alternate data streams), reserved device names with any extension (`NUL`, `CON`,
-`COM1.txt`, …) and short 8.3 names (`PROGRA~1`) are refused before any file system call, and the
-resolved path is checked again, so a link or junction that leads to a share is refused too. This
-includes a `sketch.text` font given as a file path and the font file a design's text names when
-the design is opened; installed fonts named by family still work. Font reads, and only those,
-may also use the installed-font folders (the system's, the user's and those in
-`SOLIDCRAFT_FONT_DIRS`) on every system.
-The server spells its own folders (scratch, recovery) with long names, so they work when the
-temporary folder's path has a short name (`…\NAME~1.XYZ\AppData\Local\Temp`, as Windows often
-gives when the user folder's name is long).
-A refused path is a tool error saying why.
+- папка відкритого проєкту (проєкт `--in`, проєкт, відкритий у програмі, або будь-який інший, який агент відкривав чи зберігав останнім), якщо вона лежить строго всередині вашої домашньої папки (або тимчасової папки) і не в прихованій папці, або на Windows — щонайменше на дві папки нижче кореня іншого локального диска (ні вашого домашнього диска, ні системного) поза системними та прихованими папками. Сама домашня папка, папка над нею (`/`, `/home`, `/Users`, корінь диска), папка верхнього рівня на іншому диску, системні папки Windows, приховані папки, такі як `~/.config`, та папки в інших місцях не враховуються. Приховані файли та папки всередині папки проєкту (`.env`, `.git`, `AppData`) також недоступні;
+- на тих самих умовах, кожна папка, в якій агент відкривав або зберігав файл проєкту під час роботи цього сервера (`open`, `save`, або `doc.open`, `file.save` та `file.save_as` через `execute` чи `batch`, із зазначенням повного шляху), а в режимі без інтерфейсу — кожна папка, в якій був відкритий проєкт, доки сервер не зупиниться (16 найновіших). Тож після створення нового проєкту, відкриття файлу STEP або збереження як в іншому місці, агент усе ще може зберігати файли поруч із проєктом, над яким він працював. Такий виклик був успішним лише тому, що його папка вже належала агенту, тому жодна папка не додається лише через те, що агент її називає;
+- власна папка відновлення SolidCraft, тому `doc.recovery_list`, `doc.recover` та `doc.recovery_discard` працюють «з коробки» (відхилення видаляє лише справжні записи відновлення);
+- власна робоча папка сервера (нова приватна папка `solidcraft-mcp-*` у тимчасовій папці), куди потрапляє `screenshot` без вказаного `path`;
+- при з'єднанні за допомогою `--connect` і без `--allow-path`, той єдиний файл, який програма щойно записала через `screenshot` або `finalize_part`, щоб зчитати його назад у відповідь. Програма перевіряє запис відносно власної папки відкритого проєкту, про яку сервер не дізнається;
+- кожен `--allow-path DIR` (повторіть для кількох). Папка, вказана тут, доступна повністю, включно з прихованими файлами. Папка, яка не існує (або шлях до якої неможливо визначити), пропускається, про що повідомляється в stderr (`allow-path DIR ignored: it doesn't exist`); сервер усе одно запускається. У сервері, який сам визначає шляхи (не з'єднаний із програмою через `--connect`), відхилений шлях у ньому вказує цей `--allow-path` у повідомленні про помилку. Папка, яка ще не існує, не приймається: створіть її, а потім вкажіть. `--require-allow-path` змушує сервер відмовлятися від запуску, якщо жоден `--allow-path` не придатний до використання. При з'єднанні через `--connect` і наявності принаймні одного `--allow-path`, команди, спрямовані на активний проєкт, збережений файл якого лежить поза папками цього сеансу, відхиляються замість редагування проєкту іншого сеансу (використовуйте `document.list` / `document.activate`, або `doc.open` / `file.new` з `new_tab: true`, щоб працювати над проєктом усередині ваших власних папок).
 
-A KiCad board's component models are read from the board's folder (in reach, because the agent
-opened the board there) and from KiCad's own 3D model library on this machine: the installed
-`3dmodels` folder, and the folders the shell's and KiCad's own `KICAD<n>_3DMODEL_DIR` and
-`KISYS3DMOD` variables name. Nothing else outside the agent's folders opens that way: only model
-files (`.wrl`, `.wrz`, `.step`, `.stp`, `.stpz`) inside those folders, with links and `..` resolved
-first. A model in any other folder is refused with the folder named in the board's `warnings`;
-add it with `--allow-path`.
+CLI видаляє власну робочу папку, якщо вона порожня на момент повернення команди MCP, зокрема після помилки запуску. На Windows папка також зникає, коли сервер зупиняється будь-яким іншим способом (клієнт, який його завершує, закритий термінал), якщо вона на той момент порожня. Непорожня робоча папка зберігається, тому збережені файли не видаляються.
 
-A hard link inside an allowed folder can't be told apart from an ordinary file, so a hard link
-to a file elsewhere is reachable through it; don't keep such links in a folder you allow.
+Робоча папка, в якій було запущено сервер, сама по собі не враховується, тому `~/.ssh`, `~/.aws`, `~/.bashrc` та інші dot-файли ніколи не доступні за замовчуванням. stderr виводить список папок під час запуску і повідомляє, якщо папка проєкту `--in` була пропущена; `--allow-path` додає її назад.
+
+Шляхи перетворюються (resolve) перед порівнянням, тому `..` та символічні посилання, які ведуть назовні, відхиляються (збереження через посилання записує файл, на який воно вказує, тому значення має ціль посилання), а новий файл має потрапити в існуючу папку (відсутня папка всередині дозволеної позначається як відсутня; вона не створюється і не вимагає ширшого `--allow-path`). На Windows шлях має бути на локальному диску (`C:\…` або `\\?\C:\…`): шляхи UNC, пристроїв та NT у будь-якому написанні (`\\server\share`, `//server/share`, `\\?\UNC\…`, `\??\…`, `\\.\…`), шляхи відносно диска (`C:file`), `:` в імені файлу (альтернативні потоки даних), зарезервовані імена пристроїв із будь-яким розширенням (`NUL`, `CON`, `COM1.txt`, …) та короткі імена 8.3 (`PROGRA~1`) відхиляються до будь-якого виклику файлової системи, а перетворений шлях перевіряється знову, тому посилання або точка з'єднання (junction), що веде до спільного ресурсу, також відхиляється. Це стосується і шрифту `sketch.text`, заданого як шлях до файлу, і файлу шрифту, який вказує текст проєкту під час його відкриття; встановлені шрифти, вказані за сімейством, продовжують працювати. Читання шрифтів, і лише вони, також можуть використовувати папки встановлених шрифтів (системні, користувацькі та ті, що в `SOLIDCRAFT_FONT_DIRS`) на кожній системі.
+Сервер прописує власні папки (робочу, відновлення) довгими іменами, тому вони працюють, коли шлях до тимчасової папки має коротке ім'я (`…\NAME~1.XYZ\AppData\Local\Temp`, як часто буває на Windows, коли ім'я папки користувача довге).
+Відхилений шлях — це помилка інструмента із зазначенням причини.
+
+Моделі компонентів плати KiCad зчитуються з папки плати (доступної, оскільки агент відкрив плату там) та з власної бібліотеки 3D-моделей KiCad на цій машині: встановленої папки `3dmodels` та папок, вказаних у змінних оболонки та самого KiCad `KICAD<n>_3DMODEL_DIR` і `KISYS3DMOD`. Ніщо інше поза папками агента не відкривається таким чином: лише файли моделей (`.wrl`, `.wrz`, `.step`, `.stp`, `.stpz`) всередині цих папок, причому посилання та `..` спочатку перетворюються. Модель у будь-якій іншій папці відхиляється із зазначенням папки в `warnings` плати; додайте її за допомогою `--allow-path`.
+
+Жорстке посилання всередині дозволеної папки неможливо відрізнити від звичайного файлу, тому жорстке посилання на файл в іншому місці доступне через нього; не тримайте такі посилання в папці, яку ви дозволяєте.
 
 ```sh
 solidcraft-cli mcp --allow-path ~/designs --allow-path ~/exports
 solidcraft-cli mcp --allow-any-path   # no limit (the behaviour before this option existed)
 ```
 
-When a `save` (or any other call) is refused with `… outside the folders this agent may use …`,
-add the folder to the server's `args` in your MCP client's configuration (the `mcpServers`
-entries below, or what `solidcraft-cli mcp setup` wrote), for example
-`"args": ["mcp", "--allow-path", "/Users/NAME/Documents/Designs"]`, and restart the client.
-An agent should ask you to do that rather than save through the app's control port, which
-knows nothing of these folders.
+Коли `save` (або будь-який інший виклик) відхиляється з повідомленням `… outside the folders this agent may use …`, додайте папку до `args` сервера в конфігурації вашого клієнта MCP (записи `mcpServers` нижче, або те, що записав `solidcraft-cli mcp setup`), наприклад `"args": ["mcp", "--allow-path", "/Users/NAME/Documents/Designs"]`, і перезапустіть клієнт. Агент має попросити вас зробити це, а не зберігати через порт керування програми, який нічого не знає про ці папки.
 
-Bridged, the server sends its folders with every request (`allow_paths`, and the folders the
-agent opened or saved a design in as `design_folders`, see
-[control-protocol.md](control-protocol.md)) and the app adds its own recovery folder and the
-folder of the design open in it, under the same rules, so give absolute paths: a relative one
-resolves against the app's working folder, not the server's. The app's own
-file dialogs are never limited.
+При з'єднанні сервер надсилає свої папки з кожним запитом (`allow_paths`, а також папки, в яких агент відкривав або зберігав проєкт, як `design_folders`, див. [control-protocol.md](control-protocol.md)), а програма додає власну папку відновлення та папку відкритого в ній проєкту за тими самими правилами, тому вказуйте абсолютні шляхи: відносний шлях перетворюється відносно робочої папки програми, а не сервера. Власні файлові діалоги програми ніколи не обмежуються.
 
-### Compact output
+<a id="compact-output"></a>
 
-Compact output is for agents that pay for every byte. It is off by default, and then every tool
-behaves as described below. Any one of these turns it on:
+### Компактний вивід
 
-- **Preferences › AI › Agents through MCP › Compact output** in the app, for every server bridged
-  to it (`--connect`, and the agents its chat starts). The server asks the app (`mcp.options` on
-  the [control channel](control-protocol.md)) when the agent first lists or calls a tool, and
-  keeps the answer for the session, so the tools it listed keep their shape: a change applies to
-  agent sessions started after it. An app that is not running yet is asked again on the next call.
+Компактний вивід призначений для агентів, які платять за кожен байт. Він вимкнений за замовчуванням, і тоді кожен інструмент поводиться так, як описано нижче. Будь-що з наведеного вмикає його:
+
+- Налаштування (**Preferences**) › ШІ (**AI**) › Агенти через MCP (**Agents through MCP**) › Компактний вивід (**Compact output**) у програмі, для кожного сервера, з'єднаного з нею (`--connect`, та агентів, яких запускає її чат). Сервер запитує програму (`mcp.options` у [каналі керування](control-protocol.md)), коли агент уперше запитує список інструментів або викликає інструмент, і зберігає відповідь для сеансу, тому інструменти, які він перелічив, зберігають свою форму: зміна застосовується до сеансів агентів, запущених після неї. Програма, яка ще не запущена, буде запитана знову під час наступного виклику.
 - `solidcraft-cli mcp --compact`.
-- The environment variable `SOLIDCRAFT_MCP_COMPACT=1` (`true`, `yes` and `on` work too; `0`,
-  `false`, `no`, `off` or empty leave it off; any other value is an error at start-up).
+- Змінна оточення `SOLIDCRAFT_MCP_COMPACT=1` (`true`, `yes` та `on` також працюють; `0`, `false`, `no`, `off` або порожнє значення залишають його вимкненим; будь-яке інше значення викликає помилку під час запуску).
 
-The command line can only turn it on: with the preference on, a server started without
-`--compact` is compact too. With it on:
+Командний рядок може лише ввімкнути його: якщо це налаштування ввімкнено, сервер, запущений без `--compact`, також буде компактним. Якщо його ввімкнено:
 
-- `inspect_design` summarises each sketch (`id`, `name`, `plane`, the number of `points`,
-  `curves`, `constraints` and `profiles`, `dof`, `status`, `visible`) instead of returning its
-  contents: a sketch of 720 points is some 4 KB in the summary and over 80 KB in full. `sketches`
-  takes a list of sketch names or ids to return in full (as `execute` `sketch.inspect` gives
-  them), `true` for all of them, or `false` / `"summary"` (the default). `bodies` (a list of
-  names) keeps only those bodies and measures only them, and `limit` and `offset` then page that
-  list (a `batch` step leaves the list out, and its paging with it); `"names"` and `false` work as
-  without compact output. An unknown sketch or body name is an error that lists the names there are.
-- Tool results that are JSON are compact, not pretty-printed.
+- `inspect_design` підсумовує кожен ескіз (`id`, `name`, `plane`, кількість `points`, `curves`, `constraints` та `profiles`, `dof`, `status`, `visible`) замість того, щоб повертати його вміст: ескіз із 720 точок займає близько 4 КБ у зведенні та понад 80 КБ повністю. `sketches` приймає список імен або ідентифікаторів ескізів для повного повернення (як їх видає `execute` `sketch.inspect`), `true` для всіх, або `false` / `"summary"` (за замовчуванням). `bodies` (список імен) залишає лише ці тіла і вимірює лише їх, а `limit` та `offset` потім розбивають цей список на сторінки (крок `batch` пропускає список, а разом із ним і розбиття на сторінки); `"names"` та `false` працюють так само, як і без компактного виводу. Невідоме ім'я ескізу або тіла викликає помилку, яка виводить список наявних імен.
+- Результати інструментів у форматі JSON є компактними, без форматування (pretty-printed).
 
 ```sh
 solidcraft-cli mcp --connect 127.0.0.1:7878 --compact
 SOLIDCRAFT_MCP_COMPACT=1 solidcraft-cli mcp --connect 127.0.0.1:7878
 ```
 
-### Core tools
+<a id="core-tools"></a>
 
-`solidcraft-cli mcp` lists eleven tools: `find_commands` and `call_command`, which reach every
-command, and `batch`, `run_script`, `measure`, `inspect_design`, `body_topology`, `screenshot`, `skill_reference`,
-`conjure_mode` and `pending` (when connected to the running desktop app for an external client, the six `assistant_*`
-tools are listed alongside them as well; headless sessions and the in-app Assistant omit them).
-`screenshot` is listed so that an agent asked for a picture of the design calls this server's
-tool: with it left out, agents that also had another server listing a `screenshot` (FieldCraft's)
-called that one instead. A `find_commands` search for a picture (`screenshot`, `image`, `render`,
-`picture`...) also names it in its reply's `screenshot`.
-Every other tool (`execute`, `list_commands`, `save`, `export`, ...) still answers
-when a client calls it by name, and `--all-tools` (or `SOLIDCRAFT_MCP_ALL_TOOLS=1`) lists them all,
-with the instructions that speak of them. An agent pays for the tool list and the instructions on
-every request, and most of the tools it never calls. Measured with Claude Sonnet 5.5 in Claude Code,
-the core listing and its instructions cost about 6,800 tokens against 18,900 for the full one.
+### Основні інструменти
+
+`solidcraft-cli mcp` перелічує одинадцять інструментів: `find_commands` та `call_command`, які мають доступ до кожної команди, а також `batch`, `run_script`, `measure`, `inspect_design`, `body_topology`, `screenshot`, `skill_reference`, `conjure_mode` та `pending` (у разі підключення до запущеного десктопного застосунку для зовнішнього клієнта, поруч із ними також перелічуються шість інструментів `assistant_*`; сеанси без графічного інтерфейсу та вбудований у застосунок Асистент їх пропускають).
+`screenshot` вказано для того, щоб агент, якого попросили надати зображення проєкту, викликав інструмент саме цього сервера: якби його не було, агенти, які мали інший сервер зі списком `screenshot` (від FieldCraft), викликали б натомість його. Пошук `find_commands` для зображення (`screenshot`, `image`, `render`, `picture`...) також називає його у своїй відповіді `screenshot`.
+Усі інші інструменти (`execute`, `list_commands`, `save`, `export`, ...) продовжують відповідати, коли клієнт викликає їх за назвою, а `--all-tools` (або `SOLIDCRAFT_MCP_ALL_TOOLS=1`) виводить їх усі разом з інструкціями, які про них розповідають. Агент платить за список інструментів та інструкції під час кожного запиту, причому більшість інструментів він ніколи не викликає. За вимірюваннями за допомогою Claude Sonnet 5.5 у Claude Code, базовий список та його інструкції коштують близько 6 800 токенів порівняно з 18 900 для повного.
 
 ```sh
 solidcraft-cli mcp --all-tools
 ```
 
-- `find_commands {query, limit?, detail?, fields?}` ranks the commands by the query's words (in the id
-  most, then the label, the toolbar tab and panel, the parameter notes) and gives the best five
-  (`limit`, at most 25): `{matches: [{id, label, planned?, input, types, doc}], total}` (or only the
-  keys named in `fields`). `input` is
-  the command's parameters as a signature read from its schema, such as
-  `{height: LengthExpr, length: LengthExpr, width: LengthExpr, corner?: PointExpr3, ...}` (`?` is
-  optional, `a|b` the choices, `T[]` a list), and `types` spells out each named type once
-  (`"LengthExpr": "num | str"`). `doc` is the first 400 characters of the parameter notes, all of
-  them with `detail: true`. For one known command id, use `describe_command`.
-- `call_command {id, params?}` checks `params` against the command's schema, as
-  `--param-check strict` does, and refuses a mismatch naming the field, without running anything.
-  Otherwise it runs the command as `execute` does with `verbose: false`. It is a `batch` step too
-  (`{"command": "call_command", "params": {"id", "params"}}`). It goes through the same path as
-  `execute`: the same folders, the same in-app permission prompts. With `id: "render.status"`,
-  `wait_s` (seconds, at most 300) makes the server ask again every half second until the job's
-  phase is `completed`, `cancelled` or `failed` (with no `job`: until the queue has nothing
-  running, waiting or `preparing`) or the time is up, reporting progress meanwhile; the reply is
-  then the status as without `wait_s`. A call cancelled while it waits is answered as any
-  cancelled call. Any other command with `wait_s` is refused, and so is `wait_s` in a `batch` step
-  (a batch runs its steps back to back): send the waiting `call_command` on its own.
+- `find_commands {query, limit?, detail?, fields?}` ранжує команди за словами із запиту (найбільше значення має ідентифікатор, потім мітка, вкладка та панель на панелі інструментів (**toolbar**), примітки до параметрів) і видає п'ять найкращих (`limit`, щонайбільше 25): `{matches: [{id, label, planned?, input, types, doc}], total}` (або лише ключі, вказані у `fields`). `input` — це параметри команди у вигляді сигнатури, зчитаної з її схеми, наприклад `{height: LengthExpr, length: LengthExpr, width: LengthExpr, corner?: PointExpr3, ...}` (`?` означає необов'язковий, `a|b` — варіанти вибору, `T[]` — список), а `types` розписує кожен іменований тип один раз (`"LengthExpr": "num | str"`). `doc` — це перші 400 символів приміток до параметрів, або всі вони, якщо вказано `detail: true`. Для одного відомого ідентифікатора команди використовуйте `describe_command`.
+- `call_command {id, params?}` перевіряє `params` на відповідність схемі команди, як це робить `--param-check strict`, і відхиляє невідповідність із зазначенням поля, нічого не запускаючи. В іншому разі він запускає команду так само, як `execute` з `verbose: false`. Це також крок `batch` (`{"command": "call_command", "params": {"id", "params"}}`). Він проходить той самий шлях, що й `execute`: ті самі папки, ті самі запити на дозвіл у застосунку. З `id: "render.status"`, параметр `wait_s` (секунди, щонайбільше 300) змушує сервер повторювати запит кожні пів секунди, доки фаза завдання не стане `completed`, `cancelled` або `failed` (якщо немає `job`: доки в черзі не залишиться нічого зі статусом виконання, очікування або `preparing`), або доки не вийде час, повідомляючи при цьому про прогрес; після цього відповіддю буде статус, як і без `wait_s`. На виклик, скасований під час очікування, надається така сама відповідь, як і на будь-який скасований виклик. Будь-яка інша команда з `wait_s` відхиляється, так само як і `wait_s` у кроці `batch` (пакет виконує свої кроки один за одним): надсилайте `call_command` з очікуванням окремо.
 
-### Code mode (`run_script`)
+<a id="code-mode-run_script"></a>
 
-`run_script {source}` runs one TypeScript program inside SolidCraft ([RFC #32260](https://github.com/tangency-labs/solidcraft/issues/32260)), so an agent with only this MCP connection can build or edit a model with many commands, its own maths and loops, and checks, in one call. The runtime is QuickJS-NG with oxc stripping the types in place (so every line and column is the author's own), in `craft-script`; the binding to the commands is `solidcraft_engine::script_api`.
+### Режим коду (`run_script`)
 
-- Every command a script can name is a function taking one object of parameters, with an optional second object of step options (`{expect: {volume_mm3?, tol?, bodies?, bbox?}}`). `cmd(id, params, options?)` reaches any command by id. A command error throws a `CommandError` (`command`, `error.message`) the script may catch.
-- Each command runs as a `batch` step runs: the same parameter check, the same refusals (no tab changes, layout changes or checkpoints inside a script), the same `engine.execute`. Each step that keeps an undo step gets a delta (`deltas: false` turns them off).
-- **Checked:** the run stops at the first wrong step: an uncaught command error, a step whose expectation does not hold, `expect({...})` that does not hold, or a step that leaves the design invalid (a feature that fails now and did not before, a body that no longer encloses a volume; `allow_invalid: true` carries on). Expectations and invalid steps can't be caught by the script. The reply names the step in `failed_step` (step, line, command, why, measured and expected), gives `error` with the line and `source_line`, and `output` with what the script had printed, and the design goes back to the checkpoint taken before the script (`rollback: false` keeps what ran), unless someone else changed the design meanwhile (`rollback_refused` says so).
-- `dry_run: true` runs and measures every step, returns `steps`, and goes back, unless someone else changed the design meanwhile. It refuses every command outside the open design (files, documents, app settings, plugins), so it never writes a file.
-- The sandbox has no file, network, process, module loader, clock or `Math.random`. `Math.sin` and the other transcendental functions are solidcore's deterministic ones. `**` is refused, since it would run the platform's `pow`: write `Math.pow`. Limits: an operation budget (deterministic), 256 MB of heap, a 1 MB stack, 20,000 command calls and two minutes, or the time `timeout_ms` gives (at most 600000, ten minutes; a command that is running when the time is up finishes first); a limit or a cancelled request ends the run with `type: "limit"` or `"cancelled"` and rolls back.
-- `engine.script_types {commands?: [ids or families]}` returns the TypeScript declarations (`.d.ts`) of the functions, generated from the same registry: each command's input schema as its parameter type and its output schema as its result type.
-- The bundled skill `solidcraft-modeling` has a guide with tested examples: `skill_reference {"skill": "solidcraft-modeling", "file": "code-mode.md"}`.
+`run_script {source}` запускає одну програму на TypeScript всередині SolidCraft ([RFC #32260](https://github.com/tangency-labs/solidcraft/issues/32260)), тому агент, який має лише це MCP-з'єднання, може побудувати або відредагувати модель за допомогою багатьох команд, власної математики, циклів та перевірок за один виклик. Середовище виконання — QuickJS-NG з oxc, що видаляє типи на місці (тому кожен рядок і стовпець залишаються авторськими), у `craft-script`; прив'язка до команд — `solidcraft_engine::script_api`.
 
-### Step mode
+- Кожна команда, яку може викликати скрипт, є функцією, що приймає один об'єкт параметрів, з необов'язковим другим об'єктом параметрів кроку (`{expect: {volume_mm3?, tol?, bodies?, bbox?}}`). `cmd(id, params, options?)` звертається до будь-якої команди за ідентифікатором. Помилка команди викликає виняток `CommandError` (`command`, `error.message`), який скрипт може перехопити.
+- Кожна команда виконується так само, як і крок `batch`: та сама перевірка параметрів, ті самі відхилення (жодних змін вкладок, змін макета чи контрольних точок усередині скрипта), той самий `engine.execute`. Кожен крок, який зберігає крок скасування, отримує дельту (`deltas: false` вимикає їх).
+- **З перевіркою (**Checked**):** виконання зупиняється на першому ж помилковому кроці: неперехоплена помилка команди, крок, очікування якого не справджується, `expect({...})`, що не виконується, або крок, який робить проєкт недійсним (елемент побудови, який тепер дає збій, а раніше не давав, тіло (**body**), яке більше не обмежує об'єм; `allow_invalid: true` продовжує виконання). Очікування та недійсні кроки не можуть бути перехоплені скриптом. Відповідь називає крок у `failed_step` (крок, рядок, команда, причина, виміряне та очікуване значення), видає `error` із рядком та `source_line`, а також `output` із тим, що вивів скрипт, і проєкт повертається до контрольної точки (відкат (**rollback**)), створеної перед скриптом (`rollback: false` зберігає те, що виконалося), якщо тільки хтось інший не змінив проєкт тим часом (про це повідомляє `rollback_refused`).
+- `dry_run: true` запускає та вимірює кожен крок, повертає `steps` і виконує відкат, якщо тільки хтось інший не змінив проєкт тим часом. Він відхиляє кожну команду поза відкритим проєктом (файли, документи, налаштування застосунку, плагіни), тому ніколи не записує файли.
+- Пісочниця не має доступу до файлів, мережі, процесів, завантажувача модулів, годинника або `Math.random`. `Math.sin` та інші трансцендентні функції є детермінованими функціями solidcore. `**` відхиляється, оскільки це запустило б платформову `pow`: пишіть `Math.pow`. Обмеження: бюджет операцій (детермінований), 256 МБ купи, 1 МБ стека, 20 000 викликів команд і дві хвилини, або час, який задає `timeout_ms` (щонайбільше 600000, десять хвилин; команда, яка виконується, коли час вичерпано, завершується першою); досягнення ліміту або скасований запит завершує виконання з `type: "limit"` або `"cancelled"` і виконує відкат.
+- `engine.script_types {commands?: [ids or families]}` повертає TypeScript-декларації (`.d.ts`) функцій, згенеровані з того самого реєстру: вхідна схема кожної команди як тип її параметра, а вихідна схема — як тип її результату.
+- Вбудована навичка `solidcraft-modeling` містить посібник із перевіреними прикладами: `skill_reference {"skill": "solidcraft-modeling", "file": "code-mode.md"}`.
 
-`--step-mode` (or `SOLIDCRAFT_MCP_STEP_MODE=1`) makes `delta` the default on `execute`,
-`call_command` and `batch`: every command that keeps an undo step comes back with what it did to
-the design (see **`delta`** under [Tools](#tools)), and a batch gives one per step. A call still
-turns it off with `delta: false`. It is for local models and the in-app assistant, where checking
-every step costs a little time and no tokens; a model paying per token leaves it off and asks for
-`delta: true` on the steps it wants to check. Bridged to the app, the app can turn it on too by
-answering `step_mode: true` in its `mcp.options` reply. Off by default.
+<a id="step-mode"></a>
+
+### Покроковий режим
+
+`--step-mode` (або `SOLIDCRAFT_MCP_STEP_MODE=1`) робить `delta` типовим значенням для `execute`, `call_command` та `batch`: кожна команда, яка зберігає крок скасування, повертається з інформацією про те, що вона зробила з проєктом (див. **`delta`** у розділі [Інструменти](#tools)), а пакет видає по одній дельті на кожен крок. Виклик усе ще може вимкнути це за допомогою `delta: false`. Це призначено для локальних моделей та вбудованого в застосунок асистента, де перевірка кожного кроку коштує трохи часу і не потребує токенів; модель, яка платить за токени, залишає цю функцію вимкненою і запитує `delta: true` для тих кроків, які хоче перевірити. При з'єднанні із застосунком, застосунок також може ввімкнути його, відповівши `step_mode: true` у своїй відповіді `mcp.options`. Вимкнено за замовчуванням.
 
 ```sh
 solidcraft-cli mcp --step-mode
 ```
 
-### Conjure mode
+<a id="conjure-mode"></a>
 
-Call `conjure_mode {}` from any standard MCP session (or start with `--conjure`) to switch the session in memory into a closed visual + numeric agent loop built on SolidCraft's exact B-rep kernel, headless renderer, checkpoints, and step deltas. Calling `conjure_mode {}` replaces the active MCP toolset in memory and emits `notifications/tools/list_changed` and `notifications/prompts/list_changed` so the client drops the previous MCP tool list and loads Conjure mode:
+### Режим Conjure
 
-- **Automatic delta + screenshot on every mutation:** `call_command`, `execute`, `batch`, `set_parameter`, `undo`, `redo`, `open`, and `restore_checkpoint` automatically return kernel measurements (`delta` or `measurements`) and an isometric model render PNG (`source: "model"`, `grid: false`, `axes: true`). Pass `screenshot: false` on a call, call `conjure_mode {"text_only": true}`, or start with `--conjure --conjure-text-only`, to skip automatic images while keeping deltas, rollback, and Conjure tools.
-- **Automatic rollback + corrective hints:** if a mutating call or batch leaves a solid open/unmeasurable or introduces a newly failing feature, Conjure mode restores the pre-call checkpoint automatically and returns `rolled_back: true`, `failure_type`, `suggestion`, `current_measurements`, and a screenshot of the unchanged model. Silent no-op cuts/modifications that change zero bodies emit a `conjure_warning`.
-- **Focused Conjure toolset (`tools/list`):** exposes `find_commands`, `call_command`, `batch`, `inspect_design`, `measure`, `body_topology`, `screenshot`, `capture_views`, `cross_section`, `compare_picture`, `finalize_part`, `conjure_mode`, `pending`, `undo`, `redo`, `checkpoint`, `restore_checkpoint`, `open`, and `skill_reference` (plus `solidcraft-conjure` in `skill_reference`, and `conjure-part` / `conjure-edit` in `prompts/list`).
+Викличте `conjure_mode {}` з будь-якого стандартного сеансу MCP (або запустіть із `--conjure`), щоб перемкнути сеанс у пам'яті на замкнений візуально-числовий цикл агента, побудований на точному B-rep ядрі SolidCraft, рендері без графічного інтерфейсу (headless), контрольних точках та дельтах кроків. Виклик `conjure_mode {}` замінює активний набір інструментів MCP у пам'яті та генерує `notifications/tools/list_changed` і `notifications/prompts/list_changed`, щоб клієнт відкинув попередній список інструментів MCP і завантажив режим Conjure:
+
+- **Автоматична дельта + знімок екрана при кожній мутації:** `call_command`, `execute`, `batch`, `set_parameter`, `undo`, `redo`, `open` та `restore_checkpoint` автоматично повертають вимірювання ядра (`delta` або `measurements`) та PNG-рендер твердотільної моделі в ізометрії (`source: "model"`, `grid: false`, `axes: true`). Передайте `screenshot: false` під час виклику, викличте `conjure_mode {"text_only": true}` або запустіть із `--conjure --conjure-text-only`, щоб пропустити автоматичні зображення, зберігши дельти, відкат та інструменти Conjure.
+- **Автоматичний відкат + коригувальні підказки:** якщо виклик, що спричиняє мутацію, або пакетна обробка залишає тверде тіло відкритим/невимірним або створює новий помилковий елемент побудови, режим Conjure автоматично відновлює контрольну точку до виклику і повертає `rolled_back: true`, `failure_type`, `suggestion`, `current_measurements` та знімок екрана незміненої моделі. Тихі холості (no-op) вирізи/модифікації, які не змінюють жодного тіла, генерують `conjure_warning`.
+- **Сфокусований набір інструментів Conjure (`tools/list`):** надає доступ до `find_commands`, `call_command`, `batch`, `inspect_design`, `measure`, `body_topology`, `screenshot`, `capture_views`, `cross_section`, `compare_picture`, `finalize_part`, `conjure_mode`, `pending`, `undo`, `redo`, `checkpoint`, `restore_checkpoint`, `open` та `skill_reference` (плюс `solidcraft-conjure` у `skill_reference`, та `conjure-part` / `conjure-edit` у `prompts/list`).
 
 ```sh
 solidcraft-cli mcp --headless --conjure
 solidcraft-cli mcp --headless --conjure --conjure-text-only
 ```
 
-`--step-log FILE` (or `SOLIDCRAFT_MCP_STEP_LOG=FILE`) appends one JSON line to `FILE` for every
-step that gets a `delta`, and for a step refused while a delta was asked for: what the step was
-and what it did, ready to train or evaluate a model on. Nothing leaves the machine.
+`--step-log FILE` (або `SOLIDCRAFT_MCP_STEP_LOG=FILE`) додає один рядок JSON у `FILE` для кожного кроку, який отримує `delta`, а також для кроку, який було відхилено, коли запитувалася дельта: чим був цей крок і що він зробив, усе готове для навчання або оцінки моделі. Жодні дані не залишають ваш комп’ютер.
 
 ```json
 {"tool": "batch", "index": 3, "command": "solid.hole", "params": {"diameter": 5}, "delta": {"valid": true}}
 ```
 
-Each line has `tool` (`execute` or `batch`; `call_command` logs as `execute`), `index` (the step's
-place in a batch), `command`, `params`, then `delta` or, for a refused step, `error`. An `execute`
-with `expect` adds `expect` and its `expectation` (`ok`, `measured`, `expected`, `mismatch`). A
-refused step followed by one that goes through is a failure and its fix. A line that cannot be
-written is dropped; the log never fails a step.
+Кожен рядок містить `tool` (`execute` або `batch`; `call_command` логується як `execute`), `index` (місце кроку в пакеті), `command`, `params`, а потім `delta` або, для відхиленого кроку, `error`. Виклик `execute` з `expect` додає `expect` та його `expectation` (`ok`, `measured`, `expected`, `mismatch`). Відхилений крок, за яким іде успішний, є помилкою та її виправленням. Рядок, який неможливо записати, відкидається; лог ніколи не призводить до збою кроку.
 
-### Structured results
+<a id="structured-results"></a>
 
-`solidcraft-cli mcp --structured` is for programs that call the tools, such as a Python client,
-rather than for chat clients. Every tool result then also carries its reply as data, in MCP's
-`structuredContent`:
+### Структуровані результати
+
+`solidcraft-cli mcp --structured` призначений для програм, які викликають інструменти, наприклад, для клієнта Python, а не для чат-клієнтів. Тоді кожен результат інструмента також містить свою відповідь у вигляді даних, у `structuredContent` MCP:
 
 ```json
 {"result": <the reply as JSON, or its text when the reply is a message>, "notes": ["<a notice>", "<the selection>"]}
 ```
 
-`result` is read from the first text block, the one the tool itself returns; `notes` holds the
-text blocks the server adds after it and is left out when there are none. An image result keeps
-its image block, and its text block is the `result`. An error keeps `isError: true`, and keys an
-error already carries (`panel_error`, `plugin_error`) stay. The text blocks are unchanged, so the
-same tools, current and future, reach a program and an agent alike.
+`result` зчитується з першого текстового блоку, який повертає сам інструмент; `notes` містить текстові блоки, які сервер додає після нього, і пропускається, якщо їх немає. Результат із зображенням зберігає свій блок зображення, а його текстовий блок стає `result`. Помилка зберігає `isError: true`, а ключі, які помилка вже містить (`panel_error`, `plugin_error`), залишаються. Текстові блоки залишаються незмінними, тому ті самі інструменти, як поточні, так і майбутні, надходять до програми та агента в однаковому вигляді.
 
-It is off by default, and only the command line turns it on: some chat clients show the model both
-the text and the structured copy, which would double what it reads.
+За замовчуванням цю функцію вимкнено, і вона вмикається лише через командний рядок: деякі чат-клієнти показують моделі як текст, так і структуровану копію, що подвоїло б обсяг прочитаного нею.
 
-### Desktop app management
+<a id="desktop-app-management"></a>
 
-External MCP clients connected to the desktop app can also use:
+### Керування десктопним застосунком
 
-- `documents {}` lists tabs. `action: "switch"` selects `index`; `"close"` closes it
-  (the active tab if omitted); `"new"` opens an empty design.
-- `quit_app {}` exits cleanly, avoiding crash recovery on the next launch.
-- `preferences {}` reads the display and unit preferences: `default_units`, `theme`, `language`, `up_axis`, `ui_scale`, `zoom_to_cursor`, `smooth_wheel_zoom` and `show_frame_rate`. Named keys set them and return the updated values.
-- `agent_cursor {}` reads cursor settings; `show`, `speed` (1–5 or `"instant"`), and `follow_camera` change them.
+Зовнішні клієнти MCP, підключені до десктопного застосунку, також можуть використовувати:
 
-Several clients can share one window, each through its own `solidcraft-cli mcp` process. After a
-client makes a design with `new_design` and `new_tab: true` (or `file.new` with `new_tab: true`
-through `execute` or `call_command`), or shows one with `document.activate`, that tab is its own.
-A call to a tool that takes `document` and names none (`execute`, `batch`, `save`, `export`,
-`inspect_design` and the others that list it) then acts on that tab, not on a tab that another
-client or the person showed since. When that tab has been closed, such a call is refused and says
-so; it does not act on another design. Naming `document` targets that tab, as before.
+- `documents {}` виводить список вкладок. `action: "switch"` вибирає `index`; `"close"` закриває її (активну вкладку, якщо пропущено); `"new"` відкриває порожній проєкт.
+- `quit_app {}` виконує чистий вихід, уникаючи відновлення після збою під час наступного запуску.
+- `preferences {}` зчитує налаштування відображення та одиниці вимірювання: `default_units`, `theme`, `language`, `up_axis`, `ui_scale`, `zoom_to_cursor`, `smooth_wheel_zoom` та `show_frame_rate`. Іменовані ключі встановлюють їх і повертають оновлені значення.
+- `agent_cursor {}` зчитує налаштування курсора; `show`, `speed` (1–5 або `"instant"`) та `follow_camera` змінюють їх.
 
-Until then, and after any other change of tab or of the design shown (`open`, `documents` `new` or
-`switch`, `view.next_tab`, `new_design` without `new_tab`, Edit in Place, a `batch` with such a
-step, a call that failed or is still running), its calls act on the tab shown, as before. So do
-`screenshot` and `compare_picture` without `document` (they show the window) and resources. Clients
-of one HTTP server (`--http`) share its session, so none has a tab of its own: their calls act on
-the tab shown.
+Кілька клієнтів можуть спільно використовувати одне вікно, кожен через власний процес `solidcraft-cli mcp`. Після того, як клієнт створює проєкт за допомогою `new_design` та `new_tab: true` (або `file.new` з `new_tab: true` через `execute` чи `call_command`), або показує його за допомогою `document.activate`, ця вкладка стає його власною. Виклик інструмента, який приймає `document` і не вказує жодного (`execute`, `batch`, `save`, `export`, `inspect_design` та інші, що містять його у списку), тоді діє на цю вкладку, а не на ту, яку згодом показав інший клієнт або користувач. Коли цю вкладку закрито, такий виклик відхиляється з відповідним повідомленням; він не діє на інший проєкт. Вказування `document` націлюється на цю вкладку, як і раніше.
 
-Closing or quitting with unsaved changes is refused and names the designs unless `force: true`
-explicitly discards them, including their recovery copies. These calls never open dialogs.
-`preferences` refuses every other key before changing any settings, so an AI client cannot change plugin access, graphics, file limits, signing or file paths, or use the interactive `open`, `button` and `stand_up` actions.
-Headless servers return an error
-saying they need the desktop app. Confined clients cannot start persistent `theme_follow` reads; use inline `theme_import` instead. These tools cannot be used as `batch` steps or wrapped in
-`execute`. The in-app Assistant does not offer them: its permission gate excludes app management.
+До того моменту, а також після будь-якої іншої зміни вкладки або показаного проєкту (`open`, `documents` `new` або `switch`, `view.next_tab`, `new_design` без `new_tab`, Редагування за місцем (**Edit in Place**), `batch` із таким кроком, виклик, який завершився помилкою або ще виконується), його виклики діють на показану вкладку, як і раніше. Те саме стосується `screenshot` та `compare_picture` без `document` (вони показують вікно) та ресурсів. Клієнти одного HTTP-сервера (`--http`) ділять його сеанс, тому жоден з них не має власної вкладки: їхні виклики діють на показану вкладку.
 
-### Delegating to the per-tab Assistant
+Закриття або вихід із незбереженими змінами відхиляється із зазначенням назв проєктів, якщо тільки `force: true` явно не відкидає їх, включно з їхніми копіями для відновлення. Ці виклики ніколи не відкривають діалогові вікна. `preferences` відхиляє будь-який інший ключ перед зміною будь-яких налаштувань, тому ШІ-клієнт не може змінити доступ до плагінів, графіку, ліміти файлів, підписування чи шляхи до файлів, або використовувати інтерактивні дії `open`, `button` та `stand_up`. Headless-сервери повертають помилку, повідомляючи, що їм потрібен десктопний застосунок. Ізольовані клієнти не можуть запускати постійні зчитування `theme_follow`; натомість використовуйте вбудований `theme_import`. Ці інструменти не можна використовувати як кроки `batch` або обгортати в `execute`. Вбудований у застосунок Асистент (**Assistant**) не пропонує їх: його шлюз дозволів виключає керування застосунком.
 
-A harness can hand small local CAD work to the desktop app's built-in Assistant (one conversation
-per design tab) and read back what it did. Six tools, for external clients connected to the
-desktop app only:
+<a id="delegating-to-the-per-tab-assistant"></a>
 
-- `assistant_list {}` lists the tabs this client may use, each with `document` (the design's id),
-  `tab_id`, `title`, `path`, `active`, `connected`, `running`, `queued`, `waiting_approvals_count`,
-  `revision` and `shared_session`. A tab whose design lies outside the server's folders
-  (`--allow-path`) is not listed.
-- `assistant_read {document?, since?, limit?, summary_only?, include_model_summary?}` returns the
-  tab's state, a page of its transcript (`items` with their monotonic `index`; `next` is the
-  `since` of the next page; `truncated` is true when items ahead of `since` were evicted from the
-  transcript buffer; without `since` the newest `limit`), `changes` (the summary of each turn's
-  changes), `waiting_approvals`, `failures` (failed tool calls and error notices, with `command`,
-  `params`, `error`, `document_id` and `revision`) and `feature_errors` (the features that fail to
-  build now). Pass `summary_only: true` to return only the latest assistant reply, error notices
-  and pending approvals in `items` (skipping intermediate tool-call noise). Pass
-  `include_model_summary: true` to include a compact `model` snapshot (`document_revision`,
-  `bodies_count`, `features_count`, `failed_features`). `document` is a document id, tab id, path
-  or title; the active tab when left out.
-- `assistant_send {prompt, document?}` sends a prompt as if it had been typed in that tab's
-  Assistant: it starts at once when the Assistant is ready, queues behind a running turn, and starts
-  the agent first when it is not running. It returns at once with a `status`; wait for completion
-  with `assistant_wait` or read the outcome with `assistant_read`. A lost reply is never sent again
-  by the server, so read the conversation before sending twice.
-- `assistant_stop {document?}` stops the running turn, as the Stop button does. A lost reply is
-  never sent again by the server so a stale stop cannot cancel a later turn.
-- `assistant_reset {document?, agent?}` stops any running turn, declines pending approvals and
-  clears the tab's conversation to a fresh zero-context session (leaving the person's unsent
-  composer draft and the design geometry/undo history untouched), and optionally switches the tab's
-  agent profile by id or display name (refusing unknown names with the available list). A lost
-  reply is never sent again by the server.
+### Делегування Асистенту для кожної вкладки
+
+Обв’язка може доручати невеликі локальні завдання CAD вбудованому Асистенту десктопного застосунку (одна розмова на вкладку проєкту) і зчитувати результати його роботи. Доступні шість інструментів, лише для зовнішніх клієнтів, підключених до десктопного застосунку:
+
+- `assistant_list {}` виводить список вкладок, які може використовувати цей клієнт, кожна з яких містить `document` (ідентифікатор проєкту), `tab_id`, `title`, `path`, `active`, `connected`, `running`, `queued`, `waiting_approvals_count`, `revision` та `shared_session`. Вкладка, проєкт якої знаходиться поза межами тек сервера (`--allow-path`), не відображається у списку.
+- `assistant_read {document?, since?, limit?, summary_only?, include_model_summary?}` повертає стан вкладки, сторінку її транскрипту (`items` з їхнім монотонним `index`; `next` — це `since` наступної сторінки; `truncated` має значення true, коли елементи перед `since` були витіснені з буфера транскрипту; без `since` повертаються найновіші `limit`), `changes` (зведення змін кожного ходу), `waiting_approvals`, `failures` (невдалі виклики інструментів та повідомлення про помилки, з `command`, `params`, `error`, `document_id` та `revision`) і `feature_errors` (елементи побудови, які зараз не вдається побудувати). Передайте `summary_only: true`, щоб повернути лише останню відповідь асистента, повідомлення про помилки та очікувані схвалення в `items` (пропускаючи проміжний шум від викликів інструментів). Передайте `include_model_summary: true`, щоб включити компактний знімок `model` (`document_revision`, `bodies_count`, `features_count`, `failed_features`). `document` — це ідентифікатор документа, ідентифікатор вкладки, шлях або заголовок; якщо пропущено, використовується активна вкладка.
+- `assistant_send {prompt, document?}` надсилає запит так, ніби його ввели в Асистенті цієї вкладки: він запускається відразу, коли Асистент готовий, стає в чергу за поточним ходом і спершу запускає агента, якщо той не працює. Він одразу повертає `status`; дочекайтеся завершення за допомогою `assistant_wait` або прочитайте результат за допомогою `assistant_read`. Втрачена відповідь ніколи не надсилається сервером повторно, тому прочитайте розмову, перш ніж надсилати запит двічі.
+- `assistant_stop {document?}` зупиняє поточний хід, як це робить кнопка «Зупинити» (**Stop**). Втрачена відповідь ніколи не надсилається сервером повторно, тому застаріла зупинка не може скасувати пізніший хід.
+- `assistant_reset {document?, agent?}` зупиняє будь-який поточний хід, відхиляє очікувані схвалення та очищає розмову на вкладці до нової сесії з нульовим контекстом (залишаючи недоторканими невідправлену чернетку користувача та геометрію проєкту / історію скасувань), а також за бажанням перемикає профіль агента вкладки за ідентифікатором або відображуваним іменем (відхиляючи невідомі імена за допомогою списку доступних). Втрачена відповідь ніколи не надсилається сервером повторно.
 - `assistant_wait {document?, documents?, since?, timeout_ms?, limit?, summary_only?, include_model_summary?}`
-  waits without polling until the watched Assistant tab(s) settle (idle, failed, exited, sign-in
-  required, or paused awaiting approval), emit items past `since`, close, or `timeout_ms` elapses
-  (0 to 120000 ms, default 30000). Single-tab returns the `assistant_read` snapshot (automatically
-  including `model` when settled, or whenever `include_model_summary: true`) plus `timed_out`,
-  `closed` and `awaiting_approval`; multi-tab (`documents`, 1 to 64 tabs, mutually exclusive with
-  `document` and `since`) returns `{timed_out, shared_session, tabs}` as soon as any watched tab
-  settles, asks for approval or closes.
+  чекає без опитування, доки відстежувані вкладки Асистента не стабілізуються (перейдуть у стан очікування, завершаться з помилкою, вийдуть, вимагатимуть входу або призупиняться в очікуванні схвалення), не видадуть елементи після `since`, не закриються, або не мине час `timeout_ms` (від 0 до 120000 мс, за замовчуванням 30000). Для однієї вкладки повертається знімок `assistant_read` (який автоматично включає `model` після стабілізації, або коли `include_model_summary: true`), а також `timed_out`, `closed` та `awaiting_approval`; для кількох вкладок (`documents`, від 1 до 64 вкладок, взаємовиключно з `document` та `since`) повертається `{timed_out, shared_session, tabs}`, щойно будь-яка з відстежуваних вкладок стабілізується, попросить схвалення або закриється.
 
-`assistant_read` returns the conversation as the Assistant had it, including its tool inputs and
-outputs, which may name files the Assistant reached with its own permissions rather than this
-client's folders; only tabs outside the client's folders are filtered, not what a visible tab's
-history says.
+`assistant_read` повертає розмову в тому вигляді, в якому її бачив Асистент, включно з вхідними та вихідними даними його інструментів, які можуть містити імена файлів, до яких Асистент отримав доступ із власними дозволами, а не з теками цього клієнта; фільтруються лише вкладки поза теками клієнта, але не те, що міститься в історії видимої вкладки.
 
-Approvals stay with the person: there is no tool to answer an Assistant's question, and what the
-Assistant's permission mode (Ask, Edits or All, or the organization's policy) asks about waits in
-the window. Sending leaves the person's message box, picks and attachments alone, and is refused
-while they have messages waiting in that Assistant, while it needs a sign-in, and for a tab other
-than the active one when Preferences › Keep one chat across design tabs is on. The tools are not
-offered to the in-app Assistant, which cannot prompt itself, and are not `batch` steps.
-Headless servers return an error saying they need the desktop app.
+Схвалення залишаються за людиною: немає інструменту, щоб відповісти на запитання Асистента, і те, про що запитує режим дозволів Асистента (Запитувати (**Ask**), Редагування (**Edits**) або Всі (**All**), чи політика організації), чекає у вікні. Надсилання не чіпає поле введення повідомлень користувача, його виділення та вкладення, і відхиляється, поки в цьому Асистенті є повідомлення, що очікують на відповідь, поки потрібен вхід у систему, а також для вкладки, відмінної від активної, коли ввімкнено Налаштування › Зберігати один чат для всіх вкладок проєкту (**Preferences › Keep one chat across design tabs**). Ці інструменти не пропонуються вбудованому в застосунок Асистенту, який не може надсилати запити сам собі, і не є кроками `batch`. Безголові сервери повертають помилку, повідомляючи, що їм потрібен десктопний застосунок.
 
-### Tool annotations
+<a id="tool-annotations"></a>
 
-Each tool says what it may do, for clients that ask before running tools (or auto-approve on
-these hints). `list_commands`, `describe_command`, `find_commands`, `inspect_design`, `measure`, `body_topology`,
-`skill_reference`, `crash_reports`, `assistant_list`, `assistant_read`, `assistant_wait`, `pending` and `running` are read-only. `assistant_send`, `assistant_stop` and `assistant_reset`
-change the app (not read-only, not destructive). `set_parameter`, `undo` and `redo`
-change the design undoably, and so does `check_parameters` (it changes the design and puts it back:
-not read-only, not destructive). `new_design` replaces it (destructive). `documents` and `quit_app` are also destructive because forced closes can discard unsaved work.
-`preferences` and `agent_cursor` change app settings (not read-only, not destructive). `execute`, `call_command`, `batch`, `open`, `save`, `export`,
-`screenshot` (whose `path` writes a file) and `compare_picture` (which reads the reference picture) can read,
-write, overwrite or delete files: they are
-not read-only, `destructiveHint` and `openWorldHint` are true.
+### Анотації інструментів
 
-`cancel` changes the design only by keeping a change from landing; it touches no files.
+Кожен інструмент повідомляє, що він може робити, для клієнтів, які запитують перед запуском інструментів (або автоматично схвалюють на основі цих підказок). `list_commands`, `describe_command`, `find_commands`, `inspect_design`, `measure`, `body_topology`,
+`skill_reference`, `crash_reports`, `assistant_list`, `assistant_read`, `assistant_wait`, `pending` та `running` доступні лише для читання. `assistant_send`, `assistant_stop` та `assistant_reset`
+змінюють застосунок (не лише для читання, не деструктивні). `set_parameter`, `undo` та `redo`
+змінюють проєкт із можливістю скасування, так само як і `check_parameters` (він змінює проєкт і повертає його назад: не лише для читання, не деструктивний). `new_design` замінює його (деструктивний). `documents` та `quit_app` також є деструктивними, оскільки примусове закриття може призвести до втрати незбереженої роботи.
+`preferences` та `agent_cursor` змінюють налаштування застосунку (не лише для читання, не деструктивні). `execute`, `call_command`, `batch`, `open`, `save`, `export`,
+`screenshot` (чий `path` записує файл) та `compare_picture` (який читає еталонне зображення) можуть читати,
+записувати, перезаписувати або видаляти файли: вони
+не є доступними лише для читання, `destructiveHint` та `openWorldHint` мають значення true.
 
-### Client configuration
+`cancel` змінює проєкт лише тим, що запобігає застосуванню зміни; він не зачіпає жодних файлів.
 
-`solidcraft-cli` is on `PATH` after every package install: the Windows installer adds its folder, the deb, rpm and FreeBSD packages install it in `/usr/bin`, the Homebrew cask links it, the AppImage writes a small `solidcraft-cli` launcher into `~/.local/bin` on its first run (also the command SolidCraft and `mcp setup` put into your AI apps when they run from the AppImage; without that launcher they change nothing there), and the macOS app links it into `/opt/homebrew/bin` or `/usr/local/bin` when it starts (Help > Install solidcraft-cli command does it with an administrator prompt when those are not writable). Two packages keep it out of `PATH` by design: Snap exposes it as `solidcraft.cli`, and Flatpak runs it as `flatpak run --command=solidcraft-cli io.tangencylabs.solidcraft`; use those as the client's `command` (with `mcp` as the arguments).
+<a id="client-configuration"></a>
 
-#### The CLI in each package
+### Конфігурація клієнта
 
-There is one program. The SolidCraft app is also the command-line tool: started with `--cli`
-first (`solidcraft --cli mcp`, `SolidCraft --cli run …` on macOS) it runs the CLI with no window and no
-graphics. Each package ships `solidcraft-cli` beside the app as a small launcher that starts the app
-that way, with the same arguments, input, output and exit code, so `solidcraft-cli mcp` and every
-existing setup keep working:
+`solidcraft-cli` знаходиться в `PATH` після встановлення будь-якого пакунка: інсталятор Windows додає його теку, пакунки deb, rpm та FreeBSD встановлюють його в `/usr/bin`, Homebrew cask створює на нього посилання, AppImage записує невеликий лаунчер `solidcraft-cli` в `~/.local/bin` під час першого запуску (також команда SolidCraft і `mcp setup` додають його у ваші ШІ-застосунки, коли вони запускаються з AppImage; без цього лаунчера вони там нічого не змінюють), а застосунок для macOS створює на нього посилання в `/opt/homebrew/bin` або `/usr/local/bin` під час запуску (команда Довідка > Встановити solidcraft-cli (**Help > Install solidcraft-cli**) робить це із запитом прав адміністратора, якщо ці теки недоступні для запису). Два пакунки навмисно не додають його до `PATH`: Snap надає його як `solidcraft.cli`, а Flatpak запускає його як `flatpak run --command=solidcraft-cli io.tangencylabs.solidcraft`; використовуйте їх як `command` клієнта (з `mcp` у якості аргументів).
 
-| Package | `solidcraft-cli` |
+<a id="the-cli-in-each-package"></a>
+
+#### CLI у кожному пакеті
+
+Програма лише одна. Застосунок SolidCraft також є інструментом командного рядка: якщо запустити його з прапорцем `--cli` на початку (`solidcraft --cli mcp`, `SolidCraft --cli run …` на macOS), він запустить CLI без вікна та графіки. Кожен пакет постачає `solidcraft-cli` поруч із застосунком як невеликий лаунчер, який запускає застосунок саме в такий спосіб, з тими самими аргументами, вводом, виводом і кодом завершення, тому `solidcraft-cli mcp` та всі наявні налаштування продовжують працювати:
+
+| Пакет | `solidcraft-cli` |
 | --- | --- |
 | macOS dmg | `SolidCraft.app/Contents/MacOS/solidcraft-cli` |
-| Windows MSI and portable zip | `solidcraft-cli.exe` beside `solidcraft.exe` (the MSI also puts the folder on `PATH`) |
+| Windows MSI та portable zip | `solidcraft-cli.exe` поруч із `solidcraft.exe` (MSI також додає цю теку до `PATH`) |
 | deb, rpm, Arch | `/usr/bin/solidcraft-cli` |
-| AppImage | `usr/bin/solidcraft-cli` inside it, and the `~/.local/bin/solidcraft-cli` wrapper it writes |
-| Linux and FreeBSD tar.gz | `bin/solidcraft-cli` |
+| AppImage | `usr/bin/solidcraft-cli` всередині нього, а також обгортка `~/.local/bin/solidcraft-cli`, яку він створює |
+| Linux та FreeBSD tar.gz | `bin/solidcraft-cli` |
 | Flatpak | `/app/bin/solidcraft-cli` (`flatpak run --command=solidcraft-cli io.tangencylabs.solidcraft`) |
 | Snap | `$SNAP/usr/bin/solidcraft-cli` (`solidcraft.cli`) |
-| Nix | `$out/bin/solidcraft-cli` (the standalone CLI, built beside the app) |
+| Nix | `$out/bin/solidcraft-cli` (автономний CLI, зібраний поруч із застосунком) |
 
-On Windows `solidcraft.exe` is a window program; started with `--cli` from `solidcraft-cli.exe`
-it attaches to that console, Ctrl+C ends it, and it loads none of the window's graphics libraries,
-so it also runs on Windows Server Core. The CLI-only downloads (`solidcraft-cli-<version>-<platform>`)
-hold the standalone CLI with no app, for servers and CI.
+У Windows `solidcraft.exe` — це віконна програма; якщо запустити її з `--cli` через `solidcraft-cli.exe`, вона підключається до цієї консолі, завершується комбінацією Ctrl+C і не завантажує жодних віконних графічних бібліотек, тому вона також працює на Windows Server Core. Завантаження лише для CLI (`solidcraft-cli-<version>-<platform>`) містять автономний CLI без застосунку, призначений для серверів та CI.
 
-Who starts what:
+Хто що запускає:
 
-- **The in-app agent chat** starts the app's own program with `--cli` as its agent's MCP server, so
-  it never looks for a `solidcraft-cli` file. `SOLIDCRAFT_CLI` overrides it.
-- **Help > Connect AI assistants…** and `solidcraft-cli mcp setup` write the `solidcraft-cli`
-  launcher's full path into each assistant's settings, since an assistant starts it later, without
-  the window (from the AppImage, the `~/.local/bin` wrapper, as the AppImage's own folder goes away
-  when it closes).
-- **The Python client** (`uvx solidcraft`) takes `SOLIDCRAFT_CLI`, then its own download, then a
-  `solidcraft-cli` on `PATH` or the installed app's launcher of the same minor version or newer,
-  and downloads the CLI only without one (see [Python API](python-api.md)).
+- **Вбудований чат з агентом** (**The in-app agent chat**) запускає власну програму застосунку з `--cli` як MCP-сервер свого агента, тому він ніколи не шукає файл `solidcraft-cli`. `SOLIDCRAFT_CLI` перевизначає це.
+- **Довідка > Підключити ШІ-асистентів…** (**Help > Connect AI assistants…**) та `solidcraft-cli mcp setup` записують повний шлях до лаунчера `solidcraft-cli` у налаштування кожного асистента, оскільки асистент запускає його пізніше, без вікна (з AppImage — обгортку `~/.local/bin`, оскільки власна тека AppImage зникає після його закриття).
+- **Клієнт Python** (**The Python client**) (`uvx solidcraft`) бере `SOLIDCRAFT_CLI`, потім власне завантаження, потім `solidcraft-cli` у `PATH` або лаунчер встановленого застосунку тієї ж мінорної версії чи новішої, і завантажує лише CLI, якщо його немає (див. [Python API](python-api.md)).
 
-The quickest way: **Help > Connect AI assistants…** in the app. It looks for the assistants
-below each time it opens, shows whether each one has the `solidcraft` server, and has a Connect
-button for each one that does not. For an assistant not in the list it shows the server entry to
-copy into that assistant's MCP settings. From a terminal:
+Найшвидший спосіб: **Довідка > Підключити ШІ-асистентів…** у застосунку. Щоразу під час відкриття він шукає наведених нижче асистентів, показує, чи є в кожного з них сервер `solidcraft`, і має кнопку «Підключити» (**Connect**) для тих, у кого його немає. Для асистентів, яких немає у списку, він показує запис сервера, який потрібно скопіювати в налаштування MCP цього асистента. З термінала:
 
 ```sh
 solidcraft-cli mcp setup            # every client found on this computer
@@ -674,42 +398,28 @@ solidcraft-cli mcp setup --dry-run  # show what it would write, change nothing
 solidcraft-cli mcp setup --client opencode --live
 ```
 
-(`mcp install` is the same.) It adds a `solidcraft` server, using the full path of the
-`solidcraft-cli` that runs it, so nothing has to be on `PATH`. A client counts as installed when its
-configuration folder exists, and no client program is started. Supported:
+(`mcp install` робить те саме.) Ця команда додає сервер `solidcraft`, використовуючи повний шлях до `solidcraft-cli`, який її запускає, тому нічого не потрібно додавати до `PATH`. Клієнт вважається встановленим, якщо існує його тека з налаштуваннями, при цьому жодна клієнтська програма не запускається. Підтримуються:
 
-| `--client` | Configuration file |
+| `--client` | Файл налаштувань |
 | --- | --- |
-| `opencode` | `~/.config/opencode/opencode.json` (or `.jsonc`) |
-| `claude-desktop` | `%APPDATA%\Claude\claude_desktop_config.json`, `~/Library/Application Support/Claude/`, `~/.config/Claude/`, and the Microsoft Store package's folders (`%LOCALAPPDATA%\Packages\Claude_…\LocalCache\Roaming\Claude` and `%LOCALAPPDATA%\Claude-Data\claude_…`) |
-| `claude-code` | `~/.claude.json` (user scope `mcpServers`) |
+| `opencode` | `~/.config/opencode/opencode.json` (або `.jsonc`) |
+| `claude-desktop` | `%APPDATA%\Claude\claude_desktop_config.json`, `~/Library/Application Support/Claude/`, `~/.config/Claude/` та теки пакета з Microsoft Store (`%LOCALAPPDATA%\Packages\Claude_…\LocalCache\Roaming\Claude` і `%LOCALAPPDATA%\Claude-Data\claude_…`) |
+| `claude-code` | `~/.claude.json` (область користувача `mcpServers`) |
 | `cursor` | `~/.cursor/mcp.json` |
-| `codex` | `$CODEX_HOME` or `~/.codex`, `config.toml` (CLI, IDE extension and desktop app) |
+| `codex` | `$CODEX_HOME` або `~/.codex`, `config.toml` (CLI, розширення IDE та десктопний застосунок) |
 | `gemini` | `~/.gemini/settings.json` |
 | `copilot` | `~/.copilot/mcp-config.json` (GitHub Copilot CLI) |
 | `windsurf` | `~/.codeium/windsurf/mcp_config.json` |
-| `zed` | Zed's `settings.json` (`context_servers`) |
-| `vscode` | VS Code's user `mcp.json` |
-| `muse` | `$XDG_CONFIG_HOME/muse/settings.json` or `~/.config/muse/settings.json` (Muse Code; a new file gets `"schema_version": 1`) |
-| `atomcode` | `$ATOMCODE_HOME` or `~/.atomcode`, `mcp.json` ([AtomCode](https://github.com/atomgit-atomcode/atomcode)) |
+| `zed` | `settings.json` у Zed (`context_servers`) |
+| `vscode` | Користувацький `mcp.json` у VS Code |
+| `muse` | `$XDG_CONFIG_HOME/muse/settings.json` або `~/.config/muse/settings.json` (Muse Code; новий файл отримує `"schema_version": 1`) |
+| `atomcode` | `$ATOMCODE_HOME` або `~/.atomcode`, `mcp.json` ([AtomCode](https://github.com/atomgit-atomcode/atomcode)) |
 
-Only the `solidcraft` entries change; everything else in the file (other servers, comments, order)
-stays as it was. Updates replace the file atomically and keep the previous version as `<name>.bak`.
-A failed write leaves the configuration intact. A file that does not parse is left alone.
-Setup also checks for changes since it read the file and refuses a stale edit. This check narrows
-the race with another program writing its settings; it cannot exclude a write after the check.
-After an update moves the program, running setup again only refreshes the path of an entry it wrote.
-An entry you changed (extra arguments, another program) is left as you have it. `--live` also adds `solidcraft-live`, which bridges to the open app (port
-7878, see below). Restart the client afterwards.
+Змінюються лише записи `solidcraft`; усе інше у файлі (інші сервери, коментарі, порядок) залишається як було. Оновлення замінюють файл атомарно та зберігають попередню версію як `<name>.bak`. У разі помилки запису налаштування залишаються недоторканими. Файл, який не вдається розпарсити, ігнорується. Процес налаштування також перевіряє наявність змін із моменту читання файлу та відхиляє застарілі редагування. Ця перевірка звужує вікно стану гонитви (race condition) з іншою програмою, яка записує свої налаштування; вона не може виключити запис після перевірки. Якщо після оновлення програма перемістилася, повторний запуск налаштування лише оновить шлях до запису, який воно створило. Запис, який ви змінили (додаткові аргументи, інша програма), залишається таким, як ви його налаштували. Прапорець `--live` також додає `solidcraft-live`, який створює міст до відкритого застосунку (порт 7878, див. нижче). Після цього перезапустіть клієнт.
 
-SolidCraft also does this by itself: when the app starts it adds the `solidcraft` entry to each
-installed client (and refreshes its path after an update), and says once which clients it
-connected. It leaves alone an entry whose program or arguments you changed. Unticking
-**Preferences > Assistant > Add SolidCraft to AI apps** turns it off, which removes the entries
-that run `solidcraft-cli mcp`. Runs
-with `--control` or `SOLIDCRAFT_CONTROL_PORT` (automation) leave your clients alone.
+SolidCraft також робить це самостійно: під час запуску застосунок додає запис `solidcraft` до кожного встановленого клієнта (і оновлює його шлях після оновлення), а також одноразово повідомляє, які клієнти він підключив. Він не чіпає запис, програму чи аргументи якого ви змінили. Зняття прапорця **Налаштування > Асистент > Додати SolidCraft до ШІ-застосунків** (**Preferences > Assistant > Add SolidCraft to AI apps**) вимикає цю функцію, що видаляє записи, які запускають `solidcraft-cli mcp`. Запуски з `--control` або `SOLIDCRAFT_CONTROL_PORT` (автоматизація) не впливають на ваші клієнти.
 
-To configure a client by hand instead, these are the entries. OpenCode (`opencode.json`):
+Якщо ви хочете налаштувати клієнт вручну, ось потрібні записи. OpenCode (`opencode.json`):
 
 ```json
 {
@@ -719,8 +429,7 @@ To configure a client by hand instead, these are the entries. OpenCode (`opencod
 }
 ```
 
-Claude Code (project `.mcp.json`, or `claude mcp add solidcraft -- solidcraft-cli mcp`; a setup
-added under the previous name keeps working, see the [compatibility notes](https://github.com/bherbruck/solidcraft/blob/main/docs/compatibility.md#mcp)):
+Claude Code (файл проєкту `.mcp.json` або `claude mcp add solidcraft -- solidcraft-cli mcp`; налаштування, додане під попередньою назвою, продовжує працювати, див. [примітки щодо сумісності](https://github.com/bherbruck/solidcraft/blob/main/docs/compatibility.md#mcp)):
 
 ```json
 {
@@ -730,12 +439,10 @@ added under the previous name keeps working, see the [compatibility notes](https
 }
 ```
 
-If a terminal doesn't find `solidcraft-cli` (older Windows installers don't put its folder on
-`PATH`; see below for where it is), give its full path (by default
-`C:\Program Files\SolidCraft\solidcraft-cli.exe`):
+Якщо термінал не знаходить `solidcraft-cli` (старіші інсталятори Windows не додають його теку до `PATH`; де вона знаходиться, див. нижче), вкажіть повний шлях до нього (за замовчуванням `C:\Program Files\SolidCraft\solidcraft-cli.exe`):
 `claude mcp add solidcraft -- "C:\Program Files\SolidCraft\solidcraft-cli.exe" mcp`.
 
-Claude Desktop (`claude_desktop_config.json`), bridged to a running app:
+Claude Desktop (`claude_desktop_config.json`), з мостом до запущеного застосунку:
 
 ```json
 {
@@ -745,12 +452,7 @@ Claude Desktop (`claude_desktop_config.json`), bridged to a running app:
 }
 ```
 
-On Windows the installer puts `solidcraft-cli.exe` next to `solidcraft.exe` in
-`C:\Program Files\SolidCraft` (the portable zip has both too). Give the full path, with each
-backslash doubled in JSON. This configuration declares two servers: `solidcraft` models
-headless (no window; steadier for timings), `solidcraft-live` drives the app you have open, so
-you can watch the agent model. `--allow-path` names a folder where the agent may save and
-export; it must already exist.
+У Windows інсталятор розміщує `solidcraft-cli.exe` поруч із `solidcraft.exe` у `C:\Program Files\SolidCraft` (portable zip також містить обидва файли). Вкажіть повний шлях, подвоюючи кожен зворотний скіш у JSON. Ця конфігурація оголошує два сервери: `solidcraft` моделює в автономному режимі (без вікна; стабільніше для таймінгів), `solidcraft-live` керує відкритим застосунком, щоб ви могли спостерігати за моделюванням агента. `--allow-path` вказує теку, де агент може зберігати та експортувати файли; вона вже має існувати.
 
 ```json
 {
@@ -767,227 +469,146 @@ export; it must already exist.
 }
 ```
 
-Start the app with its control channel for `solidcraft-live`, from PowerShell:
-`& "C:\Program Files\SolidCraft\solidcraft.exe" --control 7878`, or once for every launch:
+Запустіть застосунок із його каналом керування для `solidcraft-live` через PowerShell:
+`& "C:\Program Files\SolidCraft\solidcraft.exe" --control 7878`, або один раз для кожного запуску:
 `setx SOLIDCRAFT_CONTROL_PORT 7878`.
 
-Open `claude_desktop_config.json` with Claude Desktop's **Settings > Developer > Edit Config**
-rather than by its path: the Microsoft Store (MSIX) build of Claude Desktop can keep its data in
-its own folders (`%LOCALAPPDATA%\Claude-Data\claude_…`, or in older versions
-`%LOCALAPPDATA%\Packages\…\LocalCache\Roaming\Claude`) instead of `%APPDATA%\Claude`, and Edit
-Config opens the file the app actually reads. `mcp setup` writes to each of these that exists.
-Quit Claude Desktop completely (from the notification area) and start it again to load the servers.
+Відкривайте `claude_desktop_config.json` через **Налаштування > Розробник > Редагувати конфігурацію** (**Settings > Developer > Edit Config**) у Claude Desktop, а не за його шляхом: збірка Claude Desktop з Microsoft Store (MSIX) може зберігати свої дані у власних теках (`%LOCALAPPDATA%\Claude-Data\claude_…`, або у старіших версіях `%LOCALAPPDATA%\Packages\…\LocalCache\Roaming\Claude`) замість `%APPDATA%\Claude`, і «Редагувати конфігурацію» відкриває саме той файл, який застосунок фактично читає. `mcp setup` записує в кожну з цих тек, якщо вона існує. Повністю закрийте Claude Desktop (з області сповіщень) і запустіть його знову, щоб завантажити сервери.
 
-### Agent skills
+<a id="agent-skills"></a>
 
-[`skills/`](https://github.com/bherbruck/solidcraft/tree/main/skills) holds six [Agent Skills](https://agentskills.io) for agents that model through this server:
-- `solidcraft-modeling` covers building a new part.
-- `solidcraft-sheetmetal` covers sheet-metal parts: base, edge and contour flanges, segments, hems, fold/unfold, flat patterns, DXF export, and bend tables.
-- `solidcraft-editing` covers changing an existing design.
-- `solidcraft-checking` adds checks for errors SolidCraft does not report, regression tests and porting, next to the other two.
-- `solidcraft-mechanisms` covers assemblies: joints placed by world coordinates, motion links, closed loops such as actuators, contact sets and motion studies, checked against analytic values.
-- `solidcraft-reporting` turns a problem the user hit into a bug report: it reproduces it in a fresh design, shrinks it to a minimal command script, checks the numbers with `measure` and a screenshot, and searches existing issues first.
+### Навички агента
 
-They cover the workflow, the command shapes, how to verify with `measure`, and the known traps. With them an agent builds a part in a few `batch` calls and reads far less output. To install them for Claude Code, copy the folders into `~/.claude/skills/`; [skills/README.md](https://github.com/bherbruck/solidcraft/blob/main/skills/README.md) has the details.
+[`skills/`](https://github.com/bherbruck/solidcraft/tree/main/skills) містить шість [навичок агента](https://agentskills.io) для агентів, які створюють моделі через цей сервер:
+- `solidcraft-modeling` охоплює створення нової деталі.
+- `solidcraft-sheetmetal` охоплює деталі з листового металу: базові, крайові та контурні відбортовки, сегменти, підгини, згинання/розгинання, розгортки, експорт у DXF та таблиці згинів.
+- `solidcraft-editing` охоплює зміну наявного проєкту.
+- `solidcraft-checking` додає перевірки на помилки, про які SolidCraft не повідомляє, регресійні тести та портування, на додаток до двох інших.
+- `solidcraft-mechanisms` охоплює збірки: з’єднання, розміщені за світовими координатами, зв’язки руху, замкнені контури (наприклад, актуатори), набори контактів та дослідження руху, що перевіряються за аналітичними значеннями.
+- `solidcraft-reporting` перетворює проблему, з якою зіткнувся користувач, на звіт про помилку: відтворює її в новому проєкті, зводить до мінімального скрипта команд, перевіряє числа за допомогою `measure` та знімка екрана, а також спершу шукає серед наявних проблем.
 
-The `skill_reference` tool returns all six skills from the copies built into SolidCraft, so an agent without file access can follow them: `{"skill": "solidcraft-modeling"}` returns its `reference.md` (or `SKILL.md` for skills without `reference.md`). `solidcraft-modeling`, `solidcraft-mechanisms`, and `solidcraft-sheetmetal` include `reference.md`, `solidcraft-checking` includes `reference/porting.md`, `solidcraft-reporting` includes `reference/report-template.md`, and every skill includes `SKILL.md` (editing uses modeling's reference). It never reads a path from disk, and an unknown skill or file is refused with the available choices. An agent that drives `solidcraft-cli` from a shell, with no MCP session, reads the same copies with `solidcraft-cli skill`: alone it lists the skills, and `solidcraft-cli skill solidcraft-modeling reference.md` prints one file. SolidCraft's own chat turns the agent's file tools off, so this is how its agent reads the skills there. The instructions the server sends at `initialize` point agents at `skill_reference` first, then say how to plan the numbers, build in a few `batch` calls and verify each stage with `measure`; the same pointer is in the system note SolidCraft's own chat gives its agent.
+Вони охоплюють робочий процес, формати команд, способи перевірки за допомогою `measure` та відомі підводні камені. З ними агент створює деталь за кілька викликів `batch` і читає значно менше виводу. Щоб установити їх для Claude Code, скопіюйте папки в `~/.claude/skills/`; деталі описані в [skills/README.md](https://github.com/bherbruck/solidcraft/blob/main/skills/README.md).
 
-## Quoted booleans
+Інструмент `skill_reference` повертає всі шість навичок із копій, вбудованих у SolidCraft, тому агент без доступу до файлів може керуватися ними: `{"skill": "solidcraft-modeling"}` повертає його `reference.md` (або `SKILL.md` для навичок без `reference.md`). `solidcraft-modeling`, `solidcraft-mechanisms` та `solidcraft-sheetmetal` включають `reference.md`, `solidcraft-checking` включає `reference/porting.md`, `solidcraft-reporting` включає `reference/report-template.md`, і кожна навичка включає `SKILL.md` (редагування використовує довідник з моделювання). Він ніколи не зчитує шлях із диска, а невідома навичка або файл відхиляється із пропозицією доступних варіантів. Агент, який керує `solidcraft-cli` з оболонки, без сесії MCP, читає ті самі копії за допомогою `solidcraft-cli skill`: сама по собі команда виводить список навичок, а `solidcraft-cli skill solidcraft-modeling reference.md` друкує один файл. Власний чат SolidCraft вимикає файлові інструменти агента, тому саме так його агент читає навички в ньому. Інструкції, які сервер надсилає під час `initialize`, спершу спрямовують агентів до `skill_reference`, а потім пояснюють, як планувати числові значення, будувати модель за кілька викликів `batch` і перевіряти кожен етап за допомогою `measure`; така сама вказівка є в системній нотатці, яку власний чат SolidCraft надає своєму агенту.
 
-Some models write a boolean as text. Every tool argument that takes `true` or `false`, also one that takes a keyword as well (`timeline`, `bodies`, `joints`), reads the text `"true"` or `"false"` as the boolean, in any case and with spaces around it, in a tool's own call, with [compact output](#compact-output) and in the `params` of a `batch` step that names a tool. Nothing else is read as one: `"yes"`, `"1"` or the number `1` in a flag is refused with what it got and a call that works (``` `measure` must be true or false (got string "yes"); example: {"measure": false} ```), never taken as the default. The `params` of an engine command (`execute`, `call_command`, an engine-command step) go to the command as they are.
+<a id="quoted-booleans"></a>
 
-## Tools
+## Логічні значення в лапках
 
-| Tool | Arguments | What it does |
+Деякі моделі записують логічне значення як текст. Кожен аргумент інструмента, який приймає `true` або `false`, а також той, що додатково приймає ключове слово (`timeline`, `bodies`, `joints`), зчитує текст `"true"` або `"false"` як логічне значення (у будь-якому регістрі та з пробілами навколо нього) у власному виклику інструмента, з [компактним виводом](#compact-output) та в `params` кроку `batch`, який вказує інструмент. Ніщо інше не зчитується як логічне значення: `"yes"`, `"1"` або число `1` у прапорці відхиляється із зазначенням отриманого значення та прикладом робочого виклику (``` `measure` must be true or false (got string "yes"); example: {"measure": false} ```), і ніколи не приймається як значення за замовчуванням. Параметри `params` команди рушія (`execute`, `call_command`, крок команди рушія) передаються до команди в незмінному вигляді.
+
+<a id="tools"></a>
+
+## Інструменти (Tools)
+
+| Інструмент | Аргументи | Що він робить |
 |---|---|---|
-| `version` | none | The SolidCraft build answering the call: `{version, commit, mode}`. Connected sessions report the app's version and commit with `mode: "app"`; headless sessions report their own build with `mode: "headless"`. `commit` is `"unknown"` when unavailable, including builds without Git. This reads metadata without opening Help or returning diagnostics. Call it on its own, outside a batch. |
-| `list_commands` | `filter?`, `prefix?`, `panel?`, `compact?`, `fields?`, `limit?`, `offset?` | The command catalog: id, label, tab/panel, shortcut, parameter docs, enabled now. `filter` matches id, label, tab and panel. `prefix` keeps the ids that start with it (`"sketch."`) and `panel` the commands of one whole toolbar panel or tab (`"Modify"`), both ignoring case. `compact: true` keeps only `id` and `label` of each entry; `fields` keeps the keys it lists instead. `limit` and `offset` page the matches, and the reply becomes `{commands, total, offset, next_offset}` (`next_offset` is null on the last page). With none of these the reply defaults to a compact id-only list (`[{id}, ...]`, about 37 KB); pass `compact: false` for the full unfiltered catalog (about 1 MB). |
-| `describe_command` | `id`, `schemas?` (default false) | One command's parameter docs (`params`) and, for commands with a typed contract, a compact typed `input` signature and `types` map by default. Pass `schemas: true` for the full JSON Schemas (2020-12) of `input` and `output` (the same as `execute` `engine.describe {command}`). |
-| `find_commands` | `query`, `limit?` (default 5, at most 25), `detail?`, `fields?` (`id`, `label`, `planned`, `input`, `types`, `doc`) | The commands that best match the query's words, each with its parameters as a short signature (see [Core tools](#core-tools)). Use `describe_command` when you already know the exact command id. |
-| `call_command` | `id`, `params?`, `delta?` (default false, true in [step mode](#step-mode)), `wait_s?` (with `render.status`: seconds to wait), `screenshot?`, `auto_rollback?` (both false by default, true in [Conjure mode](#conjure-mode)) | Run any command, its params checked against its schema first; a mismatch is refused naming the field and nothing runs. `delta` as for `execute`. |
-| `execute` | `command`, `params?`, `verbose?` (default true), `expect?`, `delta?` (default false, true in [step mode](#step-mode)), `screenshot?`, `auto_rollback?` (both false by default, true in [Conjure mode](#conjure-mode)) | Run any command with JSON parameters (`list_commands` shows them). Failures leave the design unchanged. A feature command replies with the feature (`feature`, `name`), every body (`bodies`) and the bodies it created, changed and removed (`created_bodies`, `changed_bodies`, `removed_bodies`). `verbose: false` uses the same compact reply as `batch`. `expect` checks the design after the command, as it does for `batch` (see below). `delta: true` adds what the command did (see **`delta`** below). |
-| `batch` | `commands: [{command, params}]` or `path` (a script file, see below), `rollback?` (default true), `dry_run?` (default false), `report?` (default false), `verbose?` (default true), `timings?`, `profile?`, `coalesce_parameters?` (default false), `expect?`, `delta?` (default false, true in [step mode](#step-mode)), `screenshot?`, `auto_rollback?` (both false by default, true in [Conjure mode](#conjure-mode)) | Run steps in order, stop at the first error and undo the completed steps. The reply names the failing step (`failed.index`, `failed.command`, `failed.error`), every result before it, `rolled_back` (true only when a rollback was asked for and the design is where the batch started: its completed steps were undone, or nothing ran; false when `rollback: false` or when the design could not go back), `undone`, `applied` (the indices of the steps whose changes are in the design) and `not_run` (the steps never sent). Steps can all go through and still leave a feature failing: a `parameters.change` that makes an earlier feature fail goes through and lists the feature only in its own `errors` (#24349). The reply then adds `failing` ([{id, name, type, error, new_feature}]: the features that fail after the batch and did not fail before it, or did not exist), and the tool result is flagged `isError: true` with a first text block that names them, as an unmet `expect` is. The design stays as built (a dry run is rolled back as ever). An app that runs the whole batch in one request names them itself (an app from before this change does not); step by step, the server reads every feature's error (`document.inspect`, nothing measured) before the first step and after the last. A batch with a step that can open, start or switch to another design (`open`, `new_design`, `file.import`, `doc.recover`, a tab change), or a command this server does not know (a newer app's, sent step by step with `rollback: false`), reports no `failing`: the features at its end may belong to another design. With `dry_run: true`, every step runs normally (so `measure`, `inspect.clearance`, `inspect.interference` and other inspection steps see the simulated edits, and `expect` checks the simulated result before rollback) and then all document, model and undo/redo history changes are unconditionally rolled back via `edit.checkpoint` / `edit.restore_checkpoint`, leaving zero undo entry behind and adding `dry_run: true` and `rolled_back: true` to the reply (works both headless and bridged to the desktop app). Disk-writing and external commands (`save`, `export`, `file.save*`, `file.export*`, `file.send_to_slicer`, `file.open_in_easyprint`, `render.start`/`render.export`, `plugin.*`, `parameters.export`/`timeline.export_script`/`assembly.bom` with a `path`, `library.create`, `library.entry.add`/`edit`/`copy`/`remove`, and similar), commands that change the user's stars or library places (`library.entry.favorite`, `appearance.favorite`, `library.places.add`/`remove`/`set`), application layout commands (`panel.*`/`layout.*`), `edit.restore_checkpoint` and `rollback: false` are refused before any step runs. If the checkpoint cannot be restored after a dry run, the call fails loudly with `dry_run: true`, `rolled_back: false` and `restore_error`. Bridged, a dry run sent as one request (no `delta` or step mode, not too long for one request) and without `expect` or `report` asks the app to run the batch on a copy of the design (`engine.batch` with `discard: true`); when the app did (`discarded: true` in its reply), the design was never changed and the checkpoint is dropped rather than restored. A step may name a tool instead of a command, with that tool's arguments as `params`: `set_parameter` (runs `parameters.change`; `value` or `expression`), `list_commands` (`engine.commands`, narrowed by its arguments as the tool narrows it), `describe_command` (`engine.describe`), `execute` (`{command, params}`), `measure` (`summary: true` summarised as the tool summarises it), `compare_picture` (`inspect.compare_picture`, numbers only: no overlay PNG), `inspect_design` (`document.inspect` with its `measure`, `timeline` and `bodies`: each sketch as its counts, not its full contents, and no joints), `undo`, `redo`, `export`, `save`, `open`, `new_design` and `crash_reports`. Such a step's `params` are checked against the tool's schema as the tool's own call checks its arguments (an argument the tool doesn't take, a wrong type, `params` that is not an object), and a step that fails the check fails the batch before anything runs. `screenshot`, `body_topology` (use `model.edges` and `model.faces`), `batch`, `check_parameters`, `pending`, `running` and `skill_reference` can't be steps, nor can `component.edit_in_place` and `component.finish_edit`, however a step names them. Run those two commands on their own. A desktop rollback batch stays within one design tab. It refuses `document.activate`, `view.next_tab`, `view.previous_tab`, `file.import`, `doc.open` (including the `open` tool with or without `new_tab: true`), and `file.new` with `new_tab: true` (including the `new_design` tool) before any steps run. Run these commands separately or use `rollback: false` to keep completed steps. A headless session or an app that receives the whole batch checks for missing or unknown command IDs before the first step (#5853). The MCP server also checks IDs before sending desktop steps one by one with rollback enabled. With `rollback: false` on that path, a command the app does not recognize stops the batch at its turn, and earlier steps stay applied. Parameters that break a command's contract also fail preflight, as `call_command` refuses them: at the default `off`, the server checks every step against its own commands' contracts, bridged too, and sends nothing that breaks one. With `--param-check warn` such steps run and their results get `param_warnings`; with `--param-check strict` they fail preflight here or in an app that checks the batch itself. `verbose: false` keeps the reply small in large designs: feature steps leave out the full body list (`created_bodies`, `changed_bodies`, `removed_bodies` stay) and sketch steps the ids they repeat outside `created`. Bridged to an app that has `engine.batch`, the whole batch is one control request (one frame of the app). Older apps, and apps showing the agent cursor, get the steps one by one. `timings: true` adds `timings: [{index, command, ms}]` for every step run, the failing one included, and `total_ms`. `delta: true` adds a `delta` to the result of every step that keeps an undo step, as `execute` gives it, measured against the step before (see **`delta`** below); with `timings` each row also has `delta_ms`. `profile: true` also adds each step's `profile: {boolean_ms, tessellate_ms, other_ms}`, its time in kernel booleans, in tessellation and the rest. Steps are timed where they run: in the app when bridged (a reading the batch starts with may be answered on a copy beside the app's window: its row gives its time there, and `total_ms` includes it). An app without `engine.batch` is timed step by step, without `profile`. `coalesce_parameters: true` sets each run of consecutive plain parameter edits (`parameters.change` or `set_parameter` with a name and a value, or `changes`) together, so the design rebuilds once per run instead of once per edit. Steps between runs see the design up to date. Each step keeps its own result (`coalesced`: the run's length), and the run is one undo step. The run skips the states between its edits, so an edit refused on its own can go through with the run's later ones. A refused run goes step by step, naming the refused step. `report: true` adds `report` to a reply that went through (with `dry_run: true` too: it is built from the simulated design before the rollback): `bodies` {`before`, `after`, `added`, `removed`, `renamed` ([{from, to, via: feature\|geometry}]), `changed`} where each changed body lists only the figures that moved, as {before, after, delta}: `volume_mm3`, `mass_g`, `area_mm2`, `center_of_mass` (with `distance_mm`), `bbox`, `faces`; `turned_or_mirrored: true` marks a body whose volume, area and face count are unchanged and whose inertia tensor about its centre of mass (`component.properties` of the root) keeps its invariants (trace, sum of principal 2 x 2 minors, determinant; relative 1e-6: a mesh body's tensor comes from its triangles) while the tensor moved clearly (an entry by at least 1e-4 of the trace) or the centre of mass seen from the box's middle changed in the way a turn or mirror of the box onto itself changes it (same box sizes, same offset sizes). Second moments cannot tell a mirror from a turn, and a body symmetric under the turn or mirror is not caught; material moved inside a body (a hole a parameter shifts) is not flagged unless it happens to look like a turn or mirror of the box; a mirrored curved body may tessellate differently, so a flip can be missed, never falsely flagged; a placed copy, whose name is shared, is left unflagged. A name made by another feature is reported as one body removed and one added, not as changed. `features` and `joints` each give `newly_in_error` ([{id, name, type, error, new_feature}] for features, [{kind: conflict\|error, joint, name, why}] for joints), `no_longer_in_error` and `reason_changed` ([{.., before, after}], still in error for another reason); `tolerance`; `changed` (any difference); `unavailable` names a part that could not be read (a missing app stops the reads at the first). Placed copies share the feature ids of the bodies they show, so a rename found `via: feature` can pair a copy with the wrong body, and `via: geometry` may be a body deleted and an identical one created. Volumes, masses and areas are equal within a relative 1e-9 (absolute floor 1e-9), lengths within 1e-9 of the body's largest coordinate. It costs one measure and one `component.properties` of every body before the steps and one after (the second pass is skipped when `document.inspect`'s `revision` did not move), and nothing when `report` is false or absent: the reply is then unchanged. |
-| `run_script` | `source` (TypeScript), `dry_run?` (default false), `rollback?` (default true), `deltas?` (default true), `allow_invalid?` (default false), `report?` (default false), `timeout_ms?` (default 120000, at most 600000) | Code mode ([below](#code-mode-run_script)): one TypeScript script that calls commands as functions (`solid.box({...})`, `cmd(id, {...})`), with its own maths, loops and checks. Each step that can change geometry is listed in `steps` with its script `line`, `command` and `delta`; a step can carry `{expect: {...}}` as its second argument, and `expect({...})` and `check(ok, what)` check anywhere. The run stops at the first wrong step (an uncaught command error, an expectation that does not hold, a step that leaves the design invalid), names it in `failed_step` and `error` (type, message, line, column, `source_line`), and goes back to the checkpoint taken before the script. `dry_run` always goes back and refuses commands that reach files, documents or settings. The reply has `value` (the last expression), `output` (`console.log`), `steps`, `commands` and `reads`. |
+| `version` | немає | Збірка SolidCraft, яка відповідає на виклик: `{version, commit, mode}`. Підключені сеанси повідомляють версію та коміт застосунку з `mode: "app"`; headless-сеанси (без графічного інтерфейсу) повідомляють про власну збірку з `mode: "headless"`. `commit` має значення `"unknown"`, якщо він недоступний, зокрема у збірках без Git. Цей інструмент зчитує метадані, не відкриваючи Довідку (**Help**) і не повертаючи діагностику. Викликай його окремо, поза пакетом (batch). |
+| `list_commands` | `filter?`, `prefix?`, `panel?`, `compact?`, `fields?`, `limit?`, `offset?` | Каталог команд: id, мітка (label), вкладка/панель, сполучення клавіш (shortcut), документація параметрів, чи ввімкнена зараз. `filter` шукає збіги за id, міткою, вкладкою та панеллю. `prefix` залишає id, які починаються з нього (`"sketch."`), а `panel` — команди цілої панелі інструментів (toolbar) або вкладки (`"Modify"`), обидва ігнорують регістр. `compact: true` залишає лише `id` та `label` кожного запису; `fields` залишає ключі, які він перелічує. `limit` та `offset` розбивають результати на сторінки, і відповідь набуває вигляду `{commands, total, offset, next_offset}` (`next_offset` дорівнює null на останній сторінці). Якщо нічого з цього не вказано, відповідь за замовчуванням є компактним списком лише з id (`[{id}, ...]`, близько 37 КБ); передай `compact: false` для отримання повного невідфільтрованого каталогу (близько 1 МБ). |
+| `describe_command` | `id`, `schemas?` (за замовчуванням false) | Документація параметрів однієї команди (`params`) і, за замовчуванням, для команд із типізованим контрактом — компактна типізована сигнатура `input` та мапа `types`. Передай `schemas: true` для отримання повних JSON-схем (2020-12) для `input` та `output` (те саме, що й `execute` `engine.describe {command}`). |
+| `find_commands` | `query`, `limit?` (за замовчуванням 5, щонайбільше 25), `detail?`, `fields?` (`id`, `label`, `planned`, `input`, `types`, `doc`) | Команди, які найкраще відповідають словам запиту, кожна зі своїми параметрами у вигляді короткої сигнатури (див. [Основні інструменти](#core-tools)). Використовуй `describe_command`, коли вже знаєш точний id команди. |
+| `call_command` | `id`, `params?`, `delta?` (за замовчуванням false, true у [покроковому режимі](#step-mode)), `wait_s?` (з `render.status`: секунди для очікування), `screenshot?`, `auto_rollback?` (обидва false за замовчуванням, true у [режимі Conjure](#conjure-mode)) | Запускає будь-яку команду, її параметри спочатку перевіряються за її схемою; у разі невідповідності команда відхиляється із зазначенням поля, і нічого не виконується. `delta` працює так само, як і для `execute`. |
+| `execute` | `command`, `params?`, `verbose?` (за замовчуванням true), `expect?`, `delta?` (за замовчуванням false, true у [покроковому режимі](#step-mode)), `screenshot?`, `auto_rollback?` (обидва false за замовчуванням, true у [режимі Conjure](#conjure-mode)) | Запускає будь-яку команду з параметрами у форматі JSON (`list_commands` показує їх). У разі помилок проєкт залишається без змін. Команда побудови (feature command) відповідає елементом дерева побудови (`feature`, `name`), кожним тілом (`bodies`) і тілами, які вона створила, змінила та видалила (`created_bodies`, `changed_bodies`, `removed_bodies`). `verbose: false` використовує таку саму компактну відповідь, як і `batch`. `expect` перевіряє проєкт після виконання команди, так само як і для `batch` (див. нижче). `delta: true` додає те, що зробила команда (див. **`delta`** нижче). |
+| `batch` | `commands: [{command, params}]` або `path` (файл скрипту, див. нижче), `rollback?` (за замовчуванням true), `dry_run?` (за замовчуванням false), `report?` (за замовчуванням false), `verbose?` (за замовчуванням true), `timings?`, `profile?`, `coalesce_parameters?` (за замовчуванням false), `expect?`, `delta?` (за замовчуванням false, true у [покроковому режимі](#step-mode)), `screenshot?`, `auto_rollback?` (обидва false за замовчуванням, true у [режимі Conjure](#conjure-mode)) | Виконує кроки по черзі, зупиняється на першій помилці та скасовує завершені кроки. Відповідь містить назву кроку, що завершився помилкою (`failed.index`, `failed.command`, `failed.error`), кожен результат перед ним, `rolled_back` (true лише тоді, коли запитувався відкат і проєкт перебуває у стані, з якого почався пакет: його завершені кроки були скасовані, або нічого не виконувалося; false, коли `rollback: false` або коли проєкт не зміг повернутися до попереднього стану), `undone`, `applied` (індекси кроків, зміни яких застосовано в проєкті) та `not_run` (кроки, які ніколи не надсилалися). Усі кроки можуть успішно виконатися, але при цьому залишити елемент дерева побудови з помилкою: `parameters.change`, що спричиняє помилку в попередньому елементі, виконується і вказує цей елемент лише у власних `errors` (#24349). Тоді відповідь додає `failing` ([{id, name, type, error, new_feature}]: елементи, які мають помилку після виконання пакета і не мали її до цього, або не існували), а результат інструмента позначається `isError: true` з першим текстовим блоком, який їх називає, як і у випадку з невиконаним `expect`. Проєкт залишається таким, як побудований (тестовий запуск (dry run) відкочується, як завжди). Застосунок, який виконує весь пакет в одному запиті, називає їх сам (застосунок до цієї зміни цього не робить); крок за кроком сервер зчитує помилку кожного елемента (`document.inspect`, нічого не вимірюється) перед першим кроком і після останнього. Пакет із кроком, який може відкрити, розпочати або перемкнутися на інший проєкт (`open`, `new_design`, `file.import`, `doc.recover`, зміна вкладки), або команда, яку цей сервер не знає (команда новішого застосунку, надіслана крок за кроком з `rollback: false`), не повідомляє про `failing`: елементи наприкінці можуть належати іншому проєкту. З `dry_run: true` кожен крок виконується нормально (тому `measure`, `inspect.clearance`, `inspect.interference` та інші кроки перевірки бачать змодельовані редагування, а `expect` перевіряє змодельований результат перед відкатом), а потім усі зміни документа, моделі та історії скасування/повторення (undo/redo) безумовно відкочуються через `edit.checkpoint` / `edit.restore_checkpoint`, не залишаючи жодного запису про скасування і додаючи `dry_run: true` та `rolled_back: true` до відповіді (працює як у headless-режимі, так і через міст до десктопного застосунку). Запис на диск і зовнішні команди (`save`, `export`, `file.save*`, `file.export*`, `file.send_to_slicer`, `file.open_in_easyprint`, `render.start`/`render.export`, `plugin.*`, `parameters.export`/`timeline.export_script`/`assembly.bom` зі шляхом `path`, `library.create`, `library.entry.add`/`edit`/`copy`/`remove` тощо), команди, що змінюють зірочки користувача або місця в бібліотеці (`library.entry.favorite`, `appearance.favorite`, `library.places.add`/`remove`/`set`), команди компонування застосунку (`panel.*`/`layout.*`), `edit.restore_checkpoint` та `rollback: false` відхиляються до виконання будь-якого кроку. Якщо контрольну точку неможливо відновити після тестового запуску, виклик гучно завершується помилкою з `dry_run: true`, `rolled_back: false` та `restore_error`. Через міст, тестовий запуск, надісланий як один запит (без `delta` або покрокового режиму, не надто довгий для одного запиту) і без `expect` або `report`, просить застосунок виконати пакет на копії проєкту (`engine.batch` з `discard: true`); коли застосунок це зробив (`discarded: true` у його відповіді), проєкт ніколи не змінювався, і контрольна точка відкидається, а не відновлюється. Крок може вказувати інструмент замість команди, з аргументами цього інструмента як `params`: `set_parameter` (виконує `parameters.change`; `value` або `expression`), `list_commands` (`engine.commands`, звужений його аргументами так, як його звужує інструмент), `describe_command` (`engine.describe`), `execute` (`{command, params}`), `measure` (`summary: true` підсумовується так, як це робить інструмент), `compare_picture` (`inspect.compare_picture`, лише числа: без PNG-накладання), `inspect_design` (`document.inspect` з його `measure`, `timeline` та `bodies`: кожен ескіз як його кількості, а не повний вміст, і без з'єднань), `undo`, `redo`, `export`, `save`, `open`, `new_design` та `crash_reports`. `params` такого кроку перевіряються за схемою інструмента так само, як власний виклик інструмента перевіряє свої аргументи (аргумент, який інструмент не приймає, неправильний тип, `params`, що не є об'єктом), і крок, який не проходить перевірку, призводить до помилки пакета до того, як щось виконається. `screenshot`, `body_topology` (використовуй `model.edges` та `model.faces`), `batch`, `check_parameters`, `pending`, `running` та `skill_reference` не можуть бути кроками, так само як і `component.edit_in_place` та `component.finish_edit`, хоч би як крок їх називав. Виконуй ці дві команди окремо. Десктопний пакет із відкатом залишається в межах однієї вкладки проєкту. Він відхиляє `document.activate`, `view.next_tab`, `view.previous_tab`, `file.import`, `doc.open` (включно з інструментом `open` з або без `new_tab: true`) та `file.new` з `new_tab: true` (включно з інструментом `new_design`) до виконання будь-яких кроків. Виконуй ці команди окремо або використовуй `rollback: false`, щоб зберегти завершені кроки. Headless-сеанс або застосунок, який отримує весь пакет, перевіряє наявність відсутніх або невідомих ID команд перед першим кроком (#5853). MCP-сервер також перевіряє ID перед надсиланням десктопних кроків один за одним з увімкненим відкатом. З `rollback: false` на цьому шляху, команда, яку застосунок не розпізнає, зупиняє пакет на своїй черзі, а попередні кроки залишаються застосованими. Параметри, які порушують контракт команди, також не проходять попередню перевірку, оскільки `call_command` їх відхиляє: за замовчуванням `off`, сервер перевіряє кожен крок за контрактами власних команд, зокрема й через міст, і не надсилає нічого, що порушує хоча б один. З `--param-check warn` такі кроки виконуються, а їхні результати отримують `param_warnings`; з `--param-check strict` вони не проходять попередню перевірку тут або в застосунку, який сам перевіряє пакет. `verbose: false` зберігає відповідь невеликою у великих проєктах: кроки елементів дерева побудови пропускають повний список тіл (залишаються `created_bodies`, `changed_bodies`, `removed_bodies`), а кроки ескізів — id, які вони повторюють поза `created`. Через міст до застосунку, який має `engine.batch`, весь пакет є одним запитом керування (один кадр застосунку). Старіші застосунки та застосунки, що показують курсор агента, отримують кроки один за одним. `timings: true` додає `timings: [{index, command, ms}]` для кожного виконаного кроку, включно з тим, що завершився помилкою, та `total_ms`. `delta: true` додає `delta` до результату кожного кроку, який зберігає крок скасування, як це дає `execute`, виміряний відносно попереднього кроку (див. **`delta`** нижче); з `timings` кожен рядок також має `delta_ms`. `profile: true` також додає до кожного кроку `profile: {boolean_ms, tessellate_ms, other_ms}`, його час у булевих операціях ядра, у теселяції та решті. Кроки вимірюються там, де вони виконуються: у застосунку, коли через міст (зчитування, з якого починається пакет, може бути отримано на копії поруч із вікном застосунку: його рядок вказує його час там, і `total_ms` включає його). Застосунок без `engine.batch` вимірюється крок за кроком, без `profile`. `coalesce_parameters: true` об'єднує кожен запуск послідовних простих редагувань параметрів (`parameters.change` або `set_parameter` з іменем і значенням, або `changes`) разом, тому проєкт перебудовується один раз на запуск, а не один раз на редагування. Кроки між запусками бачать проєкт в актуальному стані. Кожен крок зберігає власний результат (`coalesced`: довжина запуску), і запуск є одним кроком скасування. Запуск пропускає стани між своїми редагуваннями, тому редагування, відхилене саме по собі, може пройти з пізнішими редагуваннями запуску. Відхилений запуск виконується крок за кроком, називаючи відхилений крок. `report: true` додає `report` до відповіді, яка пройшла успішно (також з `dry_run: true`: він будується зі змодельованого проєкту перед відкатом): `bodies` {`before`, `after`, `added`, `removed`, `renamed` ([{from, to, via: feature\|geometry}]), `changed`}, де кожне змінене тіло перелічує лише фігури, які перемістилися, як {before, after, delta}: `volume_mm3`, `mass_g`, `area_mm2`, `center_of_mass` (з `distance_mm`), `bbox`, `faces`; `turned_or_mirrored: true` позначає тіло, чий об'єм, площа та кількість граней не змінилися, і чий тензор інерції відносно його центру мас (`component.properties` кореня) зберігає свої інваріанти (слід, сума головних мінорів 2 x 2, визначник; відносна похибка 1e-6: тензор сіткового тіла походить від його трикутників), тоді як тензор явно перемістився (запис принаймні на 1e-4 від сліду) або центр мас, якщо дивитися з середини габаритної коробки, змінився так, як його змінює поворот або дзеркальне відображення коробки на саму себе (ті самі розміри коробки, ті самі розміри зміщення). Другі моменти не можуть відрізнити дзеркальне відображення від повороту, і тіло, симетричне відносно повороту або дзеркального відображення, не фіксується; матеріал, переміщений всередині тіла (отвір, який зміщує параметр), не позначається, якщо він випадково не виглядає як поворот або дзеркальне відображення коробки; дзеркально відображене криволінійне тіло може теселюватися інакше, тому перевертання може бути пропущено, але ніколи не позначається хибно; розміщена копія, чиє ім'я є спільним, залишається непозначеною. Ім'я, створене іншим елементом дерева побудови, повідомляється як одне видалене тіло і одне додане, а не як змінене. `features` та `joints` кожен дає `newly_in_error` ([{id, name, type, error, new_feature}] для елементів, [{kind: conflict\|error, joint, name, why}] для з'єднань), `no_longer_in_error` та `reason_changed` ([{.., before, after}], все ще з помилкою з іншої причини); `tolerance`; `changed` (будь-яка різниця); `unavailable` називає деталь, яку не вдалося прочитати (відсутній застосунок зупиняє зчитування на першій). Розміщені копії мають спільні id елементів дерева побудови тіл, які вони показують, тому перейменування, знайдене `via: feature`, може пов'язати копію з неправильним тілом, а `via: geometry` може бути видаленим тілом і створеним ідентичним. Об'єми, маси та площі рівні в межах відносної похибки 1e-9 (абсолютний мінімум 1e-9), довжини в межах 1e-9 від найбільшої координати тіла. Це коштує одного вимірювання та одного `component.properties` кожного тіла перед кроками та одного після (другий прохід пропускається, коли `revision` у `document.inspect` не змінився), і нічого, коли `report` має значення false або відсутній: тоді відповідь залишається незмінною. |
+| `run_script` | `source` (TypeScript), `dry_run?` (за замовчуванням false), `rollback?` (за замовчуванням true), `deltas?` (за замовчуванням true), `allow_invalid?` (за замовчуванням false), `report?` (за замовчуванням false), `timeout_ms?` (за замовчуванням 120000, щонайбільше 600000) | Режим коду ([нижче](#code-mode-run_script)): один TypeScript-скрипт, який викликає команди як функції (`solid.box({...})`, `cmd(id, {...})`), із власною математикою, циклами та перевірками. Кожен крок, який може змінити геометрію, перелічено в `steps` з його `line` у скрипті, `command` та `delta`; крок може містити `{expect: {...}}` як свій другий аргумент, а `expect({...})` та `check(ok, what)` виконують перевірку будь-де. Виконання зупиняється на першому неправильному кроці (неперехоплена помилка команди, очікування, яке не справджується, крок, який залишає проєкт недійсним), називає його в `failed_step` та `error` (тип, повідомлення, рядок, стовпець, `source_line`) і повертається до контрольної точки, зробленої перед скриптом. `dry_run` завжди повертається назад і відхиляє команди, які звертаються до файлів, документів або налаштувань. Відповідь містить `value` (останній вираз), `output` (`console.log`), `steps`, `commands` та `reads`. |
 
-**Plugin tools.** After the built-in tools, `tools/list` lists every installed, enabled plugin's
-entries as tools named `<plugin>.<entry>`, read afresh at each listing: a command entry with its
-declared inputs as arguments, and an importer as "Open .ext files with Plugin name" with `path`
-and `options`. Each has a `plugin` field (`{id, name, version, entry, kind, effect}`), and the
-plugin's own description reaches the agent between `<plugin-text>` markers, as plugin text. A
-call runs without the plugin's dialogs, under its existing grants, as one undo step; arguments are
-checked as strictly as a command's; a missing grant or a `read` entry's refused import is an error
-naming it, also as `structuredContent.plugin_error`. For revision-aware edits, use
-`execute` with the namespaced command's `expected_design` precondition
-([design revisions](plugins.md#design-revisions-and-notifications)). See [Plugins as tools for
-agents](plugins.md#plugins-as-tools-for-agents).
+**Інструменти плагінів.** Після вбудованих інструментів `tools/list` перелічує пункти кожного встановленого та увімкненого плагіна як інструменти з назвами `<plugin>.<entry>`, зчитуючи їх заново під час кожного формування списку: пункт команди з її оголошеними вхідними даними як аргументами, а імпортер — як «Open .ext files with Plugin name» із `path` та `options`. Кожен із них має поле `plugin` (`{id, name, version, entry, kind, effect}`), а власний опис плагіна передається агенту між маркерами `<plugin-text>` як текст плагіна. Виклик виконується без діалогових вікон плагіна, у межах наявних дозволів, як один крок скасування; аргументи перевіряються так само суворо, як і для команди; відсутній дозвіл або відхилений імпорт пункту `read` вважається помилкою із зазначенням її назви, а також як `structuredContent.plugin_error`. Для редагувань з урахуванням ревізій використовуйте `execute` з попередньою умовою `expected_design` команди з простором імен ([ревізії проєкту](plugins.md#design-revisions-and-notifications)). Див. [Плагіни як інструменти для агентів](plugins.md#plugins-as-tools-for-agents).
 
-Ordinary tool calls do not query plugin tools. A bridge queries `plugin.tools` only when the
-app advertises `plugin_tools: true` in `control.capabilities`; older apps keep their built-in
-tools without a plugin query. Plugin listings and plugin calls read the entries afresh.
+Звичайні виклики інструментів не запитують інструменти плагінів. Міст запитує `plugin.tools` лише тоді, коли застосунок повідомляє про `plugin_tools: true` у `control.capabilities`; старіші застосунки зберігають свої вбудовані інструменти без запиту до плагінів. Списки плагінів і виклики плагінів зчитують пункти заново.
 
-**The selection** goes with every tool reply (but `running` and `pending`, which only report on an earlier request, and a reply that says a request is still running): when the user has something selected, the reply ends with one more text block, `[Selected in SolidCraft right now: N item(s). ...]`, in the format the chat's Attach selection sends (faces and edges with the names and indices the tools take, features and bodies by name, at most 64 items and the rest counted). Nothing is added when nothing is selected. The server reads it with the app's `document.selection`; an app from before it adds nothing.
+**Вибір** додається до кожної відповіді інструмента (крім `running` та `pending`, які лише повідомляють про раніший запит, а також відповіді про те, що запит усе ще виконується): коли користувач має вибрані об’єкти, відповідь завершується ще одним текстовим блоком, `[Selected in SolidCraft right now: N item(s). ...]`, у форматі, який надсилає Attach selection у чаті (грані та ребра з назвами та індексами, які приймають інструменти, елементи та тіла за назвою, не більше ніж 64 елементи, а решта підраховується). Якщо нічого не вибрано, нічого не додається. Сервер зчитує це за допомогою `document.selection` застосунку; застосунок версії, де цього ще не було, нічого не додає.
 
-**`expect`** on `batch` and `execute` turns the verify step into part of the build. An agent
-computes the volume, body count or bounding box a stage should produce before building it;
-instead of a `measure` call and a comparison by hand after every stage, it gives them to the
-call: `"expect": {"volume_mm3": 59824.9, "tol": 0.002, "bodies": 1, "bbox": {"min": [0, 0, 0],
-"max": [140, 90, 30]}}`. Every key is optional (at least one of `volume_mm3`, `bodies` and `bbox`);
-`tol` is relative to the expected volume (default 0.002, so 0.2 %), and each bounding-box
-coordinate must lie within 0.05 mm. Once the call has gone through, the server measures the
-design the way `measure` does (the total volume of the closed bodies, the body count and the
-box round every body) and the reply gains
-`"expectation": {"ok": bool, "measured": {"volume_mm3", "bodies", "bbox"}, "expected": {...}, "mismatch": ["volume: measured 59680, expected 59824.9 (-0.24 %)", ...]}`.
-On a mismatch the tool result is flagged `isError: true`, with the mismatch text as its first
-content block and the reply as the second, so the model notices; the design is kept as built
-(undoably, as ever), and the agent decides whether to undo, edit a feature (`timeline.edit`) or
-carry on. A batch that fails is not measured, and an `expect` the tool cannot use (an unknown key,
-a value of the wrong type, a negative `tol`, a `bbox` without three coordinates a side) is
-refused before anything runs. `expect` is an argument of the tool, not a key of a step: a step
-carrying one is treated as any step with a key the batch does not know. Volume and body count
-say nothing about which kernel built the design, which is the point: the check holds whatever
-builds it.
+**`expect`** у `batch` та `execute` перетворює крок перевірки на частину побудови. Агент обчислює об’єм, кількість тіл або габаритний контейнер, які повинен створити етап перед його побудовою; замість виклику `measure` та ручного порівняння після кожного етапу він передає їх у виклик: `"expect": {"volume_mm3": 59824.9, "tol": 0.002, "bodies": 1, "bbox": {"min": [0, 0, 0], "max": [140, 90, 30]}}`. Кожен ключ необов’язковий (принаймні один із `volume_mm3`, `bodies` та `bbox`); `tol` є відносним до очікуваного об’єму (за замовчуванням 0.002, тобто 0.2 %), а кожна координата габаритного контейнера має бути в межах 0.05 мм. Коли виклик завершується, сервер вимірює проєкт так само, як це робить `measure` (загальний об’єм замкнених тіл, кількість тіл і контейнер навколо кожного тіла), і відповідь отримує `"expectation": {"ok": bool, "measured": {"volume_mm3", "bodies", "bbox"}, "expected": {...}, "mismatch": ["volume: measured 59680, expected 59824.9 (-0.24 %)", ...]}`. У разі невідповідності результат інструмента позначається `isError: true`, де текст невідповідності є першим блоком вмісту, а відповідь — другим, щоб модель це помітила; проєкт зберігається побудованим (як завжди, з можливістю скасування), а агент вирішує, чи скасувати дію, чи відредагувати елемент (`timeline.edit`), чи продовжити. Пакет, що завершився збоєм, не вимірюється, а `expect`, який інструмент не може використати (невідомий ключ, значення неправильного типу, від’ємний `tol`, `bbox` без трьох координат на сторону), відхиляється перед початком будь-якого виконання. `expect` є аргументом інструмента, а не ключем кроку: крок, що містить його, обробляється так само, як і будь-який крок із ключем, невідомим для пакетного виклику. Об’єм і кількість тіл нічого не говорять про те, яке саме ядро побудувало проєкт, у чому й полягає суть: перевірка діє незалежно від того, що саме будує проєкт.
 
-**`delta`** on `execute` and `call_command` is step mode: the reply says what this one command did,
-so an agent can check a step before it takes the next one, without a `measure` call and a
-comparison by hand. The server reads the design before and after the command (`inspect.measure` and
-`document.inspect` with the timeline in summary) and adds
-`"delta": {"bodies": {"added": [...], "removed": [...], "changed": [...]}, "total": {"bodies", "volume_mm3", "volume_change_mm3"}, "valid", "problems": [...], "warnings": [...]}`.
-An added body has `name`, `closed`, `volume_mm3`, `area_mm2`, `faces`, `edges` and `bbox`; a changed
-body has its `name` and only the figures that moved, each with its new value and its change
-(`volume_mm3` and `volume_change_mm3`, `area_mm2` and `area_change_mm2`, `faces` and `faces_change`,
-`edges` and `edges_change`, the new `bbox`, `closed`). A body that could not be measured has its
-`error` instead. `problems` lists a body that no longer encloses a volume, a body that can no longer
-be measured and a feature that fails now and did not before (a parameter change can break a later
-feature); `valid` is true when there are none. `warnings` holds the command's own `warning`, `note`
-and `notice`, each feature whose warning a parameter change gave or changed (as `feature: warning`),
-and the measure's notes on the bodies it touched. When the command adds a solid body
-or moves or resizes one in a design of two or more solids, `hint` names the check of those bodies
-against the rest, for example `Box2 was added or moved; pictures cannot show whether parts overlap:
-check fit with inspect.interference {"against":"*","bodies":["Box2"]}` (more than eight bodies: the
-whole design, `inspect.interference {}`). The hint is read off the figures; nothing is intersected
-until the call is made. Each overlap that call finds has an `intent`: `unintended` (a mistake: move,
-resize or combine the bodies) or `intended: ` and why (`combined by <feature>` when a Combine takes
-both bodies, `thread engagement (M6)`, or `declared (<reason>)` after
-`exclude_pairs: [[a, b, "reason"]]`, which declares the overlap intended for the rest of the
-session). Figures are equal within the
-tolerance of `batch`'s `report` (relative 1e-9, absolute 1e-9) and given to six decimals. A command
-that keeps no undo step (a read, a view change) gets no `delta`, and a failed command gets none (it
-leaves the design as it was). A body keeps its measure once worked out, so on a design measured at
-the step before only the bodies the command made or changed are measured again.
+**`delta`** у `execute` та `call_command` — це покроковий режим: відповідь повідомляє, що саме зробила ця одна команда, тож агент може перевірити крок перед переходом до наступного без виклику `measure` та ручного порівняння. Сервер зчитує проєкт до та після команди (`inspect.measure` і `document.inspect` зі зведенням стрічки історії) і додає `"delta": {"bodies": {"added": [...], "removed": [...], "changed": [...]}, "total": {"bodies", "volume_mm3", "volume_change_mm3"}, "valid", "problems": [...], "warnings": [...]}`. Додане тіло має `name`, `closed`, `volume_mm3`, `area_mm2`, `faces`, `edges` та `bbox`; змінене тіло має своє `name` і лише ті числові показники, які змінилися, кожен із новим значенням та його зміною (`volume_mm3` і `volume_change_mm3`, `area_mm2` і `area_change_mm2`, `faces` і `faces_change`, `edges` і `edges_change`, новий `bbox`, `closed`). Тіло, яке не вдалося виміряти, натомість має поле `error`. У `problems` перелічено тіло, яке більше не обмежує замкнений об’єм, тіло, яке більше не можна виміряти, та елемент, який тепер завершується збоєм, хоча раніше працював (зміна параметра може пошкодити пізніший елемент); `valid` дорівнює true, якщо проблем немає. `warnings` містить власні `warning`, `note` і `notice` команди, кожен елемент, чиє попередження було спричинено або змінено зміною параметра (у форматі `feature: warning`), а також примітки вимірювання щодо тіл, яких воно торкнулося. Коли команда додає тверде тіло або переміщує чи змінює розмір тіла в проєкті з двома або більше твердими тілами, `hint` вказує на перевірку цих тіл щодо решти, наприклад: `Box2 was added or moved; pictures cannot show whether parts overlap: check fit with inspect.interference {"against":"*","bodies":["Box2"]}` (більше восьми тіл: увесь проєкт, `inspect.interference {}`). Підказка визначається на основі числових даних; перетин геометрії не обчислюється, доки не буде здійснено виклик. Кожне перекриття, виявлене цим викликом, має поле `intent`: `unintended` (помилка: перемістіть, змініть розмір або об’єднайте тіла) або `intended: ` із зазначенням причини (`combined by <feature>`, коли Combine охоплює обидва тіла, `thread engagement (M6)` або `declared (<reason>)` після `exclude_pairs: [[a, b, "reason"]]`, що оголошує перекриття навмисним на решту сеансу). Числа вважаються рівними в межах допуску `report` у `batch` (відносний 1e-9, абсолютний 1e-9) і наводяться з точністю до шести знаків після коми. Команда, яка не створює кроку скасування (читання, зміна вигляду), не отримує `delta`, а команда, що зазнала збою, також його не отримує (вона залишає проєкт без змін). Тіло зберігає результати свого вимірювання після їхнього обчислення, тому в проєкті, виміряному на попередньому кроці, повторно вимірюються лише тіла, створені або змінені командою.
 
-In `batch`, `delta: true` gives every step that keeps an undo step its own `delta`. Step N's
-"after" is step N+1's "before", so a step costs one read of the design (one `inspect.measure` and
-one timeline summary), and a body the step did not touch is not measured again. A step with no
-delta (a read, `edit.undo`) or one that opens or switches to another design makes the next delta
-read the design afresh. A run of parameter edits that `coalesce_parameters` sets together gets one
-delta, on its last step. Bridged to the app, a batch with `delta` sends its steps one by one, not as
-one request, so the design can be read between them; a batch with application layout steps and a
-rollback still goes as one request and gets no per-step delta, which `delta_note` says. With
-`timings: true`, each row's `delta_ms` is what its delta cost.
-| `inspect_design` | `measure?` (default true), `sketches?` (default true), `joints?` (`true`: the default, every joint; `"summary"`: every joint but the rigid joints holding an imported assembly's contents, which `joint_summary` counts; `false`: no joints), `timeline?` (`true`: the default; `"summary"`: each feature as `id`, `name` and `type`, with `error`, `warning`, `suppressed` and `rolled_back` only when it has them; `false`: no timeline), `bodies?` (`true`: the default; `"names"`: only the body names, nothing measured; `false`: no bodies), `limit?` (integer >= 1, default: all), `offset?` (integer >= 0, default 0); with [compact output](#compact-output) `sketches?` (names or ids, `true`, or `false` / `"summary"`: the default) and `bodies?` also takes a list of names | Its flags read a quoted `"true"` or `"false"` as the boolean, as every tool's do ([quoted booleans](#quoted-booleans)). On a design of hundreds of features and bodies, `timeline: "summary"`, `bodies: "names"` (or `false`), and `limit` / `offset` keep the reply small enough for an agent's tool output. With `limit` or `offset`, `bodies` and `timeline` are paged and the reply adds `bodies_total`, `bodies_truncated`, `timeline_total`, `timeline_truncated` (for the included lists), `offset` and `truncated`; omitted, the reply is unchanged. One `limit` and one `offset` apply to both lists: to page one alone, leave the other out (`false`). Design properties (`metadata`: project, author… and other tools' keys; set them with `execute` `document.metadata.set`), parameters, timeline (type, suppressed, rolled back, error, warning, timing), bodies (volume, area, centre of mass, bbox, face/edge/vertex counts, `visible`: false for a body hidden itself, by a placement above it, by its Browser folder or by an Isolate; `removed_later: true` while a sketch is being edited on a rolled-back timeline and a later feature deletes the body, which is then not shown), sketches (curves, points, constraints, profiles, DOF, solve status, visible), joints when the design has any (as `joint.inspect` gives them: each origin's occurrence, component and path, the snap as saved, the feature, face, edge or sketch curve (`sketch: {id, name, curve}`) its persistent names refer to, `resolves` and the `error` when it is lost; kind, offset, angle, flip, values, limits, expressions, motion links; `execute` `joint.inspect {joint}` gives one joint; with `joints: "summary"` the rigid joints that hold an imported assembly's contents together, one per placement, are left out, and `joint_summary` (`joints`, `by_type`, `suppressed`, `rigid_groups: [{component, name, joints, members}]`, the 20 largest, and `more_rigid_groups: {groups, joints}` counting the rest) counts them instead, or, when it can't be had, is `{omitted, error}`: what was left out and why: `execute` `joint.list` with `exclude_rigid_groups`, `moving_only`, `kinds`, `occurrences` or `dof_free_only` narrows the full list the same way), selection, undo depth. Hide helper sketches, bodies or construction planes with `execute` `browser.visibility` (`{items, visible}` or `{folder, visible}`), and joint glyphs with `{joints: [id or name], visible}` or `{folder: "joints", visible}` (a hidden joint still constrains and drives; `joint.list` reports each joint's `visible`). |
-| `measure` | `body?` or `items?`, `names_only?` (default false), `count_only?` (default false), `limit?` (integer >= 1, default: all), `offset?` (integer >= 0, default 0), `summary?` (default false), `within?`: {min, max}, `mode?`: intersects (default) or inside | Area (mm²), bbox, topology counts and `closed` per body. Volume (mm³), volume centre of mass, density and mass are reported only for closed, consistently oriented bodies (null or omitted for open surfaces). Volume/mass totals skip open bodies; `total.open_bodies_skipped` gives their count. A body that could not be measured at all is left out of every total and named, with the reason, in `unmeasured_bodies` and a warning (both omitted when every body measures). An assembly deeper than 64 levels or with more than 100,000 placements has bodies the placement walk never reaches: a reply over all bodies (or a `within` box) then says in `warnings` that they are left out of `body_count` and the totals, also with `count_only`, `names_only` and `summary`. Area and topology totals include all successfully measured bodies. With `items` (one or two selections as `execute` takes them: `face`, `edge`, `vertex`, `sketch_curve`, `profile`; or 3 to 64 round edges or cylinder faces, for their spacing), the picked geometry instead: faces and edges need only `type`, `body` and either `point` or `index` (from `model.faces` / `model.edges`). See below. `count_only: true` returns only `body_count` (matching `body` and `within`/`mode`) without listing or measuring bodies. `limit` and `offset` page the `bodies` list (adding `offset` and `truncated`, while `body_count` keeps the total matching count and `total` sums the returned page); omitted, the reply is unchanged. `count_only`, `limit` and `offset` are refused with `items`. `summary: true` keeps one short object per body (`name`, `volume_mm3`, `bbox: {min, max}`, `faces`, `closed`; a body that could not be measured keeps its `error`), `body_count` and `total.volume_mm3`, nothing else: what a stage check against computed numbers needs, at a fraction of the size. It applies to the bodies reply, not to `items`. With `within`, measure only bodies whose world-coordinate bounding boxes overlap or touch the specified box (mm); `mode: "inside"` requires complete containment. Totals cover only matching bodies. |
-| `body_topology` | `body`, `faces?` (`all`, `cylinders`; default `all`), `face_normal?`: [x,y,z], `edges?`: {min_length?, max_length?} | Edges (index, midpoint, length, ends) and faces (index, name, area, centroid, normal, `point`, and for a cylindrical face its `cylinder`: `origin`, `axis`, `radius`; `surface_type`: `plane`, `cylinder`, `cone`, `sphere`, `torus`, `spline` or `other`, as the kernel recognises the face; for a cone, sphere or torus face its `cone`: `apex`, `axis`, `half_angle_deg`, its `sphere`: `center`, `radius`, or its `torus`: `center`, `axis`, `major`, `minor`). An edge midpoint is the `[x,y,z]` that picks that edge for fillet and chamfer. A face's `point` lies on it and picks it (its centroid may not: that of a face with a hole is in the hole); a face's `name` picks it for the commands that take faces (`face.delete`, `solid.shell`, `solid.draft`, `solid.offset_face`, `solid.split_face`, `solid.replace_face`, and `face` of `sheet.convert`). `faces: "cylinders"` replies `cylinders` instead of `edges` and `faces`: one entry per cylinder, `{radius, origin, axis, extent, names}`, the halves the kernel splits a cylinder into merged (same radius, same axis line; `origin` and `axis` as the first half's `cylinder` gives them), `extent` the `[min, max]` distance along `axis` from `origin` that the body's points on the cylinder span (the faces' `point`s and the ends of the edges lying on it; left out when none were found), and `names` the merged faces' names, any of which picks the face. Enough to check where every hole and boss is, in a few lines instead of the whole topology. `face_normal` returns only planar faces with the given outward direction (instead of `faces`). The edge filter returns only edges in the inclusive length range (mm). Use both filters together, or either alone to omit the other kind of geometry. |
-| `set_parameter` | `name`, `value` or `expression` (number or expression), `unit?`, `comment?`, `screenshot?`, `auto_rollback?` (both false by default, true in [Conjure mode](#conjure-mode)) | Create or change a user parameter and recompute. `expression` is another name for `value` (the one `parameters.change` uses): give one of them, or both only when they agree; neither, or two that differ, is an error. Reports `recomputed` (features rebuilt), `restored` (features whose earlier result for the same inputs was reused, e.g. a value set back), features that now fail (`errors`) and, when there are any, the features whose warning the change gave, changed or ended (`warnings`: `[{feature, warning}]`, the warning now, `null` when the change ended it; a feature that fails is in `errors` only). An expression `new_name = expression` renames the parameter as it sets it; in any other tool's expression parameter it adds the user parameter `new_name` and the input uses it (`defined`, `definitions` in the reply). |
-| `check_parameters` | `set: {name: value}` (a number or an expression each, as `set_parameter`'s `value`), `report?` (`measure`, `cylinders`, `errors`; default all three), `bodies?` (a list of body names: only those are measured and their cylinders listed; default all), `summary?` (`measure` as the `measure` tool's `summary: true`; default false) | Try parameter values without keeping them: one `edit.checkpoint`, every value set in one `parameters.change {changes}` (one rebuild; an app without `changes` gets one change per name), the reports read, then `edit.restore_checkpoint`, so the design, its parameters and its undo history are exactly as before. The reply has `values` (each parameter's value with the tried expressions in), `recomputed`, `measure` (volume, bbox, bodies and faces per body, as the `measure` tool reports them), `errors` and `warnings` (the features that fail or warn: `{feature, name, error}`) with `parameter_errors` (the parameters that don't evaluate), `cylinders` (every cylindrical face of every body as `{body, radius, origin, axis, faces, name, area}`; the halves a kernel splits one cylinder into are one entry, `origin` is the axis point closest to the world origin and `axis` points so that its first non-zero component is positive) and `restored: true`. On a large design, `bodies` with the bodies a change touches and `summary: true` keep the reply small. A name the design has no parameter of, a value that is not a number or a string, an expression that does not evaluate, an unknown report item or a `bodies` that is not a list of names is an error, and nothing changes; a body name the design does not have after the change is an error after the design is put back. If the design cannot be put back, or someone else changed it meanwhile, the call is an error with `restored: false`, `restore_error`, a note that the tried values can still be in the design, and `previous` (each parameter's expression from before, when the app lists its parameters): set them back before saving. Replaces the loop `set_parameter`, `measure`, `body_topology`, `set_parameter` back, which cost every agent session three to five calls and up to 16 s of rebuilds. Not a `batch` step. |
-| `screenshot` | `view?` (iso, top, front, back, bottom, left, right, home, fit, or a named view saved with `view.save`), `camera?` (`{target, yaw, pitch, distance, fov?}`, or `{eye, target, up?, fov?}`, as `view.apply`), `fit?`, `path?`, `width?`, `height?`, `source?` (window, model), `grid?`, `axes?`, `threads?`, `labels?`, `transparent?` (default false), `isolate?`, `hide?`, `opacity?` | A PNG image content block. `transparent: true` leaves the pixels around the model clear (no background, as `solidcraft-cli snapshot --transparent`); it implies `source: model`, and `source: window` or `labels` with it is an error. Headless: a render with the viewport's pipelines on a headless GPU device (see `solidcraft-cli gpu`; with no adapter, the CPU rasterizer, without analysis colours), fitted to the model, or from the named view or camera; the reply's `renderer` says which (`gpu`, `gpu-software`, `cpu`, with a `warning` for `cpu`). Bridged: the app window (default) or a model render with the app's camera; a named view or camera moves the app's viewport there first (`execute` `view.apply` does the same without a screenshot). `grid: false` and `axes: false` leave the ground grid (it lies on Z 0 and cuts through a part that straddles it) and the origin's axes out of a model render; axes hidden with `browser.visibility` stay out whatever `axes` says. Bridged, a screenshot that gives `grid` or `axes` is a model render, which follows the app's Grid and Origin switches for what it does not give; `source: "window"` with either is an error. `threads: true` draws the marks of [cosmetic threads](cosmetic-threads.md) in a headless render, which leaves them out by default. Bridged, a model render draws them as the app does unless `threads: false`; a screenshot that gives `threads` is a model render, and `source: "window"` with it is an error. A window that is minimised or on another macOS Space presents no frame: with no `source` the reply is a model render and says so (`fallback`); `source: "window"` is an error saying why, at once. Agents that don't need the app's chrome can ask for `source: "model"`. Use `labels: "bodies"` to identify the parts in a model render. This also selects the model source when connected. Giving `source: "window"` with labels is an error. `fit: true` frames the whole model from the direction the camera then looks (after `camera`, a saved named view or `home`), as `view: "fit"` does; a standard view already frames it, and a headless render with no camera starts framed. A model render shows what the design shows (`browser.visibility`, `browser.opacity`); `isolate`, `hide` and `opacity` change that for one picture only ([below](#showing-bodies-for-one-screenshot)). |
-| `compare_picture` | `reference`, `view?`, `camera?`, `bodies?`, `crop_px?`, `crop_fraction?`, `part_fills_crop?`, `fit?` (width, height, both; default width), `rows?` | Compare the model's outline with the part in a reference picture (a PNG or JPEG inside the server's folders, read through the same path rules as `screenshot`). A JPEG's EXIF orientation is applied, so a phone photo is measured as every viewer shows it (#19138). The compare is outline only: holes are not compared — both the picture's and the model's holes are filled. The model's outline is `inspect.silhouette` seen from `view` (default front) or `camera`; the picture's part is found by growing the background in from the border through small colour steps, filling holes and keeping the largest piece, so a backdrop's shading stays background and labels on a board drop out; a part touching the border, a white part on a light grey backdrop, and a part on a transparent background all separate. `crop_px` (`[x, y, w, h]` in pixels) or `crop_fraction` (the same as fractions 0..1) takes one view off a board; with `part_fills_crop: true` the crop box is the part itself and no background search runs, for a crop that tightly frames the part; `fit` names the dimension the one uniform scale comes from, never stretched per axis (`both` scales by width and reports `aspect_mismatch`). Returns an image content block (the overlay PNG: model red, picture blue) and text: `overlap` (0..1) and the model's top, bottom, left and right edges against the picture's in mm at nine stations, positive where the model reaches past the picture, null where a station misses one of the two. As a `batch` step it runs `inspect.compare_picture` without the overlay. |
-| `export` | `path`, `format?` (step, stp, iges, igs, 3mf, 3mf-tagged, stl, stla, obj, glb, usd, usda, usdc, usdz, 3dm, urdf, mjcf, sdf), `bodies?`, `quality?` (standard, fine, finest; default standard), `chord?` (mm, 0.001–1000; instead of quality), `writer?` (STEP and IGES: solidcraft, the default, or cadmpeg), `instance_suffix?` (STEP, default true; forwarded by batch export steps), `sketch_curves?` (STEP and IGES: true, or sketches by name or id, writes their curves too; default false), `sketch_curves_only?` (with `sketch_curves`: the curves without the bodies; default false), `lay_on_print_faces?` (STL, ASCII STL and 3MF, default false), `mesh_prefix?`, `place_meshes?`, `effort?`, `velocity?`, `hierarchy?`, `mimic?`, `physics?` (OpenUSD, default false), `render_setup?` (OpenUSD, default none), `images?` (URDF and OpenUSD, default false), `purpose?` (OpenUSD: interchange, the default, or distribution), `exact_brep?` (OpenUSD, default from `purpose`), `floating_base?`, `physics_scene?`, `couplings?` (joints, the default, or mimic), `follower_margin?`, `self_collision?` (OpenUSD physics), `link_names?` (OpenUSD: occurrence, the default, or component), `tendons?` (MJCF: true, or route names: each route as a spatial tendon through sites at its anchors), `expand_linked?` (URDF, MJCF and SDF, default false), `pose?` (URDF, MJCF and SDF: `current`, the default, or `reference`; an SDF takes `reference` only with `kinematics` or `expand_linked`), `name?` (SDF: the model's name, default the folder's name; OpenUSD: the root prim's name), `static?` (SDF, default true; false with `kinematics`), `kinematics?` (SDF, default false), `gravity?` (SDF, default true), `mesh_uris?` (SDF: relative, the default, model, file or both), `model_uris?` (SDF, older: true is `mesh_uris: "model"`), `simple_collisions?` (SDF with `kinematics`, default false) | STEP, IGES, 3MF or mesh export; STEP assembly occurrence names keep `:1`, `:2`, … suffixes by default (`instance_suffix: false` omits the trailing `:n` suffix for downstream tools); GLB writes binary glTF in metres with Y up, with each body's colours, metallic, roughness and opacity (alpha blended when not opaque) and the Glass a render setup gives it (glTF transmission, IOR and volume), and each occurrence a named node holding its part's bodies (`hierarchy: false`: every body flat in world coordinates, as 0.40 did); URDF writes the whole assembly with its meshes next to it, or where `mesh_prefix` points with `place_meshes` (`docs/urdf.md`), MJCF (`format: mjcf`) the same assembly as a MuJoCo model (`docs/mjcf.md`), and SDF (`format: sdf`) a Gazebo model folder (`docs/sdf.md`); OpenUSD writes each body's exact shape beside its mesh, the assembly as prims; Rhino (`3dm`, Rhino 8) writes each body where the design shows it, as its exact shape when every face is planar and every edge straight, else as its mesh, with warnings for what the file leaves out. OpenUSD's `physics: true` also writes the joints, grounded parts and each component's mass as physics, for a simulator, motion links as PhysX gear and rack-and-pinion joints (`couplings: mimic`: each as a mimic constraint on the joint it drives, inside the articulation); `floating_base: true` leaves grounded parts free, and `physics_scene: false` leaves the physics scene out. `render_setup` names the saved render setup whose image textures a `.usdz` package holds. `images: true` also writes the pictures shown on the model (OpenUSD: in a `.usdz` package only). OpenUSD's `purpose: distribution` writes meshes only, with the pictures shown on the model (`images` then defaults to true and `exact_brep` to false); a given `images` or `exact_brep` overrides the purpose. `writer: cadmpeg` writes STEP and IGES through cadmpeg instead of SolidCraft's own writers. `lay_on_print_faces: true` writes each body that has a print face (`body.print_face`) laid on it, as a slicer export lays it, and the reply's `print_faces` names the bodies laid; other formats refuse it. |
-| `undo`, `redo` | `screenshot?` (default false, true in [Conjure mode](#conjure-mode)) | Undo / redo one change. |
-| `conjure_mode` | `enable?` (default true), `text_only?` (default false) | Switch this session into [Conjure mode](#conjure-mode), or back out with `enable: false`; `text_only: true` leaves out the picture after each step. |
-| `pending` | — | Bridged: the result of a request that was still running when its call returned (an error starting `still running:`), waiting up to 60 s for it; `done: false` while it runs (call again), `pending: null` when nothing runs. See [Long-running requests](#long-running-requests). |
-| `crash_reports` | `id?`, `limit?` | The crash reports on this computer, newest first; with `id`, the whole report (backtrace, command, recent commands, `design_path`/`replay_path`). See [crash-reports.md](crash-reports.md). |
-| `skill_reference` | `skill`, `file?` (default `reference.md`, or `SKILL.md` if absent) | Read a bundled skill document. Skills: `solidcraft-modeling`, `solidcraft-sheetmetal`, `solidcraft-mechanisms`, `solidcraft-editing`, `solidcraft-checking`, `solidcraft-reporting`. |
-| `running` | - | What the app is running or has queued, for every client (`control.running`, see [control-protocol.md](control-protocol.md#limits)): each request's connection and id, method, command id or a batch's step count, `running_s` and `queued`, never its parameters. Answers at once while the app is busy, also while another call from this client, such as a long `batch`, is still waiting for its reply: bridged, it is then asked on a connection of its own (its `self` marks no request) and its reply comes before that call's. Ask it when a call timed out before sending a change again. Headless, there is no app to ask: while a call from this client is still being handled it answers at once from what the server has read, each of this client's requests not yet answered with its `id`, `method` (and `tool` for a `tools/call`), `running_s` (since the server read it), `queued` and `self: true`; otherwise `{"running": []}`. |
-| `new_design` | `name?`, `new_tab?` | Start an empty design. With `new_tab: true` in the desktop app it opens in a tab of its own and becomes the active design, and the design that was open stays open; the reply names it (`document_id`). This client's later calls that name no `document` act on that design, even when another client or the person shows another tab, until the client turns to another tab ([several clients](#desktop-app-management)); without `new_tab`, every later call acts on the active design. `execute` `document.list` lists the open designs and which is active, and `execute` `document.activate {document_id}` shows one ([design tabs](control-protocol.md#design-tabs-and-the-active-design)). When `document.list` says `start_page: true`, the File / Start page covers the design: `document.activate` with the active design's id brings it into view before you tell the user it is on screen. |
-| `cancel` | `connection?`, `id?` | Bridged: cancel this server's request that was still running in the app when its call returned (`control.cancel`, see [Cancelling a request](#cancelling-a-request)). With `connection` (and `id`) from `running`, cancel that request of another client of the same app instead. Headless: an error, as nothing is ever left running. Not a `batch` step. |
-| `open` | `path`, `new_tab?`, `up?`, `names?`, `geometry?`, and for a KiCad board `thickness?`, `stackup?`, `components?`, `copper?`, `solder_mask?`, `silkscreen?`, `holes?`, `color?`, `representation?`, `component_bodies?`, `screenshot?` (default false, true in [Conjure mode](#conjure-mode)) | Open a `.sc` design (or a `.solidcraft` one from an earlier release), a STEP file (`.step`/`.stp`) as a new design holding its bodies (an Import base feature), a 3MF/STL file as mesh bodies, or a KiCad board (`.kicad_pcb`, or the project's `.kicad_pro`) with its copper, silkscreen and component models; the KiCad options are `doc.open`'s own, the same as `execute` with `doc.open` takes, and the reply's `warnings` name each component model that could not be read, and why. With `new_tab: true` in the desktop app the file opens in a tab of its own and the design that was open stays open. Unlike `new_design`, its reply does not name the design: `execute` `document.revision` gives the id of the design that is active, `document.list` shows which design is active (a person busy in a dialog or tool at the window gets the new tab behind the active one), and `execute` `document.activate {document_id}` shows it before you edit (and makes it this client's own tab, see [several clients](#desktop-app-management)). |
-| `save` | `path?`, `format?` (container, json), `cache?` (default true), `overwrite?` (default false), `also_export?` (stl, 3mf, step) | Save the design (to its current file without `path`). `cache` keeps the evaluated model in the file so the design opens without rebuilding (default true; plain JSON has no room for it; `cache: false` omits it from a container). For `cache_level`, `compression`, `linked_bodies` and `preview`, use `execute` `file.save`. A save over a design file that another program or computer changed since it was opened or saved is refused; `overwrite: true` replaces it. `also_export` also exports the design beside its file with the same name (`part.sc`: `part.stl`, `part.3mf`, `part.step`), replacing files already there; the reply's `also_exported` lists each and any error, which does not fail the save. Left out, the save follows the design's own choice (Design Properties, or `document.metadata.set` with `also_export`). |
+У `batch` параметр `delta: true` надає кожному кроку, що створює крок скасування, власну `delta`. Стан «після» кроку N є станом «до» для кроку N+1, тому крок вимагає одного зчитування проєкту (одне `inspect.measure` та одне зведення стрічки історії), а тіло, якого крок не торкнувся, повторно не вимірюється. Крок без дельти (читання, `edit.undo`) або крок, який відкриває чи перемикає на інший проєкт, змушує наступну дельту зчитувати проєкт заново. Послідовність редагувань параметрів, яку `coalesce_parameters` об’єднує разом, отримує одну дельту на своєму останньому кроці. У разі підключення до застосунку через міст пакетний виклик із `delta` надсилає свої кроки по одному, а не єдиним запитом, щоб проєкт можна було зчитувати між ними; пакетний виклик із кроками компонування застосунку та відкочуванням усе одно надсилається як один запит і не отримує покрокової дельти, про що повідомляє `delta_note`. Якщо вказано `timings: true`, значення `delta_ms` кожного рядка відображає тривалість обчислення його дельти.
+| `inspect_design` | `measure?` (за замовчуванням true), `sketches?` (за замовчуванням true), `joints?` (`true`: за замовчуванням, кожне з’єднання; `"summary"`: усі з’єднання, крім жорстких з’єднань, які утримують вміст імпортованого складання, що підраховуються в `joint_summary`; `false`: без з’єднань), `timeline?` (`true`: за замовчуванням; `"summary"`: кожен елемент як `id`, `name` і `type`, з `error`, `warning`, `suppressed` та `rolled_back`, лише коли вони наявні; `false`: без стрічки історії), `bodies?` (`true`: за замовчуванням; `"names"`: лише назви тіл, без вимірювання; `false`: без тіл), `limit?` (ціле число >= 1, за замовчуванням: усі), `offset?` (ціле число >= 0, за замовчуванням 0); з [компактним виводом](#compact-output) `sketches?` (назви або ідентифікатори, `true`, або `false` / `"summary"`: за замовчуванням), а `bodies?` також приймає список назв | Їхні прапорці зчитують `"true"` або `"false"` у лапках як булеве значення, як і для кожного інструмента ([булеві значення в лапках](#quoted-booleans)). У проєкті із сотнями елементів і тіл параметри `timeline: "summary"`, `bodies: "names"` (або `false`) та `limit` / `offset` дозволяють зберегти відповідь достатньо компактною для виводу інструмента агента. За наявності `limit` або `offset` списки `bodies` і `timeline` розбиваються на сторінки, а відповідь доповнюється полями `bodies_total`, `bodies_truncated`, `timeline_total`, `timeline_truncated` (для включених списків), `offset` і `truncated`; якщо їх пропущено, відповідь залишається без змін. Одне значення `limit` і одне `offset` застосовуються до обох списків: щоб розбити на сторінки лише один із них, виключіть інший (`false`). Властивості проєкту (`metadata`: проєкт, автор… та ключі інших інструментів; установлюйте їх через `execute` `document.metadata.set`), параметри, стрічка історії (тип, придушено, відкочено, помилка, попередження, тривалість), тіла (об’єм, площа, центр мас, bbox, кількість граней/ребер/вершин, `visible`: false для тіла, прихованого безпосередньо, розташуванням над ним, його папкою в Browser або дією Isolate; `removed_later: true`, коли ескіз редагується на відкоченій стрічці історії, а пізніший елемент видаляє це тіло, яке після цього не відображається), ескізи (криві, точки, обмеження, профілі, DOF, стан розв’язання, видимість), з’єднання, якщо вони є в проєкті (у вигляді, який повертає `joint.inspect`: входження, компонент і шлях кожного початку координат, збережена прив’язка, елемент, грань, ребро або крива ескізу (`sketch: {id, name, curve}`), на які посилаються його постійні назви, `resolves` та `error`, коли воно втрачене; тип, зміщення, кут, переворот, значення, межі, вирази, зв’язки руху; `execute` `joint.inspect {joint}` повертає одне з’єднання; з `joints: "summary"` жорсткі з’єднання, які утримують вміст імпортованого складання разом, по одному на кожне розміщення, не включаються, а `joint_summary` (`joints`, `by_type`, `suppressed`, `rigid_groups: [{component, name, joints, members}]`, 20 найбільших та `more_rigid_groups: {groups, joints}`, що рахує решту) замість цього підраховує їх або, якщо його неможливо отримати, повертає `{omitted, error}`: що було пропущено та чому; `execute` `joint.list` з `exclude_rigid_groups`, `moving_only`, `kinds`, `occurrences` або `dof_free_only` звужує повний список таким же чином), вибір, глибина скасування. Приховуйте допоміжні ескізи, тіла або допоміжні площини за допомогою `execute` `browser.visibility` (`{items, visible}` або `{folder, visible}`), а позначки з’єднань — за допомогою `{joints: [id or name], visible}` або `{folder: "joints", visible}` (приховане з’єднання все одно накладає обмеження та керує рухом; `joint.list` повідомляє значення `visible` для кожного з’єднання). |
+| `measure` | `body?` або `items?`, `names_only?` (за замовчуванням false), `count_only?` (за замовчуванням false), `limit?` (ціле число >= 1, за замовчуванням: усі), `offset?` (ціле число >= 0, за замовчуванням 0), `summary?` (за замовчуванням false), `within?`: {min, max}, `mode?`: intersects (за замовчуванням) або inside | Площа (мм²), bbox, топологічні підрахунки та `closed` для кожного тіла. Об’єм (мм³), центр мас об’єму, густина та маса повертаються лише для замкнених, узгоджено орієнтованих тіл (null або опускаються для відкритих поверхонь). Загальні підсумки об’єму/маси пропускають відкриті тіла; `total.open_bodies_skipped` надає їхню кількість. Тіло, яке взагалі не вдалося виміряти, виключається з усіх підсумків та зазначається разом із причиною в `unmeasured_bodies` і попередженні (обидва опускаються, коли вимірюються всі тіла). Складання, що має глибину понад 64 рівні або більше ніж 100 000 розміщень, містить тіла, до яких обхід розміщень ніколи не доходить: тоді відповідь щодо всіх тіл (або контейнера `within`) повідомляє у `warnings`, що вони виключені з `body_count` і загальних підсумків, зокрема і з `count_only`, `names_only` та `summary`. Загальні підсумки площі та топології включають усі успішно виміряні тіла. З параметром `items` (один або два вибрані елементи, як їх приймає `execute`: `face`, `edge`, `vertex`, `sketch_curve`, `profile`; або від 3 до 64 круглих ребер чи циліндричних граней для визначення відстані між ними) замість цього вимірюється обрана геометрія: для граней і ребер потрібні лише `type`, `body` та `point` або `index` (з `model.faces` / `model.edges`). Див. нижче. Параметр `count_only: true` повертає лише `body_count` (що відповідає `body` та `within`/`mode`) без виведення списку чи вимірювання тіл. Параметри `limit` та `offset` розбивають на сторінки список `bodies` (додаючи `offset` і `truncated`, тоді як `body_count` зберігає загальну кількість відповідних елементів, а `total` підсумовує повернену сторінку); якщо їх пропущено, відповідь залишається без змін. Параметри `count_only`, `limit` та `offset` відхиляються з `items`. Параметр `summary: true` залишає один короткий об’єкт на кожне тіло (`name`, `volume_mm3`, `bbox: {min, max}`, `faces`, `closed`; тіло, яке не вдалося виміряти, зберігає своє значення `error`), `body_count` і `total.volume_mm3`, і більше нічого: саме те, що потрібно для перевірки етапу за розрахованими числами, за частки початкового розміру. Це застосовується до відповіді щодо тіл, а не до `items`. За допомогою `within` вимірюються лише ті тіла, чиї габаритні контейнери у світових координатах перекривають або торкаються вказаного контейнера (мм); для `mode: "inside"` вимагається повне входження. Підсумки охоплюють лише відповідні тіла. |
+| `body_topology` | `body`, `faces?` (`all`, `cylinders`; default `all`), `face_normal?`: [x,y,z], `edges?`: {min_length?, max_length?} | Ребра (індекс, середина, довжина, кінці) і грані (індекс, назва, площа, центроїд, нормаль, `point`, а для циліндричної грані її `cylinder`: `origin`, `axis`, `radius`; `surface_type`: `plane`, `cylinder`, `cone`, `sphere`, `torus`, `spline` або `other`, як ядро розпізнає грань; для конічної, сферичної або тороїдальної грані її `cone`: `apex`, `axis`, `half_angle_deg`, її `sphere`: `center`, `radius` або її `torus`: `center`, `axis`, `major`, `minor`). Середина ребра — це `[x,y,z]`, який вибирає це ребро для скруглення та фаски. `point` грані лежить на ній і вибирає її (її центроїд може не лежати: центроїд грані з отвором розташований в отворі); `name` грані вибирає її для команд, що приймають грані (`face.delete`, `solid.shell`, `solid.draft`, `solid.offset_face`, `solid.split_face`, `solid.replace_face` і `face` у `sheet.convert`). `faces: "cylinders"` повертає `cylinders` замість `edges` і `faces`: по одному запису на циліндр, `{radius, origin, axis, extent, names}`, половини, на які ядро розбиває циліндр, об’єднані (той самий радіус, та сама лінія осі; `origin` і `axis` такі, як їх дає `cylinder` першої половини), `extent` — це відстань `[min, max]` уздовж `axis` від `origin`, яку охоплюють точки тіла на циліндрі (`point` граней і кінці ребер, що лежать на ньому; пропускається, коли нічого не знайдено), а `names` — назви об’єднаних граней, будь-яка з яких вибирає грань. Достатньо, щоб у кількох рядках перевірити, де розташовані всі отвори й бобишки, замість усієї топології. `face_normal` повертає лише плоскі грані із заданим зовнішнім напрямком (замість `faces`). Фільтр ребер повертає лише ребра в інклюзивному діапазоні довжин (мм). Використовуйте обидва фільтри разом або будь-який окремо, щоб пропустити інший тип геометрії. |
+| `set_parameter` | `name`, `value` або `expression` (число або вираз), `unit?`, `comment?`, `screenshot?`, `auto_rollback?` (обидва false за замовчуванням, true у [режимі Conjure](#conjure-mode)) | Створити або змінити користувацький параметр і перерахувати. `expression` — інша назва для `value` (та, яку використовує `parameters.change`): задайте одне з них або обидва лише тоді, коли вони збігаються; відсутність обох або два різні значення є помилкою. Повідомляє `recomputed` (перебудовані елементи), `restored` (елементи, попередній результат яких для тих самих вхідних даних було повторно використано, наприклад значення повернуто назад), елементи, які тепер дають збій (`errors`), і, якщо такі є, елементи, чиє попередження зміна створила, змінила або завершила (`warnings`: `[{feature, warning}]`, попередження зараз, `null`, коли зміна його завершила; елемент, що дає збій, є лише в `errors`). Вираз `new_name = expression` перейменовує параметр під час його встановлення; у параметрі виразу будь-якого іншого інструмента він додає користувацький параметр `new_name`, а вхід використовує його (`defined`, `definitions` у відповіді). |
+| `check_parameters` | `set: {name: value}` (кожне — число або вираз, як `value` у `set_parameter`), `report?` (`measure`, `cylinders`, `errors`; за замовчуванням усі три), `bodies?` (список назв тіл: вимірюються й перелічуються їхні циліндри лише для них; за замовчуванням усі), `summary?` (`measure` як `summary: true` інструмента `measure`; за замовчуванням false) | Спробувати значення параметрів без їх збереження: один `edit.checkpoint`, кожне значення встановлюється в одному `parameters.change {changes}` (одна перебудова; застосунок без `changes` отримує одну зміну на назву), звіти зчитуються, потім `edit.restore_checkpoint`, тож проєкт, його параметри та історія скасування залишаються точно як раніше. Відповідь містить `values` (значення кожного параметра зі спробуваними виразами), `recomputed`, `measure` (об’єм, bbox, тіла й грані на тіло, як їх повідомляє інструмент `measure`), `errors` і `warnings` (елементи, що дають збій або попередження: `{feature, name, error}`) з `parameter_errors` (параметри, які не обчислюються), `cylinders` (кожна циліндрична грань кожного тіла як `{body, radius, origin, axis, faces, name, area}`; половини, на які ядро розбиває один циліндр, є одним записом, `origin` — точка осі, найближча до світового початку координат, а `axis` спрямована так, щоб її перша ненульова компонента була додатною) і `restored: true`. У великому проєкті `bodies` з тілами, яких торкається зміна, і `summary: true` зберігають відповідь малою. Назва, для якої в проєкті немає параметра, значення, що не є числом або рядком, вираз, який не обчислюється, невідомий елемент звіту або `bodies`, що не є списком назв, є помилкою, і нічого не змінюється; назва тіла, якого проєкт не має після зміни, є помилкою після повернення проєкту назад. Якщо проєкт не можна повернути назад або тим часом його змінив хтось інший, виклик завершується помилкою з `restored: false`, `restore_error`, приміткою, що спробувані значення все ще можуть бути в проєкті, і `previous` (вираз кожного параметра до цього, коли застосунок перелічує свої параметри): поверніть їх назад перед збереженням. Замінює цикл `set_parameter`, `measure`, `body_topology`, повернення `set_parameter` назад, який коштував кожному сеансу агента від трьох до п’яти викликів і до 16 s перебудов. Не є кроком `batch`. |
+| `screenshot` | `view?` (iso, top, front, back, bottom, left, right, home, fit або іменований вид, збережений за допомогою `view.save`), `camera?` (`{target, yaw, pitch, distance, fov?}` або `{eye, target, up?, fov?}`, як `view.apply`), `fit?`, `path?`, `width?`, `height?`, `source?` (window, model), `grid?`, `axes?`, `threads?`, `labels?`, `transparent?` (за замовчуванням false), `isolate?`, `hide?`, `opacity?` | Блок вмісту зображення PNG. `transparent: true` залишає пікселі навколо моделі прозорими (без фону, як `solidcraft-cli snapshot --transparent`); це передбачає `source: model`, а `source: window` або `labels` разом із ним є помилкою. Headless: рендер із конвеєрами вікна перегляду на headless GPU-пристрої (див. `solidcraft-cli gpu`; без адаптера — CPU-растеризатор, без кольорів аналізу), підігнаний до моделі або з іменованого виду чи камери; `renderer` у відповіді повідомляє який саме (`gpu`, `gpu-software`, `cpu`, з `warning` для `cpu`). Через міст: вікно застосунку (за замовчуванням) або рендер моделі з камерою застосунку; іменований вид або камера спершу переміщує туди вікно перегляду застосунку (`execute` `view.apply` робить те саме без знімка екрана). `grid: false` і `axes: false` прибирають сітку основи (вона лежить на Z 0 і перетинає деталь, що проходить крізь неї) та осі початку координат із рендера моделі; осі, приховані через `browser.visibility`, залишаються прихованими незалежно від того, що каже `axes`. Через міст знімок екрана, що задає `grid` або `axes`, є рендером моделі, який для незаданого дотримується перемикачів Grid і Origin застосунку; `source: "window"` з будь-яким із них є помилкою. `threads: true` малює позначки [косметичних різьб](cosmetic-threads.md) у headless-рендері, який за замовчуванням їх не показує. Через міст рендер моделі малює їх так, як застосунок, якщо не задано `threads: false`; знімок екрана, що задає `threads`, є рендером моделі, і `source: "window"` разом із ним є помилкою. Вікно, яке згорнуте або розташоване на іншому macOS Space, не надає кадру: без `source` відповідь є рендером моделі й повідомляє про це (`fallback`); `source: "window"` одразу є помилкою з поясненням чому. Агенти, яким не потрібна оболонка застосунку, можуть попросити `source: "model"`. Використовуйте `labels: "bodies"`, щоб ідентифікувати деталі в рендері моделі. Це також вибирає джерело моделі під час з’єднання. Задання `source: "window"` з мітками є помилкою. `fit: true` кадрує всю модель з напрямку, куди потім дивиться камера (після `camera`, збереженого іменованого виду або `home`), як це робить `view: "fit"`; стандартний вид уже кадрує її, а headless-рендер без камери починається кадрованим. Рендер моделі показує те, що показує проєкт (`browser.visibility`, `browser.opacity`); `isolate`, `hide` і `opacity` змінюють це лише для одного зображення ([нижче](#showing-bodies-for-one-screenshot)). |
+| `compare_picture` | `reference`, `view?`, `camera?`, `bodies?`, `crop_px?`, `crop_fraction?`, `part_fills_crop?`, `fit?` (width, height, both; за замовчуванням width), `rows?` | Порівняти контур моделі з деталлю на еталонному зображенні (PNG або JPEG у папках сервера, зчитується за тими самими правилами шляхів, що й `screenshot`). Орієнтація EXIF у JPEG застосовується, тож фото з телефона вимірюється так, як його показує кожен переглядач (#19138). Порівняння виконується лише за контуром: отвори не порівнюються — отвори і зображення, і моделі заповнюються. Контур моделі — це `inspect.silhouette`, видимий з `view` (за замовчуванням front) або `camera`; деталь на зображенні знаходиться шляхом нарощування фону від межі через малі кроки кольору, заповнення отворів і збереження найбільшої частини, тож затінення задника лишається фоном, а мітки на дошці відкидаються; деталь, що торкається межі, біла деталь на світло-сірому заднику й деталь на прозорому фоні — усі відокремлюються. `crop_px` (`[x, y, w, h]` у пікселях) або `crop_fraction` (те саме як частки 0..1) бере один вид із дошки; з `part_fills_crop: true` рамка обрізання є самою деталлю, і пошук фону не виконується, для обрізання, що щільно кадрує деталь; `fit` називає розмір, з якого береться один рівномірний масштаб, без розтягування по осях (`both` масштабує за шириною й повідомляє `aspect_mismatch`). Повертає блок вмісту зображення (накладений PNG: модель червона, зображення синє) і текст: `overlap` (0..1) та верхній, нижній, лівий і правий краї моделі відносно зображення в мм у дев’яти станціях, додатні там, де модель виходить за межі зображення, null там, де станція не потрапляє в одне з двох. Як крок `batch` запускає `inspect.compare_picture` без накладання. |
+| `export` | `path`, `format?` (step, stp, iges, igs, 3mf, 3mf-tagged, stl, stla, obj, glb, usd, usda, usdc, usdz, 3dm, urdf, mjcf, sdf), `bodies?`, `quality?` (standard, fine, finest; за замовчуванням standard), `chord?` (мм, 0.001–1000; замість quality), `writer?` (STEP і IGES: solidcraft, за замовчуванням, або cadmpeg), `instance_suffix?` (STEP, за замовчуванням true; передається кроками експорту batch), `sketch_curves?` (STEP і IGES: true або ескізи за назвою чи id, також записує їхні криві; за замовчуванням false), `sketch_curves_only?` (з `sketch_curves`: криві без тіл; за замовчуванням false), `lay_on_print_faces?` (STL, ASCII STL і 3MF, за замовчуванням false), `mesh_prefix?`, `place_meshes?`, `effort?`, `velocity?`, `hierarchy?`, `mimic?`, `physics?` (OpenUSD, за замовчуванням false), `render_setup?` (OpenUSD, за замовчуванням none), `images?` (URDF і OpenUSD, за замовчуванням false), `purpose?` (OpenUSD: interchange, за замовчуванням, або distribution), `exact_brep?` (OpenUSD, за замовчуванням від `purpose`), `floating_base?`, `physics_scene?`, `couplings?` (joints, за замовчуванням, або mimic), `follower_margin?`, `self_collision?` (фізика OpenUSD), `link_names?` (OpenUSD: occurrence, за замовчуванням, або component), `tendons?` (MJCF: true або назви маршрутів: кожен маршрут як просторовий сухожилок через сайти в його якорях), `expand_linked?` (URDF, MJCF і SDF, за замовчуванням false), `pose?` (URDF, MJCF і SDF: `current`, за замовчуванням, або `reference`; SDF приймає `reference` лише з `kinematics` або `expand_linked`), `name?` (SDF: назва моделі, за замовчуванням назва папки; OpenUSD: назва кореневого prim), `static?` (SDF, за замовчуванням true; false з `kinematics`), `kinematics?` (SDF, за замовчуванням false), `gravity?` (SDF, за замовчуванням true), `mesh_uris?` (SDF: relative, за замовчуванням, model, file або both), `model_uris?` (SDF, старіше: true — це `mesh_uris: "model"`), `simple_collisions?` (SDF з `kinematics`, за замовчуванням false) | Експорт STEP, IGES, 3MF або сітки; назви входжень складання STEP за замовчуванням зберігають суфікси `:1`, `:2`, … (`instance_suffix: false` пропускає кінцевий суфікс `:n` для подальших інструментів); GLB записує бінарний glTF у метрах з Y вгору, з кольорами, metallic, roughness і opacity кожного тіла (альфа-змішування, коли не непрозоре) та Glass, який дає йому render setup (glTF transmission, IOR і volume), і кожне входження як іменований вузол, що містить тіла його деталі (`hierarchy: false`: кожне тіло плоско у світових координатах, як у 0.40); URDF записує все складання з його сітками поруч із ним або туди, куди вказує `mesh_prefix` з `place_meshes` (`docs/urdf.md`), MJCF (`format: mjcf`) — те саме складання як модель MuJoCo (`docs/mjcf.md`), а SDF (`format: sdf`) — папку моделі Gazebo (`docs/sdf.md`); OpenUSD записує точну форму кожного тіла поряд із його сіткою, складання як prims; Rhino (`3dm`, Rhino 8) записує кожне тіло там, де його показує проєкт, як точну форму, коли кожна грань плоска й кожне ребро пряме, інакше як його сітку, з попередженнями про те, що файл пропускає. `physics: true` в OpenUSD також записує з’єднання, заземлені деталі й масу кожного компонента як фізику для симулятора, зв’язки руху як шестерні PhysX та рейково-шестеренні з’єднання (`couplings: mimic`: кожне як обмеження mimic на з’єднанні, яке воно приводить, всередині articulation); `floating_base: true` залишає заземлені деталі вільними, а `physics_scene: false` пропускає фізичну сцену. `render_setup` називає збережений render setup, текстури зображень якого містить пакет `.usdz`. `images: true` також записує зображення, показані на моделі (OpenUSD: лише в пакеті `.usdz`). `purpose: distribution` в OpenUSD записує лише сітки, із зображеннями, показаними на моделі (тоді `images` за замовчуванням true, а `exact_brep` — false); задане `images` або `exact_brep` перевизначає purpose. `writer: cadmpeg` записує STEP і IGES через cadmpeg замість власних записувачів SolidCraft. `lay_on_print_faces: true` записує кожне тіло, що має друковану грань (`body.print_face`), покладеним на неї, як це робить експорт для слайсера, а `print_faces` у відповіді називає покладені тіла; інші формати відхиляють це. |
+| `undo`, `redo` | `screenshot?` (за замовчуванням false, true у [режимі Conjure](#conjure-mode)) | Скасувати / повторити одну зміну. |
+| `conjure_mode` | `enable?` (за замовчуванням true), `text_only?` (за замовчуванням false) | Перемкнути цей сеанс у [режим Conjure](#conjure-mode) або вийти з нього за допомогою `enable: false`; `text_only: true` пропускає зображення після кожного кроку. |
+| `pending` | — | У режимі мосту (Bridged): результат запиту, який усе ще виконувався, коли його виклик повернув результат (помилка, що починається зі `still running:`), очікування на нього до 60 с; `done: false`, поки він виконується (викличте знову), `pending: null`, коли нічого не виконується. Див. [Довготривалі запити](#long-running-requests). |
+| `crash_reports` | `id?`, `limit?` | Звіти про збої на цьому комп'ютері, починаючи з найновіших; з `id` — повний звіт (трасування стека, команда, останні команди, `design_path`/`replay_path`). Див. [crash-reports.md](crash-reports.md). |
+| `skill_reference` | `skill`, `file?` (за замовчуванням `reference.md` або `SKILL.md`, якщо відсутній) | Прочитати вбудований документ навички. Навички: `solidcraft-modeling`, `solidcraft-sheetmetal`, `solidcraft-mechanisms`, `solidcraft-editing`, `solidcraft-checking`, `solidcraft-reporting`. |
+| `running` | - | Те, що програма виконує або поставила в чергу, для кожного клієнта (`control.running`, див. [control-protocol.md](control-protocol.md#limits)): з'єднання та ідентифікатор кожного запиту, метод, ідентифікатор команди або кількість кроків пакетного виконання, `running_s` та `queued`, але ніколи не його параметри. Відповідає одразу, поки програма зайнята, а також поки інший виклик від цього клієнта, наприклад довгий `batch`, усе ще чекає на свою відповідь: у режимі мосту запит тоді надсилається через власне з'єднання (його `self` не позначає жодного запиту), і відповідь на нього надходить раніше за відповідь на той виклик. Запитуйте його, коли час очікування виклику минув, перш ніж знову надсилати зміну. У безголовому режимі (headless) немає програми, яку можна було б запитати: поки виклик від цього клієнта все ще обробляється, він відповідає одразу на основі того, що прочитав сервер, для кожного із запитів цього клієнта, на які ще не надано відповідь, з його `id`, `method` (і `tool` для `tools/call`), `running_s` (відколи сервер його прочитав), `queued` та `self: true`; інакше — `{"running": []}`. |
+| `new_design` | `name?`, `new_tab?` | Почати порожній проєкт. З `new_tab: true` у десктопній програмі він відкривається у власній вкладці та стає активним проєктом, а проєкт, який був відкритий, залишається відкритим; у відповіді вказується його назва (`document_id`). Подальші виклики цього клієнта, які не вказують `document`, діють на цей проєкт, навіть якщо інший клієнт або користувач переглядає іншу вкладку, доки клієнт не перейде на іншу вкладку ([кілька клієнтів](#desktop-app-management)); без `new_tab` кожен наступний виклик діє на активний проєкт. `execute` `document.list` виводить список відкритих проєктів і показує, який з них активний, а `execute` `document.activate {document_id}` показує один із них ([вкладки проєктів](control-protocol.md#design-tabs-and-the-active-design)). Коли `document.list` повертає `start_page: true`, сторінка «Файл / Початкова сторінка» (**File / Start page**) перекриває проєкт: `document.activate` з ідентифікатором активного проєкту виводить його на екран, перш ніж ви повідомите користувачеві, що він відображається. |
+| `cancel` | `connection?`, `id?` | У режимі мосту: скасувати запит цього сервера, який усе ще виконувався в програмі, коли його виклик повернув результат (`control.cancel`, див. [Скасування запиту](#cancelling-a-request)). З `connection` (та `id`) з `running` скасовує натомість той запит іншого клієнта тієї самої програми. У безголовому режимі: помилка, оскільки нічого ніколи не залишається виконуватися. Не є кроком `batch`. |
+| `open` | `path`, `new_tab?`, `up?`, `names?`, `geometry?`, а для плати KiCad `thickness?`, `stackup?`, `components?`, `copper?`, `solder_mask?`, `silkscreen?`, `holes?`, `color?`, `representation?`, `component_bodies?`, `screenshot?` (за замовчуванням false, true у [режимі Conjure](#conjure-mode)) | Відкрити проєкт `.sc` (або `.solidcraft` з попередньої версії), файл STEP (`.step`/`.stp`) як новий проєкт, що містить його тіла (базовий елемент дерева побудови «Імпорт» (**Import**)), файл 3MF/STL як сіткові тіла або плату KiCad (`.kicad_pcb` або `.kicad_pro` проєкту) з її міддю, шовкографією та моделями компонентів; параметри KiCad є власними для `doc.open`, такими самими, які приймає `execute` з `doc.open`, а `warnings` у відповіді називають кожну модель компонента, яку не вдалося прочитати, і причину. З `new_tab: true` у десктопній програмі файл відкривається у власній вкладці, а проєкт, який був відкритий, залишається відкритим. На відміну від `new_design`, його відповідь не містить назви проєкту: `execute` `document.revision` надає ідентифікатор активного проєкту, `document.list` показує, який проєкт є активним (користувач, зайнятий у діалоговому вікні або інструменті у вікні, отримує нову вкладку позаду активної), а `execute` `document.activate {document_id}` показує його перед редагуванням (і робить його власною вкладкою цього клієнта, див. [кілька клієнтів](#desktop-app-management)). |
+| `save` | `path?`, `format?` (container, json), `cache?` (за замовчуванням true), `overwrite?` (за замовчуванням false), `also_export?` (stl, 3mf, step) | Зберегти проєкт (у його поточний файл, якщо не вказано `path`). `cache` зберігає обчислену модель у файлі, щоб проєкт відкривався без перебудови (за замовчуванням true; у звичайному JSON для цього немає місця; `cache: false` виключає її з контейнера). Для `cache_level`, `compression`, `linked_bodies` та `preview` використовуйте `execute` `file.save`. Збереження поверх файлу проєкту, який інша програма або комп'ютер змінили з моменту його відкриття або збереження, відхиляється; `overwrite: true` замінює його. `also_export` також експортує проєкт поруч із його файлом під тією самою назвою (`part.sc`: `part.stl`, `part.3mf`, `part.step`), замінюючи вже наявні файли; `also_exported` у відповіді перелічує кожен із них і будь-які помилки, які не призводять до збою збереження. Якщо пропущено, збереження відбувається відповідно до власного вибору проєкту («Властивості проєкту» (**Design Properties**) або `document.metadata.set` з `also_export`). |
 
-The `export` tool and an `export` step in `batch` take the same mesh options:
+Інструмент `export` та крок `export` у `batch` приймають однакові параметри сітки:
 
-- `quality` chooses `standard`, `fine` or `finest` (default `standard`). The chord tolerance is
-  2e-4, 5e-5 or 1e-5 of each body's bounding-box diagonal, with a minimum of 0.001 mm.
-- `chord` sets one chord tolerance for every body, in mm, from 0.001 to 1000 inclusive.
-  A coarser tolerance gives fewer triangles. For example,
-  `export {"path":"robot.urdf","chord":0.05}` requests a 0.05 mm tolerance for the link meshes.
+- `quality` вибирає `standard`, `fine` або `finest` (за замовчуванням `standard`). Допуск хорди становить
+  2e-4, 5e-5 або 1e-5 від діагоналі обмежувального контейнера кожного тіла, з мінімумом 0,001 мм.
+- `chord` встановлює єдиний допуск хорди для кожного тіла в мм, від 0,001 до 1000 включно.
+  Грубіший допуск дає меншу кількість трикутників. Наприклад,
+  `export {"path":"robot.urdf","chord":0.05}` запитує допуск 0,05 мм для сіток ланок.
 
-These options control meshes for STL, ASCII STL, OBJ, 3MF, 3MF-tagged, GLB, OpenUSD, Rhino,
-URDF and SDF. Set either `quality` or `chord`; setting both is refused. Omit the unused key.
-Exporter plugins do not take these options. See [URDF export](urdf.md) for link meshes and
-computed physical properties.
+Ці параметри керують сітками для STL, ASCII STL, OBJ, 3MF, 3MF-tagged, GLB, OpenUSD, Rhino,
+URDF та SDF. Встановіть або `quality`, або `chord`; встановлення обох відхиляється. Пропустіть ключ, що не використовується.
+Плагіни експорту не приймають ці параметри. Див. [Експорт URDF](urdf.md) щодо сіток ланок та
+обчислених фізичних властивостей.
 
-`measure` with `items` reports each item under `items` (`length_mm`, `area_mm2` or `position`).
-A circle, arc, hole or other cylindrical face also gives `diameter`, `radius`, `center` and
-`axis`, with `circumference` when it goes all the way round, or `arc_length` and `angle_deg`
-for an arc; `round` says which (`circle`, `arc`, `cylinder`). A slot (a sketch profile of two
-half circles and two lines, or one half-cylinder end of a slot in a solid) gives `slot`:
-`width`, `center_distance` and `overall_length`. With one item these fields are repeated at
-the top level. With two items:
+`measure` з `items` звітує про кожен елемент у розділі `items` (`length_mm`, `area_mm2` або `position`).
+Коло, дуга, отвір або інша циліндрична грань також дає `diameter`, `radius`, `center` та
+`axis`, разом із `circumference`, коли воно йде повному колу, або `arc_length` та `angle_deg`
+для дуги; `round` вказує, що саме (`circle`, `arc`, `cylinder`). Паз (профіль ескізу з двох
+півкіл і двох ліній або один напівциліндричний кінець паза у твердому тілі) дає `slot`:
+`width`, `center_distance` та `overall_length`. З одним елементом ці поля повторюються на
+верхньому рівні. З двома елементами:
 
-- `min` (also `distance_mm`, with `from`, `to` and `delta`): the closest distance;
-- `max` (with `max_from`, `max_to`): the farthest distance, from a point to a whole solid body
-  on its exact edges and faces. For a mesh body, a body with a face the exact search can't
-  bound, and every other pair it is read from the display mesh, so it can come out a little
-  short on curved faces;
-- `center_distance` (with `center_from`, `center_to`): when an item is round, from its centre
-  or axis: axis to axis for parallel axes, the closest distance between the axes otherwise,
-  and axis to plane, line or point;
-- `measure`: the distance the Measure panel shows first (`center` where there is one, else `min`);
-- `angle_deg` between two planar faces or straight edges.
+- `min` (також `distance_mm`, з `from`, `to` та `delta`): найменша відстань;
+- `max` (з `max_from`, `max_to`): найбільша відстань, від точки до цілого твердого тіла
+  на його точних ребрах і гранях. Для сіткового тіла, тіла з гранню, яку точний пошук не може
+  обмежити, і будь-якої іншої пари вона зчитується з сітки відображення, тому може виявитися
+  трохи меншою на викривлених гранях;
+- `center_distance` (з `center_from`, `center_to`): коли елемент круглий, від його центру
+  або осі: від осі до осі для паралельних осей, найменша відстань між осями в іншому випадку,
+  і від осі до площини, лінії або точки;
+- `measure`: відстань, яку панель «Вимірювання» (**Measure**) показує першою (`center`, якщо він є, інакше `min`);
+- `angle_deg` між двома плоскими гранями або прямими ребрами.
 
-With three or more items, all round (circle or arc edges, cylinder faces) and with parallel
-axes, as holes along a row or round a bolt circle, the reply has `spacing` instead, measured
-centre to centre in the plane through the first item's centre square to its axis:
+З трьома або більше елементами, усі з яких круглі (ребра кіл або дуг, грані циліндрів) і з паралельними
+осями, як-от отвори вздовж ряду або по колу болтів, відповідь натомість містить `spacing`, виміряний
+від центру до центру в площині, що проходить через центр першого елемента перпендикулярно до його осі:
 
-- `pattern`: `line` (the centres are on one line), `circle` (on one circle) or `none`;
-- `order`: the items (indices into `items`) in order along the row, from the end item given
-  first, or round the circle about the first item's axis, from the first item; for `none`, as given;
-- `gaps` (with `gap_points`, each gap's two centres): the distance between each neighbouring
-  pair in `order`; a circle has one more, from the last back to the first;
-- `span`: from the first centre in `order` to the last;
-- `even`, `pitch` and `odd_gaps`: whether every gap is the same; the gap when they are, else
-  the gap most of the others share (absent when no two are the same); and the gaps (indices
-  into `gaps`) that differ from it, as where a hole is left out of a row;
-- for a circle: `pcd` (the pitch-circle diameter), `pcd_center`, `angle_deg` (the angle at the
-  centre for each gap) and, when the gaps are even, `angle_pitch_deg`.
+- `pattern`: `line` (центри лежать на одній прямій), `circle` (на одному колі) або `none`;
+- `order`: елементи (індекси в `items`) по порядку вздовж ряду, починаючи з крайнього елемента,
+  вказаного першим, або по колу навколо осі першого елемента, починаючи з першого елемента; для `none` — як задано;
+- `gaps` (з `gap_points`, двома центрами кожного проміжку): відстань між кожною сусідньою
+  парою в `order`; коло має ще одну, від останнього назад до першого;
+- `span`: від першого центру в `order` до останнього;
+- `even`, `pitch` та `odd_gaps`: чи є кожен проміжок однаковим; проміжок, якщо вони однакові, інакше —
+  проміжок, спільний для більшості інших (відсутній, якщо немає двох однакових); і проміжки (індекси
+  в `gaps`), які відрізняються від нього, наприклад, коли отвір пропущено в ряду;
+- для кола: `pcd` (діаметр ділильного кола), `pcd_center`, `angle_deg` (кут у центрі для
+  кожного проміжку) і, коли проміжки рівномірні, `angle_pitch_deg`.
 
-Items that are not all round, axes that are not parallel and two items on one centre are refused.
+Елементи, які не є повністю круглими, непаралельні осі та два елементи з одним центром відхиляються.
 
-Earlier fields are unchanged, so older scripts keep working.
+Попередні поля залишаються без змін, тому старі скрипти продовжують працювати.
 
-To select geometry in the view, use `execute` `select.set` with
-`{"items":[{"type":"face","body":"Body1","point":[5,5,10]}]}` (or `"type":"edge"`).
-The point is in world millimetres and uses the same proximity tolerance as Measure. An
-`index` can replace the point; the command then supplies a point on that face or edge,
-including curved faces and placed components. Existing selections with both fields keep
-their index and point. Missing geometry or an invalid partial pick leaves the entire
-selection unchanged, including with `"add":true`. `inspect_design` reports the completed
-selections with both fields.
+Щоб вибрати геометрію у вікні перегляду, використовуйте `execute` `select.set` із
+`{"items":[{"type":"face","body":"Body1","point":[5,5,10]}]}` (або `"type":"edge"`).
+Координати точки задаються у світових міліметрах і використовують такий самий допуск наближення, що й інструмент Вимірювання (**Measure**). Замість точки можна вказати `index`; тоді команда сама визначить точку на цій грані або ребрі, зокрема на криволінійних гранях і в розміщених компонентах. Наявні виділення з обома полями зберігають свій індекс і точку. Якщо геометрія відсутня або частковий вибір є некоректним, усе виділення залишається без змін, навіть із параметром `"add":true`. Команда `inspect_design` повертає сформовані виділення з обома полями.
 
-To change a feature after it is made, read its definition with `execute` `timeline.inspect`
-(`{feature}`: id or name) and change fields with `timeline.edit` (`{feature, set}`; e.g.
-`{"extent": {"distance": "30"}}`). The fields per feature type are listed in the book's
-*Solid features* chapter. To read several features in one call, give `timeline.inspect`
-`{features}`: a list of feature ids, or `"all"`. The reply also gives the design's
-`document_id` and `revision`, as `document.revision` gives them, each feature's `component`,
-and the ids that name no feature in `missing`.
+Щоб змінити елемент побудови після його створення, зчитайте його визначення за допомогою `execute` `timeline.inspect`
+(`{feature}`: ідентифікатор або назва) та змініть поля за допомогою `timeline.edit` (`{feature, set}`; наприклад,
+`{"extent": {"distance": "30"}}`). Поля для кожного типу елемента наведено в розділі посібника *Твердотільні елементи* (*Solid features*). Щоб зчитати кілька елементів за один виклик, передайте команді `timeline.inspect`
+параметр `{features}`: список ідентифікаторів елементів або `"all"`. У відповіді також повертаються `document_id` та `revision` проєкту (так само, як їх видає `document.revision`), `component` для кожного елемента, а також ідентифікатори, що не відповідають жодному елементу, у масиві `missing`.
 
-To observe changes without reading the whole design again, `execute`
-`document.revision` answers `{document_id, revision}`. Its numeric observation revision
-also follows visibility and uncaptured positions. The document identity belongs to the
-open document's session; opening or importing a design creates a fresh identity,
-including when reopening the same file. Revision-aware plugin edits use the session's
-design-state token, whose revision is an opaque string. Saving preserves that token;
-each committed edit, undo and redo creates a fresh one. Neither token field is saved
-in authored document content or undo snapshots; see
-[design revisions](plugins.md#design-revisions-and-notifications).
-See [control-protocol.md](control-protocol.md#following-the-design).
+Щоб відстежувати зміни без повторного зчитування всього проєкту, використовуйте `execute`
+`document.revision`, що повертає `{document_id, revision}`. Її числова ревізія спостереження також враховує зміни видимості та незафіксовані позиції. Ідентифікатор документа належить сесії відкритого документа; відкриття або імпорт проєкту створює новий ідентифікатор, навіть у разі повторного відкриття того самого файлу. Плагіни, що підтримують роботу з ревізіями, під час редагування використовують токен стану проєкту поточної сесії, де ревізія представлена як непрозорий рядок. Збереження залишає цей токен без змін; кожне застосоване редагування, скасування та повторення дії створює новий токен. Жодне з полів токена не зберігається у вмісті самого документа чи у знімках для скасування дій; див.
+[ревізії проєкту](plugins.md#design-revisions-and-notifications).
+Див. [control-protocol.md](control-protocol.md#following-the-design).
 
-To compare design proposals with several parameter edits each, call `execute` with
-`inspect.parameter_variants`. It rebuilds a separate copy for each candidate. A direct call
-connected to the desktop window can run on a worker, like a long measurement. Use the
-baseline and each result's `metrics` to compare
-volume, mass and body count; check `ok` and `diagnostics` before applying any candidate.
+Щоб порівняти варіанти проєкту, кожен з яких містить кілька змінених параметрів, викличте `execute` з `inspect.parameter_variants`. Ця команда перебудовує окрему копію для кожного кандидата. Прямий виклик, пов’язаний із вікном десктопної програми, може виконуватися у фоновому потоці, подібно до тривалого вимірювання. Використовуйте базовий стан і `metrics` кожного результату для порівняння об’єму, маси та кількості тіл; перевіряйте поля `ok` та `diagnostics` перед застосуванням будь-якого кандидата.
 
 ```json
 {"command": "inspect.parameter_variants", "params": {"variants": [
@@ -996,100 +617,75 @@ volume, mass and body count; check `ok` and `diagnostics` before applying any ca
 ]}}
 ```
 
-Apply the selected values separately with `parameters.change {changes}` if you intend to
-edit the design. Use `describe_command` (with `schemas: true` for the full input and output schemas).
+Якщо ви плануєте редагувати проєкт, застосовуйте вибрані значення окремо за допомогою `parameters.change {changes}`. Використовуйте `describe_command` (з параметром `schemas: true` для отримання повних схем вхідних і вихідних даних).
 
-### Body labels in screenshots
+<a id="body-labels-in-screenshots"></a>
 
-`screenshot {"view":"iso","labels":"bodies"}` marks visible parts in the PNG with names or
-numbers. The JSON text block contains `labels: "bodies"` and three arrays.
+### Мітки тіл на знімках екрана
 
-- `labelled` lists each callout's `label`, `body` and `pixel`. The pixel is `[x, y]`, measured
-  from the top left of the PNG, and points to a visible part of the body.
-- `unlabelled` lists visible bodies that could not be labelled at this image size.
-- `hidden` lists bodies shown in the design that have no visible pixels from this camera.
-  Bodies hidden in the design are omitted.
+`screenshot {"view":"iso","labels":"bodies"}` позначає видимі деталі на PNG-зображенні іменами або номерами. Текстовий блок JSON містить `labels: "bodies"` та три масиви.
 
-Every entry identifies its `body`. Placed parts also include `occurrence` and `occurrence_name`
-as in `view.pick`. The same option is available in `solidcraft-cli snapshot --labels bodies`.
+- `labelled` містить перелік `label`, `body` та `pixel` для кожної виноски. Піксель — це координати `[x, y]`, що відраховуються від верхнього лівого кута PNG і вказують на видиму частину тіла.
+- `unlabelled` містить перелік видимих тіл, які не вдалося позначити за такого розміру зображення.
+- `hidden` містить перелік тіл, які відображаються в проєкті, але не мають видимих пікселів з цього ракурсу камери. Тіла, приховані в самому проєкті, пропускаються.
 
-### Showing bodies for one screenshot
+Кожен запис ідентифікує своє `body`. Розміщені деталі також включають `occurrence` та `occurrence_name`, як у `view.pick`. Ця ж опція доступна в `solidcraft-cli snapshot --labels bodies`.
 
-A model render shows the bodies the design shows: hidden with `browser.visibility`, they are
-left out, and faded with `browser.opacity`, they are drawn see-through. Both are saved with the
-design and are undo steps. To change what one picture shows without changing the design, give
-`screenshot` (a model render) these instead:
+<a id="showing-bodies-for-one-screenshot"></a>
 
-- `isolate`: show only these, as `browser.visibility` with `isolate: true`: body names, or
-  occurrence paths (`[ids]`), not both.
-- `hide`: leave these out, as `browser.visibility` with `visible: false`: body or other Browser
-  item names and occurrence paths. Applied after `isolate`.
-- `opacity`: a list of `browser.opacity` parameter sets, such as
-  `[{"percent": 25, "bodies": ["Shell"]}]`, applied last.
+### Відображення тіл для одного знімка екрана
 
-With `fit: true` the picture frames the bodies it shows, not the whole design.
+Рендер моделі показує ті самі тіла, що й проєкт: приховані за допомогою `browser.visibility` — пропускаються, а приглушені через `browser.opacity` — малюються напівпрозорими. Обидва стани зберігаються разом із проєктом і є кроками історії скасувань. Щоб змінити те, що показано на одному зображенні, не змінюючи сам проєкт, передайте команді `screenshot` (рендеру моделі) такі параметри:
 
-To look at parts inside a housing: `screenshot {"source": "model", "hide": ["Housing"]}`, or
-`{"opacity": [{"percent": 25, "bodies": ["Housing"]}]}` to keep its outline. The picture is
-drawn from a copy: the design, what it shows and its undo history stay as they are. A name
-that names nothing is an error. The control channel's `ui.render` takes the same keys. An app
-too old to take them ignores them, so a client checks `control.capabilities` for
-`screenshot_shown` first; the bridged MCP server does, and refuses them for such an app rather
-than drawing the design as it is. It refuses `threads: false` in the same way for an app that
-does not advertise `screenshot_threads`, as that app would draw the thread marks.
+- `isolate`: показувати лише їх, подібно до `browser.visibility` з `isolate: true`: імена тіл або шляхи входжень (`[ids]`), але не обидва варіанти одночасно.
+- `hide`: виключити їх, подібно до `browser.visibility` з `visible: false`: імена тіл чи інших елементів браузера (**Browser**) та шляхи входжень. Застосовується після `isolate`.
+- `opacity`: список наборів параметрів `browser.opacity`, наприклад `[{"percent": 25, "bodies": ["Shell"]}]`, що застосовується останнім.
 
-### Resources, subscriptions, prompts, and completions
+З параметром `fit: true` зображення кадрує тіла, які воно показує, а не весь проєкт.
 
-In addition to tools, the MCP server exposes read-only resources, resource templates, subscriptions, workflow prompts, and argument completions:
+Щоб поглянути на деталі всередині корпусу: `screenshot {"source": "model", "hide": ["Housing"]}`, або `{"opacity": [{"percent": 25, "bodies": ["Housing"]}]}`, щоб зберегти його контур. Зображення малюється з копії: проєкт, його видимість та стрічка історії (**Timeline** / **History**) залишаються без змін. Ім'я, яке нічого не позначає, викликає помилку. Команда `ui.render` каналу керування приймає ті самі ключі. Занадто стара програма, яка не може їх прийняти, просто їх ігнорує, тому клієнт спочатку перевіряє `control.capabilities` на наявність `screenshot_shown`; мостовий MCP-сервер робить це і відхиляє їх для такої програми, замість того, щоб малювати проєкт як є. Він так само відхиляє `threads: false` для програми, яка не заявляє про підтримку `screenshot_threads`, оскільки така програма намалювала б позначки різьби.
 
-- **Static resources** (`resources/list`):
-  - `solidcraft://design` (`application/json`) — full `document.inspect` JSON with measurements.
-  - `solidcraft://commands` (`application/json`) — the complete engine command catalog as JSON.
-- **Resource templates** (`resources/templates/list`) for targeted reads without dumping the whole design:
-  - `solidcraft://body/{name}` — geometry, physical properties, and component of one body.
-  - `solidcraft://sketch/{name}` — plane, DOF, curves, points, constraints, and profiles of one sketch (by name or feature id).
-  - `solidcraft://feature/{id}` — definition, inputs, and error/warning state of one timeline feature (by numeric id or name).
-  - `solidcraft://command/{id}` — parameter docs and input/output JSON Schemas for one command.
-  - `solidcraft://skill/{skill}/{file}` — any bundled skill Markdown document (for example `solidcraft://skill/solidcraft-modeling/reference.md`).
-- **Workflow prompts** (`prompts/list`, `prompts/get`) grounded in the bundled skills:
-  - `model-part` (`part?`, `material?`) — plan, build in staged batches, and verify a new parametric part.
-  - `edit-design` (`goal?`, `target?`) — map an open design and apply parametric in-place edits.
-  - `check-parameters` (`parameters?`, `ranges?`) — sweep driving parameters without mutating the saved design.
-  - `diagnose-feature` (`feature?`) — inspect failing or warning timeline features and apply a minimal fix.
-  - `assembly-clearance` (`occurrences?`, `joint?`) — verify grounding, static clearances, and motion interference.
-- **Autocompletion** (`completion/complete`): completes template variables (body names, sketch names, feature ids/names, command ids, skill names and files; `file` lists only the chosen skill's files when the client names it in `context.arguments`) and prompt arguments (including prioritizing failing or warning features first for `diagnose-feature`).
+<a id="resources-subscriptions-prompts-and-completions"></a>
 
-#### Resource subscriptions
+### Ресурси, підписки, промпти та автодоповнення
 
-The server advertises `"resources": {"subscribe": true, "listChanged": true}` in its `initialize` capabilities so clients can follow changes with `resources/subscribe` and `resources/unsubscribe`:
+Окрім інструментів, MCP-сервер надає доступ до ресурсів лише для читання, шаблонів ресурсів, підписок, робочих промптів та автодоповнення аргументів:
 
-- **`resources/subscribe`** (`{"uri": "solidcraft://design"}`) registers the URI for the current
-  session and returns `{}`. Any URI `resources/read` serves can be subscribed to, including one
-  made from a resource template (for example `solidcraft://body/{name}`). Re-subscribing an
-  already subscribed URI is idempotent. Missing or non-string/empty `uri` values fail with JSON-RPC
-  `-32602` (`Invalid params`); unknown URIs fail
-  with `-32002` (`Resource not found`). Each session allows at most 256 concurrent subscriptions
-  (exceeding the limit returns `-32602`).
-- **`resources/unsubscribe`** (`{"uri": "solidcraft://design"}`) removes the URI from the session's
-  subscriptions and returns `{}` (idempotent for known URIs that are not currently subscribed;
-  `-32602` for missing/invalid `uri`, `-32002` for unknown URIs).
+- **Статичні ресурси** (`resources/list`):
+  - `solidcraft://design` (`application/json`) — повний JSON `document.inspect` із вимірюваннями.
+  - `solidcraft://commands` (`application/json`) — повний каталог команд рушія у форматі JSON.
+- **Шаблони ресурсів** (`resources/templates/list`) для цільового читання без вивантаження всього проєкту:
+  - `solidcraft://body/{name}` — геометрія, фізичні властивості та компонент одного тіла.
+  - `solidcraft://sketch/{name}` — площина, ступені вільності (DOF), криві, точки, обмеження та профілі одного ескізу (за іменем або ідентифікатором елемента побудови).
+  - `solidcraft://feature/{id}` — визначення, вхідні дані та стан помилок/попереджень одного елемента стрічки історії (за числовим ідентифікатором або іменем).
+  - `solidcraft://command/{id}` — документація параметрів та JSON-схеми вводу/виводу для однієї команди.
+  - `solidcraft://skill/{skill}/{file}` — будь-який вбудований Markdown-документ навички (наприклад, `solidcraft://skill/solidcraft-modeling/reference.md`).
+- **Робочі промпти** (`prompts/list`, `prompts/get`), що ґрунтуються на вбудованих навичках:
+  - `model-part` (`part?`, `material?`) — планування, побудова поетапними пакетами та перевірка нової параметричної деталі.
+  - `edit-design` (`goal?`, `target?`) — аналіз відкритого проєкту та застосування параметричних редагувань за місцем.
+  - `check-parameters` (`parameters?`, `ranges?`) — перебір керуючих параметрів без зміни збереженого проєкту.
+  - `diagnose-feature` (`feature?`) — перевірка елементів стрічки історії з помилками чи попередженнями та застосування мінімального виправлення.
+  - `assembly-clearance` (`occurrences?`, `joint?`) — перевірка фіксації, статичних зазорів та перетинів під час руху.
+- **Автодоповнення** (`completion/complete`): доповнює змінні шаблонів (імена тіл, імена ескізів, ідентифікатори/імена елементів побудови, ідентифікатори команд, назви навичок та файлів; `file` виводить лише файли вибраної навички, якщо клієнт вказує її в `context.arguments`) та аргументи промптів (зокрема, надаючи пріоритет елементам із помилками чи попередженнями для `diagnose-feature`).
+
+<a id="resource-subscriptions"></a>
+
+#### Підписки на ресурси
+
+Сервер заявляє про `"resources": {"subscribe": true, "listChanged": true}` у своїх можливостях `initialize`, щоб клієнти могли відстежувати зміни за допомогою `resources/subscribe` та `resources/unsubscribe`:
+
+- **`resources/subscribe`** (`{"uri": "solidcraft://design"}`) реєструє URI для поточного сеансу та повертає `{}`. Можна підписатися на будь-який URI, який обслуговує `resources/read`, включно з тими, що створені із шаблону ресурсу (наприклад, `solidcraft://body/{name}`). Повторна підписка на вже підписаний URI є ідемпотентною. Відсутні, нерядкові або порожні значення `uri` викликають помилку JSON-RPC `-32602` (`Invalid params`); невідомі URI викликають помилку `-32002` (`Resource not found`). Кожен сеанс дозволяє не більше 256 одночасних підписок (перевищення ліміту повертає `-32602`).
+- **`resources/unsubscribe`** (`{"uri": "solidcraft://design"}`) видаляє URI з підписок сеансу та повертає `{}` (ідемпотентно для відомих URI, на які наразі немає підписки; `-32602` для відсутнього/недійсного `uri`, `-32002` для невідомих URI).
 - **`notifications/resources/list_changed`** (`{"jsonrpc":"2.0","method":"notifications/resources/list_changed"}`)
-  is emitted when the active design identity changes (`new_design`, `open`, or switching tabs) or
-  when the set of bodies, sketches, or features changes (for example after `execute`, `batch`,
-  `undo`, or `redo`).
+  надсилається, коли змінюється ідентичність активного проєкту (`new_design`, `open` або перемикання вкладок) або коли змінюється набір тіл, ескізів чи елементів побудови (наприклад, після `execute`, `batch`, `undo` або `redo`).
 - **`notifications/resources/updated`** (`{"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"solidcraft://design"}}`)
-  is emitted for each subscribed design resource affected by a revision change (including parameter
-  edits that keep the same bodies and features). Resources unaffected by design edits
-  (`solidcraft://commands`, `solidcraft://command/{id}` and `solidcraft://skill/{skill}/{file}`)
-  do not receive spurious `updated` notifications on design edits.
-- **No spurious notifications:** read-only calls (`inspect_design`, `measure`, `body_topology`,
+  надсилається для кожного підписаного ресурсу проєкту, на який вплинула зміна ревізії (включно з редагуванням параметрів, що зберігає ті самі тіла та елементи побудови). Ресурси, на які не впливають редагування проєкту (`solidcraft://commands`, `solidcraft://command/{id}` та `solidcraft://skill/{skill}/{file}`), не отримують хибних сповіщень `updated` під час редагування проєкту.
+- **Жодних хибних сповіщень:** виклики лише для читання (`inspect_design`, `measure`, `body_topology`,
   `list_commands`, `describe_command`, `version`, `running`, `pending`, `skill_reference`,
-  `crash_reports`), failed edits, rolled-back batches, and a `check_parameters` that put the design back leave the
-  revision unchanged and emit neither notification.
-- **Live desktop changes (`--connect`):** once initialized or subscribed, `solidcraft-cli mcp`
-  also observes `document.revision` on the connected desktop app while idle, so edits made directly
-  in the SolidCraft window or by the built-in Assistant emit `notifications/resources/list_changed`
-  and `notifications/resources/updated` without waiting for the next MCP tool call.
+  `crash_reports`), невдалі редагування, відкочені пакети та `check_parameters`, що повернув проєкт до попереднього стану, залишають ревізію без змін і не надсилають жодного з цих сповіщень.
+- **Живі зміни на десктопі (`--connect`):** після ініціалізації або підписки `solidcraft-cli mcp`
+  також спостерігає за `document.revision` у підключеній десктопній програмі під час простою, тому редагування, зроблені безпосередньо у вікні SolidCraft або за допомогою вбудованого Асистента, надсилають `notifications/resources/list_changed`
+  та `notifications/resources/updated`, не чекаючи наступного виклику інструмента MCP.
 
 ```text
 → {"jsonrpc":"2.0","id":1,"method":"resources/subscribe","params":{"uri":"solidcraft://design"}}
@@ -1102,121 +698,54 @@ The server advertises `"resources": {"subscribe": true, "listChanged": true}` in
 ← {"jsonrpc":"2.0","id":3,"result":{}}
 ```
 
-Errors: an unknown tool or arguments that don't match the tool's schema are JSON-RPC
-`-32602` errors (an unknown argument's error lists the tool's arguments); an engine failure
-(bad command parameters, a feature that fails) is a tool result with `isError: true` and the
-engine's message, which the model can read and correct. A request whose `id` is not a string or
-an integer (null included, as MCP requires) is refused unrun with `-32600` and a null `id`.
+Помилки: невідомий інструмент або аргументи, що не відповідають схемі інструмента, викликають помилки JSON-RPC
+`-32602` (помилка невідомого аргументу містить перелік аргументів інструмента); збій рушія
+(неправильні параметри команди, елемент побудови, що завершився з помилкою) — це результат інструмента з `isError: true` та
+повідомленням рушія, яке модель може прочитати та виправити. Запит, чий `id` не є рядком або
+цілим числом (включно з null, як того вимагає MCP), відхиляється без виконання з кодом `-32600` та null `id`.
 
-### Long-running requests
+<a id="long-running-requests"></a>
 
-The app answers a control request that runs longer than 60 seconds (a big fillet, say) with
-"still running" ([control-protocol.md](control-protocol.md#limits)); it has not failed, and was
-not cancelled. The bridged server then keeps the connection, where the reply will come, and
-asks the app (`control.pending`) every half second for up to 240 seconds more, saying on stderr
-how long it waits; when a client supplies `_meta.progressToken` (string or integer) on a `tools/call`
-request, the server also emits standard MCP `notifications/progress` notifications during `control.pending`
-waits and per-step `batch` runs (when `_meta.progressToken` is absent, no progress notifications are
-sent). When the request finishes, the tool call returns its real result. If it still
-runs after that, the tool call fails with an error starting `still running:` that names the
-request and says what it still does: it will still apply when it finishes, or will still write
-the file (an export or a save: the design does not change), or only reads (nothing changes). Don't
-send it again: call the `pending` tool, which waits up to 60 seconds for its result each time, or
-`cancel` it ([Cancelling a request](#cancelling-a-request)). Any other tool call first waits up to 60 seconds for it too, and is not sent while it still runs
-(so nothing is queued to apply unseen behind it); a request that finishes in that wait keeps its
-result for `pending`. If the connection to the app is lost meanwhile, the result is lost with it,
-and `pending` says so: inspect the design before sending a change again.
+### Тривалі запити
 
-So a single tool call may block for up to 300 seconds (the app's 60 s wait plus 240 s of polling)
-before it returns `still running:`, and a call made while an earlier request still runs for up to
-60 seconds more. An MCP client needs a per-call timeout above that (say 330 s) to see that error;
-a client that gives up sooner only sees its own timeout, though the request goes on running in the
-app: then call `pending` (or `inspect_design`) before sending anything again.
+Застосунок відповідає на керуючий запит, який виконується довше 60 секунд (наприклад, велике скруглення), повідомленням «still running» ([control-protocol.md](control-protocol.md#limits)); він не завершився помилкою і не був скасований. Тоді міст-сервер зберігає з'єднання, куди надійде відповідь, і запитує застосунок (`control.pending`) кожні пів секунди протягом ще до 240 секунд, повідомляючи в stderr, скільки він чекає; коли клієнт надає `_meta.progressToken` (рядок або ціле число) у запиті `tools/call`, сервер також надсилає стандартні сповіщення MCP `notifications/progress` під час очікувань `control.pending` та покрокових запусків `batch` (коли `_meta.progressToken` відсутній, сповіщення про прогрес не надсилаються). Коли запит завершується, виклик інструмента повертає свій справжній результат. Якщо він усе ще виконується після цього, виклик інструмента завершується помилкою, що починається з `still running:`, яка називає запит і каже, що він усе ще робить: він усе одно застосується після завершення, або все ще записуватиме файл (експорт чи збереження: проєкт не змінюється), або лише читає (нічого не змінюється). Не надсилайте його знову: викличте інструмент `pending`, який щоразу чекає на свій результат до 60 секунд, або скасуйте його за допомогою `cancel` ([Скасування запиту](#cancelling-a-request)). Будь-який інший виклик інструмента спочатку також чекає на нього до 60 секунд і не надсилається, поки той усе ще виконується (тому нічого не ставиться в чергу для непомітного застосування після нього); запит, який завершується під час цього очікування, зберігає свій результат для `pending`. Якщо тим часом з'єднання із застосунком втрачається, результат втрачається разом із ним, і `pending` повідомляє про це: перевірте проєкт, перш ніж знову надсилати зміну.
 
-A `batch` step that is still running stops the batch like a failure. Its rollback first waits for
-the step (as above), so a restored checkpoint takes the step back too; if it still runs, the
-reply says `rolled_back: false`, marks the step `still_running` and lists it in `applied`, as it
-will apply when it finishes.
+Отже, один виклик інструмента може блокуватися на час до 300 секунд (60 с очікування застосунку плюс 240 с опитування), перш ніж він поверне `still running:`, а виклик, зроблений, поки попередній запит усе ще виконується — ще до 60 секунд. Клієнту MCP потрібен тайм-аут для кожного виклику, більший за цей час (скажімо, 330 с), щоб побачити цю помилку; клієнт, який здається раніше, бачить лише власний тайм-аут, хоча запит продовжує виконуватися в застосунку: тоді викличте `pending` (або `inspect_design`), перш ніж надсилати щось знову.
 
-`batch` rollback goes back to an engine checkpoint (`edit.checkpoint`) taken before the first
-step. It restores the design (including drawings), the active sketch, the open drawing and the
-undo history. It takes none of the 16 places for the checkpoints you take yourself. Connected to an
-older app (0.72 or before) it can take one, and push out your oldest: when the app doesn't know
-internal checkpoints, or when 15 or more steps take one with `internal`. A checkpoint that a step
-takes stays after a successful batch. A rollback uses it up. An older app without checkpoints
-undoes as many steps as the batch added to its undo history.
+Крок `batch`, який усе ще виконується, зупиняє пакетне виконання так само, як і помилка. Його відкат спочатку чекає на крок (як описано вище), тому відновлена контрольна точка також скасовує цей крок; якщо він усе ще виконується, відповідь містить `rolled_back: false`, позначає крок як `still_running` і додає його до списку `applied`, оскільки він застосується після завершення.
 
-Someone may change the same design in the app's window while a `batch` or a `run_script` sends its
-steps one by one. Going back would remove that change too, so the design then stays as it is: the
-steps that ran remain in it, and the reply says `rolled_back: false` with the reason in
-`rollback_refused` (a `batch` with `dry_run: true` gives it in `restore_error`). Inspect the design before sending the
-steps again. The same field says so when the app did not confirm that the design went back, for
-example because the connection was lost. The server sees someone else's change
-from the `revisions` in the app's replies ([control-protocol.md](control-protocol.md)). Hiding or
-showing a body counts as a change, and so does the app's own rebuild of a design saved by another
-version, when it ends meanwhile. With an app that does not say them, and after a step whose reply did
-not come, a rollback goes back without this check. A change made during a step the app answers without
-them (a plugin run, a file loaded) is not seen either. `check_parameters` watches for someone else's
-change in the same way; its reply then says `restored: false`, with the reason in `restore_error`.
+Відкат `batch` повертається до контрольної точки рушія (`edit.checkpoint`), створеної перед першим кроком. Він відновлює проєкт (включно з кресленнями), активний ескіз, відкрите креслення та стрічку історії скасувань. Він не займає жодного з 16 місць для контрольних точок, які ви створюєте самостійно. У разі підключення до старішої версії застосунку (0.72 або ранішої) він може зайняти одне місце і витіснити вашу найстарішу точку: коли застосунок не підтримує внутрішні контрольні точки, або коли 15 чи більше кроків створюють її за допомогою `internal`. Контрольна точка, яку створює крок, залишається після успішного виконання `batch`. Відкат її використовує. Старіший застосунок без контрольних точок скасовує стільки кроків, скільки `batch` додав до його стрічки історії скасувань.
 
-Connected to the desktop app, rollback applies within one design tab. With rollback enabled,
-the server refuses `open` (`doc.open`), `file.import`, `document.activate`, `view.next_tab`,
-`view.previous_tab`, and `file.new` (or `new_design`) with `new_tab: true` before any steps run.
-Run those commands separately, or use `rollback: false` to keep completed steps.
-If the desktop batch endpoint is unavailable or the request is too large to send in one call,
-the MCP server must recognize every command before it runs a rollback batch step by step.
-Use an MCP server that recognizes the command, run it separately, or use `rollback: false`.
-A checkpoint restores the design across `file.new` in the same tab or a headless `doc.open`, and
-gives it its own file back: the next save goes there, not over the file of the design opened since.
-A design saved elsewhere after the checkpoint keeps that newer file.
+Хтось може змінити той самий проєкт у вікні застосунку, поки `batch` або `run_script` надсилає свої кроки один за одним. Повернення назад видалило б і цю зміну, тому проєкт залишається як є: виконані кроки залишаються в ньому, а відповідь містить `rolled_back: false` із причиною в `rollback_refused` (`batch` із `dry_run: true` видає її в `restore_error`). Перевірте проєкт, перш ніж надсилати кроки знову. Це саме поле повідомляє про це, коли застосунок не підтвердив повернення проєкту до попереднього стану, наприклад, через втрату з'єднання. Сервер бачить чужу зміну завдяки `revisions` у відповідях застосунку ([control-protocol.md](control-protocol.md)). Приховування або відображення тіла вважається зміною, як і власна перебудова застосунком проєкту, збереженого в іншій версії, якщо вона завершується тим часом. Із застосунком, який їх не передає, та після кроку, відповідь на який не надійшла, відкат відбувається без цієї перевірки. Зміна, зроблена під час кроку, на який застосунок відповідає без них (запуск плагіна, завантаження файлу), також не розпізнається. `check_parameters` відстежує чужі зміни таким самим чином; тоді його відповідь містить `restored: false`, а причина вказується в `restore_error`.
 
-A long batch, such as a polyline of hundreds of points, can be written to a JSON file and run with
-`path` instead of `commands`, so the steps don't have to go through the chat. The file holds an array
-of steps or `{"commands": [...]}`, the format `solidcraft-cli run` takes and `solidcraft-cli script`
-writes. The server reads it (at most 32 MB), within the folders the agent may use, and runs the steps
-as if they had been sent inline: the same tool steps, rollback and reply. `path` and `commands` can't
-both be given, and a file that can't be read, isn't JSON or has no steps fails before anything is sent.
+У разі підключення до десктопного застосунку відкат застосовується в межах однієї вкладки проєкту. Якщо відкат увімкнено, сервер відхиляє `open` (`doc.open`), `file.import`, `document.activate`, `view.next_tab`, `view.previous_tab` та `file.new` (або `new_design`) з `new_tab: true` до виконання будь-яких кроків. Виконуйте ці команди окремо або використовуйте `rollback: false`, щоб зберегти завершені кроки. Якщо кінцева точка пакетного виконання десктопного застосунку недоступна або запит занадто великий для надсилання одним викликом, сервер MCP повинен розпізнати кожну команду, перш ніж виконувати `batch` із відкатом крок за кроком. Використовуйте сервер MCP, який розпізнає команду, виконайте її окремо або використовуйте `rollback: false`. Контрольна точка відновлює проєкт після `file.new` у тій самій вкладці або `doc.open` у фоновому режимі (headless) і повертає йому його власний файл: наступне збереження відбудеться туди, а не поверх файлу проєкту, відкритого після цього. Проєкт, збережений в іншому місці після створення контрольної точки, зберігає цей новіший файл.
 
-### Cancelling a request
+Довгий `batch`, наприклад, полілінія із сотень точок, може бути записаний у файл JSON і запущений за допомогою `path` замість `commands`, щоб крокам не доводилося проходити через чат. Файл містить масив кроків або `{"commands": [...]}`, формат, який приймає `solidcraft-cli run` і записує `solidcraft-cli script`. Сервер читає його (максимум 32 МБ) у межах папок, які може використовувати агент, і виконує кроки так, ніби вони були надіслані безпосередньо (inline): ті самі кроки інструментів, відкат і відповідь. `path` і `commands` не можна вказувати одночасно, а файл, який неможливо прочитати, який не є JSON або не містить кроків, викликає помилку ще до того, як щось буде надіслано.
 
-A request the app is still running when its call returns (an error starting `still running:`) has
-not failed and was not cancelled. `cancel` cancels it at once, without first waiting for it as
-other calls do, on the connection it was sent on (`control.cancel`,
-[control-protocol.md](control-protocol.md#cancelling-a-request)):
+<a id="cancelling-a-request"></a>
 
-- still waiting its turn in the app: removed, it never runs (`outcome: "removed"`);
-- a design change or an export computing off the app's window thread (Preferences > AI > Keep the
-  window responsive while agents run commands): stopped, nothing of it applied (`outcome:
-  "stopped"`; an export's file may still be written). The work stops early in the background;
-- already applying on the window thread, or a file being opened: a tool error starting
-  `cannot be cancelled:`. It will still finish; inspect the design before sending it again;
-- already finished: `cancelled: null` with its reply.
+### Скасування запиту
 
-Once it is removed, stopped or finished, later calls no longer wait for it and `pending` says
-`pending: null`. With nothing running, `cancel` says `nothing to cancel`. Without arguments it cancels this
-server's own request. To stop one that another client of the same app left running (an agent session that
-was lost), call `running`, then `cancel {"connection": <its connection>, "id": <its id>}`; the outcomes
-are the ones above, and `nothing to cancel: connection N has no such request running` when it is gone.
-The `cancel` tool takes `connection` and `id` as integers. A control client may number its requests with strings
-(such as `"job-a"`): `running` lists them, but `cancel` cannot name one by `id`. Leave `id` out to cancel that connection's
-oldest request. As with `control.cancel`, collect the caller's own finished reply first (`pending`), or the call answers
-for it and cancels nothing on the other connection.
+Запит, який застосунок усе ще виконує на момент повернення його виклику (помилка, що починається з `still running:`), не завершився невдачею і не був скасований. `cancel` скасовує його негайно, без попереднього очікування, як це роблять інші виклики, через те саме з'єднання, яким його було надіслано (`control.cancel`, [control-protocol.md](control-protocol.md#cancelling-a-request)):
 
-Standard MCP `notifications/cancelled` notifications are also handled out-of-band while a request
-is running: when `params.requestId` matches the in-flight request, a bridged server sends
-`control.cancel` immediately on a side channel (and aborts any active `control.pending` wait), and a
-local `batch` stops cleanly before the next step (rolling back when `rollback: true`). Notifications
-whose `requestId` does not match an active or queued request are ignored.
+- усе ще чекає своєї черги в застосунку: видаляється, він ніколи не виконається (`outcome: "removed"`);
+- зміна проєкту або експорт, що обчислюється поза потоком вікна застосунку (Налаштування (**Preferences**) > ШІ (**AI**) > Зберігати вікно адаптивним під час виконання команд агентами (**Keep the window responsive while agents run commands**)): зупиняється, нічого з нього не застосовується (`outcome: "stopped"`; файл експорту все ще може бути записаний). Робота достроково зупиняється у фоновому режимі;
+- вже застосовується в потоці вікна, або відкривається файл: помилка інструмента, що починається з `cannot be cancelled:`. Він усе одно завершиться; перевірте проєкт, перш ніж надсилати його знову;
+- вже завершено: `cancelled: null` разом із його відповіддю.
 
-## Workflow patterns
+Щойно його видалено, зупинено або завершено, наступні виклики більше не чекають на нього, а `pending` повертає `pending: null`. Якщо нічого не виконується, `cancel` повертає `nothing to cancel`. Без аргументів він скасовує власний запит цього сервера. Щоб зупинити запит, який залишив виконуватися інший клієнт того самого застосунку (втрачена сесія агента), викличте `running`, а потім `cancel {"connection": <its connection>, "id": <its id>}`; результати будуть такими самими, як описано вище, і `nothing to cancel: connection N has no such request running`, якщо його вже немає. Інструмент `cancel` приймає `connection` та `id` як цілі числа. Керуючий клієнт може нумерувати свої запити рядками (наприклад, `"job-a"`): `running` виводить їхній список, але `cancel` не може вказати такий запит за `id`. Не вказуйте `id`, щоб скасувати найстаріший запит цього з'єднання. Як і з `control.cancel`, спочатку отримайте власну завершену відповідь того, хто викликає (`pending`), інакше виклик відповість за неї і нічого не скасує на іншому з'єднанні.
 
-### Test risky edits with `batch` (`dry_run` and `expect`)
+Стандартні сповіщення MCP `notifications/cancelled` також обробляються поза основним каналом (out-of-band) під час виконання запиту: коли `params.requestId` збігається з поточним запитом, міст-сервер негайно надсилає `control.cancel` побічним каналом (і перериває будь-яке активне очікування `control.pending`), а локальний `batch` коректно зупиняється перед наступним кроком (виконуючи відкат, якщо `rollback: true`). Сповіщення, чий `requestId` не збігається з активним запитом або запитом у черзі, ігноруються.
 
-Before committing a multi-step edit—such as fillets, shelling, or boolean cuts—test it in a single
-`batch` call with `dry_run: true`, `verbose: false`, and an `expect` check. Every step runs
-normally so `measure`, `inspect.clearance`, `inspect.interference`, and `expect` evaluate the
-simulated model, and SolidCraft then restores its checkpoint, leaving the design and undo history
-untouched (unless someone else changed the design meanwhile: `restore_error` says so):
+<a id="workflow-patterns"></a>
+
+## Патерни робочого процесу
+
+<a id="test-risky-edits-with-batch-dry_run-and-expect"></a>
+
+### Тестування ризикованих змін за допомогою `batch` (`dry_run` та `expect`)
+
+Перш ніж застосовувати багатоетапну зміну — наприклад, скруглення, створення оболонки або булеві вирізи — протестуйте її в одному виклику `batch` з `dry_run: true`, `verbose: false` та перевіркою `expect`. Кожен крок виконується у звичайному режимі, тому `measure`, `inspect.clearance`, `inspect.interference` та `expect` оцінюють симульовану модель, а потім SolidCraft відновлює свою контрольну точку, залишаючи проєкт та історію скасувань недоторканими (якщо тим часом хтось інший не змінив проєкт: про це повідомить `restore_error`):
 
 ```json
 {
@@ -1231,242 +760,190 @@ untouched (unless someone else changed the design meanwhile: `restore_error` say
 }
 ```
 
-Add `report: true` to see everything the edit changed rather than only what `expect` checks: bodies
-added, removed or renamed, each body's volume, mass, centre of mass and box that moved (and a body
-that was turned or mirrored without changing volume), features that now fail and joints that now
-conflict, all measured before the rollback.
+Додайте `report: true`, щоб побачити все, що змінила операція, а не лише те, що перевіряє `expect`: додані, видалені або перейменовані тіла, об’єм, масу, центр мас кожного тіла та габарит, який перемістився (а також тіло, яке було повернуто або віддзеркалено без зміни об’єму), елементи побудови, які тепер видають помилку, та з'єднання, які тепер конфліктують — усе це вимірюється перед відкатом.
 
-Once the simulated numbers match, replay the same `commands` without `dry_run: true` (rollback on
-error remains enabled by default). Disk-writing commands (`save`, `export`, `render.start`, etc.)
-and `rollback: false` are refused in dry runs before any step executes.
+Щойно симульовані числа збігатимуться, повторно виконайте ті самі `commands` без `dry_run: true` (відкат у разі помилки залишається ввімкненим за замовчуванням). Команди запису на диск (`save`, `export`, `render.start` тощо) та `rollback: false` відхиляються під час тестових запусків (dry runs) ще до виконання будь-якого кроку.
 
-### Verify geometry, parameters, and visual fit
+<a id="verify-geometry-parameters-and-visual-fit"></a>
 
-`ok: true` alone only proves commands ran without throwing an error—a missed cut or misplaced hole
-still succeeds. Combine numeric and visual checks after each stage:
+### Перевірка геометрії, параметрів та візуальної відповідності
 
-- **Mass properties and bounding box:** pass `expect` on `batch` / `execute`, or call `measure`
-  with `summary: true` (`volume_mm3`, `bbox`, `faces`, `closed`).
-- **Hole and boss positions:** call `body_topology` with `faces: "cylinders"` to inspect every
-  merged cylindrical axis, origin, radius, and extent in a few lines.
-- **Hole spacing:** before export, pass the two cylindrical hole faces as `items` to `measure`.
-  For parallel holes, compare `center_distance` (the distance between the axes) with the
-  spacing on the drawing. For example, if each centre moves 0.04 mm outwards, both stay
-  within 0.05 mm of their targets, but the spacing grows from 40.00 to 40.08 mm. For a
-  drawing that specifies 40.00 ± 0.05 mm, that is 0.03 mm over the limit. Adjust the pitch
-  and measure again.
-- **Assembly overlaps and clearances:** call `execute` with `inspect.clearance` or
-  `inspect.interference` (and `inspect.compare` to compare bodies).
-- **Parametric robustness:** call `check_parameters` (`{"set": {"width": "60 mm"}}`) to rebuild,
-  measure, check feature errors/cylinders, and restore the design in one call, or `execute`
-  `inspect.parameter_variants` to compare several parameter sets side by side.
-- **Visual and silhouette checks:** take a clean model render with
-  `screenshot {"source": "model", "view": "iso", "grid": false}`, and when matching a reference
-  photo or concept view use `compare_picture` (`reference`, `view`, `fit`) to get quantitative
-  edge-offset errors in millimetres plus an overlay PNG.
+Самого лише `ok: true` достатньо тільки для підтвердження того, що команди виконані без помилок — пропущений виріз або неправильно розміщений отвір усе одно вважатимуться успішними. Поєднуйте числові та візуальні перевірки після кожного етапу:
 
-### Safe folder grants and permissions
+- **Масові характеристики та габаритний контейнер:** передайте `expect` у `batch` / `execute` або викличте `measure` із `summary: true` (`volume_mm3`, `bbox`, `faces`, `closed`).
+- **Позиції отворів та виступів:** викличте `body_topology` з `faces: "cylinders"`, щоб перевірити кожну об'єднану циліндричну вісь, початок координат, радіус та протяжність у кількох рядках.
+- **Відстань між отворами:** перед експортом передайте дві циліндричні грані отворів як `items` до `measure`. Для паралельних отворів порівняйте `center_distance` (відстань між осями) з відстанню на кресленні. Наприклад, якщо кожен центр зміщується на 0,04 мм назовні, обидва залишаються в межах 0,05 мм від своїх цільових значень, але відстань між ними зростає з 40,00 до 40,08 мм. Для креслення, де вказано 40,00 ± 0,05 мм, це на 0,03 мм перевищує допуск. Відкоригуйте крок і виміряйте знову.
+- **Перекриття та зазори в збірці:** викличте `execute` з `inspect.clearance` або `inspect.interference` (та `inspect.compare` для порівняння тіл).
+- **Параметрична надійність:** викличте `check_parameters` (`{"set": {"width": "60 mm"}}`), щоб перебудувати, виміряти, перевірити помилки елементів/циліндрів та відновити проєкт за один виклик, або `execute` `inspect.parameter_variants`, щоб порівняти кілька наборів параметрів пліч-о-пліч.
+- **Візуальні та силуетні перевірки:** зробіть чистий рендер моделі за допомогою `screenshot {"source": "model", "view": "iso", "grid": false}`, а при зіставленні з еталонним фото або концептуальним виглядом використовуйте `compare_picture` (`reference`, `view`, `fit`), щоб отримати кількісні похибки зміщення ребер у міліметрах плюс PNG-накладання.
 
-- **External MCP servers:** keep the default path scope and add only the directories the agent
-  needs via repeatable `--allow-path DIR` arguments (create the directory before starting the
-  server). In scripts and CI, add `--require-allow-path` so a missing or misspelled path fails at
-  startup instead of silently falling back to default roots. Avoid `--allow-any-path` unless you
-  explicitly trust every prompt and tool call.
-- **In-app Assistant:** its own working folder (`<data folder>/agent-chat/work`) is always
-  allowed; add extra folders under **Preferences → Assistant → Allowed folders** and
-  pick a per-agent approval level (**Ask every time**, **Auto-allow model edits**, or
-  **Allow everything**); reconnect or start a **New chat** after changing allowed folders so the
-  bridged CLI picks up the updated `--allow-path` flags.
+<a id="safe-folder-grants-and-permissions"></a>
 
-### Reusing a persistent headless session
+### Безпечні дозволи та права доступу до тек
 
-For automated pipelines that generate or inspect many parts, start one `solidcraft-cli mcp --headless`
-process and reuse its stdio connection across jobs with `new_design` or `open` between parts—see
-[Reuse a headless session from another program](#reuse-a-headless-session-from-another-program).
-Add `--structured` when your host program prefers parsed `structuredContent`, and
-`--param-check strict` to catch typos or schema mismatches before any geometry runs.
+- **Зовнішні сервери MCP:** зберігайте область дії шляхів за замовчуванням і додавайте лише ті каталоги, які потрібні агенту, за допомогою повторюваних аргументів `--allow-path DIR` (створіть каталог перед запуском сервера). У скриптах та CI додавайте `--require-allow-path`, щоб відсутній або неправильно написаний шлях викликав помилку під час запуску, а не непомітно повертався до кореневих каталогів за замовчуванням. Уникайте `--allow-any-path`, якщо ви не довіряєте беззастережно кожному запиту та виклику інструменту.
+- **Вбудований асистент (In-app Assistant):** його власна робоча тека (`<data folder>/agent-chat/work`) дозволена завжди; додайте додаткові теки в меню «Налаштування (**Preferences**) → Асистент (**Assistant**) → Дозволені теки (**Allowed folders**)` та виберіть рівень схвалення для кожного агента («Запитувати щоразу (**Ask every time**), «Автоматично дозволяти зміни моделі (**Auto-allow model edits**)` або «Дозволити все (**Allow everything**)`); перепідключіться або почніть «Новий чат (**New chat**)` після зміни дозволених тек, щоб інтегрований CLI підхопив оновлені прапорці `--allow-path`.
 
-## Camera and close-up recipe
+<a id="reusing-a-persistent-headless-session"></a>
 
-The `camera` of `screenshot` (the object `view.apply`, `view.save` and `solidcraft-cli snapshot --camera` take too) is an orbit camera, `{target, yaw, pitch, distance, fov?}`, in millimetres and **radians**. Unlike the `angle` of `solid.move`, a bare number is not degrees here. The eye is at `target + distance * (-sin(yaw) * cos(pitch), -cos(yaw) * cos(pitch), sin(pitch))`, looking at `target` with Z up on the screen. So `yaw: 0, pitch: 0` is the front view: the eye at -Y, looking along +Y, with +X to the right. A yaw of π/2 looks from -X, π from +Y and -π/2 from +X. The pitch is the elevation angle up from the XY plane, and π/2 looks straight down with +X to the right and +Y up; `view.apply` refuses a pitch past ±π/2. A positive `roll` turns the picture clockwise. `view.apply` (and so `screenshot`) also takes a camera by the point it looks from: `{eye, target, up?, fov?}` in world millimetres, where `up` is a world direction the screen's up leans to (default `[0, 0, 1]`; not along the line of sight) and `roll` may stand in its place. `yaw`, `pitch`, `distance` and `frame` are not given with `eye`; the reply gives the camera back as angles in the design's frame or the viewport's up axis. The eye, target and screen orientation stay the same with either up axis. With Z up, `{eye: [200, -200, 150], target: [0, 0, 0]}` is `{target: [0, 0, 0], yaw: -π/4, pitch: 0.488, distance: 320.2}`, a view from the front right above. `up` is refused in the angle form, where the up axis comes from the design settings. The app's View angles readout (`view.angle_readout`) shows the same yaw, pitch and roll in degrees. `fov` is the vertical field of view in radians. `0`, or no `fov`, is an orthographic view whose visible half-height is 0.4 × `distance`; with a perspective `fov` the half-height at the target is `distance * tan(fov / 2)`. `inspect.section` removes what lies on the side its normal points to: it keeps the points `p` with `n · p < d`, where `d = n · origin` (`flip: true` keeps the other side, the plane staying put). `offset` moves the cut against the normal you give, so a positive offset cuts more away: from a face's outward normal it goes into the part. To look into the cut, put the eye on the removed side. With `add: true` the plane joins the section's others (up to six): each plane removes what lies beyond it, so the section keeps only what every plane keeps (a quarter for two planes square to each other), and a plane added on a face at offset 0 changes nothing; `replace: <id>` moves that plane to the new `plane` and keeps the others, `remove: <id>` takes one plane out, `hide` and `show` (an id or a list) keep a plane in the section without cutting, `folder: false` hides the browser's Analysis folder (the planes on show stop cutting until `folder: true`; meanwhile `hide` and `show` change only which come back), and the reply's `planes` lists every plane with its id and `hidden`, and `folder` the ids that come back with the hidden folder (null while it is shown). Each change is an undo step (`edit.undo` brings the section back), and none is saved with the design.
+### Повторне використання постійної headless-сесії
 
-To look closely at one part of a large model, such as a STEP assembly, work in a headless session. These steps change only the open design in memory:
+Для автоматизованих конвеєрів, які генерують або перевіряють багато деталей, запустіть один процес `solidcraft-cli mcp --headless` і повторно використовуйте його stdio-з'єднання між завданнями за допомогою `new_design` або `open` між деталями — див. [Повторне використання headless-сесії з іншої програми](#reuse-a-headless-session-from-another-program). Додайте `--structured`, якщо ваша хост-програма віддає перевагу розібраному `structuredContent`, та `--param-check strict`, щоб виявляти друкарські помилки або невідповідності схемі до запуску будь-якої геометрії.
 
-1. Open the model with `solidcraft-cli mcp --in assembly.step` (or the `open` tool, which also takes `up` and `names`, see step 4 and [STEP import](step-import.md)). `inspect_design` lists the bodies with their names and bounding boxes.
-2. Remove what is in the way with `solid.remove`, e.g. `{"bodies": ["Cover"]}`.
-3. Cut the region out of the rest with `solid.box`, e.g. `{"corner": [40, 0, -45], "length": 20, "width": 50, "height": 45, "operation": "intersect", "targets": ["Housing", "Plate"]}`. Each listed body is trimmed to the box, and one that lies wholly outside the box is removed. The box itself is not kept.
-4. If the model lies on its back (many STEP files have +Y up), open it with `up: "y"` (the `open` tool, `doc.open`, `file.insert_step`), which turns the file's bodies a quarter turn about X (Y becomes Z). One already open is stood Z up with `solid.move`, listing every body you keep, e.g. `{"bodies": ["Housing", "Plate"], "axis": [1, 0, 0], "angle": 90}`. It turns the bodies about the world origin, and a bare angle is in degrees. A turn of +90° about X takes +Y to +Z.
-5. Colour the parts that matter with `appearance.assign`, e.g. `{"bodies": ["Housing"], "color": "#3a7bd5"}`, and hide helper bodies or sketches with `browser.visibility`, e.g. `{"items": ["Plate"], "visible": false}`. To see into a housing without changing its appearance, use `browser.opacity`, e.g. `{"bodies": ["Housing"], "percent": 30}`; 100 puts it back.
-6. Cut a section with `inspect.section`, e.g. `{"plane": {"origin": [50, 30, 0], "normal": [0, 1, 0]}}` or `{"plane": "XY", "at": 5}`.
-7. Take the picture with `screenshot`: a `camera` whose `target` is the centre of the region and whose eye is on the cut side, `source: "model"`, `grid: false` if the region straddles Z 0 (the ground grid would cut through it), and `path`, `width` and `height` as needed. An orthographic picture is 0.8 × `distance` high, so a `distance` of about 1.5 times the region's size frames it. Look at the image, adjust `yaw`, `pitch` and `distance` (or the `eye`), and shoot again. Headless, the picture is always a render of the model; bridged to the app, `source: "model"` asks for that render instead of the app's window.
+<a id="camera-and-close-up-recipe"></a>
 
-## Compact replies
+## Камера та рецепт великого плану
 
-`execute` and `batch` default to `verbose: true`, preserving the full command results.
-For long modelling sessions, set `verbose: false` at the tool-argument level:
+`camera` команди `screenshot` (об'єкт, який також приймають `view.apply`, `view.save` та `solidcraft-cli snapshot --camera`) — це орбітальна камера, `{target, yaw, pitch, distance, fov?}`, у міліметрах та **радіанах**. На відміну від `angle` у `solid.move`, просте число тут не означає градуси. Точка огляду (eye) знаходиться у `target + distance * (-sin(yaw) * cos(pitch), -cos(yaw) * cos(pitch), sin(pitch))`, дивлячись на `target` віссю Z вгору на екрані. Отже, `yaw: 0, pitch: 0` — це вигляд спереду: точка огляду на -Y, дивиться вздовж +Y, а +X спрямовано праворуч. Значення yaw π/2 дивиться з -X, π — з +Y, а -π/2 — з +X. Значення pitch — це кут піднесення вгору від площини XY, і π/2 дивиться прямо вниз, де +X спрямовано праворуч, а +Y — вгору; `view.apply` відхиляє pitch, що виходить за межі ±π/2. Додатне значення `roll` повертає зображення за годинниковою стрілкою. `view.apply` (а отже, і `screenshot`) також приймає камеру за точкою, з якої вона дивиться: `{eye, target, up?, fov?}` у світових міліметрах, де `up` — це світовий напрямок, до якого схиляється верх екрана (за замовчуванням `[0, 0, 1]`; не вздовж лінії зору), і `roll` може стояти на його місці. `yaw`, `pitch`, `distance` та `frame` не вказуються разом із `eye`; у відповіді камера повертається у вигляді кутів у системі координат проєкту або відносно осі «вгору» вікна перегляду. Точка огляду, ціль та орієнтація екрана залишаються незмінними за будь-якої осі «вгору». Якщо Z спрямовано вгору, `{eye: [200, -200, 150], target: [0, 0, 0]}` дорівнює `{target: [0, 0, 0], yaw: -π/4, pitch: 0.488, distance: 320.2}` — це вигляд спереду, праворуч і зверху. `up` відхиляється у кутовій формі, де вісь «вгору» береться з налаштувань проєкту. Індикатор кутів огляду (**View angles readout**) у застосунку (`view.angle_readout`) показує ті самі yaw, pitch та roll у градусах. `fov` — це вертикальне поле зору в радіанах. `0`, або відсутність `fov`, означає ортогональний вигляд, видима напіввисота якого становить 0.4 × `distance`; з перспективним `fov` напіввисота біля цілі дорівнює `distance * tan(fov / 2)`. `inspect.section` видаляє те, що лежить з боку, куди вказує його нормаль: він залишає точки `p`, для яких `n · p < d`, де `d = n · origin` (`flip: true` залишає інший бік, при цьому площина залишається на місці). `offset` переміщує розріз проти заданої нормалі, тому додатне зміщення відрізає більше: від зовнішньої нормалі грані воно заглиблюється в деталь. Щоб зазирнути всередину розрізу, розмістіть точку огляду на видаленому боці. З `add: true` площина приєднується до інших площин перерізу (до шести): кожна площина видаляє те, що лежить за нею, тому переріз залишає лише те, що залишає кожна площина (чверть для двох перпендикулярних одна одній площин), а площина, додана на грані зі зміщенням 0, нічого не змінює; `replace: <id>` переміщує цю площину на нову `plane` і зберігає інші, `remove: <id>` вилучає одну площину, `hide` та `show` (ідентифікатор або список) залишають площину в перерізі без розрізання, `folder: false` приховує папку аналізу (**Analysis**) у браузері (**Browser**) (видимі площини припиняють розрізання до `folder: true`; тим часом `hide` та `show` змінюють лише те, які з них повернуться), а `planes` у відповіді перелічує кожну площину з її ідентифікатором та станом `hidden`, а `folder` — ідентифікатори, які повертаються разом із прихованою папкою (null, поки вона відображається). Кожна зміна є кроком, який можна скасувати (`edit.undo` повертає переріз), і жодна з них не зберігається разом із проєктом.
+
+Щоб уважно розглянути одну деталь великої моделі, наприклад, збірки STEP, працюйте в сеансі без графічного інтерфейсу (headless). Ці кроки змінюють лише відкритий проєкт у пам'яті:
+
+1. Відкрийте модель за допомогою `solidcraft-cli mcp --in assembly.step` (або інструмента `open`, який також приймає `up` та `names`, див. крок 4 та [імпорт STEP](step-import.md)). `inspect_design` виводить список тіл з їхніми іменами та обмежувальними рамками.
+2. Видаліть те, що заважає, за допомогою `solid.remove`, наприклад `{"bodies": ["Cover"]}`.
+3. Виріжте потрібну область з решти за допомогою `solid.box`, наприклад `{"corner": [40, 0, -45], "length": 20, "width": 50, "height": 45, "operation": "intersect", "targets": ["Housing", "Plate"]}`. Кожне вказане тіло обрізається по цій коробці, а те, що лежить повністю за її межами, видаляється. Сама коробка не зберігається.
+4. Якщо модель лежить на спині (у багатьох файлах STEP вісь +Y спрямована вгору), відкрийте її з `up: "y"` (інструмент `open`, `doc.open`, `file.insert_step`), що повертає тіла файлу на чверть оберту навколо X (Y стає Z). Вже відкриту модель можна поставити віссю Z вгору за допомогою `solid.move`, перелічивши кожне тіло, яке ви залишаєте, наприклад `{"bodies": ["Housing", "Plate"], "axis": [1, 0, 0], "angle": 90}`. Це повертає тіла навколо початку координат, а просте значення кута вказується в градусах. Поворот на +90° навколо X переводить +Y у +Z.
+5. Розфарбуйте важливі деталі за допомогою `appearance.assign`, наприклад `{"bodies": ["Housing"], "color": "#3a7bd5"}`, і приховайте допоміжні тіла або ескізи за допомогою `browser.visibility`, наприклад `{"items": ["Plate"], "visible": false}`. Щоб зазирнути всередину корпусу, не змінюючи його зовнішнього вигляду, скористайтеся `browser.opacity`, наприклад `{"bodies": ["Housing"], "percent": 30}`; значення 100 повертає його назад.
+6. Зробіть розріз за допомогою `inspect.section`, наприклад `{"plane": {"origin": [50, 30, 0], "normal": [0, 1, 0]}}` або `{"plane": "XY", "at": 5}`.
+7. Зробіть знімок за допомогою `screenshot`: `camera`, чий `target` є центром області, а точка огляду знаходиться з боку розрізу, `source: "model"`, `grid: false`, якщо область перетинає Z 0 (сітка землі проходила б крізь неї), а також `path`, `width` та `height` за потреби. Ортогональне зображення має висоту 0.8 × `distance`, тому `distance`, що приблизно в 1.5 раза перевищує розмір області, вміщує її в кадр. Подивіться на зображення, налаштуйте `yaw`, `pitch` та `distance` (або `eye`) і зробіть знімок знову. У режимі без графічного інтерфейсу (headless) зображення завжди є рендером моделі; при підключенні до застосунку `source: "model"` запитує цей рендер замість вікна застосунку.
+
+<a id="compact-replies"></a>
+
+## Компактні відповіді
+
+`execute` та `batch` за замовчуванням мають значення `verbose: true`, що зберігає повні результати виконання команди.
+Для тривалих сеансів моделювання встановіть `verbose: false` на рівні аргументів інструмента:
 
 ```json
 {"name": "execute", "arguments": {"command": "solid.box", "params": {"length": 10, "width": 10, "height": 10}, "verbose": false}}
 ```
 
-With `verbose: false`, a `created` list of more than 20 ids (a drawing of many curves) is left out and
-counted instead: `curve_count`, `constraint_count`, `dimension_count` and `point_count`.
-`sketch.inspect` lists every id.
+З `verbose: false` список `created`, що містить понад 20 ідентифікаторів (креслення з багатьма кривими), опускається, а замість нього виводиться їхня кількість: `curve_count`, `constraint_count`, `dimension_count` та `point_count`.
+`sketch.inspect` виводить кожен ідентифікатор.
 
-Feature replies omit the full `bodies` list while keeping `feature`, `name`,
-`created_bodies`, `changed_bodies` and `removed_bodies`. A cut can therefore report a
-changed body even when no body name was added or removed. Sketch replies keep new
-IDs under `created` and omit only identical top-level `points`, `curves`,
-`constraints` and `dimensions` lists. When a sketch command creates more points than
-its new curves have ends (the poles of an offset's splines), `created.points` becomes
-`created.point_count`: refer to those curves by their ids. A `sketch.move_points` reply gives
-`moved_count` and `reached` (true when every point reached its target) instead of the `moved`
-list, and lists only the moves that missed under `not_reached` (`point`, `to`, `at`).
-An export's mesh warnings (STL, OBJ and 3MF: faces left short of the smallest angle asked or
-off the surface, edges off the curve) are counted. Two or more lines of one kind become one line
-that gives how many there were, the bounds or reasons that stopped the mesh, the worst of them and
-the bodies they are on, for example
+Відповіді елементів побудови опускають повний список `bodies`, але зберігають `feature`, `name`, `created_bodies`, `changed_bodies` та `removed_bodies`. Тому виріз може повідомляти про змінене тіло навіть тоді, коли жодна назва тіла не була додана або видалена. Відповіді ескізів зберігають нові ідентифікатори в `created` і опускають лише ідентичні списки верхнього рівня `points`, `curves`, `constraints` та `dimensions`. Коли команда ескізу створює більше точок, ніж кінців у її нових кривих (полюси сплайнів еквідистанти), `created.points` перетворюється на `created.point_count`: звертайтеся до цих кривих за їхніми ідентифікаторами. Відповідь `sketch.move_points` повертає `moved_count` та `reached` (true, коли кожна точка досягла своєї цілі) замість списку `moved`, і виводить лише ті переміщення, які не досягли цілі, у `not_reached` (`point`, `to`, `at`).
+Попередження щодо сітки під час експорту (STL, OBJ та 3MF: грані, що не досягли заданого найменшого кута або відхилилися від поверхні, ребра, що відхилилися від кривої) підраховуються. Два або більше рядків одного типу об’єднуються в один рядок, який вказує їхню кількість, межі або причини, що зупинили побудову сітки, найгірший випадок та тіла, на яких вони знаходяться, наприклад:
 `3 faces short of the 25° asked (stopped by: Corner, Points); the sharpest: smallest angle 3.00°
-("Base": face 9); bodies: "Lid" (1), "Base" (2)`. A face past its chord tolerance is never counted with
-one within it, and a surface or curve summary gives the chord tolerance of the face or edge it
-names. Body names are quoted, and faces that no bound stopped are counted as "nothing stopped
-N faces". `warning_count` gives the number of lines that `verbose: true` lists, and is there only
-when some lines were counted together. An export with one warning, or with no two warnings of one
-kind, keeps its `warnings` list as it is and has no `warning_count`: the length of `warnings` is the
-count. A line in a wording the compact reply doesn't know stays as it is.
+("Base": face 9); bodies: "Lid" (1), "Base" (2)`. Грань, що перевищує допуск хорди, ніколи не підраховується разом із тією, що вписується в нього, а зведення щодо поверхні або кривої вказує допуск хорди для названої грані чи ребра. Назви тіл беруться в лапки, а грані, які не були зупинені жодною межею, підраховуються як "nothing stopped N faces". `warning_count` вказує кількість рядків, які виводить `verbose: true`, і присутній лише тоді, коли деякі рядки були підраховані разом. Експорт з одним попередженням або без двох попереджень одного типу зберігає свій список `warnings` без змін і не має `warning_count`: довжина `warnings` і є кількістю. Рядок із формулюванням, невідомим для компактної відповіді, залишається без змін.
 
-A `warning` that is null is left out. A null `error` stays, so a client that reads `error` still
-finds it. A `display_value` the same as `value` (a new parameter in its own unit) is left out.
+`warning`, що має значення null, опускається. `error` зі значенням null залишається, тому клієнт, який зчитує `error`, все одно його знайде. `display_value`, що збігається з `value` (новий параметр у власних одиницях вимірювання), опускається.
 
-`timeline.export_script` with a `path` writes the script and replies with `path` (as given),
-`absolute_path` (the file written, in full: a relative `path` resolves against the folder the app
-runs in), `bytes` (its size) and `steps`. `absolute_path` is left out when it can't be worked out:
-in browser storage, or when the app's folder has a name that isn't valid UTF-8. On Linux and macOS
-a `..` stays in it, because removing it from the text alone would name another file when the folder
-before it is a symbolic link; Windows removes it, as Windows resolves the path that way itself. The compact reply leaves the script itself out, as it is in the file. An older app
-that gives no `bytes` keeps the script in the reply.
+`timeline.export_script` із `path` записує скрипт і відповідає за допомогою `path` (як задано), `absolute_path` (повний шлях до записаного файлу: відносний `path` визначається відносно папки, в якій запущено програму), `bytes` (його розмір) та `steps`. `absolute_path` опускається, коли його неможливо визначити: у сховищі браузера або коли назва папки програми не є валідним UTF-8. У Linux та macOS `..` залишається в ньому, оскільки його видалення лише з тексту вказувало б на інший файл, якщо попередня папка є символічним посиланням; Windows видаляє його, оскільки Windows сама таким чином обробляє шлях. Компактна відповідь опускає сам скрипт, оскільки він міститься у файлі. Старіша версія програми, яка не повертає `bytes`, зберігає скрипт у відповіді.
 
-All other fields and errors are unchanged;
-inspection commands still return their complete results. Compaction uses the
-engine's reply directly, without an additional design-inspection request.
+Усі інші поля та помилки залишаються без змін; команди інспектування й надалі повертають свої повні результати. Стиснення використовує відповідь рушія безпосередньо, без додаткового запиту на інспектування проєкту.
 
-For drawings and configurations, ask for a short reply in the command's `params`, independently
-of `verbose`:
+Для креслень та конфігурацій запитуйте коротку відповідь у `params` команди, незалежно від `verbose`:
 
 ```json
 {"name": "execute", "arguments": {"command": "config.activate", "params": {"row": "Large", "reply": "short"}}}
 ```
 
-- `drawing.create` and `drawing.open`: `{id, name, sheets: [{id, name, views}]}`, where `views`
-  is the number of views on that sheet. Title blocks and view records are left out.
-- `config.table`: `{columns, rows: [{id, name}], row_count, active}`. `columns` lists column keys;
-  cells, rules, rebuild problems and style records are left out.
+- `drawing.create` та `drawing.open`: `{id, name, sheets: [{id, name, views}]}`, де `views` — це кількість виглядів на цьому аркуші. Основні написи та записи виглядів опускаються.
+- `config.table`: `{columns, rows: [{id, name}], row_count, active}`. `columns` містить ключі стовпців; комірки, правила, проблеми з перебудовою та записи стилів опускаються.
 - `config.activate`: `{active, row_count, errors, created_bodies, changed_bodies, removed_bodies}`.
-  The body lists give names before and after the switch; `changed_bodies` lists existing bodies
-  whose exact geometry or topology differs, and mesh bodies whose held shape was replaced.
-  Feature failures stay in `errors`, as in the full
-  reply. The active row's `failures` (including joint and face-colour problems), `warnings` and
-  `sketches` are also kept when nonempty, and `style_error` when present. The configuration table,
-  rule trace and style records are left out.
+  Списки тіл містять назви до та після перемикання; `changed_bodies` перелічує наявні тіла, чия точна геометрія або топологія відрізняється, а також сіткові тіла, чия збережена форма була замінена.
+  Помилки елементів побудови залишаються в `errors`, як і в повній відповіді. `failures` активного рядка (включно з проблемами з'єднань та кольорів граней), `warnings` та `sketches` також зберігаються, якщо вони не порожні, а `style_error` — якщо присутній. Таблиця конфігурацій, трасування правил та записи стилів опускаються.
 
-`active` is the row's name, or `null` when no row is active. Leaving out `reply`, or setting it
-to `"full"`, keeps each command's full reply. The same parameter works in `batch` steps and
-direct engine calls; `verbose: false` alone does not shorten these replies. Use `drawing.inspect`
-or `config.table` without `reply: "short"` when the full records are needed.
+`active` — це назва рядка, або `null`, коли жоден рядок не є активним. Якщо опустити `reply` або встановити для нього значення `"full"`, зберігається повна відповідь кожної команди. Цей самий параметр працює у кроках `batch` та прямих викликах рушія; саме по собі `verbose: false` не скорочує ці відповіді. Використовуйте `drawing.inspect` або `config.table` без `reply: "short"`, коли потрібні повні записи.
 
 ## Troubleshooting
 
-- **`solidcraft-cli` is running although SolidCraft is closed.** Usually an AI app started it: each one
-  with a `solidcraft` MCP server runs `solidcraft-cli mcp` itself, so the process can appear as
-  soon as that app starts, and closing SolidCraft doesn't end it. SolidCraft adds that entry to
-  the AI apps it finds ([client configuration](#client-configuration)). To end the process now,
-  for example before an update, quit those AI apps completely. To stop it coming back, untick
-  **Preferences > Assistant > Add SolidCraft to AI apps**, then restart the AI apps. This removes
-  each `solidcraft` entry that runs `solidcraft-cli mcp`, including any other settings in it, such as
-  `env`. An entry with another program or other arguments stays. If the process still starts (the
-  configuration file could not be written, for instance), delete the entry in that app's
-  configuration. A server you started yourself with [`mcp --http`](#streamable-http---http) doesn't
-  depend on an AI app: stop it where you started it.
-- **Check whether you are connected to the live app or headless (`version`).** Call `version {}`:
-  it returns `{version, commit, mode}` where `mode` is `"app"` when bridged to the desktop window
-  and `"headless"` when running in-process. Remember that `solidcraft-cli mcp` without `--connect`
-  or `--headless` automatically bridges only while the headless session has no design work yet—if
-  you started creating features before opening SolidCraft (or before turning on **Preferences →
-  Assistant → Agents through MCP → Let AI agents connect**), it stays headless. Start SolidCraft
-  first with the setting enabled, or configure explicit `--connect 127.0.0.1:PORT`.
-- **Stale, busy, or timed-out sessions (`running`, `pending`, `cancel`).** Never blindly resend a
-  mutating tool call after a client timeout or a `still running:` error:
-  - Call `running {}` to see what the desktop app is currently executing or queuing (it answers
-    immediately over a side channel even while a long `batch` is in flight).
-  - Call `pending {}` to wait for and retrieve the result of a `still running:` call, or `cancel {}`
-    to stop a queued or backgrounded request.
-  - If the desktop app closed or restarted mid-call, call `version {}` and `inspect_design` before
-    sending another edit. If the app reports it refused a call without running it, you have hit its
-    limit of 16 simultaneous control connections—close idle MCP clients or scripts and retry.
-- **Units and coordinate conventions.** Engine lengths are in **millimetres** and **Z is up**.
-  Bare numbers in modelling commands (such as `solid.move` `angle`) and expressions are in
-  **degrees**, whereas `screenshot` and `view.apply` `camera` angles (`yaw`, `pitch`, `roll`,
-  `fov`) are in **radians**. A bare number in a feature field stays fixed; pass an expression
-  string (such as `"width / 2"`) when a dimension must follow a parameter. If an imported STEP
-  model lies on its back, reopen it with `open {"path": "...", "up": "y"}`.
-- **Headless vs. desktop GUI differences.**
-  - `documents`, `quit_app`, `preferences`, `agent_cursor` and the `assistant_*` tools require a connected desktop app and
-    return an error in headless mode.
-  - `screenshot` with `source: "window"` and `execute` `view.pick` with `pixels` require a
-    connected desktop app (`view.pick` with world `rays` works headless too; headless screenshots
-    render offscreen on the GPU or fall back to CPU with `renderer: "cpu"`—run `solidcraft-cli gpu`
-    to check available adapters).
-  - In bridged desktop mode, a rollback `batch` is confined to one design tab (tab switches,
-    `open`, `file.import`, and `new_tab: true` are refused unless `rollback: false`), and relative
-    file paths resolve against the app's working directory rather than the MCP server's—always pass
-    absolute paths.
-  - `--render-gpu` is for headless sessions only and is refused with `--connect`.
-- **File path refused (`outside the folders this agent may use`).** The server's working directory
-  is not allowed by default, and hidden files or folders (`.git`, `.env`, etc.) inside a design
-  folder remain blocked. Verify that every `--allow-path DIR` directory already exists before the
-  server starts (missing folders are logged to stderr as `allow-path ... ignored`), and pass
-  `--require-allow-path` in scripts to fail fast if none are usable.
+- **`solidcraft-cli` працює, хоча SolidCraft закрито.** Зазвичай його запустила якась програма ШІ: кожна
+  програма із сервером MCP `solidcraft` запускає `solidcraft-cli mcp` самостійно, тому процес може з’явитися,
+  щойно ця програма запуститься, а закриття SolidCraft його не завершує. SolidCraft додає цей запис до
+  виявлених ним програм ШІ ([конфігурація клієнта](#client-configuration)). Щоб завершити процес зараз,
+  наприклад перед оновленням, повністю закрийте ці програми ШІ. Щоб він більше не з’являвся, зніміть прапорець
+  **Preferences > Assistant > Add SolidCraft to AI apps**, а потім перезапустіть програми ШІ. Це видалить
+  кожен запис `solidcraft`, що запускає `solidcraft-cli mcp`, включно з будь-якими іншими налаштуваннями в ньому, як-от
+  `env`. Запис із іншою програмою або іншими аргументами залишиться. Якщо процес усе одно запускається (наприклад,
+  не вдалося записати файл конфігурації), видаліть цей запис у конфігурації відповідної програми. Сервер,
+  який ви запустили власноруч за допомогою [`mcp --http`](#streamable-http---http), не залежить від програми ШІ:
+  зупиніть його там, де ви його запустили.
+- **Перевірка підключення до запущеної програми або headless-сесії (`version`).** Викличте `version {}`:
+  він повертає `{version, commit, mode}`, де `mode` має значення `"app"`, якщо встановлено міст із вікном настільної програми,
+  і `"headless"`, якщо виконання відбувається у власному процесі. Пам’ятайте, що `solidcraft-cli mcp` без `--connect`
+  або `--headless` автоматично встановлює міст лише тоді, коли headless-сесія ще не містить жодних напрацювань у проєкті: якщо
+  ви почали створювати елементи до відкриття SolidCraft (або до ввімкнення **Preferences →
+  Assistant → Agents through MCP → Let AI agents connect**), сесія залишається headless. Спочатку запустіть SolidCraft
+  із увімкненим цим налаштуванням або явно налаштуйте `--connect 127.0.0.1:PORT`.
+- **Завислі, зайняті сесії або сесії, час очікування яких вичерпано (`running`, `pending`, `cancel`).** Ніколи наосліп не надсилайте повторно
+  виклик інструмента, що змінює стан, після вичерпання часу очікування клієнта або помилки `still running:`:
+  - Викличте `running {}`, щоб побачити, що настільна програма зараз виконує або ставить у чергу (вона відповідає
+    миттєво через допоміжний канал, навіть коли триває тривалий `batch`).
+  - Викличте `pending {}`, щоб дочекатися та отримати результат виклику `still running:`, або `cancel {}`,
+    щоб зупинити запит, що перебуває в черзі або виконується у фоновому режимі.
+  - Якщо настільна програма закрилася чи перезапустилася посеред виклику, викличте `version {}` та `inspect_design`,
+    перш ніж надсилати інше редагування. Якщо програма повідомляє, що виклик було відхилено без запуску, ви досягли
+    її ліміту в 16 одночасних з’єднань керування — закрийте неактивні клієнти MCP або скрипти та спробуйте знову.
+- **Одиниці вимірювання та правила систем координат.** Довжини в рушії наводяться в **міліметрах**, а **Z спрямована вгору**.
+  Прості числа в командах моделювання (наприклад, `angle` у `solid.move`) і виразах задаються в
+  **градусах**, тоді як кути `camera` (`yaw`, `pitch`, `roll`,
+  `fov`) для `screenshot` і `view.apply` задаються в **радіанах**. Просте число в полі елемента залишається фіксованим; передавайте рядок
+  виразу (наприклад, `"width / 2"`), коли розмір має залежати від параметра. Якщо імпортована модель STEP
+  лежить на спині, відкрийте її заново за допомогою `open {"path": "...", "up": "y"}`.
+- **Відмінності між headless-режимом та графічним інтерфейсом настільної програми.**
+  - `documents`, `quit_app`, `preferences`, `agent_cursor` та інструменти `assistant_*` вимагають підключеної настільної програми й
+    повертають помилку в headless-режимі.
+  - `screenshot` із `source: "window"` та `execute` для `view.pick` із `pixels` вимагають
+    підключеної настільної програми (`view.pick` зі світовими променями `rays` працює і в headless-режимі; знімки екрана в headless-режимі
+    рендеряться закадрово на GPU або повертаються до CPU за використання `renderer: "cpu"` — виконайте `solidcraft-cli gpu`,
+    щоб перевірити доступні адаптери).
+  - У режимі мосту з настільною програмою операція `batch` із відкатом обмежена однією вкладкою проєкту (перемикання вкладок,
+    `open`, `file.import` і `new_tab: true` відхиляються, якщо не вказано `rollback: false`), а відносні
+    шляхи до файлів розв’язуються відносно робочого каталогу програми, а не сервера MCP — завжди передавайте
+    абсолютні шляхи.
+  - Параметр `--render-gpu` призначений лише для headless-сесій і відхиляється у разі використання `--connect`.
+- **Шлях до файлу відхилено (`outside the folders this agent may use`).** Робочий каталог сервера
+  за замовчуванням заборонений, а приховані файли чи папки (`.git`, `.env` тощо) всередині папки проєкту
+  залишаються заблокованими. Переконайтеся, що кожен каталог із `--allow-path DIR` уже існує до того,
+  як сервер запуститься (відсутні папки записуються в stderr як `allow-path ... ignored`), і передавайте
+  `--require-allow-path` у скриптах для швидкого завершення з помилкою, якщо жоден із них непридатний до використання.
 
-## Demo: an enclosure built over MCP
+<a id="demo-an-enclosure-built-over-mcp"></a>
 
-`examples/demo/enclosure_mcp.py` is a small MCP client. It drives a running app (`solidcraft
---control PORT`) through `solidcraft-cli mcp --connect` and builds an electronics enclosure one
-`execute` call at a time (`enclosure_steps.json`): a rounded box, shelled open at the top, a
-USB port cut through a side wall, four screw bosses, and then a change of the `width`
-parameter that the timeline rebuilds. `examples/demo/record.sh` records the run with ffmpeg,
-with each step's caption burnt in.
+## Демонстрація: корпус, створений через MCP
 
-`examples/demo/enclosure_ui_mcp.py` (v2) builds the same part the way a person would: the
-modelling goes through the app's UI over its control channel. The pointer glides to toolbar
-buttons and faces and clicks them, the real dialogs open, the sketches go on the model's faces,
-and the camera follows. The parameters, the sketch dimensions bound to them and two extrudes go
-over MCP. With `--story v3` (the default) one standoff is patterned 2 × 2 in the Rectangular
-Pattern dialog with spacings from the parameters, and width and wall are then changed in the
-Parameters dialog. `record_ui.sh` records it and draws the pointer and the captions.
+`examples/demo/enclosure_mcp.py` — це невеликий клієнт MCP. Він керує запущеною програмою (`solidcraft
+--control PORT`) через `solidcraft-cli mcp --connect` і будує корпус для електроніки по одному
+виклику `execute` за раз (`enclosure_steps.json`): заокруглений короб, відкритий оболонкою зверху,
+USB-порт, прорізаний у бічній стінці, чотири бобишки під гвинти, а потім зміна параметра `width`,
+яку стрічка історії перебудовує. `examples/demo/record.sh` записує цей процес за допомогою ffmpeg
+із вшитими підписами до кожного кроку.
 
-## Equal-sided rectangles
+`examples/demo/enclosure_ui_mcp.py` (v2) будує ту саму деталь так, як це робила б людина: моделювання
+відбувається через інтерфейс користувача програми через її канал керування. Вказівник переміщується до кнопок
+панелі інструментів і граней та клацає їх, відкриваються справжні діалогові вікна, ескізи наносяться на грані моделі,
+а камера слідує за процесом. Параметри, прив’язані до них розміри ескізу та два видавлювання передаються
+через MCP. За вибору `--story v3` (за замовчуванням) одна стійка розмножується масивом 2 × 2 у діалоговому вікні Rectangular
+Pattern з відстанями з параметрів, а потім width і wall змінюються в діалоговому вікні
+Parameters. Скрипт `record_ui.sh` записує це, домальовуючи вказівник і підписи.
 
-The `execute` and `batch` tools accept `equal: true` on `sketch.rectangle.two_point`,
-`sketch.rectangle.center`, `sketch.rectangle.three_point` and `sketch.rectangle.rounded`.
-The option defaults to false. The command creates a square and keeps adjacent straight sides equal,
-so one side dimension can size the square later.
+<a id="equal-sided-rectangles"></a>
 
-For example, `sketch.rectangle.two_point` with
-`{"p0":[0,0],"p1":[20,10],"equal":true}` creates a 20 × 20 square.
-Two-point and rounded rectangles use the larger extent from the first point.
-Center rectangles use twice the larger center-to-corner offset for their side length.
-Three-point rectangles keep the first edge and use the third point to choose the side.
-Rounded rectangles square the outline before checking the radius. Referenced points and
-expression coordinates retain their constraints; incompatible constraints fail atomically.
-Two-point and center rectangles also accept `rotatable: true`, which keeps only the bottom side
-horizontal instead of locking all four sides to the axes. Combine this with `equal: true` to
-keep the sides equal; delete that single Horizontal constraint to let the square turn.
+## Прямокутники з рівними сторонами
 
-The interactive tools use the existing Shift action when `sketch_square_rectangles` is enabled.
-For Two-Point, Center and Rounded Rectangles, typing one width or height while holding Shift
-keeps the square after release. Typing both sizes overrides the square action.
+Інструменти `execute` та `batch` приймають `equal: true` для `sketch.rectangle.two_point`,
+`sketch.rectangle.center`, `sketch.rectangle.three_point` і `sketch.rectangle.rounded`.
+Цей параметр за замовчуванням має значення false. Команда створює квадрат і зберігає суміжні прямі сторони рівними,
+завдяки чому один розмір сторони зможе задавати розмір квадрата згодом.
 
-## A typical session
+Наприклад, `sketch.rectangle.two_point` із
+`{"p0":[0,0],"p1":[20,10],"equal":true}` створює квадрат 20 × 20.
+Прямокутники за двома точками та скруглені прямокутники використовують більший розмір від першої точки.
+Прямокутники за центром використовують подвоєне більше зміщення від центра до кута як довжину своєї сторони.
+Прямокутники за трьома точками зберігають перше ребро та використовують третю точку для вибору сторони.
+Скруглені прямокутники роблять контур квадратним перед перевіркою радіуса. Точки з прив’язками та
+координати у виразах зберігають свої обмеження; несумісні обмеження зазнають атомарного збою.
+Прямокутники за двома точками та за центром також приймають `rotatable: true`, що залишає лише нижню сторону
+горизонтальною замість блокування всіх чотирьох сторін за осями. Поєднуйте це з `equal: true`, щоб
+зберігати сторони рівними; видаліть це єдине обмеження Horizontal, щоб квадрат міг обертатися.
+
+Інтерактивні інструменти використовують наявну дію Shift, коли ввімкнено `sketch_square_rectangles`.
+Для Two-Point, Center і Rounded Rectangles введення одного значення ширини або висоти під час утримування Shift
+зберігає квадрат після відпускання клавіші. Введення обох розмірів перевизначає побудову квадрата.
+
+<a id="a-typical-session"></a>
+
+## Типовий сеанс
 
 ```text
 → {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"me","version":"1"}}}
@@ -1488,57 +965,35 @@ keeps the square after release. Typing both sizes overrides the square action.
 → {"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"export","arguments":{"path":"/tmp/part.step"}}}
 ```
 
-The tests in `crates/mcp/src/tests.rs` run sessions like this (box → fillet → hole, parameters,
-batch rollback, hostile arguments) and check the results only through MCP.
+Тести в `crates/mcp/src/tests.rs` запускають подібні сеанси (паралепіпед → скруглення → отвір, параметри, пакетний відкат, ворожі аргументи) і перевіряють результати виключно через MCP.
 
-For a compact sheet-metal flat pattern, call `execute {command: "sheet.flat_pattern", params: {summary: true}}`. The result keeps the size, bends and `cutout_shapes`, returns `outline_shapes` (circles, lines and arcs (free-form outlines fitted within 0.001 mm)), and omits the duplicate outline and cut-out point lists. Pockets keep their depth and shape data. The default reply is unchanged.
+Для отримання компактної розгортки листового металу викличте `execute {command: "sheet.flat_pattern", params: {summary: true}}`. Результат зберігає розмір, згини та `cutout_shapes`, повертає `outline_shapes` (кола, лінії та дуги (контури довільної форми, підігнані з точністю до 0,001 мм)) і пропускає дубльовані списки точок контурів та вирізів. Кишені зберігають дані про свою глибину та форму. Стандартна відповідь залишається без змін.
 
-## Trace canvas regions with independent tolerances
+<a id="trace-canvas-regions-with-independent-tolerances"></a>
 
-`canvas.to_sketch` accepts `regions` when selected regions need different colour
-tolerances. Each entry supplies a canvas-plane point in millimetres and a tolerance
-from 0 to 100. Supply one to 64 entries. The command creates one sketch from their
-union. For example:
+## Трасування областей полотна з незалежними допусками
+
+`canvas.to_sketch` приймає `regions`, коли вибрані області потребують різних допусків кольору. Кожен запис містить точку на площині полотна в міліметрах і допуск від 0 до 100. Можна вказати від одного до 64 записів. Команда створює один ескіз з їхнього об'єднання. Наприклад:
 
 ```json
 {"canvas": "Logo", "regions": [{"at": [10, 5], "tolerance": 12}, {"at": [25, 5], "tolerance": 30}]}
 ```
 
-Do not combine `regions` with `at` or the top-level `tolerance`. Existing single-point
-and point-list `at` calls keep their global tolerance and existing behaviour. The
-optional `resolution` parameter sets the longest working side in pixels. It accepts
-whole numbers from 1 to 40000000 and defaults to 512. The source is never enlarged.
-For example, add `"resolution": 2048` to a region or legacy `at` call. The same chosen
-resolution is used for tracing; this parameter is independent of SVG insertion's
-resolution option. Programmatic calls do not open the Trace Region card.
-For explicit regions, set `"keep_small_contours": true` to retain small
-contours. Omitting it or setting it to false preserves existing filtering.
+Не поєднуйте `regions` з `at` або параметром `tolerance` верхнього рівня. Наявні виклики `at` з однією точкою або списком точок зберігають свій глобальний допуск і поточну поведінку. Необов'язковий параметр `resolution` встановлює найдовшу робочу сторону в пікселях. Він приймає цілі числа від 1 до 40000000, а значенням за замовчуванням є 512. Вихідне зображення ніколи не збільшується. Наприклад, додайте `"resolution": 2048` до області або застарілого виклику `at`. Та сама вибрана роздільна здатність використовується для трасування; цей параметр не залежить від опції роздільної здатності при вставці SVG. Програмні виклики не відкривають картку «Трасувати область (**Trace Region**)». Для явно заданих областей встановіть `"keep_small_contours": true`, щоб зберегти дрібні контури. Якщо пропустити цей параметр або встановити для нього значення false, збережеться поточна фільтрація.
 
-The interactive Trace Region card shares one tolerance by default. With
-**Set tolerance per region** on, the slider edits the active region and each
-additional region starts at 20%. Programmatic calls use `regions` directly.
+Інтерактивна картка «Трасувати область» за замовчуванням використовує один спільний допуск. Якщо ввімкнено «Встановити допуск для кожної області (**Set tolerance per region**)**», повзунок редагує активну область, а кожна додаткова область починається з 20%. Програмні виклики використовують `regions` безпосередньо.
 
-Command catalogue entries (`engine.commands`, `solidcraft-cli commands`, and MCP
-`list_commands` with `compact: false`) include `ribbon`, a list of default built-in
-placements `{tab, group, label, in_menu}`. Names are English captions; `in_menu`
-marks a group menu entry rather than a promoted button. For example, `sketch.create`
-includes Model › Sketch › New Sketch, and `parameters.change` includes Configure.
-An empty list means the command has no ribbon placement. These defaults precede
-user customisation and responsive overflow. The existing `label`, `tab`, and
-`panel` fields retain the command's own label and legacy categories; they do not
-describe ribbon placement. MCP field projections can select `ribbon`, for example
-with `fields: ["id", "ribbon"]`.
+Записи каталогу команд (`engine.commands`, `solidcraft-cli commands` та `list_commands` MCP з `compact: false`) включають `ribbon` — список стандартних вбудованих розміщень `{tab, group, label, in_menu}`. Назви є англійськими підписами; `in_menu` позначає пункт меню групи, а не винесену кнопку. Наприклад, `sketch.create` включає «Модель › Ескіз › Новий ескіз (**Model › Sketch › New Sketch**)**», а `parameters.change` включає «Налаштувати (**Configure**)**». Порожній список означає, що команда не має розміщення на стрічці. Ці стандартні значення передують налаштуванням користувача та адаптивному переповненню. Наявні поля `label`, `tab` та `panel` зберігають власну мітку команди та застарілі категорії; вони не описують розміщення на стрічці. Проєкції полів MCP можуть вибирати `ribbon`, наприклад, за допомогою `fields: ["id", "ribbon"]`.
 
-## Naming bodies in scripts
+<a id="naming-bodies-in-scripts"></a>
 
-Automatic names such as `Body1` and `Body2` are numbered in the order bodies are created, so
-inserting a feature before them can change which body gets which number. They are not stable
-references for scripts. When creating a body, pass `body_name` to commands such as
-`solid.extrude` or `solid.box`, then use that name in later commands. For example, use
-`"body_name": "Mounting plate"` and refer to it as `"body": "Mounting plate"`.
-See [solid features](features.md) for body creation tools.
+## Найменування тіл у скриптах
 
-## See also
+Автоматичні назви, такі як `Body1` та `Body2`, нумеруються в порядку створення тіл, тому вставлення елемента перед ними може змінити те, яке тіло отримає який номер. Вони не є стабільними посиланнями для скриптів. Під час створення тіла передавайте `body_name` у такі команди, як `solid.extrude` або `solid.box`, а потім використовуйте цю назву в наступних командах. Наприклад, використовуйте `"body_name": "Mounting plate"` і посилайтеся на нього як `"body": "Mounting plate"`. Перегляньте [твердотільні елементи](features.md) для ознайомлення з інструментами створення тіл.
 
-- [Agent chat](agent-chat.md) for the in-app Assistant panel (ACP coding agents and API endpoints).
-- [Local models with the Assistant](local-models.md) for running Ollama or LM Studio with the in-app Assistant.
+<a id="see-also"></a>
+
+## Дивіться також
+
+- [Чат з агентом](agent-chat.md) для панелі «Асистент (**Assistant**)**» у програмі (агенти кодування ACP та кінцеві точки API).
+- [Локальні моделі з Асистентом](local-models.md) для запуску Ollama або LM Studio з вбудованим Асистентом.

@@ -1,1832 +1,1675 @@
-# Glossary
+<a id="glossary"></a>
 
-This page sets SolidCraft's **ubiquitous language**: one agreed term for each idea, defined once
-and used the same way in labels, command ids, parameter keys, the design file, the docs, the MCP
-tools and every translation.
+# Глосарій
 
-Two rules apply:
+Ця сторінка встановлює **єдину мову** SolidCraft: один узгоджений термін для кожного поняття, визначений один раз і використовуваний однаково в підписах, ID команд, ключах параметрів, файлі проєкту, документації, інструментах MCP та в кожному перекладі.
 
-- **One idea, one term.** When this page names a term for an idea, use that term, not a
-  synonym.
-- **One term, one idea.** A word that means two things gets two qualified terms (for example
-  *construction entity* and *construction plane*), and each meaning gets its own entry in the
-  message catalogues.
+Діють два правила:
 
-A pull request that adds a new idea (a command, a parameter, a file key, a panel) adds its term
-here. A pull request that renames a label, id or key to match this page keeps the old id or key
-working as an alias and lists it in `docs/compatibility.md`.
+- **Одне поняття — один термін.** Якщо на цій сторінці вказано термін для поняття, використовуйте саме цей термін, а не синонім.
+- **Один термін — одне поняття.** Слово, що має два значення, отримує два уточнені терміни (наприклад, *construction entity* та *construction plane*), і кожне значення отримує окремий запис у каталогах повідомлень.
 
-## How an entry reads
+Пулреквест, який додає нове поняття (команду, параметр, ключ файлу, панель), додає його термін сюди. Пулреквест, який перейменовує підпис, ID або ключ відповідно до цієї сторінки, зберігає працездатність старого ID чи ключа як псевдоніма та вносить його до списку в `docs/compatibility.md`.
 
-Each entry gives the term and a **definition**: one short sentence in plain technical English
-that could replace the term in a sentence. It names no product and doesn't use the term to define
-itself, in the way ISO 704 and ISO 10241-1 describe for terminology. A note follows, with the
-context:
+<a id="how-an-entry-reads"></a>
 
-- **In SolidCraft:** the command ids, parameter keys and design-file keys that use the term.
-- **Don't use:** the other words for the same idea.
-- **Elsewhere:** general names that people coming from other CAD software may know.
-- **For translators:** what the term must not be confused with.
+## Як читати статтю
 
-Some of the ids and labels below still use a word this page says not to use. They change in
-later pull requests, one topic at a time, each pointing at its entry here.
+Кожна стаття містить термін і **визначення**: одне коротке речення простою технічною англійською мовою, яке могло б замінити цей термін у реченні. Воно не називає жодного продукту і не використовує сам термін для власного визначення, як це описано в стандартах ISO 704 та ISO 10241-1 для термінології. Далі наведено примітку з контекстом:
 
-## Terms
+- **У SolidCraft:** ID команд, ключі параметрів та ключі файлу проєкту, які використовують цей термін.
+- **Не використовуйте:** інші слова для того самого поняття.
+- **В інших програмах:** загальні назви, які можуть знати користувачі інших CAD-програм.
+- **Для перекладачів:** із чим не слід плутати цей термін.
+
+Деякі з наведених нижче ID та підписів усе ще використовують слова, які ця сторінка забороняє вживати. Їх буде змінено в наступних пулреквестах, по одній темі за раз, із посиланням на відповідну статтю тут.
+
+<a id="terms"></a>
+
+## Терміни
 
 ### 2D Timeline
 
-A view of the timeline that draws each feature in the row of the component it changes, with one
-column for each step.
+Вигляд стрічки історії, який відображає кожен елемент у рядку компонента, який він змінює, з окремим стовпцем для кожного кроку.
 
-- **In SolidCraft:** the chevron in the bottom History's header (`timeline_2d`) and the options
-  behind its settings button (`timeline_2d_*`); its two parts are the *modeling track* and the *assembly track*.
-- **Don't use:** 2D history, matrix timeline.
-- **Elsewhere:** multi-track timeline.
-- **For translators:** not a 2D sketch. Keep "2D" as written.
+- **У SolidCraft:** шеврон у заголовку нижньої панелі History (`timeline_2d`) та параметри під кнопкою її налаштувань (`timeline_2d_*`); його двома частинами є *modeling track* та *assembly track*.
+- **Не використовуйте:** 2D history, matrix timeline.
+- **В інших програмах:** multi-track timeline.
+- **Для перекладачів:** не 2D-ескіз. Залишайте «2D» як написано.
 
 ### 3D Brush
 
-A tool for drawing and erasing freehand strokes in the 3D view.
+Інструмент для малювання та стирання довільних штрихів у 3D-вигляді.
 
-- **In SolidCraft:** `sketch.brush_3d` starts the tool or adds a stroke by command.
-  `sketch.erase_ink` erases strokes by command.
-- **For translators:** a sketching tool for ideas and annotations.
+- **У SolidCraft:** `sketch.brush_3d` запускає інструмент або додає штрих за допомогою команди. `sketch.erase_ink` стирає штрихи за допомогою команди.
+- **Для перекладачів:** інструмент ескізування для ідей та анотацій.
 
 ### abbe number
 
-Number measuring optical dispersion as `(nd - 1) / (nF - nC)` at the Fraunhofer d, F and C wavelengths.
+Число, що вимірює оптичну дисперсію як `(nd - 1) / (nF - nC)` для фраунгоферових довжин хвиль d, F та C.
 
-- **In SolidCraft:** Glass `model.dispersion.abbe_number`; larger values give less chromatic dispersion.
-- **For translators:** an optical material quantity, not a sample or photon count.
+- **У SolidCraft:** `model.dispersion.abbe_number` матеріалу Glass; більші значення дають меншу хроматичну дисперсію.
+- **Для перекладачів:** оптична величина матеріалу, а не вибірка чи кількість фотонів.
 
 ### airfoil
 
-The cross-section shape of a wing, blade or fin, published as points along its outline with the
-chord running from 0 to 1.
+Форма поперечного перерізу крила, лопаті або кіля, представлена у вигляді точок уздовж контуру з хордою від 0 до 1.
 
-A file of those points (`.dat`, in the Selig or the Lednicer layout) is inserted into a sketch as
-one fit point spline through every point, scaled to the chord. The *chord* is the straight line
-from the leading edge (the nose) to the trailing edge; the *trailing edge* is open when the file's
-first and last point are apart, and a line then closes the profile.
+Файл таких точок (`.dat`, у форматі Selig або Lednicer) вставляється в ескіз як один сплайн за точками через кожну точку, масштабований до хорди. *Хорда* — це пряма лінія від передньої кромки (носка) до задньої кромки; *задня кромка* є розімкненою, якщо перша та остання точки файлу віддалені одна від одної, і лінія в такому разі замикає профіль.
 
-- **In SolidCraft:** `sketch.insert_airfoil`; its `chord`, `pivot`, `flip` and `format` keys; the
-  reply's `trailing_edge`, `te_gap`, `deviation` and `bulge`.
-- **Don't use:** profile (a sketch's closed region), section (a loft's or a view's), wing shape.
-- **Elsewhere:** aerofoil (UK), airfoil section, foil.
-- **For translators:** the aerodynamic shape, not a sketch profile and not a loft section; UK
-  English says aerofoil.
+- **У SolidCraft:** `sketch.insert_airfoil`; його ключі `chord`, `pivot`, `flip` та `format`; ключі відповіді `trailing_edge`, `te_gap`, `deviation` та `bulge`.
+- **Не використовуйте:** profile (замкнена область ескізу), section (для лофта або вигляду), wing shape.
+- **В інших програмах:** aerofoil (брит.), airfoil section, foil.
+- **Для перекладачів:** аеродинамічна форма, а не профіль ескізу і не переріз лофта; у британській англійській вживається aerofoil.
 
 ### appearance
 
-How a body, face or component looks on screen and in renders.
+Те, як тіло, грань або компонент виглядають на екрані та під час візуалізації.
 
-An appearance sets colour and surface finish only. It has no effect on mass or strength. Compare
-*material*, *display opacity* and *identification colour*.
+An appearance задає лише колір та обробку поверхні. Воно не впливає на масу чи міцність. Порівняйте з *material*, *display opacity* та *identification colour*.
 
-- **In SolidCraft:** `appearance.assign`, `appearance.library`, `appearance.list`; the
-  `appearances` design-file key.
-- **Don't use:** look, colour (for the whole appearance), render material.
-- **Elsewhere:** appearance, visual material, colour.
-- **For translators:** not the physical material.
+- **У SolidCraft:** `appearance.assign`, `appearance.library`, `appearance.list`; ключ `appearances` у файлі проєкту.
+- **Не використовуйте:** look, colour (для всього appearance), render material.
+- **В інших програмах:** appearance, visual material, colour.
+- **Для перекладачів:** не фізичний матеріал.
 
 ### assembly track
 
-The part of the 2D Timeline that lists a design's joints in order, with a row for each component.
+Частина 2D Timeline, яка впорядковано перелічує з’єднання проєкту з окремим рядком для кожного компонента.
 
-- **In SolidCraft:** the "Assembly & Joints" heading of the 2D Timeline.
-- **Don't use:** joint timeline, assembly history.
-- **Elsewhere:** joint track.
-- **For translators:** not an assembly, which is a design with several components.
+- **У SolidCraft:** заголовок «Assembly & Joints» у 2D Timeline.
+- **Не використовуйте:** joint timeline, assembly history.
+- **В інших програмах:** joint track.
+- **Для перекладачів:** не складання, яке є проєктом із декількома компонентами.
 
 ### automatic centre marks
 
-Centre marks, centre lines and bolt circles a drawing view works out from the model each time it
-is drawn, when they are on for that view. Its kinds (holes, other round edges, axes seen from the
-side, bolt circles, lines through the rows and columns of hole grids) and sizes (a radius range,
-the least arc angle) are its own, else its parent view's, else the drawing's. A mark hidden on a view stays hidden when the rule is applied again.
+Центрові маркери, осьові лінії та центрові кола отворів, які вигляд кресленика обчислює за моделлю щоразу під час відтворення, якщо їх увімкнено для цього вигляду. Їхні типи (отвори, інші круглі ребра, осі з виглядом збоку, центрові кола отворів, лінії вздовж рядків і стовпців сіток отворів) та розміри (діапазон радіусів, найменший кут дуги) є його власними, або успадковуються від батьківського вигляду, або від кресленика. Маркер, прихований на вигляді, залишається прихованим у разі повторного застосування правила.
 
-- **In SolidCraft:** `drawing.auto_center_mark.set`, `drawing.auto_center_mark.defaults`,
-  `drawing.auto_center_mark.hide`, a view's `centre_marks` and the drawing's `auto_centres`.
-- **Elsewhere:** automated centerlines.
-- **For translators:** not manual centre marks, which are placed one by one.
+- **У SolidCraft:** `drawing.auto_center_mark.set`, `drawing.auto_center_mark.defaults`, `drawing.auto_center_mark.hide`, `centre_marks` вигляду та `auto_centres` кресленика.
+- **В інших програмах:** automated centerlines.
+- **Для перекладачів:** не ручні центрові маркери, які розміщуються по одному.
 
 ### base feature
 
-A timeline feature that holds bodies as fixed B-rep, with no steps that rebuild them.
+Елемент стрічки історії, який зберігає тіла як фіксоване B-rep подання без кроків для їхньої перебудови.
 
-A base feature has no parameters to edit. Its bodies are changed by direct edits after it, such as
-Press Pull, Delete Face and Move Face.
+Base feature не має параметрів для редагування. Його тіла змінюються прямим редагуванням після нього, наприклад за допомогою Press Pull, Delete Face та Move Face.
 
-- **In SolidCraft:** the Import feature that `file.insert_step` adds, and the one Remove History
-  (`body.remove_history`) puts in place of the features that built only that body. Its B-rep is
-  kept in the design file as a STEP part of its own.
-- **Don't use:** dumb solid, frozen feature.
-- **Elsewhere:** base feature, dumb solid, imported body.
-- **For translators:** not a base flange of sheet metal, and not a base sketch.
+- **У SolidCraft:** елемент Import, який додає `file.insert_step`, та елемент, який Remove History (`body.remove_history`) встановлює замість елементів, що будували лише це тіло. Його B-rep зберігається у файлі проєкту як окрема частина STEP.
+- **Не використовуйте:** dumb solid, frozen feature.
+- **В інших програмах:** base feature, dumb solid, imported body.
+- **Для перекладачів:** не базовий фланець листового металу і не базовий ескіз.
 
 ### bend allowance
 
-The flat length a bend takes in a sheet's flat pattern, measured along the bend's neutral axis.
+Довжина розгортки, яку займає згин у розгортці листа, виміряна вздовж нейтральної осі згину.
 
-For bend angle θ, inner radius R, thickness T and K-factor K, it is θ · (R + K·T). A press brake
-chart often gives it for a 90° bend. Compare *bend deduction*.
+Для кута згину θ, внутрішнього радіуса R, товщини T та K-фактора K це значення дорівнює θ · (R + K·T). Таблиця згинального преса часто наводить його для згину під 90°. Порівняйте з *bend deduction*.
 
-- **In SolidCraft:** `allowance_mm` in `sheet.export_bend_table`; the `allowance` value of a sheet
-  metal rule's `unfold_method` (Sheet Metal Rules › Unfold › Bend Allowance), with the 90° value
-  in `unfold_value`.
-- **Elsewhere:** BA.
-- **For translators:** a length added for the bend, not a permission or a tolerance.
+- **У SolidCraft:** `allowance_mm` у `sheet.export_bend_table`; значення `allowance` правила листового металу для `unfold_method` (Sheet Metal Rules › Unfold › Bend Allowance), зі значенням для 90° в `unfold_value`.
+- **В інших програмах:** BA.
+- **Для перекладачів:** довжина, що додається для згину, а не дозвіл чи допуск.
 
 ### bend deduction
 
-How much shorter a sheet's flat blank is than its flange lengths measured to the outside of the
-bend.
+Величина, на яку розгортка листа коротша за довжину його фланців, виміряну по зовнішній стороні згину.
 
-At 90° it is 2·(R + T) less the bend allowance, for inner radius R and thickness T. A press brake
-chart often gives it for a 90° bend. Compare *bend allowance*.
+Для 90° це значення дорівнює 2·(R + T) мінус bend allowance для внутрішнього радіуса R та товщини T. Таблиця згинального преса часто наводить його для згину під 90°. Порівняйте з *bend allowance*.
 
-- **In SolidCraft:** the `deduction` value of a sheet metal rule's `unfold_method` (Sheet Metal
-  Rules › Unfold › Bend Deduction), with the 90° value in `unfold_value`.
-- **Elsewhere:** BD.
-- **For translators:** a length taken off the flat blank, not a tax or a logical deduction.
+- **У SolidCraft:** значення `deduction` правила листового металу для `unfold_method` (Sheet Metal Rules › Unfold › Bend Deduction), зі значенням для 90° в `unfold_value`.
+- **В інших програмах:** BD.
+- **Для перекладачів:** довжина, що віднімається від розгортки заготовки, а не податкова знижка чи логічний висновок (дедукція).
 
 ### bend offset
 
-The distance an edge flange's bend is moved out past where its bend position starts it.
+Відстань, на яку згин реберного фланця зміщується назовні за межі точки, де його починає позиція згину.
 
-The panel the flange stands on grows by the strip between, and so does the flat. A negative bend
-offset moves the bend in.
+Панель, на якій розташований фланець, збільшується на смугу між ними, як і розгортка. Від’ємне значення bend offset зміщує згин усередину.
 
-- **In SolidCraft:** the Flange dialog's Bend Offset; `sheet.flange`'s `offset` and the edge
-  flange feature's `offset` key.
-- **Don't use:** flange offset, bend shift.
-- **Elsewhere:** offset (of a flange position).
-- **For translators:** not an offset plane, not the Combine offset, and not a sketch offset.
+- **У SolidCraft:** Bend Offset у діалоговому вікні Flange; `offset` команди `sheet.flange` та ключ `offset` елемента реберного фланця.
+- **Не використовуйте:** flange offset, bend shift.
+- **В інших програмах:** offset (позиції фланця).
+- **Для перекладачів:** не площина зміщення, не зміщення Combine і не зміщення ескізу.
 
 ### bill of materials
 
-The list of the components placed in a design or in one component, with the quantity of each.
+Список компонентів, розміщених у проєкті або в одному компоненті, із кількістю кожного з них.
 
-It lists every part at any depth, or only the direct children. Each component's *bill of
-materials type* decides whether it has a row and whether what it holds is counted.
+Він перелічує кожну деталь на будь-якій глибині вкладеності або лише прямі дочірні елементи. Параметр *bill of materials type* кожного компонента визначає, чи матиме він рядок і чи враховуватиметься його вміст.
 
-- **In SolidCraft:** `assembly.bom` ("Bill of Materials") and its window on the INSPECT panel;
-  each row's `item`, `part_number` and `count`; a component's `metadata` and `properties`
-  design-file keys, which `component.metadata.set` changes.
-- **Don't use:** BOM in labels; parts list (for the bill of materials itself).
-- **Elsewhere:** bill of materials, BOM, parts list.
-- **For translators:** not a parts list on a drawing, which is one table that shows it.
+- **У SolidCraft:** `assembly.bom` («Bill of Materials») та його вікно на панелі INSPECT; `item`, `part_number` та `count` кожного рядка; ключі `metadata` та `properties` компонента у файлі проєкту, які змінює `component.metadata.set`.
+- **Не використовуйте:** BOM у підписах; parts list (для самої специфікації матеріалів).
+- **В інших програмах:** bill of materials, BOM, parts list.
+- **Для перекладачів:** не таблиця специфікації (parts list) на кресленику, яка є лише однією таблицею, що її відображає.
 
 ### bill of materials type
 
-The rule that decides whether a component has a row in a bill of materials, and whether what it
-holds is counted there.
+Правило, яке визначає, чи має компонент рядок у специфікації та чи враховується в ній його вміст.
 
-There are five:
+Їх п’ять:
 
-- *normal*, something you make: a row; each occurrence adds one to its quantity.
-- *phantom*, something just to group: no row; what it holds counts where it is placed.
-- *reference*, something to use as a reference: no row, and nothing inside it counts.
-- *purchased*, something you buy: one row; nothing inside it is counted or listed.
-- *inseparable*, something made as one piece (welded, glued, riveted and so on): one row; of
-  what it holds, only the purchased components are listed, and only in a list of every part.
+- *normal*, те, що ви виготовляєте: рядок; кожне входження додає одиницю до його кількості.
+- *phantom*, щось лише для групування: рядка немає; його вміст підраховується там, де він розміщений.
+- *reference*, щось для використання як орієнтир: рядка немає, і нічого всередині нього не підраховується.
+- *purchased*, те, що ви купуєте: один рядок; нічого всередині нього не підраховується і не вноситься до списку.
+- *inseparable*, щось виготовлене як єдине ціле (зварне, склеєне, зклепане тощо): один рядок; з його вмісту перелічуються лише придбані компоненти, і тільки в повному списку всіх деталей.
 
-One occurrence can have a type of its own, which replaces its component's for that occurrence
-only.
+Окреме входження може мати власний тип, який замінює тип свого компонента лише для цього входження.
 
-- **In SolidCraft:** the `bom_type` part property, which `component.metadata.set` changes and
-  `component.metadata` reads; `occurrence.bom_type` and an occurrence's `bom_type` design-file
-  key; the `bom_type` of each `assembly.bom` row.
-- **Don't use:** BOM structure, item type, kind; made (for *normal*: it reads as "already
-  made").
-- **Elsewhere:** BOM structure, BOM type.
-- **For translators:** *normal* here is not the sketch line type, a direction or the display
-  quality (see *Words with more than one meaning*); *reference* is not a construction plane;
-  *phantom* is not a hidden or see-through display.
+- **У SolidCraft:** властивість деталі `bom_type`, яку змінює `component.metadata.set` і читає `component.metadata`; `occurrence.bom_type` та ключ файлу проєкту `bom_type` для входження; `bom_type` для кожного рядка `assembly.bom`.
+- **Не використовуйте:** BOM structure, item type, kind; made (для *normal*: сприймається як «вже зроблено»).
+- **В інших програмах:** BOM structure, BOM type.
+- **Для перекладачів:** *normal* тут — це не тип лінії ескізу, напрямок чи якість відображення (див. «Слова з кількома значеннями»); *reference* — це не допоміжна площина; *phantom* — це не приховане або прозоре відображення.
 
 ### body
 
-One connected solid or surface shape that features create and change.
+Одне зв’язне тверде тіло або поверхня, яку створюють і змінюють елементи.
 
-A design can hold many bodies. A component groups bodies; an occurrence places them.
+Проєкт може містити багато тіл. Компонент групує тіла; входження розміщує їх.
 
-- **In SolidCraft:** `body.rename`; the `bodies` browser folder; `body_name` parameters.
-- **Don't use:** part, solid (for a surface body too), object.
-- **Elsewhere:** body, solid body, surface body.
-- **For translators:** not a component and not a design.
+- **У SolidCraft:** `body.rename`; папка `bodies` у Browser; параметри `body_name`.
+- **Не використовуйте:** part, solid (також для тіла-поверхні), object.
+- **В інших програмах:** body, solid body, surface body.
+- **Для перекладачів:** це не компонент і не проєкт.
 
 ### browser
 
-The panel that lists the design's components, bodies, sketches, construction planes and joints as
-a tree.
+Панель, у якій перелічено компоненти, тіла, ескізи, допоміжні площини та з’єднання проєкту у вигляді дерева.
 
-- **In SolidCraft:** `browser.group`, `browser.move`, `browser.order`, `browser.visibility`, and the
-  other `browser.*` commands.
-- **Don't use:** model tree, scene browser, parts browser.
-- **Elsewhere:** browser, model tree, feature tree, design tree.
-- **For translators:** not the web browser. A language with its own CAD word for the tree may use
-  it (in French, *arborescence*), so that "browser" and "web browser" don't share a word. See
-  *web browser*.
+- **У SolidCraft:** `browser.group`, `browser.move`, `browser.order`, `browser.visibility` та інші команди `browser.*`.
+- **Не використовуйте:** model tree, scene browser, parts browser.
+- **В інших програмах:** browser, model tree, feature tree, design tree.
+- **Для перекладачів:** це не веббраузер. Мова, що має власне CAD-слово для дерева, може використовувати його (французькою — *arborescence*), щоб «browser» і «web browser» не позначалися одним словом. Див. *web browser*.
 
 ### caustic
 
-A concentration or structured redistribution of light caused by reflection or refraction.
+Концентрація або структурований перерозподіл світла, спричинений відбиттям або заломленням.
 
-- **In SolidCraft:** Render job `caustics` controls the photon estimate for point and hard directional sources; finite sources also have camera-path estimates.
+- **У SolidCraft:** параметр `caustics` у завданні Render керує оцінкою фотонів для точкових і жорстких спрямованих джерел; скінченні джерела також мають оцінки траєкторії камери.
 
 ### chromatic dispersion
 
-Variation of refractive index with wavelength that can separate colours along refracted paths.
+Зміна показника заломлення залежно від довжини хвилі, яка може розщеплювати кольори вздовж заломлених траєкторій.
 
-- **In SolidCraft:** Glass `model.dispersion`; the current renderer uses three representative wavelength bands.
+- **У SolidCraft:** `model.dispersion` для матеріалу Glass; поточний модуль візуалізації використовує три репрезентативні діапазони довжин хвиль.
 
 ### centre line
 
-A patterned line that shows a feature's centre or axis in a drawing view.
+Штрихпунктирна лінія, яка показує центр або вісь елемента на вигляді кресленика.
 
-The initial command joins two named model points and extends beyond each end by a distance in
-paper millimetres. This selection and extent interface is proposed in issue #9419. A centre line
-can also run between two straight edges: midway between them when they are parallel, otherwise
-halving the angle between them, over the length both edges share.
+Початкова команда з’єднує дві вказані точки моделі та виходить за межі кожного кінця на відстань у міліметрах паперу. Цей інтерфейс вибору та меж запропоновано в issue #9419. Осьова лінія також може проходити між двома прямими ребрами: посередині між ними, якщо вони паралельні, або ділячи кут між ними навпіл, на довжині, спільній для обох ребер.
 
-- **In SolidCraft:** `drawing.center_line.add`, `drawing.center_line.between`,
-  `drawing.center_line.inspect`, and the drawing's
-  `centre_lines` records.
-- **Don't use:** construction line (for this drawing annotation).
-- **Elsewhere:** centerline, centreline.
-- **For translators:** not a sketch construction entity and not an axis in the model.
+- **У SolidCraft:** `drawing.center_line.add`, `drawing.center_line.between`,
+  `drawing.center_line.inspect` та записи `centre_lines` кресленика.
+- **Не використовуйте:** construction line (для цього позначення на кресленику).
+- **В інших програмах:** centerline, centreline.
+- **Для перекладачів:** це не допоміжний геометричний елемент ескізу і не вісь у моделі.
 
 ### centre mark
 
-Two crossing patterned lines that show the centre of a circular feature in a drawing view.
+Дві перехресні штрихпунктирні лінії, які показують центр кругового елемента на вигляді кресленика.
 
-A manual mark follows a named model edge. Its extension beyond the circle is measured in paper
-millimetres, so changing the view scale does not change that extension. Its lines run along the
-sheet's axes, or along a straight edge it is aligned to, turning with that edge.
+Маркер, доданий вручну, слідує за вказаним ребром моделі. Його вихід за межі кола вимірюється в міліметрах паперу, тому зміна масштабу вигляду не впливає на цей вихід. Його лінії проходять уздовж осей аркуша або вздовж прямого ребра, з яким він вирівняний, повертаючись разом із цим ребром.
 
-- **In SolidCraft:** `drawing.center_mark.add`, `drawing.center_mark.inspect`,
-  `drawing.center_mark.align`, and the drawing's `centre_marks` records.
-- **Don't use:** crosshair (for this saved drawing annotation).
-- **Elsewhere:** center mark, centermark.
-- **For translators:** a mark printed on the drawing, not the mouse pointer.
+- **У SolidCraft:** `drawing.center_mark.add`, `drawing.center_mark.inspect`,
+  `drawing.center_mark.align` та записи `centre_marks` кресленика.
+- **Не використовуйте:** crosshair (для цього збереженого позначення на кресленику).
+- **В інших програмах:** center mark, centermark.
+- **Для перекладачів:** позначка, надрукована на кресленику, а не вказівник миші.
 
 ### centre style
 
-How a drawing draws its centre marks and centre lines, as lengths on paper: how far automatic marks
-and lines run past their circle or ends (where the Center Mark and Center Line tools start too), and
-the gap between a centre mark's small cross and its arms, with the small cross's size, and the break
-each side of a dimension that a centre mark or line crosses. It also says what breaks them: a
-dimension's lines and text (the default) or its text only, and whether every other annotation that
-carries text breaks them too (`break_at_text`: notes, balloons, GD&T, view labels, detail and section
-letters, symbols' text and revision tags). A drawing without a style of its own draws the default.
+Те, як на кресленику відображаються його маркери центра та осьові лінії як довжини на папері: наскільки автоматичні маркери та лінії виходять за межі свого кола або кінців (звідки також починають інструменти Center Mark і Center Line), а також проміжок між малим хрестиком маркера центра та його променями разом із розміром малого хрестика та розрив з кожного боку розміру, який перетинає маркер центра або лінія. Цей стиль також визначає, що саме створює для них розрив: лінії та текст розміру (за замовчуванням) чи лише його текст, і чи створює для них розрив будь-яке інше позначення з текстом (`break_at_text`: примітки, винесені позиції, GD&T, підписи виглядів, літери виносних елементів і перерізів, текст символів та позначки ревізій). Кресленик без власного стилю використовує стандартний.
 
-- **In SolidCraft:** `drawing.center_style.set`, and the drawing's `centre_style`.
-- **Elsewhere:** center mark style, centerline style.
+- **У SolidCraft:** `drawing.center_style.set` та `centre_style` кресленика.
+- **В інших програмах:** center mark style, centerline style.
 
 ### circular symmetry
 
-A Form's repetition of equal sectors around an axis, so that an edit to one sector is copied
-turned to all the others.
+Повторення однакових секторів форми Form навколо осі, завдяки чому редагування одного сектора копіюється з поворотом на всі інші.
 
-Each control's partner is the control one sector further around; a control on the axis is its own
-partner and moves only along the axis.
+Парою для кожного елемента керування є елемент керування на один сектор далі по колу; елемент керування на осі є парою самому собі та переміщується лише вздовж осі.
 
-- **In SolidCraft:** `form.prototype.make_circular` (`axis` or `line`, `sectors`, `keep`,
-  `sector_point`, `tolerance`) sets it up; `form.prototype.inspect` reports `symmetry_axis`; a
-  Form's saved `symmetry` carries `circular`.
-- **Don't use:** rotational pattern, circular pattern (Circular Pattern copies features),
+- **У SolidCraft:** `form.prototype.make_circular` (`axis` або `line`, `sectors`, `keep`,
+  `sector_point`, `tolerance`) налаштовує її; `form.prototype.inspect` повідомляє `symmetry_axis`;
+  збережений параметр `symmetry` форми Form містить `circular`.
+- **Не використовуйте:** rotational pattern, circular pattern (інструмент Circular Pattern копіює елементи),
   radial mirror.
-- **Elsewhere:** radial symmetry, rotational symmetry.
-- **For translators:** not Circular Pattern, which makes copies; this keeps one Form's sectors
-  alike.
+- **В інших програмах:** radial symmetry, rotational symmetry.
+- **Для перекладачів:** це не Circular Pattern, який створює копії; це забезпечує однаковість секторів
+  однієї форми Form.
 
 ### component
 
-A named container of bodies, sketches, construction geometry and other components that can be
-placed one or more times.
+Іменований контейнер для тіл, ескізів, допоміжної геометрії та інших компонентів, який можна
+розміщувати один або кілька разів.
 
-Each placement of a component is an *occurrence*. Editing a component changes every occurrence
-of it.
+Кожне розміщення компонента є *входженням*. Редагування компонента змінює кожне його
+входження.
 
-- **In SolidCraft:** `component.create`, `component.activate`, and the other `component.*`
-  commands; the `components` design-file key.
-- **Don't use:** part, assembly, sub-assembly (for the component itself; see *subassembly* and
-  *linked subassembly* for a component that holds components).
-- **Elsewhere:** component, part, sub-assembly.
-- **For translators:** not an occurrence.
+- **У SolidCraft:** `component.create`, `component.activate` та інші команди `component.*`;
+  ключ `components` у файлі проєкту.
+- **Не використовуйте:** part, assembly, sub-assembly (для самого компонента; див. *subassembly* та
+  *linked subassembly* щодо компонента, який містить компоненти).
+- **В інших програмах:** component, part, sub-assembly.
+- **Для перекладачів:** це не входження.
 
 ### constraint
 
-A rule that fixes the relation between sketch entities, such as coincident, parallel or tangent.
+Правило, яке фіксує зв’язок між геометричними елементами ескізу, як-от збіжність, паралельність або дотичність.
 
-A constraint with a value is a *dimension*.
+Обмеження зі значенням є *розміром*.
 
-- **In SolidCraft:** `sketch.constraint.coincident`, `sketch.constraint.parallel`, and the other
-  `sketch.constraint.*` commands; the `constraint` parameter key; the sketch's `constraints`
-  design-file key.
-- **Don't use:** relation, condition.
-- **Elsewhere:** constraint, geometric constraint, relation.
-- **For translators:** a joint between occurrences is not a constraint.
+- **У SolidCraft:** `sketch.constraint.coincident`, `sketch.constraint.parallel` та інші
+  команди `sketch.constraint.*`; ключ параметра `constraint`; ключ `constraints` ескізу у
+  файлі проєкту.
+- **Не використовуйте:** relation, condition.
+- **В інших програмах:** constraint, geometric constraint, relation.
+- **Для перекладачів:** з’єднання між входженнями не є обмеженням.
 
 ### construction entity
 
-A sketch entity that guides the drawing but isn't part of any profile.
+Геометричний елемент ескізу, який слугує орієнтиром для побудови, але не є частиною жодного профілю.
 
-A construction entity can be a line, an arc, a circle or any other curve, and it can carry
-constraints and dimensions like any sketch entity.
+Допоміжним геометричним елементом може бути лінія, дуга, коло або будь-яка інша крива, і він може мати
+обмеження та розміри, як і будь-який геометричний елемент ескізу.
 
-- **In SolidCraft:** the `construction` parameter of the sketch drawing commands; the
-  `construction` field of a sketch curve; the `ui.construction` catalogue entry.
-- **Don't use:** "construction" on its own where it could mean a *construction plane*.
-- **Elsewhere:** construction line, construction geometry, reference line.
-- **For translators:** not a construction plane, axis or point. The browser's Construction folder
-  and this line type still share the `Construction` catalogue entry, so German, Korean and Turkish
-  show the folder as "construction line".
+- **У SolidCraft:** параметр `construction` команд креслення ескізу; поле
+  `construction` кривої ескізу; запис каталогу `ui.construction`.
+- **Не використовуйте:** окреме слово «construction», де воно може означати *допоміжну площину*.
+- **В інших програмах:** construction line, construction geometry, reference line.
+- **Для перекладачів:** це не допоміжна площина, вісь або точка. Папка Construction у Browser
+  і цей тип лінії досі мають спільний запис каталогу `Construction`, тому в німецькій, корейській та турецькій
+  локалізаціях ця папка відображається як «допоміжна лінія».
 
 ### construction plane, construction axis, construction point
 
-A plane, axis or point that a feature creates to place other features, and that is not part of
-any body.
+Площина, вісь або точка, яку елемент створює для розміщення інших елементів і яка не є частиною
+жодного тіла.
 
-They are listed together in the browser's *Construction* folder.
+Вони перелічені разом у папці *Construction* у Browser.
 
-- **In SolidCraft:** `construct.plane.offset`, `construct.axis.two_points`,
-  `construct.point.vertex`, and the other `construct.*` commands; the CONSTRUCT toolbar panel.
-- **Don't use:** "construction" on its own where it could mean a *construction entity*; work plane.
-- **Elsewhere:** construction plane, reference plane, datum plane (and axis, point).
-- **For translators:** not a sketch's construction entity.
+- **У SolidCraft:** `construct.plane.offset`, `construct.axis.two_points`,
+  `construct.point.vertex` та інші команди `construct.*`; панель інструментів CONSTRUCT.
+- **Не використовуйте:** окреме слово «construction», де воно може означати *допоміжний геометричний елемент*; work plane.
+- **В інших програмах:** construction plane, reference plane, datum plane (а також axis, point).
+- **Для перекладачів:** це не допоміжний геометричний елемент ескізу.
 
 ### continuous member
 
-One physical length of structural stock following a connected tangent path of straight lines
-and circular bends.
+Один фізичний відрізок конструкційного прокату, що йде вздовж неперервної дотичної траєкторії з прямих ліній і кругових згинів.
 
-- **In SolidCraft:** `frame.member` with `continuous: true`; the selected curves are saved in
-  path order and produce one body, with its name pinned to the feature's `$path` key.
-- **For translators:** a member group can contain several separate stock pieces; selecting a
-  group does not join those pieces into one length of stock.
+- **У SolidCraft:** `frame.member` зі значенням `continuous: true`; вибрані криві зберігаються в порядку траєкторії та утворюють одне тіло, ім’я якого прив’язане до ключа елемента `$path`.
+- **Для перекладачів:** група профільних елементів може містити кілька окремих заготовок; вибір групи не об’єднує ці заготовки в один суцільний відрізок прокату.
 
 ### cope
 
-A shaped member end that fits against the outside of one or more mating members.
+Фігурний кінець профільного елемента, що прилягає до зовнішньої поверхні одного чи кількох сполучених елементів.
 
-- **In SolidCraft:** `frame.cope` saves the round-tube member, mating members and original path
-  end in a `FrameCope` feature. The mating bores do not leave material inside the joint.
-- **Elsewhere:** fishmouth, saddle cut, tube notch.
-- **For translators:** a physical end treatment, rather than a drawing of nominal uncut stock.
+- **У SolidCraft:** `frame.cope` зберігає трубний профільний елемент круглого перерізу, сполучені елементи та вихідний кінець траєкторії в елементі `FrameCope`. Отвори сполучення не залишають матеріалу всередині з’єднання.
+- **В інших програмах:** fishmouth, saddle cut, tube notch.
+- **Для перекладачів:** фізична обробка кінця, а не креслення номінальної нерозрізаної заготовки.
 
 ### cope template
 
-A full-size development of a member's actual end-cut profile onto its outer cylindrical surface.
+Розгортка фактичного профілю кінцевого вирізу профільного елемента в натуральну величину на його зовнішню циліндричну поверхню.
 
-- **In SolidCraft:** `frame.export_cope_dxf` writes a millimetre DXF with an explicit seam,
-  axial datum, inward direction and scale check.
-- **For translators:** a printable cutting guide; it does not flatten the tube's bends.
+- **У SolidCraft:** `frame.export_cope_dxf` записує файл DXF у міліметрах із явним швом, осьовою базою, напрямком усередину та перевіркою масштабу.
+- **Для перекладачів:** друкований шаблон для різання; він не розгортає згини труби.
 
 ### curve
 
-A sketch entity that is not a point: a line, an arc, a circle, an ellipse, a spline or a conic.
+Об’єкт ескізу, що не є точкою: відрізок, дуга, коло, еліпс, сплайн або конічний переріз.
 
-- **In SolidCraft:** the sketch's `curves` design-file key; curve ids in parameters such as `path`.
-- **Don't use:** geometry, edge (for a sketch curve).
-- **Elsewhere:** curve, sketch curve, segment.
-- **For translators:** not an edge of a body.
+- **У SolidCraft:** ключ `curves` ескізу у файлі проєкту; ідентифікатори кривих у таких параметрах, як `path`.
+- **Не використовуйте:** geometry, edge (для кривої ескізу).
+- **В інших програмах:** curve, sketch curve, segment.
+- **Для перекладачів:** не ребро тіла.
 
 ### datum identifier
 
-A letter designation that names a reference used in a geometrical tolerance specification.
+Буквене позначення, що називає базу, яка використовується у специфікації геометричних допусків.
 
-- **In SolidCraft:** `solidcraft_geom::gdt::DatumIdentifier` is a boxed label;
-  `DatumReference::identifier` names a reference in a frame. On a drawing, the **Datum Feature**
-  tool and `drawing.gdt.datum.add` attach one to what a view shows, with its filled triangle
-  (`solidcraft_doc::drawing::gdt::DatumFeature`); a frame's datum letters are those of the
-  drawing's datum features.
-- **Don't use:** construction plane (for the designation).
-- **For translators:** the letters identify the reference; they are not the reference geometry.
+- **У SolidCraft:** `solidcraft_geom::gdt::DatumIdentifier` — це мітка в рамці; `DatumReference::identifier` задає назву бази в рамці. На кресленні інструмент **Datum Feature** та команда `drawing.gdt.datum.add` прикріплюють її до елемента, показаного на вигляді, із зафарбованим трикутником (`solidcraft_doc::drawing::gdt::DatumFeature`); літери баз у рамці відповідають літерам елементів баз на кресленні.
+- **Не використовуйте:** construction plane (для позначення).
+- **Для перекладачів:** літери ідентифікують базу; вони не є базовою геометрією.
 
 ### design
 
-The model that is open in SolidCraft: its timeline, components, bodies, sketches, parameters and
-settings.
+Модель, відкрита в SolidCraft: її стрічка історії, компоненти, тіла, ескізи, параметри та налаштування.
 
-A design is saved as a *design file*.
+Проєкт зберігається як *файл проєкту*.
 
-- **In SolidCraft:** `file.new` ("New Design"), `document.units` ("Change Design Units"),
-  `document.metadata` ("Design Properties"), `doc.open`, `doc.recover`.
-- **Don't use:** document, doc, project, file (for the model itself), part.
-- **Elsewhere:** design, document, model, part file, assembly file.
-- **For translators:** not the *Project* design property and not the sketch Project command.
+- **У SolidCraft:** `file.new` ("New Design"), `document.units` ("Change Design Units"), `document.metadata` ("Design Properties"), `doc.open`, `doc.recover`.
+- **Не використовуйте:** document, doc, project, file (для самої моделі), part.
+- **В інших програмах:** design, document, model, part file, assembly file.
+- **Для перекладачів:** не властивість проєкту *Project* і не команда ескізу Project.
 
 ### design file
 
-A file in which SolidCraft saves one design, with the `.sc` extension (`.solidcraft` in earlier releases; those files still open).
+Файл, у якому SolidCraft зберігає один проєкт, із розширенням `.sc` (`.solidcraft` у раніших випусках; ці файли все ще відкриваються).
 
-- **In SolidCraft:** `file.save`, `file.save_as`, `doc.open`; the `solidcraft/N` format tag.
-- **Don't use:** document, project file.
-- **Elsewhere:** design file, model file.
-- **For translators:** "file" is only for what is on disk: opening, saving, importing and
-  exporting.
+- **У SolidCraft:** `file.save`, `file.save_as`, `doc.open`; тег формату `solidcraft/N`.
+- **Не використовуйте:** document, project file.
+- **В інших програмах:** design file, model file.
+- **Для перекладачів:** "file" стосується лише того, що зберігається на диску: відкриття, збереження, імпортування та експортування.
 
 ### dimension
 
-A constraint that sets a size, such as a length, a distance, an angle or a radius, by its value.
+Обмеження, яке визначає такий розмір, як довжина, відстань, кут або радіус, за його значенням.
 
-A dimension can drive the sketch, or be driven by it and only show the value.
+Розмір може керувати ескізом або бути керованим ним і лише показувати значення.
 
-- **In SolidCraft:** `sketch.dimension`, `sketch.dimension_text`, `sketch.toggle_driven`; a
-  dimension's id is a constraint id.
-- **Don't use:** measurement (for a dimension), size.
-- **Elsewhere:** dimension, dimensional constraint, driving dimension.
-- **For translators:** not a drawing dimension and not a measured value.
+- **У SolidCraft:** `sketch.dimension`, `sketch.dimension_text`, `sketch.toggle_driven`; ідентифікатор розміру є ідентифікатором обмеження.
+- **Не використовуйте:** measurement (для розміру), size.
+- **В інших програмах:** dimension, dimensional constraint, driving dimension.
+- **Для перекладачів:** це не розмір на кресленні й не виміряне значення.
 
 ### display opacity
 
-How opaque a body or component is drawn in the modelling view, in percent of what its appearance
-says. It changes no appearance, and renders and exports do not use it. Compare *appearance*, whose
-own opacity is part of how the body looks everywhere.
+Ступінь непрозорості, з якою тіло або компонент відображається у вікні моделювання, у відсотках від значення його зовнішнього вигляду. Це не змінює зовнішній вигляд, а візуалізація та експорт це значення не використовують. Порівняйте з *appearance*, власна непрозорість якого є частиною того, як тіло виглядає скрізь.
 
-- **In SolidCraft:** **Opacity** in the menus of bodies and components; `browser.opacity`.
-- **Don't use:** transparency (the opposite scale), visibility (that is Show/Hide).
-- **Elsewhere:** opacity.
-- **For translators:** in the menus the word is only *Opacity*.
+- **У SolidCraft:** **Opacity** у меню тіл і компонентів; `browser.opacity`.
+- **Не використовуйте:** transparency (зворотна шкала), visibility (це Show/Hide).
+- **В інших програмах:** opacity.
+- **Для перекладачів:** у меню вживається лише слово *Opacity*.
 
 ### dogbone
 
-A round relief, of a router bit's diameter, cut into an inside corner so that a square part seats
-where the bit would leave a round.
+Кругле розвантажувальне заглиблення діаметром із фрезу, що вирізається у внутрішньому куті, щоб деталь прямокутної форми могла стати на місце, де фреза інакше залишила б скруглення.
 
-A dogbone runs the length of the corner edge. Its normal style is centred on the corner's
-bisector with its circle through the sharp corner; minimal stops a gap short of the corner.
-T-bone: the relief is centred on one wall's line, the longer or the shorter one. At a square
-corner it bites that wall only; at a sharper corner it also bites the other wall.
+Елемент dogbone проходить по всій довжині ребра кута. Його звичайний стиль (normal) центрується на бісектрисі кута, а його коло проходить через гострий кут; варіант minimal зупиняється на відстані зазору до кута. T-bone: заглиблення центрується на лінії однієї зі стінок, довшої або коротшої. У прямому куті воно врізається лише в цю стінку; у гострішому куті воно також зачіпає іншу стінку.
 
-- **In SolidCraft:** the `solid.dogbone` command; its `diameter`, `style` (`normal`, `minimal`,
-  `t_bone`), `gap`, `side` (`longer`, `shorter`), `max_angle` and `along` parameters; the
-  `dogbone` feature type in a design file.
-- **Don't use:** relief cut, corner relief (sheet metal's word for the cut where two flanges meet),
-  overcut.
-- **Elsewhere:** dog-bone fillet, T-bone, mortise relief.
-- **For translators:** not a fillet or a round (those add material or round an edge off); the
-  relief removes material beyond the corner.
+- **У SolidCraft:** команда `solid.dogbone`; її параметри `diameter`, `style` (`normal`, `minimal`, `t_bone`), `gap`, `side` (`longer`, `shorter`), `max_angle` та `along`; тип елемента `dogbone` у файлі проєкту.
+- **Не використовуйте:** relief cut, corner relief (термін листового металу для вирізу в місці стику двох фланців), overcut.
+- **В інших програмах:** dog-bone fillet, T-bone, mortise relief.
+- **Для перекладачів:** це не fillet чи round (вони додають матеріал або скругляють ребро); це розвантажувальне заглиблення видаляє матеріал за межами кута.
 
 ### end cap
 
-A plate that closes the open end of a frame member, shaped like the member profile's outer outline
-and set in from its edge.
+Пластина, що закриває відкритий кінець рамного елемента, за формою зовнішнього контуру профілю елемента та зі зміщенням усередину від його краю.
 
-An end cap is a separate body named after its member. Compare a mounting plate, which is
-rectangular or round and need not follow the profile.
+Заглушка end cap — це окреме тіло, назване за його профільним елементом. Порівняйте з монтажною пластиною, яка є прямокутною або круглою і не обов’язково повторює профіль.
 
-- **In SolidCraft:** `frame.end_cap`; the `frame_end_cap` design-file key.
-- **Don't use:** plug, lid, blank (for the plate).
-- **Elsewhere:** end cap, end plate, cap plate.
-- **For translators:** a closing plate on a tube's end, not a cap of a sketch or surface.
+- **У SolidCraft:** `frame.end_cap`; ключ `frame_end_cap` у файлі проєкту.
+- **Не використовуйте:** plug, lid, blank (для пластини).
+- **В інших програмах:** end cap, end plate, cap plate.
+- **Для перекладачів:** торцева пластина на кінці труби, а не замикання ескізу чи поверхні.
 
 ### equation curve
 
-A sketch curve whose shape comes from formulas over a range of one variable.
+Крива ескізу, форма якої задається формулами в діапазоні однієї змінної.
 
-It is a fit point spline through fixed points that the formulas place, and they place them again
-when the design's parameters change. Compare *spline*, whose points are placed by hand.
+Це сплайн за точками, який проходить крізь фіксовані точки, розміщені формулами, і вони розміщуються повторно в разі зміни параметрів проєкту. Порівняйте зі *spline*, точки якого розміщуються вручну.
 
-- **In SolidCraft:** `sketch.equation_curve`, `sketch.equation_curve.edit`; the `equations`
-  design-file key of a sketch; `variable_unit` says whether the variable is a plain number or a
-  length like its range.
-- **Don't use:** formula curve, function curve, parametric curve (for the command).
-- **Elsewhere:** equation-driven curve, curve from equation, function plot.
-- **For translators:** "equation" is a mathematical formula, not a balance or an equality constraint.
+- **У SolidCraft:** `sketch.equation_curve`, `sketch.equation_curve.edit`; ключ `equations` ескізу у файлі проєкту; `variable_unit` визначає, чи є змінна простим числом, чи довжиною, як і її діапазон.
+- **Не використовуйте:** formula curve, function curve, parametric curve (для команди).
+- **В інших програмах:** equation-driven curve, curve from equation, function plot.
+- **Для перекладачів:** "equation" — це математична формула, а не баланс чи обмеження рівності.
 
 ### feature
 
-One step in the timeline that creates or changes geometry, such as an extrude, a fillet or a
-construction plane.
+Один крок у стрічці історії, що створює або змінює геометрію, наприклад видавлювання, скруглення чи допоміжна площина.
 
-- **In SolidCraft:** `timeline.edit`, `timeline.suppress`, `timeline.reorder`, and the other
-  `timeline.*` commands; the `features` design-file key.
-- **Don't use:** operation, step (in labels); feature (for something SolidCraft can do in
-  general: say *tool* or *capability*).
-- **Elsewhere:** feature, operation.
-- **For translators:** French uses *fonction* for a timeline feature, so "AI features" had to
-  become *fonctionnalités IA*. Translate "feature" only in the timeline sense.
+- **У SolidCraft:** `timeline.edit`, `timeline.suppress`, `timeline.reorder` та інші команди `timeline.*`; ключ `features` у файлі проєкту.
+- **Не використовуйте:** operation, step (у підписах); feature (для позначення можливостей SolidCraft загалом: кажіть *інструмент* або *можливість*).
+- **В інших програмах:** feature, operation.
+- **Для перекладачів:** у французькій мові для елемента стрічки історії вживається *fonction*, тому "AI features" довелося перекласти як *fonctionnalités IA*. Перекладайте "feature" лише в значенні стрічки історії.
 
 ### feature control frame
 
-A compartmented indication of a geometrical characteristic, tolerance and any datum references.
+Поділена на секції рамка з позначенням геометричної характеристики, допуску та будь-яких баз.
 
-- **In SolidCraft:** `solidcraft_geom::gdt::Frame` stores the selected standard and edition,
-  characteristic, tolerance zone, supported modifiers and ordered datum references. It supplies
-  validated text and local geometry below the UI. On a drawing, the **Feature Control Frame** tool
-  and `drawing.gdt.frame.add` place one on a view, controlling an edge, a face's outline or a size
-  dimension (`solidcraft_doc::drawing::gdt::FeatureFrame`). A position or concentricity frame picked
-  by a rim or the wall of a whole round hole or boss controls that hole's or boss's axis, as it
-  would on its size dimension.
-- **Elsewhere:** feature control frame; geometrical tolerance indicator in ISO terminology.
-- **For translators:** not a dimension's size tolerance or a border around a drawing sheet.
+- **У SolidCraft:** `solidcraft_geom::gdt::Frame` зберігає вибраний стандарт і редакцію, характеристику, зону допуску, підтримувані модифікатори та впорядковані посилання на бази. Він надає перевірений текст і локальну геометрію на рівні нижче UI. На кресленні інструмент **Feature Control Frame** та команда `drawing.gdt.frame.add` розміщують таку рамку на вигляді, керуючи ребром, контуром грані або розміром (`solidcraft_doc::drawing::gdt::FeatureFrame`). Рамка позиційного допуску або концентричності, вибрана за кромкою чи стінкою повного круглого отвору або бобишки, керує віссю цього отвору чи бобишки так само, як і на його розмірі.
+- **В інших програмах:** feature control frame; позначення геометричного допуску в термінології ISO.
+- **Для перекладачів:** це не допуск розміру і не рамка аркуша креслення.
 
 ### finger joint
 
-A connection made by alternating rectangular projections on two parts.
+З’єднання, утворене чергуванням прямокутних виступів на двох деталях.
 
-- **In SolidCraft:** `solid.finger_joint`; the `FingerJointFeature` timeline feature and its
-  `bodies`, `count`, `clearance`, `inverted` and `edge_offset` parameters.
-- **Don't use:** dovetail joint.
-- **Elsewhere:** box joint, finger joint.
-- **For translators:** a woodworking connection, not an anatomical joint.
+- **У SolidCraft:** `solid.finger_joint`; елемент стрічки історії `FingerJointFeature` та його параметри `bodies`, `count`, `clearance`, `inverted` і `edge_offset`.
+- **Не використовуйте:** dovetail joint.
+- **В інших програмах:** box joint, finger joint.
+- **Для перекладачів:** деревообробне з’єднання, а не анатомічний суглоб.
 
 ### flexible occurrence
 
-An occurrence of a linked subassembly that has the joints of the linked design, so that its components move.
+Входження зв’язаного підскладання, що має з’єднання зв’язаного проєкту, завдяки чому його компоненти можуть рухатися.
 
-Each occurrence of a linked subassembly is flexible or rigid on its own. A flexible occurrence
-has its own *pose*.
+Кожне входження зв’язаного підскладання є гнучким або жорстким саме по собі. Гнучке входження
+має власну *позу* (*pose*).
 
-- **In SolidCraft:** `flexible` on `component.insert_design`, `component.relink` and
-  `component.link_mode` (with `occurrence`); **Make Flexible** in the occurrence's menu; the
-  `flexible` key of a link's `tree` in the design file.
-- **Don't use:** adaptive, unlocked.
-- **Elsewhere:** flexible sub-assembly.
-- **For translators:** the occurrence is flexible, not the bodies in it.
+- **У SolidCraft:** `flexible` у `component.insert_design`, `component.relink` та
+  `component.link_mode` (із `occurrence`); **Make Flexible** у меню входження;
+  ключ `flexible` дерева `tree` зв’язку у файлі проєкту.
+- **Не використовуйте:** adaptive, unlocked.
+- **В інших програмах:** flexible sub-assembly.
+- **Для перекладачів:** гнучким є саме входження, а не тіла в ньому.
 ### folder
 
-One of the browser's fixed sections of a component: Bodies, Sketches, Construction, Joints; or a
-named container of features and joints that someone makes in the History.
+Одна з фіксованих секцій компонента в браузері: Bodies, Sketches, Construction, Joints; або
+іменований контейнер елементів та з’єднань, який користувач створює в History.
 
-A fixed folder is part of every component and can't be renamed or removed. A History folder is made
-with New Folder, holds features next to each other in the History, and has no effect on the geometry.
-A container that someone makes for bodies, sketches or other browser items is a *group*.
+Фіксована папка є частиною кожного компонента і не може бути перейменована чи видалена. Папка в History створюється
+за допомогою New Folder, містить розташовані поруч елементи в History і не впливає на геометрію.
+Контейнер, створений користувачем для тіл, ескізів чи інших елементів браузера, є *групою* (*group*).
 
-- **In SolidCraft:** the `folder` parameter of `browser.group`, `browser.order` and
-  `browser.visibility` (`bodies`, `sketches`, `construction`); History folders: `timeline.group` (New
-  Folder), `timeline.ungroup`, `timeline.rename_group`, `timeline.move_to_group` (Move to Folder), the
-  `timeline_groups` design-file key.
-- **Don't use:** feature folder, feature group; folder for a group of browser items.
-- **Elsewhere:** folder, group, node.
-- **For translators:** not a group and not a folder on disk.
+- **У SolidCraft:** параметр `folder` команд `browser.group`, `browser.order` та
+  `browser.visibility` (`bodies`, `sketches`, `construction`); папки в History: `timeline.group` (New
+  Folder), `timeline.ungroup`, `timeline.rename_group`, `timeline.move_to_group` (Move to Folder),
+  ключ `timeline_groups` у файлі проєкту.
+- **Не використовуйте:** feature folder, feature group; папка для групи елементів браузера.
+- **В інших програмах:** folder, group, node.
+- **Для перекладачів:** це не група і не папка на диску.
 
 ### Form Extrude
 
-A command that starts a Form from one closed, flat profile by moving the profile along the normal
-of its plane.
+Команда, що створює Form із одного замкненого плоского профілю шляхом переміщення профілю вздовж нормалі
+до його площини.
 
-The Form's cage follows the profile until it is sculpted, as a Form Pipe follows its path. Compare
-Extrude, which makes an exact solid from a profile; a Form Extrude makes a cage to sculpt.
+Каркас Form повторює профіль, доки йому не надано форми скульптингом, подібно до того, як Form Pipe слідує за своєю траєкторією. Порівняйте
+з Extrude, яка створює точне тверде тіло з профілю; команда Form Extrude створює каркас для скульптингу.
 
-- **In SolidCraft:** `form.extrude` with `distance`, `symmetric`, `segments`, `layers`,
-  `corner_angle` and `caps`; a Form's saved `pipe` record carries `generator: {extrude: …}` beside
-  its source.
-- **Don't use:** Form sweep, cage extrude (for this command).
-- **Elsewhere:** extrude in a freeform or subdivision workspace.
-- **For translators:** not Extrude, and not the drag that extrudes faces or edges of a Form's cage.
+- **У SolidCraft:** `form.extrude` з `distance`, `symmetric`, `segments`, `layers`,
+  `corner_angle` та `caps`; збережений запис `pipe` форми Form містить `generator: {extrude: …}` поруч
+  зі своїм джерелом.
+- **Не використовуйте:** Form sweep, cage extrude (для цієї команди).
+- **В інших програмах:** extrude у середовищі довільних форм або subdivision-поверхонь.
+- **Для перекладачів:** не плутати з Extrude та з перетягуванням, що видавлює грані або ребра каркаса Form.
 
 ### frozen point
 
-A Form control point that edits of the Form's shape leave where it is.
+Контрольна точка Form, яку операції редагування форми Form залишають на своєму місці.
 
-Freeze marks points, Unfreeze releases them. A drag, a soft selection or a projection holds them;
-an edit that would move or remove one is refused. Moving or scaling the whole Form takes them
-along, and so does a support that Match or a Form Surface follows.
+Команда Freeze позначає точки, Unfreeze — звільняє їх. Перетягування, м’який вибір або проєктування утримують їх;
+редагування, яке перемістило б або видалило таку точку, відхиляється. Переміщення або масштабування всієї форми Form переносить їх
+разом із собою, так само як і опора, за якою слідують Match або Form Surface.
 
-- **In SolidCraft:** `form.prototype.freeze` with `vertices`, `edges`, `faces`, `all` and
-  `freeze`; **Freeze**, **Unfreeze** and **Unfreeze all** in the Forms panel;
-  `form.prototype.inspect` and a Form's saved definition report the points as `frozen`.
-- **Don't use:** locked point, pinned point, fixed point (a Form Surface's rim is fixed by its
-  support).
-- **Elsewhere:** freeze, pin.
-- **For translators:** not a frozen (suppressed) feature or a frozen view; the point stays editable
-  by Unfreeze.
+- **У SolidCraft:** `form.prototype.freeze` з `vertices`, `edges`, `faces`, `all` та
+  `freeze`; **Freeze**, **Unfreeze** та **Unfreeze all** на панелі Forms;
+  `form.prototype.inspect` та збережене визначення Form повідомляють про точки як `frozen`.
+- **Не використовуйте:** locked point, pinned point, fixed point (межа Form Surface фіксується її
+  опорою).
+- **В інших програмах:** freeze, pin.
+- **Для перекладачів:** не плутати з замороженим (погашеним) елементом або замороженим видом; точку можна знову редагувати
+  за допомогою Unfreeze.
 
 ### full round
 
-A fillet that replaces a whole end face with a round tangent to the original end and both sides.
-On a bar with parallel sides, the radius is half the distance between the sides.
+Скруглення, що замінює всю торцеву грань скругленням, дотичним до початкового торця та обох бічних сторін.
+На бруску з паралельними сторонами радіус дорівнює половині відстані між сторонами.
 
-In SolidCraft, choose **Full round** in Fillet or use `solid.fillet` with `type: full_round`.
-The three face picks are a side, the end to round and the opposite side, in that order.
+У SolidCraft виберіть **Full round** в інструменті Fillet або скористайтеся `solid.fillet` з `type: full_round`.
+Три вибрані грані — це бічна сторона, торець для скруглення та протилежна бічна сторона, саме в такому порядку.
 
 ### fullness
 
-How far a surface swells beyond the plain one: 0 is the plain surface, more is fuller, less is
-flatter.
+Наскільки поверхня випинається відносно простої: 0 означає просту поверхню, більше — повнішу, менше —
+більш пласку.
 
-On a patch or a boundary surface it moves the middle and leaves the picked edges where they are.
+На латці або граничній поверхні це зміщує середину і залишає вибрані ребра на своїх місцях.
 
-- **In SolidCraft:** the **Fullness** row of Patch and Boundary Surface; the `crown` parameter of
-  `surface.patch` and `surface.boundary`, from -0.9 to 3, and of `surface.loft`, one for each end.
-- **Don't use:** crown (in the window), tension, tangent weight.
-- **Elsewhere:** bulge, crown, tangent length, tangent magnitude.
-- **For translators:** how full or rounded the shape is, not how much of something is filled in, and
-  not a volume.
+- **У SolidCraft:** рядок **Fullness** інструментів Patch та Boundary Surface; параметр `crown`
+  команд `surface.patch` і `surface.boundary`, від -0.9 до 3, а також команди `surface.loft`, по одному для кожного кінця.
+- **Не використовуйте:** crown (у вікні), tension, tangent weight.
+- **В інших програмах:** bulge, crown, tangent length, tangent magnitude.
+- **Для перекладачів:** наскільки повною або округлою є форма, а не ступінь заповнення чогось і
+  не об’єм.
 
 ### gather radius
 
-Radius of the surface neighbourhood used to estimate illumination from nearby photon hits.
+Радіус околу поверхні, що використовується для оцінки освітлення від сусідніх потраплянь фотонів.
 
-- **In SolidCraft:** Caustics `radius_mm`; smaller values preserve sharper details and require more photons to reduce noise.
+- **У SolidCraft:** `radius_mm` у Caustics; менші значення зберігають чіткіші деталі та вимагають більше фотонів для зменшення шуму.
 
 ### group
 
-A named container that someone makes in the browser to keep items together. The container of
-features in the History is a *folder*, though its commands and parameters say `group`.
+Іменований контейнер, який користувач створює в браузері для групування елементів. Контейнер
+елементів у History називається *папкою* (*folder*), хоча в його командах і параметрах зазначено `group`.
 
-A group changes only how items are listed. It has no effect on the geometry or the order in which
-features are computed.
+Група змінює лише спосіб відображення елементів у списку. Вона не впливає на геометрію чи порядок
+обчислення елементів.
 
-- **In SolidCraft:** `browser.group`, `browser.ungroup`, `browser.rename_group`; the `browser_groups`
-  design-file key. For a History folder: the `group` parameter key and the `groups` parameter of
-  `timeline.delete` and `timeline.suppress` (a folder with all its features).
-- **Don't use:** folder (for a group of browser items).
-- **Elsewhere:** folder, group.
-- **For translators:** not a rigid group (a joint), not a fixed browser *folder* and not a
+- **У SolidCraft:** `browser.group`, `browser.ungroup`, `browser.rename_group`; ключ `browser_groups`
+  у файлі проєкту. Для папки в History: ключ параметра `group` та параметр `groups` у
+  `timeline.delete` і `timeline.suppress` (папка з усіма її елементами).
+- **Не використовуйте:** folder (для групи елементів браузера).
+- **В інших програмах:** folder, group.
+- **Для перекладачів:** не плутати з rigid group (з’єднанням), фіксованою *папкою* браузера та
   *sketch group*.
 
 ### identification colour
 
-A colour that distinguishes a feature, body or component in the modelling view.
+Колір, що візуально виділяє елемент, тіло або компонент у вікні моделювання.
 
-The design saves the colour separately from the *appearance* and *material*. Renders and
-exports ignore it.
+Проєкт зберігає колір окремо від параметрів *appearance* (зовнішній вигляд) та *material* (матеріал). Візуалізації та
+експорт його ігнорують.
 
-- **In SolidCraft:** **Identification Color** (`appearance.identification_color`) assigns the colour.
-  **Component Colors** (`inspect.colored_components`) shows or hides it in the view.
+- **У SolidCraft:** команда **Identification Color** (`appearance.identification_color`) призначає колір.
+  Команда **Component Colors** (`inspect.colored_components`) показує або приховує його у вікні перегляду.
 
 ### interleaved grooves
 
-The count of separate helical grooves a thread has wound side by side at an even spacing, each turn
-of the thread then advancing that many pitches.
+Кількість окремих гвинтових канавок, нарізаних поруч із рівномірним кроком на різьбі, де кожен оберт
+різьби забезпечує осьове переміщення на відповідну кількість кроків.
 
-- **In SolidCraft:** the Thread dialog's Interleaved Grooves row; `solid.thread`'s `starts`
-  parameter and the thread's `starts` design-file key.
-- **Don't use:** starts (as a label: it reads as where the thread starts).
-- **Elsewhere:** number of starts, multi-start thread, multiple-start thread, number of leads.
-- **For translators:** a count of grooves wound together; not the turns of one groove along the
-  thread, and not the end the thread starts from.
+- **У SolidCraft:** рядок Interleaved Grooves діалогового вікна Thread; параметр `starts`
+  команди `solid.thread` та ключ `starts` різьби у файлі проєкту.
+- **Не використовуйте:** starts (як підпис: сприймається як місце, звідки починається різьба).
+- **В інших програмах:** number of starts, multi-start thread, multiple-start thread, number of leads.
+- **Для перекладачів:** кількість сумісно нарізаних канавок; не кількість витків однієї канавки вздовж
+  різьби і не край, з якого різьба починається.
 
 ### Interpolate
 
-A Form edit that moves control points until the Form's surface passes through the places where
-the points were.
+Операція редагування Form, яка переміщує контрольні точки так, щоб поверхня Form проходила крізь місця,
+де ці точки розташовувалися.
 
-A Form's surface lies inside its cage and misses its control points. Interpolate solves for the
-cage whose surface passes through them, and tells the largest deviation that remains.
+Поверхня Form лежить усередині її каркаса і не проходить через контрольні точки. Interpolate розраховує такий
+каркас, поверхня якого проходитиме крізь них, і повідомляє про найбільше відхилення, що залишилося.
 
-- **In SolidCraft:** `form.prototype.interpolate` with `vertices`; the `interpolate` of its reply
-  and of a `form.prototype.tool.preview` reply (`points`, `held`, `moved`, `largest_move`,
-  `before`, `deviation`); **Interpolate** in the Forms panel's alignment section.
-- **Don't use:** fit (Finish fits CAD surfaces to a Form), snap, pull (Pull moves points onto a
-  body), surface points (a choice of which points an edit moves).
-- **Elsewhere:** interpolating subdivision, limit-point fitting, pass through points, cage fitting.
-- **For translators:** the mathematical term, as in "the curve interpolates its points": the
-  surface passes through them. Not a blend between two shapes or two values.
+- **У SolidCraft:** `form.prototype.interpolate` з `vertices`; поле `interpolate` у її відповіді
+  та у відповіді `form.prototype.tool.preview` (`points`, `held`, `moved`, `largest_move`,
+  `before`, `deviation`); **Interpolate** у секції вирівнювання на панелі Forms.
+- **Не використовуйте:** fit (Finish підганяє CAD-поверхні до Form), snap, pull (Pull переміщує точки на
+  тіло), surface points (вибір точок, які переміщує операція редагування).
+- **В інших програмах:** interpolating subdivision, limit-point fitting, pass through points, cage fitting.
+- **Для перекладачів:** математичний термін, як-от «крива інтерполює свої точки»: поверхня
+  проходить крізь них. Не плутати зі змішуванням (blend) двох форм або двох значень.
 
 ### item number
 
-The number that names a row of a bill of materials, the one a parts list and a balloon show.
+Номер, що позначає рядок специфікації матеріалів (BOM), який відображається в списку деталей та на позиційній виносці.
 
-Until a bill of materials view is numbered, it is the row's place in the list and can change.
-Once the view is numbered it is saved with the row, kept when the row's part number changes, and
-a new row takes the next number at its level. A row listed under another reads as both numbers
+Доки подання специфікації матеріалів не пронумеровано, це просто порядковий номер рядка у списку, і він може змінюватися.
+Після нумерації подання номер зберігається разом із рядком, залишається при зміні позначення деталі в рядку, а
+новий рядок отримує наступний номер на своєму рівні. Рядок, підпорядкований іншому, читається як складений номер
 (2.1).
 
-- **In SolidCraft:** each `assembly.bom` row's `item`, with `provisional`, `locked` and
-  `duplicate`; `assembly.bom.renumber` and `assembly.bom.item.set`; the design file's
-  `assembly.item_numbers`.
-- **Don't use:** position, balloon number, find number; index.
-- **Elsewhere:** item number, item, find number, balloon number.
-- **For translators:** a label, not a quantity or a count; not a part number.
+- **У SolidCraft:** поле `item` кожного рядка `assembly.bom`, з `provisional`, `locked` та
+  `duplicate`; `assembly.bom.renumber` та `assembly.bom.item.set`; ключ `assembly.item_numbers`
+  у файлі проєкту.
+- **Не використовуйте:** position, balloon number, find number; index.
+- **В інших програмах:** item number, item, find number, balloon number.
+- **Для перекладачів:** позначення (мітка), а не кількість чи число штук; не позначення деталі (part number).
 
 ### key parameter
 
-A named value marked with a star for frequent changes.
+Іменоване значення, позначене зірочкою для частих змін.
 
-- **In SolidCraft:** `parameters.favorite`; the Key parameters band and its compact fields and sliders.
-- **Don't use:** favourites as the name of a separate, duplicated list.
-- **For translators:** a frequently changed input, not a keyboard key or a database key.
+- **У SolidCraft:** `parameters.favorite`; панель Key parameters та її компактні поля й повзунки.
+- **Не використовуйте:** favourites як назву окремого дубльованого списку.
+- **Для перекладачів:** значення, що часто змінюється, а не клавіша на клавіатурі чи ключ бази даних.
 
 ### keyboard profile
 
-A built-in set of another CAD tool's keys, mapped onto SolidCraft's own commands.
+Вбудований набір клавіш іншого CAD-інструмента, зіставлений із власними командами SolidCraft.
 
-A keyboard profile sits under the user's own keys: a key the user changes always wins, and stays
-when another keyboard profile is chosen. Each one is a file that maps keys to existing commands,
-and it never adds a command. It is an app setting, not part of a design, and a settings profile
-carries the chosen one.
+keyboard profile розташовується під власними клавішами користувача: клавіша, яку змінює користувач,
+завжди має перевагу та зберігається при виборі іншого keyboard profile. Кожен такий профіль — це файл,
+який зіставляє клавіші з наявними командами та ніколи не додає нових команд. Це налаштування програми,
+а не частина проєкту, і вибраний профіль зберігається у профілі налаштувань.
 
-- **In SolidCraft:** Preferences › Shortcuts › Keyboard profile; the `keyboard_profile`
-  preference; the files in `crates/ui-egui/keyboard-profiles/`.
-- **Don't use:** keymap, key scheme, preset (for the set of keys).
-- **Elsewhere:** keyboard profile, keyboard scheme, keymap.
-- **For translators:** a set of keyboard shortcuts, not a settings profile, a sketch profile or a
-  frame profile (see *Words with more than one meaning*, "Profile").
+- **У SolidCraft:** Preferences › Shortcuts › Keyboard profile; налаштування `keyboard_profile`;
+  файли в `crates/ui-egui/keyboard-profiles/`.
+- **Не вживати:** keymap, key scheme, preset (для набору клавіш).
+- **В інших програмах:** keyboard profile, keyboard scheme, keymap.
+- **Для перекладачів:** набір сполучень клавіш, а не профіль налаштувань, ескізний профіль чи
+  профіль каркаса (див. «Слова з кількома значеннями», «Profile»).
 
 ### lay
 
-The predominant pattern or direction of marks left on a manufactured surface.
+Переважна структура або напрямок слідів, залишених на обробленій поверхні.
 
-- **In SolidCraft:** `solidcraft_geom::surface_texture::Lay`, used by a surface texture indication.
-- **For translators:** use the manufacturing sense of direction and pattern.
+- **У SolidCraft:** `solidcraft_geom::surface_texture::Lay`, використовується у позначенні текстури поверхні.
+- **Для перекладачів:** використовуйте виробниче значення напрямку та структури нерівностей.
 
 ### leader
 
-The line from a note to what it points at on the model. It is worked out from where that thing is
-now and is never saved: if the thing is lost, the note stays and has no leader.
+Лінія від примітки до об’єкта на моделі, на який вона вказує. Вона визначається на основі поточного
+розташування цього об’єкта і ніколи не зберігається: якщо об’єкт втрачено, примітка залишається, але без leader.
 
-- **In SolidCraft:** `drawing.note.inspect`'s `point`, where the leader ends.
-- **Don't use:** arrow (the end of the line, on a balloon or a dimension); pointer.
-- **Elsewhere:** leader, leader line.
-- **For translators:** a drawn line; not a person who leads.
+- **У SolidCraft:** параметр `point` команди `drawing.note.inspect`, де закінчується лінія-виноска.
+- **Не вживати:** arrow (кінець лінії на позиційній виносці чи розмірі); pointer.
+- **В інших програмах:** leader, leader line.
+- **Для перекладачів:** лінія на кресленні; не людина-керівник.
 
 ### library entry
 
-One material or one appearance kept in a *material library*, known by an id that stays the same
-when the entry is edited.
+Один матеріал або один зовнішній вигляд, що зберігається в *material library* та ідентифікується
+за id, який залишається незмінним під час редагування запису.
 
-Each edit gives the entry a new revision. A library folder holds one file per entry; the file's
-name is only a label.
+Кожне редагування надає запису нову ревізію. Папка бібліотеки містить по одному файлу на кожен запис;
+ім’я файлу є лише міткою.
 
-- **In SolidCraft:** `solidcraft_io::library::Listed` and the catalog's `Entry` (`id`, `revision`,
-  `provenance`, `definition`); the `materials/` and `appearances/` folders of a library folder, where a
-  material can also be a card file (`id`, `look`, `card`).
-- **Don't use:** item, record, preset (a starter appearance's own word).
-- **Elsewhere:** library material, library appearance, asset.
-- **For translators:** one thing kept in a library; not a line of a list or a table.
+- **У SolidCraft:** `solidcraft_io::library::Listed` та `Entry` каталогу (`id`, `revision`,
+  `provenance`, `definition`); папки `materials/` та `appearances/` папки бібліотеки, де матеріал
+  також може бути файлом картки (`id`, `look`, `card`).
+- **Не вживати:** item, record, preset (власне слово для початкового зовнішнього вигляду).
+- **В інших програмах:** library material, library appearance, asset.
+- **Для перекладачів:** окремий об’єкт, що зберігається в бібліотеці; не рядок списку чи таблиці.
 
 ### library place
 
-Where SolidCraft reads material libraries from: the built-in library, one library folder, or a
-folder of library folders.
+Звідки SolidCraft зчитує бібліотеки матеріалів: вбудована бібліотека, одна папка бібліотеки або
+папка з папками бібліотек.
 
-A place that can't be read stays listed, with the reason. Where a library's data came from is
-its provenance, not its place.
+Місце, яке не вдається прочитати, залишається в списку із зазначенням причини. Те, звідки походять
+дані бібліотеки, є її походженням (provenance), а не її місцем (place).
 
-- **In SolidCraft:** `solidcraft_io::library::Place` (`built_in`, `library`, `folder`).
-- **Don't use:** source (that is where the data came from), location, path.
-- **Elsewhere:** library location, library path.
-- **For translators:** a place on a disk or a drive; not a place in a design.
+- **У SolidCraft:** `solidcraft_io::library::Place` (`built_in`, `library`, `folder`).
+- **Не вживати:** source (це те, звідки надійшли дані), location, path.
+- **В інших програмах:** library location, library path.
+- **Для перекладачів:** місце на диску або накопичувачі; не місце в проєкті.
 
 ### library receipt
 
-What a design's copy of a *library entry* keeps about where it came from: the library, the entry,
-the entry's revision then, and a hash of the values copied.
+Дані, які копія *library entry* у проєкті зберігає про своє походження: бібліотека, запис,
+ревізія запису на той момент і хеш скопійованих значень.
 
-The design owns the copy; the receipt only lets SolidCraft say whether the library has a newer
-revision or the copy was changed in the design, and update the copy. A copy from a library file
-(`library.apply`) has no receipt.
+Проєкт володіє копією; receipt лише дозволяє SolidCraft визначити, чи має бібліотека новішу
+ревізію або чи була копія змінена в проєкті, та оновити копію. Копія з файлу бібліотеки
+(`library.apply`) не має receipt.
 
-- **In SolidCraft:** `solidcraft_doc::library_origin::LibraryOrigin`, the `origin` key of a design
-  material and of a look; `library.entry.status`, `library.entry.update`.
-- **Don't use:** link (a design's link to another file is something else), reference, source.
-- **Elsewhere:** library link, catalog origin.
-- **For translators:** a note of where a copy came from; not a shop receipt or a payment.
+- **У SolidCraft:** `solidcraft_doc::library_origin::LibraryOrigin`, ключ `origin` матеріалу проєкту
+  та зовнішнього вигляду; `library.entry.status`, `library.entry.update`.
+- **Не вживати:** link (посилання проєкту на інший файл — це інше), reference, source.
+- **В інших програмах:** library link, catalog origin.
+- **Для перекладачів:** позначка про те, звідки походить копія; не магазинний чек або платіж.
 
 ### line group
 
-The set of line widths a drawing's lines are drawn in, named by the width of its wide line.
+Набір товщин ліній, якими кресляться лінії креслення, названий за товщиною його товстої лінії.
 
-A visible edge is a wide line; a hidden edge, a centre line and a thin line are narrow lines, half
-as wide (ISO 128). A drawing has one, and a sheet or a view may choose another.
+Видиме ребро — це товста лінія; невидиме ребро, осьова лінія та тонка лінія — це вузькі лінії,
+вдвічі тонші (ISO 128). Креслення має одну групу ліній, а аркуш або вигляд може вибрати іншу.
 
-- **In SolidCraft:** `line_group` of `drawing.create`, `drawing.set`, `drawing.sheet.add`,
-  `drawing.sheet.set` and `drawing.view.edit`, one of `0.25`, `0.35`, `0.5`, `0.7`, `1`, `1.4` or
-  `2`; the Drawing Settings window's Line group row.
-- **Don't use:** line weight, pen, line thickness.
-- **Elsewhere:** line group, line width group.
-- **For translators:** a set of widths named by one number; not a group of lines on the sheet.
+- **У SolidCraft:** `line_group` у `drawing.create`, `drawing.set`, `drawing.sheet.add`,
+  `drawing.sheet.set` та `drawing.view.edit`, одне з `0.25`, `0.35`, `0.5`, `0.7`, `1`, `1.4` або
+  `2`; рядок Line group у вікні Drawing Settings.
+- **Не вживати:** line weight, pen, line thickness.
+- **В інших програмах:** line group, line width group.
+- **Для перекладачів:** набір товщин, названий одним числом; не група ліній на аркуші.
 
 ### Linked design
 
-A way of working where parts, assemblies and drawings are files of their own that link each other:
-a part file (`.scprt`), an assembly file (`.scasm`) that links part files, and a drawing file
-(`.scdwg`) that draws a part or an assembly file. It mixes freely with a *Unified design*.
+Спосіб роботи, за якого деталі, складання та креслення є окремими файлами, що посилаються один на одного:
+файл деталі (`.scprt`), файл складання (`.scasm`), який посилається на файли деталей, і файл креслення
+(`.scdwg`), який відображає файл деталі чи складання. Він вільно поєднується з *Unified design*.
 
-- **In SolidCraft:** the file types in Save As and in the file managers; the extension is only a
-  label and a starting template. A `.scprt` and a `.scasm` hold the same design file as a `.sc`,
-  and renaming between them loses nothing. `drawing.save_file` and `drawing.open_file` keep a
-  drawing in a `.scdwg` file. `component.save_part` and `component.split_all` move a Unified
-  design's components to part files; `file.package` makes one Unified design again.
-- **Don't use:** distributed design, split files, hybrid design.
-- **Elsewhere:** part and assembly files.
-- **For translators:** "linked" as a component link is linked: the files point to each other.
+- **У SolidCraft:** типи файлів у Save As та у файлових менеджерах; розширення є лише міткою
+  та початковим шаблоном. Файли `.scprt` і `.scasm` містять той самий файл проєкту, що й `.sc`,
+  і перейменування між ними нічого не втрачає. `drawing.save_file` та `drawing.open_file` зберігають
+  креслення у файлі `.scdwg`. `component.save_part` та `component.split_all` переміщують компоненти
+  Unified design у файли деталей; `file.package` знову створює один Unified design.
+- **Не вживати:** distributed design, split files, hybrid design.
+- **В інших програмах:** part and assembly files.
+- **Для перекладачів:** «linked» у значенні зв’язку компонентів: файли посилаються один на одного.
 
 ### linked subassembly
 
-A linked component whose link keeps the components of the linked design as components inside it.
+Зв’язаний компонент, зв’язок якого зберігає компоненти зв’язаного проєкту як компоненти всередині нього.
 
-Each occurrence of a linked subassembly is a *rigid occurrence* or a *flexible occurrence*.
+Кожне входження linked subassembly є *rigid occurrence* або *flexible occurrence*.
 
-- **In SolidCraft:** `structure` on `component.insert_design`, `component.relink` and
-  `component.link_mode`; `subcomponents` in their replies; **Keep Its Components** in a linked
-  component's menu; the `tree` key of a link in the design file.
-- **Don't use:** nested assembly, child assembly, linked assembly.
-- **Elsewhere:** sub-assembly, nested assembly.
-- **For translators:** see *subassembly*; this entry is the linked kind.
+- **У SolidCraft:** `structure` у `component.insert_design`, `component.relink` та
+  `component.link_mode`; `subcomponents` у їхніх відповідях; пункт **Keep Its Components** у меню
+  зв’язаного компонента; ключ `tree` зв’язку у файлі проєкту.
+- **Не вживати:** nested assembly, child assembly, linked assembly.
+- **В інших програмах:** sub-assembly, nested assembly.
+- **Для перекладачів:** див. *subassembly*; цей запис стосується зв’язаного типу.
 
 ### Make circular
 
-A Form edit that pairs the control points through the cage layout, from one sector to the next
-around an axis, and makes every sector a turned copy of the kept one, then keeps the Form's
-*circular symmetry* about that axis.
+Операція редагування Form, яка зіставляє контрольні точки через структуру каркаса від одного сектора
+до наступного навколо осі, робить кожен сектор повернутою копією збереженого сектора, а потім зберігає
+*circular symmetry* форми Form навколо цієї осі.
 
-- **In SolidCraft:** `form.prototype.make_circular` with `axis` or `line`, `sectors`, `keep`,
-  `sector_point` and `tolerance`; `form.prototype.inspect` reports the axis as `symmetry_axis`;
-  a Form's saved `symmetry` carries `circular`.
-- **Don't use:** Circular Pattern (it copies bodies or features), revolve, radial mirror.
-- **Elsewhere:** radial symmetry, circular symmetry.
-- **For translators:** not Circular Pattern, which makes copies; this changes one Form so that
-  its sectors match.
+- **У SolidCraft:** `form.prototype.make_circular` з `axis` або `line`, `sectors`, `keep`,
+  `sector_point` та `tolerance`; `form.prototype.inspect` повідомляє про вісь як `symmetry_axis`;
+  збережена `symmetry` форми Form містить `circular`.
+- **Не вживати:** Circular Pattern (він копіює тіла або елементи), revolve, radial mirror.
+- **В інших програмах:** radial symmetry, circular symmetry.
+- **Для перекладачів:** не Circular Pattern, який створює копії; це змінює одну Form так,
+  щоб її сектори збігалися.
 
 ### manipulator
 
-The on-screen arrows and rings for moving and rotating selected geometry.
+Екранні стрілки та кільця для переміщення й обертання вибраної геометрії.
 
-- **In SolidCraft:** the **3D manipulator** option in **Move/Copy Sketch Entities**
-  (`sketch.move`) uses world axes.
-- **For translators:** a control for geometry.
+- **У SolidCraft:** параметр **3D manipulator** у **Move/Copy Sketch Entities**
+  (`sketch.move`) використовує світові осі.
+- **Для перекладачів:** елемент керування для геометрії.
 
 ### manipulator anchor
 
-The point where the move arrows start and the rotation rings meet. **Move anchor**
-changes this point without changing the selected geometry or its preview.
+Точка, де починаються стрілки переміщення та сходяться кільця обертання. Команда **Move anchor**
+змінює цю точку без зміни вибраної геометрії чи її попереднього перегляду.
 
-- **In SolidCraft:** `spatial.center` is the rotation centre in world coordinates
-  before applying the translation.
-- **For translators:** a control location. It does not add a sketch constraint.
+- **У SolidCraft:** `spatial.center` є центром обертання у світових координатах
+  перед застосуванням перенесення.
+- **Для перекладачів:** розташування елемента керування. Воно не додає обмеження ескізу.
 ### Make symmetric
 
-A Form edit that pairs the control points through the cage layout and mirrors one side onto the
-other about a plane, then keeps the Form symmetric about that plane.
+Операція редагування Form, яка зіставляє контрольні точки через структуру каркаса і дзеркально відображає
+одну сторону на іншу відносно площини, а потім підтримує симетричність форми Form відносно цієї площини.
 
-- **In SolidCraft:** `form.prototype.make_symmetric` with `axis` or `plane`, `keep` and
-  `tolerance`; `form.prototype.inspect` reports the plane as `symmetry_plane`; a Form's saved
-  `symmetry` carries `normal` for a tilted plane.
-- **Don't use:** mirror (Mirror copies bodies or features), symmetrize.
-- **Elsewhere:** symmetrize, make symmetric.
-- **For translators:** not Mirror, which makes a mirrored copy; this changes one Form so that its
-  two halves match.
+- **У SolidCraft:** `form.prototype.make_symmetric` з `axis` або `plane`, `keep` та
+  `tolerance`; `form.prototype.inspect` повідомляє про площину як `symmetry_plane`; збережена
+  `symmetry` форми Form містить `normal` для похиленої площини.
+- **Не вживати:** mirror (Mirror копіює тіла або елементи), symmetrize.
+- **В інших програмах:** symmetrize, make symmetric.
+- **Для перекладачів:** не Mirror, який створює дзеркальну копію; це змінює одну Form так, щоб її
+  дві половини збігалися.
 
 ### master spline
 
-One tooth left out, or one space filled, in a shaft spline, so that the hub goes on in one position only.
+Один пропущений зуб або одна заповнена западина у шліцах вала, завдяки чому маточина встановлюється лише в одному положенні.
 
-- **In SolidCraft:** the `master_spline` parameter of `shaft_spline.insert` (`none`, `tooth_out`,
-  `wide_tooth`) and its `master_angle`.
-- **Don't use:** key, keyway (for the odd tooth).
-- **Elsewhere:** master spline, indexing spline.
-- **For translators:** not a sketch spline, which is a curve through points.
+- **У SolidCraft:** параметр `master_spline` команди `shaft_spline.insert` (`none`, `tooth_out`,
+  `wide_tooth`) та його `master_angle`.
+- **Не вживати:** key, keyway (для непарного зуба).
+- **В інших програмах:** master spline, indexing spline.
+- **Для перекладачів:** не ескізний сплайн, який є кривою через точки.
 
 ### material
 
-The physical substance of a body, which sets its density and mechanical properties.
+Фізична речовина тіла, яка визначає його густину та механічні властивості.
 
-A material sets mass, centre of gravity and strength values. How the body looks is its
+Матеріал визначає значення маси, центру ваги та міцності. Те, як тіло виглядає, — це його
 *appearance*.
 
-- **In SolidCraft:** `material.assign` ("Physical Material"), `material.list`, `material.create`,
-  and the other `material.*` commands; the `materials` and `user_materials` design-file keys.
-- **Don't use:** material for a render or visual material.
-- **Elsewhere:** material, physical material.
-- **For translators:** not an appearance.
+- **У SolidCraft:** `material.assign` ("Physical Material"), `material.list`, `material.create`
+  та інші команди `material.*`; ключі файлу проєкту `materials` і `user_materials`.
+- **Не використовуйте:** material для візуалізації або візуального матеріалу.
+- **В інших програмах:** material, physical material.
+- **Для перекладачів:** не appearance.
 
 ### material card
 
-A record of a *material*'s engineering values, each with its source and the conditions it was
-measured under.
+Запис інженерних значень *material*, кожне з яких містить джерело та умови, за яких воно
+вимірювалося.
 
-A card is checked when it is read and never changes the density used for mass. Schema 2 adds a
-*value basis*, a direction and a test method to each value, and more kinds of value. Schema 3
-adds the design values of wrought metal: grain directions across the rolling direction,
-compressive yield and bearing strength, compression and shear modulus, and the product form and thickness
-range a value holds for. Schema 4 adds the diameter, cross-section area and temperature ranges and the
-place in a casting a value holds for, and reduction of area.
+Картка перевіряється під час зчитування й ніколи не змінює густину, яка використовується для маси. Schema 2 додає
+*value basis*, напрямок і метод випробування до кожного значення, а також більше типів значень. Schema 3
+додає розрахункові значення для деформованого металу: напрямки зерен поперек напрямку прокатки,
+границю плинності під час стиску та міцність на зминання, модуль пружності при стиску та модуль зсуву, а також форму напівфабрикату й діапазон товщин,
+для яких дійсне значення. Schema 4 додає діапазони діаметрів, площі поперечного перерізу й температури, а також
+місце у виливку, для якого дійсне значення, і відносне звуження.
 
-- **In SolidCraft:** `solidcraft_doc::physical_material::MaterialCard`; the `physical_card` key of
-  `material.create`, `material.edit` and `user_materials`; `material.properties.validate`.
-- **Don't use:** datasheet (that is a supplier's document), material data sheet.
-- **Elsewhere:** material card, material record, engineering data.
-- **For translators:** a record of values; not a playing card or a card in the user interface.
+- **У SolidCraft:** `solidcraft_doc::physical_material::MaterialCard`; ключ `physical_card` у
+  `material.create`, `material.edit` і `user_materials`; `material.properties.validate`.
+- **Не використовуйте:** datasheet (це документ постачальника), material data sheet.
+- **В інших програмах:** material card, material record, engineering data.
+- **Для перекладачів:** запис значень; не гральна карта й не картка в інтерфейсі користувача.
 
 ### material library
 
-A named collection of *materials* and *appearances* kept outside any design, which designs copy
-from.
+Іменована колекція *materials* та *appearances*, яка зберігається поза межами будь-якого проєкту та з якої проєкти
+копіюють дані.
 
-A design keeps its own copy of what it uses, so a change to a library never changes a design by
-itself. A library folder is marked by its `<Library name>.sclibrary.json` file; the built-in
-library can't be changed.
+Проєкт зберігає власну копію того, що використовує, тому зміна бібліотеки сама по собі ніколи
+не змінює проєкт. Папка бібліотеки позначається файлом `<Library name>.sclibrary.json`; вбудовану
+бібліотеку змінити не можна.
 
-- **In SolidCraft:** `solidcraft_io::library::Library` and `Set`; `library.inspect`, `library.export`
-  and `library.apply`; the `solidcraft-library/2` file and the `solidcraft-library-folder/1`
-  manifest.
-- **Don't use:** catalogue for the library itself (the single-file format is the catalog), pack.
-- **Elsewhere:** material library, material database, appearance library.
-- **For translators:** a collection of materials; not a code library or a book library.
+- **У SolidCraft:** `solidcraft_io::library::Library` і `Set`; `library.inspect`, `library.export`
+  і `library.apply`; файл `solidcraft-library/2` та маніфест `solidcraft-library-folder/1`.
+- **Не використовуйте:** catalogue для самої бібліотеки (форматом одного файлу є catalog), pack.
+- **В інших програмах:** material library, material database, appearance library.
+- **Для перекладачів:** колекція матеріалів; не бібліотека коду й не книжкова бібліотека.
 
 ### modeling track
 
-The part of the 2D Timeline that lists a design's features in timeline order, with a row for each
-component.
+Частина 2D Timeline, у якій перелічено елементи проєкту в хронологічному порядку стрічки історії, з окремим рядком для кожного
+компонента.
 
-- **In SolidCraft:** the "Modeling Features" heading of the 2D Timeline.
-- **Don't use:** feature track, feature lane.
-- **Elsewhere:** feature track.
-- **For translators:** not the Model workspace or its toolbar tab.
+- **У SolidCraft:** заголовок "Modeling Features" у 2D Timeline.
+- **Не використовуйте:** feature track, feature lane.
+- **В інших програмах:** feature track.
+- **Для перекладачів:** не робочий простір Model і не вкладка його панелі інструментів.
 
 ### model note
 
-A short text pinned to a point of the model, drawn in the view as a callout that always faces
-the screen. It is for the people working on the design (a reminder, a review comment) and is saved
-with it; it is not printed on a drawing.
+Короткий текст, прикріплений до точки моделі, що відображається у вікні перегляду у вигляді виноски, яка завжди обернена
+до екрана. Він призначений для людей, які працюють над проєктом (нагадування, коментар до перегляду), і зберігається
+разом із ним; він не виводиться на кресленні.
 
-- **In SolidCraft:** Inspect › Add Note, and Add Note Here in the view's right-click menu;
-  `note.add`, `note.update`, `note.delete` and `note.list`; a design's `notes`.
-- **Don't use:** annotation (the wider kind of thing that includes dimensions and symbols);
-  drawing note (see note).
-- **Elsewhere:** comment, markup, sticky note.
-- **For translators:** a remark to a colleague on the model, not text printed on a drawing.
+- **У SolidCraft:** Inspect › Add Note та Add Note Here в меню правої кнопки миші у вікні перегляду;
+  `note.add`, `note.update`, `note.delete` і `note.list`; `notes` проєкту.
+- **Не використовуйте:** annotation (ширше поняття, що охоплює розміри та позначення);
+  drawing note (див. note).
+- **В інших програмах:** comment, markup, sticky note.
+- **Для перекладачів:** примітка для колеги на моделі, а не текст, надрукований на кресленні.
 
 ### moment of inertia
 
-How a body's mass resists turning about an axis: the mass times the square of its distance from
-that axis, summed over the body.
+Те, як маса тіла протидіє обертанню навколо осі: маса, помножена на квадрат її відстані від
+цієї осі, пропідсумована по всьому тілу.
 
-SolidCraft reports the whole inertia tensor about the centre of mass in world axes, with its
-*principal moments* and *principal axes*: the three axes with no products of inertia between
-them. The *first moments* are the mass times the centre of mass. About one axis it is a single
-number, and the *radius of gyration* is how far from that axis the whole mass would sit for it.
+SolidCraft виводить повний тензор інерції відносно центру мас у глобальних осях, разом із його
+*головними моментами* та *головними осями*: трьома осями, між якими відцентрові моменти інерції
+відсутні. *Перші моменти* — це маса, помножена на центр мас. Відносно однієї осі це одне
+число, а *радіус інерції* — це відстань від цієї осі, на якій мала б розташовуватися вся маса, щоб створити такий момент.
 
-- **In SolidCraft:** `inertia_g_mm2`, `principal_moments_g_mm2`, `principal_axes`,
-  `first_moment_g_mm` and `about` in `component.properties` and `occurrence.properties`; the
-  Properties window's Moment of inertia section.
-- **Don't use:** rotational inertia, second moment of mass, mass moment.
-- **Elsewhere:** moment of inertia, inertia tensor, mass moment of inertia.
-- **For translators:** not the second moment of area of a cross-section, a different quantity.
+- **У SolidCraft:** `inertia_g_mm2`, `principal_moments_g_mm2`, `principal_axes`,
+  `first_moment_g_mm` і `about` у `component.properties` та `occurrence.properties`; розділ
+  Moment of inertia вікна Properties.
+- **Не використовуйте:** rotational inertia, second moment of mass, mass moment.
+- **В інших програмах:** moment of inertia, inertia tensor, mass moment of inertia.
+- **Для перекладачів:** не осьовий момент інерції площі поперечного перерізу, це інша величина.
 
 ### motion model
 
-What a 3D mouse's cap moves: the model, or a camera that looks at the point the view turns about.
+Те, що переміщує ковпачок 3D-миші: модель або камеру, яка спрямована на точку, навколо якої повертається вигляд.
 
-With **Object** the model goes the way the cap is pushed, tilted or twisted. With **Target camera**
-the camera goes that way, so the model goes the other way along every axis.
+У разі вибору **Object** модель рухається туди, куди штовхають, нахиляють або повертають ковпачок. У разі вибору **Target camera**
+туди рухається камера, тому модель переміщується у протилежному напрямку вздовж кожної осі.
 
-- **In SolidCraft:** the `space_mouse_motion` preference (`object`, `target_camera`);
+- **У SolidCraft:** налаштування `space_mouse_motion` (`object`, `target_camera`);
   Preferences › Input › 3D mouse › Motion model.
-- **Don't use:** navigation mode (the mouse mappings), camera mode.
-- **Elsewhere:** object mode, camera mode, target camera mode, navigation mode.
-- **For translators:** how the 3D mouse moves the view, not a 3D model and not a motion study.
+- **Не використовуйте:** navigation mode (зіставлення дій миші), camera mode.
+- **В інших програмах:** object mode, camera mode, target camera mode, navigation mode.
+- **Для перекладачів:** спосіб переміщення вигляду 3D-мишею, а не 3D-модель і не дослідження руху.
 
 ### movable corridor
 
-The range of timeline steps where the selected feature can move without coming before a feature
-it depends on or after a feature that depends on it.
+Діапазон кроків на стрічці історії, у межах якого вибраний елемент може переміщуватися, не опиняючись перед елементом,
+від якого він залежить, або після елемента, який залежить від нього.
 
-- **In SolidCraft:** the green `[ ... ]` brackets of the 2D Timeline; a feature dropped on a step
-  outside its movable corridor stays where it was, and the target cell turns red while the pointer
-  is over such a step. A pointer past either end of the grid counts as the first or last step, so a
-  drop there moves the feature to that step when it is inside the corridor.
-- **Don't use:** safe range, drop range, corridor on its own in labels.
-- **Elsewhere:** reorder range.
-- **For translators:** not a path, a sweep or a hallway.
+- **У SolidCraft:** зелені дужки `[ ... ]` у 2D Timeline; елемент, перетягнутий і відпущений на кроці
+  поза межами свого movable corridor, залишається на місці, а цільова комірка стає червоною, поки вказівник
+  знаходиться над таким кроком. Якщо вказівник виходить за будь-який край сітки, це вважається першим або останнім кроком,
+  тому відпускання там переміщує елемент на цей крок, якщо він знаходиться всередині коридору.
+- **Не використовуйте:** safe range, drop range, corridor окремо в написах.
+- **В інших програмах:** reorder range.
+- **Для перекладачів:** не шлях, не протягування й не коридор будівлі.
 
 ### multi-trim
 
-Cutting a frame member by the shapes of the other members it meets, so that it fits against them.
+Обрізання елемента рами за формою інших елементів, з якими він стикається, щоб забезпечити їхнє точне прилягання.
 
-A frame's corner cuts, copes, fitted ends, the pieces where members cross and the notches where they
-overlap are all multi-trims; `frame.multi_trim` sets how one corner of a frame is finished.
+Кутові зрізи рами, торцеві вирізи, припасовані кінці, ділянки перетину елементів і пази в місцях їхнього
+накладання — усе це multi-trim; команда `frame.multi_trim` визначає спосіб обробки кута рами.
 
-- **In SolidCraft:** `frame.multi_trim` ("Multi-Trim Corner"); the Frame Member's `corners`
-  parameter and design-file key.
-- **Don't use:** cope (one kind of cut it makes), trim on its own.
-- **Elsewhere:** member trim, coping, end fitting.
-- **For translators:** not a sketch's trim of a curve and not a surface trim.
+- **У SolidCraft:** `frame.multi_trim` ("Multi-Trim Corner"); параметр `corners` у
+  Frame Member та ключ файлу проєкту.
+- **Не використовуйте:** cope (один із типів вирізів, які він робить), trim окремо.
+- **В інших програмах:** member trim, coping, end fitting.
+- **Для перекладачів:** не обрізання кривої в ескізі й не обрізання поверхні.
 
 ### named selection
 
-A selection kept in the design under a name, so its items can be selected again in one click and
-then hidden, coloured or moved together. It can hold components, bodies, faces, edges and features
-from anywhere in the design. It does not change how the Browser lists them, as a group does.
+Вибір, збережений у проєкті під іменем, завдяки чому його елементи можна знову вибрати в один клік,
+а потім разом приховати, змінити їхній колір або перемістити. Він може містити компоненти, тіла, грані, ребра та елементи
+з будь-якого місця в проєкті. На відміну від групи, він не змінює спосіб їхнього відображення в списку Browser.
 
-- **In SolidCraft:** `named_selection.save`, `named_selection.apply`, `named_selection.update`,
-  `named_selection.rename`, `named_selection.delete`, `named_selection.list`; the Named Selections
-  folder in the Browser; the `named_selections` design-file key.
-- **Don't use:** group (that only changes how items are listed), set on its own.
-- **Elsewhere:** saved selection, selection set.
-- **For translators:** a saved choice of items, not the act of selecting.
+- **У SolidCraft:** `named_selection.save`, `named_selection.apply`, `named_selection.update`,
+  `named_selection.rename`, `named_selection.delete`, `named_selection.list`; папка Named Selections
+  у Browser; ключ файлу проєкту `named_selections`.
+- **Не використовуйте:** group (це змінює лише спосіб відображення елементів у списку), set окремо.
+- **В інших програмах:** saved selection, selection set.
+- **Для перекладачів:** збережений вибір елементів, а не сама дія вибору.
 
 ### note
 
-Text on a sheet or a view of a drawing, in its fields and its words, that may point at the model
-with a leader. A note on a view moves with the view. Its alignment (left, centre or right, as a title block's) says which end of its text sits at its place, each line standing that way. A note saved before alignments has none: its block is centred and its lines start at the block's left edge, as they always did.
+Текст на аркуші або на вигляді креслення, у його полях і формулюваннях, який може вказувати на модель
+за допомогою виноски. Примітка на вигляді переміщується разом із виглядом. Її вирівнювання (за лівим краєм, по центру або за правим краєм, як в основному написі) визначає, який край тексту розташований на своєму місці, при цьому так вирівнюється кожен рядок. Примітка, збережена до появи вирівнювань, не має його: її блок відцентровано, а рядки починаються від лівого краю блока, як і раніше.
 
-- **In SolidCraft:** `drawing.note.add`, `drawing.note.edit` and `drawing.note.inspect`; a drawing's
-  `notes`.
-- **Don't use:** comment (that is for people working on a design); annotation (the wider kind of
-  thing that includes dimensions and symbols).
-- **Elsewhere:** note, general note, text.
-- **For translators:** text printed on the drawing; not a remark to a colleague.
+- **У SolidCraft:** `drawing.note.add`, `drawing.note.edit` і `drawing.note.inspect`; `notes`
+  креслення.
+- **Не використовуйте:** comment (це для людей, які працюють над проєктом); annotation (ширше поняття,
+  що охоплює розміри та позначення).
+- **В інших програмах:** note, general note, text.
+- **Для перекладачів:** текст, надрукований на кресленні; не примітка для колеги.
 
 ### occurrence
 
-One placed copy of a component inside its parent component.
+Один розміщений екземпляр компонента всередині його батьківського компонента.
 
-A component can have several occurrences. Moving an occurrence moves only that copy; editing the
-component changes every copy. The browser names occurrences with a number, such as `Bolt M20:3`.
+Компонент може мати кілька входжень. Переміщення входження переміщує лише цю копію; редагування
+компонента змінює кожну копію. Browser нумерує входження, наприклад `Bolt M20:3`.
 
-- **In SolidCraft:** `occurrence.copy`, `occurrence.move`, `occurrence.drag`, `occurrence.ground`,
-  `occurrence.properties`, `occurrence.bom_type`; the `occurrences` design-file key; the `path` of
-  occurrence ids.
-- **Don't use:** instance, placement.
-- **Elsewhere:** occurrence, instance, component instance.
-- **For translators:** not a *pattern instance*.
+- **У SolidCraft:** `occurrence.copy`, `occurrence.move`, `occurrence.drag`, `occurrence.ground`,
+  `occurrence.properties`, `occurrence.bom_type`; ключ файлу проєкту `occurrences`; `path` із
+  ідентифікаторів входжень.
+- **Не використовуйте:** instance, placement.
+- **В інших програмах:** occurrence, instance, component instance.
+- **Для перекладачів:** не екземпляр масиву (*pattern instance*).
 
 ### opaque path lighting
 
-Indirect diffuse and specular illumination computed by tracing finite light paths between opaque surfaces. Shown as **Indirect lighting (opaque surfaces)** in Sampling.
+Непряме дифузне та дзеркальне освітлення, обчислене шляхом трасування скінченних траєкторій світла між непрозорими поверхнями. Відображається як **Indirect lighting (opaque surfaces)** у Sampling.
 
-- **In SolidCraft:** optional CPU `job.options.path` / runtime `raytrace.path`, enabled explicitly in Sampling.
-- **Don't use:** ambient occlusion, glass, full optical parity.
-- **For translators:** this describes light transport; it is unrelated to a modelling path or physical material density.
+- **У SolidCraft:** необов’язковий параметр для ЦП `job.options.path` / runtime `raytrace.path`, явно вмикається в Sampling.
+- **Не використовуйте:** ambient occlusion, glass, full optical parity.
+- **Для перекладачів:** це описує перенесення світла; це не пов’язано з траєкторією моделювання чи фізичною густиною матеріалу.
 
 ### operations panel
 
-The panel in the view's bottom-right corner that lists each long operation under way, with its
-progress and a button that cancels it.
+Панель у правому нижньому куті вікна перегляду, де перелічено кожну поточну тривалу операцію разом із її поступом і кнопкою для її скасування.
 
-An operation is work that takes long enough to run beside the window: opening or inserting a file,
-a feature dialog's OK computing, an undo or a history marker move recomputing the timeline, an
-agent's command. A new one goes on top; one that ends fades out.
+Операція — це робота, яка триває досить довго, щоб виконуватися паралельно з роботою у вікні: відкриття або вставлення файлу, обчислення після натискання OK у діалоговому вікні елемента, перебудова стрічки історії після дії скасування чи переміщення маркера історії, команда агента. Нова операція з’являється зверху; завершена — плавно зникає.
 
-- **In SolidCraft:** the `ui.operations` control method; the `operations_panel` preference.
-- **Don't use:** job, task, activity.
-- **Elsewhere:** progress panel, background tasks.
-- **For translators:** an operation is work under way, not a feature's *operation* (join, cut,
-  intersect).
+- **У SolidCraft:** метод керування `ui.operations`; налаштування `operations_panel`.
+- **Не використовуйте:** job, task, activity.
+- **В інших програмах:** progress panel, background tasks.
+- **Для перекладачів:** операція — це робота, що виконується, а не *операція* елемента (join, cut, intersect).
 
 ### Overhang Analysis
 
-A view that highlights the parts of downward-facing surfaces that are steeper than a chosen
-angle from vertical before 3D printing.
+Режим перегляду, який перед 3D-друком виділяє частини поверхонь, спрямованих донизу, що є крутішими за вибраний кут відносно вертикалі.
 
-- **In SolidCraft:** Inspect › Check › Overhang; `inspect.overhang` takes the build direction as
-  `direction` and the angle limit as `angle`. The build plate is at the lowest point along
-  the build direction. Contact with that plate is excluded.
-- **For translators:** the tilt of a surface relative to the direction in which the printed part
-  grows. A vertical wall is at 0° and a horizontal underside is at 90°.
+- **У SolidCraft:** Inspect › Check › Overhang; `inspect.overhang` приймає напрямок побудови як `direction` та граничний кут як `angle`. Платформа побудови розташована в найнижчій точці вздовж напрямку побудови. Контакт із цією платформою виключається.
+- **Для перекладачів:** нахил поверхні відносно напрямку, в якому росте надрукована деталь. Вертикальна стінка має 0°, а горизонтальна нижня поверхня — 90°.
 
 ### parameter namespace
 
-A user parameter group whose name becomes a dot-separated prefix of its members' expression names.
+Група параметрів користувача, назва якої стає розділеним крапками префіксом для назв виразів її елементів.
 
-An ordinary parameter group only organizes rows in the Parameters table without changing how expressions refer to them; a parameter namespace opts in so its members are named by full dot path (for example `servo.width` or `servo.mounting.hole`), and child groups inherit the setting.
+Звичайна група параметрів лише впорядковує рядки в таблиці Parameters, не змінюючи спосіб, у який вирази посилаються на них; простір імен параметрів активує режим, за якого його елементи іменуються за повним шляхом через крапку (наприклад, `servo.width` або `servo.mounting.hole`), а дочірні групи успадковують це налаштування.
 
-- **In SolidCraft:** `parameters.group.create` (`namespace: true`), `parameters.group.rename`, `parameters.group.delete`, `parameters.group.assign`; the `user_parameter_groups` design-file key; **Use group name in expressions** in the Parameters dialog.
-- **Don't use:** parameter prefix group, dot folder, scoped parameter folder.
-- **Elsewhere:** parameter namespace, hierarchical parameters, scoped parameters.
-- **For translators:** a parameter group whose name is part of each member's formula identifier, distinct from an ordinary parameter group that only folds rows visually.
+- **У SolidCraft:** `parameters.group.create` (`namespace: true`), `parameters.group.rename`, `parameters.group.delete`, `parameters.group.assign`; ключ `user_parameter_groups` у файлі проєкту; опція **Use group name in expressions** у діалоговому вікні Parameters.
+- **Не використовуйте:** parameter prefix group, dot folder, scoped parameter folder.
+- **В інших програмах:** parameter namespace, hierarchical parameters, scoped parameters.
+- **Для перекладачів:** група параметрів, назва якої є частиною ідентифікатора у формулі для кожного її елемента, на відміну від звичайної групи параметрів, яка лише візуально згортає рядки.
 
 ### part number
 
-A design property that holds the identifier an organisation gives a design.
+Властивість проєкту, яка містить ідентифікатор, наданий проєкту організацією.
 
-- **In SolidCraft:** the `part_number` design property, shown in Design Properties and set with
-  `document.metadata.set`.
-- **Don't use:** part number for a standard part's size.
-- **For translators:** see *Words with more than one meaning*, "part".
+- **У SolidCraft:** властивість проєкту `part_number`, яка відображається в Design Properties і задається за допомогою `document.metadata.set`.
+- **Не використовуйте:** part number для розміру стандартної деталі.
+- **Для перекладачів:** див. «Слова з кількома значеннями», «part».
 
 ### path depth
 
-The maximum number of shaded surfaces in a rendering path, starting with the first visible surface. A depth of 1 uses direct lighting only; higher values allow more light bounces. This does not count CAD mesh vertices.
+Максимальна кількість затінених поверхонь на шляху візуалізації, починаючи з першої видимої поверхні. Глибина 1 використовує лише пряме освітлення; більші значення дозволяють більше відбивань світла. При цьому вершини CAD-сітки не враховуються.
 
-- **In SolidCraft:** CPU `path.max_depth` is 1–16; longer paths are truncated.
-- **For translators:** a count, not a geometric depth in millimetres or timeline depth.
+- **У SolidCraft:** для ЦП `path.max_depth` становить 1–16; довші шляхи усікаються.
+- **Для перекладачів:** кількість, а не геометрична глибина в міліметрах чи глибина стрічки історії.
 
 ### pattern extent
 
-The distance from the first pattern instance to the last along one direction of a rectangular
-pattern. With Quantity and Extent the spacing is worked out from it; with Spacing and Extent
-the quantity is.
+Відстань від першого екземпляра масиву до останнього вздовж одного напрямку прямокутного масиву. Якщо вибрано Quantity and Extent, крок обчислюється на її основі; якщо вибрано Spacing and Extent — обчислюється кількість.
 
-- **In SolidCraft:** `solid.pattern.rectangular`'s `extent1` and `extent2`, chosen by the
-  direction's Distance Type (`distance1`, `distance2`).
-- **Don't use:** span, length (for the setting); total length is fine in a sentence.
-- **For translators:** a length along the row, not an extrude's Extent (how far it reaches).
+- **У SolidCraft:** `extent1` та `extent2` команди `solid.pattern.rectangular`, що вибираються за допомогою Distance Type напрямку (`distance1`, `distance2`).
+- **Не використовуйте:** span, length (для налаштування); total length допустимо в реченні.
+- **Для перекладачів:** довжина вздовж ряду, а не Extent для видавлювання (наскільки далеко воно доходить).
 
 ### pattern instance
 
-One copy that a pattern makes of its features, bodies or sketch entities.
+Одна копія, яку створює масив зі своїх елементів, тіл або об’єктів ескізу.
 
-The first instance is the original.
+Перший екземпляр є оригіналом.
 
-- **In SolidCraft:** `solid.pattern.rectangular`, `solid.pattern.circular`, `solid.pattern.path`,
-  `sketch.pattern.rectangular`, `sketch.pattern.circular`; the `count` and `spacing` parameters
-  ("between instances").
-- **Don't use:** instance for an occurrence; element, item.
-- **Elsewhere:** instance, element, occurrence.
-- **For translators:** not an occurrence of a component.
+- **У SolidCraft:** `solid.pattern.rectangular`, `solid.pattern.circular`, `solid.pattern.path`, `sketch.pattern.rectangular`, `sketch.pattern.circular`; параметри `count` та `spacing` («between instances»).
+- **Не використовуйте:** instance для входження (occurrence); element, item.
+- **В інших програмах:** instance, element, occurrence.
+- **Для перекладачів:** не входження компонента.
 
 ### Perpendicular Arc
 
-An arc of the Line tool's chain that starts at a right angle to the line before it.
+Дуга ланцюжка інструмента Line, яка починається під прямим кутом до відрізка перед нею.
 
-With **Arc start follows the pointer** on and **Draw** set to **Arc**, the pointer leaving the
-chain's last point to one side starts one, and leaving it straight ahead starts a *Tangent Arc*.
+Коли опцію **Arc start follows the pointer** увімкнено, а для **Draw** встановлено значення **Arc**, переміщення вказівника від останньої точки ланцюжка вбік починає таку дугу, а переміщення прямо вперед починає *Tangent Arc*.
 
-- **In SolidCraft:** `direction` (`left`, `right`) in `sketch.arc.tangent`,
-  `sketch.line.segment_kind` ("Switch Line and Arc"), the `line_arc_by_direction` setting.
-- **Don't use:** normal arc, square arc (in the interface).
-- **Elsewhere:** line/arc toggle, polyline arc segment.
-- **For translators:** "perpendicular" is said of how the arc starts, not of the whole arc.
+- **У SolidCraft:** `direction` (`left`, `right`) у `sketch.arc.tangent`, `sketch.line.segment_kind` («Switch Line and Arc»), налаштування `line_arc_by_direction`.
+- **Не використовуйте:** normal arc, square arc (в інтерфейсі).
+- **В інших програмах:** line/arc toggle, polyline arc segment.
+- **Для перекладачів:** «perpendicular» стосується того, як дуга починається, а не всієї дуги.
 
 ### personal sheet metal rule
 
-A sheet metal rule kept in the user's preferences instead of a design, ready to add to any design.
+Правило листового металу, яке зберігається в налаштуваннях користувача, а не в проєкті, і готове до додавання в будь-який проєкт.
 
-Picking one in Sheet Metal Rules fills the rule manager, and its OK copies the rule into the
-design, which then keeps a copy of its own. It is an app setting, not part of a design.
+Вибір такого правила в Sheet Metal Rules заповнює диспетчер правил, а натискання OK копіює правило в проєкт, який потім зберігає власну копію. Це налаштування застосунку, а не частина проєкту.
 
-- **In SolidCraft:** Sheet Metal Rules › Personal rules (`sheet.manage_rules`); the
-  `personal_sheet_rules` key of the stored preferences.
-- **Don't use:** preset, template, library rule.
-- **Elsewhere:** rule library, sheet metal style library.
-- **For translators:** "personal" as in the user's own, not private or confidential.
+- **У SolidCraft:** Sheet Metal Rules › Personal rules (`sheet.manage_rules`); ключ `personal_sheet_rules` збережених налаштувань.
+- **Не використовуйте:** preset, template, library rule.
+- **В інших програмах:** rule library, sheet metal style library.
+- **Для перекладачів:** «personal» у значенні «власне користувача», а не «приватне» чи «конфіденційне».
 
 ### pitch circle diameter (PCD)
 
-The diameter of a drawing's pitch circle: the circle through the centres of three or more holes,
-drawn as a centre line.
+Діаметр початкового кола на кресленні: кола, що проходить через центри трьох або більше отворів, накресленого як осьова лінія.
 
-A pitch circle dimension names its circle, not the holes, so it follows the holes as the model
-moves them, and is lost while the circle is deleted. Its text starts as the drawing's text for new
-ones, `{value} PCD` unless the drawing sets its own, and is the dimension's own to edit after that.
+Розмір початкового кола позначає власне коло, а не отвори, тому він слідує за отворами, коли модель їх переміщує, і втрачається, якщо коло видалити. Його текст спочатку відповідає тексту креслення для нових розмірів, `{value} PCD` (якщо на кресленні не встановлено інший), і надалі його можна редагувати як власний текст розміру.
 
-- **In SolidCraft:** `drawing.dimension.add` with `kind: {pitch: {circle}}`; the drawing's
-  `pitch_text`, set by `drawing.center_style.set`.
-- **Don't use:** bolt circle diameter, BCD (for the dimension itself).
-- **Elsewhere:** bolt circle, pitch circle diameter, PCD.
-- **For translators:** "pitch" as the spacing of holes round a circle, not a thread's pitch or a
-  view's tilt.
+- **У SolidCraft:** `drawing.dimension.add` із `kind: {pitch: {circle}}`; параметр `pitch_text` креслення, що задається за допомогою `drawing.center_style.set`.
+- **Не використовуйте:** bolt circle diameter, BCD (для самого розміру).
+- **В інших програмах:** bolt circle, pitch circle diameter, PCD.
+- **Для перекладачів:** «pitch» як розташування отворів по колу, а не крок різьби чи нахил перегляду.
 
 ### pose (of a flexible occurrence)
 
-The arrangement of the components inside one flexible occurrence of a linked subassembly.
+Розташування компонентів усередині одного гнучкого входження зв’язаного підскладання.
 
-Two flexible occurrences of one linked subassembly can have different poses. A rigid occurrence
-shows the *saved pose*: the arrangement that the linked design was saved with.
+Два гнучких входження одного зв’язаного підскладання можуть мати різні пози. Жорстке входження показує *saved pose*: розташування, з яким було збережено зв’язаний проєкт.
 
-- **In SolidCraft:** the `assembly.poses` key of the design file.
-- **Don't use:** position, configuration, state.
-- **Elsewhere:** position, positional representation.
-- **For translators:** not the position of the occurrence itself.
+- **У SolidCraft:** ключ `assembly.poses` файлу проєкту.
+- **Не використовуйте:** position, configuration, state.
+- **В інших програмах:** position, positional representation.
+- **Для перекладачів:** не положення самого входження.
 
 ### press-in hardware
 
-A nut, stud or standoff that is pressed into a punched hole in sheet metal and holds there without welding or a loose nut.
+Гайка, шпилька або стійка, яка запресовується в пробитий отвір у листовому металі та тримається там без зварювання чи окремої гайки.
 
-- **In SolidCraft:** `sheet.hardware` cuts its mounting hole and records it in a Hole's `hardware` (`kind`: `nut`, `flush_nut`, `stud`, `standoff`; `thread`; `length`; `part`); sizes in `docs/hardware-catalogue.md`.
-- **Don't use:** insert, and a maker's product names.
-- **For translators:** a fastener fixed in the sheet itself, not a loose screw or a standard part inserted as a component (`parts.fastener`).
+- **У SolidCraft:** `sheet.hardware` вирізає монтажний отвір і записує його в `hardware` елемента Hole (`kind`: `nut`, `flush_nut`, `stud`, `standoff`; `thread`; `length`; `part`); розміри наведено в `docs/hardware-catalogue.md`.
+- **Не використовуйте:** insert та комерційні назви виробників.
+- **Для перекладачів:** кріпильний виріб, закріплений у самому листі, а не окремий гвинт чи стандартна деталь, вставлена як компонент (`parts.fastener`).
 ### print face
 
-The flat face of a body that lies on the print bed when the body is sent to a slicer.
+Плоска грань тіла, яка лежить на платформі друку, коли тіло надсилається до слайсера.
 
-A body has one print face at most. The export turns a copy of the body so this face points down
-at Z = 0, with the centre of mass over the origin; the design itself does not move.
+Тіло має щонайбільше одну грань друку. Під час експорту копія тіла повертається так, щоб ця грань була спрямована вниз за Z = 0, а центр мас опинився над початком координат; сам проєкт при цьому не переміщується.
 
-- **In SolidCraft:** `body.print_face`; the `print_faces` of a design; the `print_faces` and
-  `warnings` of a `file.send_to_slicer` reply.
-- **Don't use:** bottom face, base face (both say where a face is now, not where it is printed).
-- **Elsewhere:** place on face, lay flat, bed face.
-- **For translators:** the face the part stands on while it prints, not the printer's bed.
+- **У SolidCraft:** `body.print_face`; `print_faces` проєкту; `print_faces` та `warnings` у відповіді `file.send_to_slicer`.
+- **Не використовуйте:** bottom face, base face (обидві назви вказують на поточне положення грані, а не на те, де вона друкується).
+- **В інших програмах:** place on face, lay flat, bed face.
+- **Для перекладачів:** грань, на якій стоїть деталь під час друку, а не платформа принтера.
 
 ### Pull
 
-A Form edit that moves points of a Form onto a body, or to a set distance from it, and tells
-whether the Form between the points keeps that distance.
+Редагування Form, яке переміщує точки Form на тіло або на задану відстань від нього та повідомляє, чи зберігає Form між точками цю відстань.
 
-- **In SolidCraft:** `form.prototype.pull` with `body`, `faces`, `vertices`, `points`, `offset`,
-  `direction`, `max_distance` and `clearance`; the `pull` of its reply and of a
-  `form.prototype.tool.preview` reply, whose `clearance` gives the `verdict`.
-- **Don't use:** snap, wrap, project (Flatten and Straighten project points onto a plane or a
-  line).
-- **Elsewhere:** pull, conform, shrink wrap, snap to surface.
-- **For translators:** not Press Pull, which moves faces of a body; this moves the points of one
-  Form onto another body.
+- **У SolidCraft:** `form.prototype.pull` з `body`, `faces`, `vertices`, `points`, `offset`,
+  `direction`, `max_distance` та `clearance`; `pull` його відповіді та відповіді
+  `form.prototype.tool.preview`, чий `clearance` надає `verdict`.
+- **Не використовуйте:** snap, wrap, project (Flatten та Straighten проєктують точки на площину або
+  лінію).
+- **В інших програмах:** pull, conform, shrink wrap, snap to surface.
+- **Для перекладачів:** не Press Pull, який переміщує грані тіла; ця команда переміщує точки однієї
+  Form на інше тіло.
 
 ### quantity
 
-What one placement of a component means in a bill of materials: a number of pieces or a length.
+Значення одного розміщення компонента у відомості матеріалів: кількість штук або довжина.
 
-Without one, a placement is one piece and its row's count says it all. With one, a row adds up its
-placements: a 2.5 m cable placed three times is 7.5 m. It is an expression, so it can follow the
-design's parameters.
+Без нього розміщення вважається однією штукою, і кількість у рядку говорить сама за себе. З ним
+рядок підсумовує свої розміщення: кабель довжиною 2.5 m, розміщений тричі, становить 7.5 m. Це
+вираз, тому він може залежати від параметрів проєкту.
 
-- **In SolidCraft:** the `bom_quantity` part property, which `component.metadata.set` and
-  `component.create` set; each `assembly.bom` row's `quantity` and `quantity_unit`.
-- **Don't use:** amount, count (for a quantity).
-- **Elsewhere:** quantity, BOM quantity, base quantity.
-- **For translators:** not a count of placements (`count`).
+- **У SolidCraft:** властивість деталі `bom_quantity`, яку встановлюють `component.metadata.set` і
+  `component.create`; `quantity` та `quantity_unit` кожного рядка `assembly.bom`.
+- **Не використовуйте:** amount, count (для quantity).
+- **В інших програмах:** quantity, BOM quantity, base quantity.
+- **Для перекладачів:** не кількість розміщень (`count`).
 
 ### reference edge
 
-A straight edge of a flat face that a Single hole's centre, or a cylinder's or cone's base
-centre, keeps a set distance from, measured in that face's plane.
+Прямолінійне ребро плоскої грані, від якого центр отвору Single або центр основи циліндра чи
+конуса зберігає задану відстань, виміряну в площині цієї грані.
 
-Up to two reference edges place one hole, cylinder or cone. Each distance is a parameter, and
-the feature follows its edges when the part changes.
+До двох опорних ребер позиціонують один отвір, циліндр або конус. Кожна відстань є параметром, і
+елемент слідує за своїми ребрами в разі внесення змін до деталі.
 
-- **In SolidCraft:** the `references` parameter of `solid.hole`, `solid.cylinder` and
-  `solid.cone` (each `{edge, distance}`); the windows' Reference 1, Reference 2 and Distance 1,
-  Distance 2 rows; the "Reference distance" input (`ui.reference_1`, `ui.reference_2`,
+- **У SolidCraft:** параметр `references` команд `solid.hole`, `solid.cylinder` і
+  `solid.cone` (кожен `{edge, distance}`); рядки Reference 1, Reference 2 та Distance 1,
+  Distance 2 у вікнах; поле вводу «Reference distance» (`ui.reference_1`, `ui.reference_2`,
   `ui.reference_distance`).
-- **Don't use:** datum edge, anchor edge.
-- **Elsewhere:** reference edge, edge offset, distance from edge.
-- **For translators:** an edge of a body, not a construction axis or a reference plane; the
-  distance is a length, not a reference value for light or material.
+- **Не використовуйте:** datum edge, anchor edge.
+- **В інших програмах:** reference edge, edge offset, distance from edge.
+- **Для перекладачів:** ребро тіла, а не допоміжна вісь чи опорна площина; відстань є довжиною,
+  а не опорним значенням для світла чи матеріалу.
 
 ### removed section
 
-The cut face of a cutting line drawn alone, at a place of its own on the drawing sheet.
+Грань перерізу за січною лінією, накреслена окремо, на власному місці на аркуші креслення.
 
-It keeps the letter of its cutting line and may have a scale of its own. Nothing of the part behind
-the cut is drawn.
+Він зберігає літеру своєї січної лінії та може мати власний масштаб. Нічого з того, що лежить
+позаду січної площини деталі, не відображається.
 
-- **In SolidCraft:** `drawing.view.section` with `cut_only: "removed"`; the Section View panel's Removed;
-  the drawing's `cut_only_sections` file key.
-- **Don't use:** detached section, moved section.
-- **Elsewhere:** removed section, removed cross-section.
-- **For translators:** "removed" is moved out of the view, not deleted.
+- **У SolidCraft:** `drawing.view.section` з `cut_only: "removed"`; пункт Removed панелі Section View;
+  ключ файлу креслення `cut_only_sections`.
+- **Не використовуйте:** detached section, moved section.
+- **В інших програмах:** removed section, removed cross-section.
+- **Для перекладачів:** «removed» означає винесений за межі вигляду, а не видалений.
 
 ### restore state
 
-The unsuppress mode in which unsuppressing a feature in the 2D Timeline leaves suppressed the
-dependents that were suppressed separately there in the same session.
+Режим відновлення, за якого відновлення елемента у 2D Timeline залишає погашеними залежні
+елементи, які були погашені окремо під час того самого сеансу.
 
-- **In SolidCraft:** `timeline_2d_unsuppress_mode: "restore_state"` (the default); **Unsuppress:
-  Restore State** behind the 2D Timeline's settings button. The other mode is `unsuppress_all`.
-- **Don't use:** restore, undo suppression.
-- **Elsewhere:** keep suppression state.
-- **For translators:** not Undo and not opening a saved version of a design.
+- **У SolidCraft:** `timeline_2d_unsuppress_mode: "restore_state"` (за замовчуванням); **Unsuppress:
+  Restore State** за кнопкою налаштувань 2D Timeline. Інший режим — `unsuppress_all`.
+- **Не використовуйте:** restore, undo suppression.
+- **В інших програмах:** keep suppression state.
+- **Для перекладачів:** не скасування (Undo) і не відкриття збереженої версії проєкту.
 
 ### revision tag
 
-A small triangle on a drawing sheet, placed at or near a change, that shows the revision the change
-belongs to.
+Невеликий трикутник на аркуші креслення, розташований біля зміни або безпосередньо на ній, що
+вказує на ревізію, до якої належить зміна.
 
-A tag is bound to one row of the drawing's revision table and shows that row's revision, unless
-text is typed over it. It sits on the sheet in paper millimetres. A tag whose row is deleted keeps
-showing the text it showed: the row's revision, or the text typed over it.
+Позначка прив’язана до одного рядка таблиці ревізій креслення та показує ревізію цього рядка, якщо
+поверх неї не введено інший текст. Її положення на аркуші визначається в паперових міліметрах.
+Позначка, чий рядок видалено, продовжує показувати текст, який вона відображала: ревізію рядка
+або введений поверх неї текст.
 
-- **In SolidCraft:** Revision Tag on the Review tab (`drawing.revision.tag.add.planned`),
-  `drawing.revision.tag.add`, `drawing.revision.tag.edit`, `drawing.revision.tag.delete`, and the
-  drawing's `revisions.tags` records.
-- **Don't use:** revision symbol, revision flag, delta (for this drawing annotation).
-- **Elsewhere:** revision triangle, revision balloon.
-- **For translators:** not a version of the design and not a label in the Browser.
+- **У SolidCraft:** Revision Tag на вкладці Review (`drawing.revision.tag.add.planned`),
+  `drawing.revision.tag.add`, `drawing.revision.tag.edit`, `drawing.revision.tag.delete` та
+  записи креслення `revisions.tags`.
+- **Не використовуйте:** revision symbol, revision flag, delta (для цієї анотації креслення).
+- **В інших програмах:** revision triangle, revision balloon.
+- **Для перекладачів:** не версія проєкту й не позначка в Browser.
 
 ### revolved section
 
-The cut face of a cutting line drawn alone, turned about that line into the view it cuts.
+Грань перерізу за січною лінією, накреслена окремо та розвернута навколо цієї лінії у вигляд, який
+вона перетинає.
 
-It has a thin outline and no letter, and stays at its cutting line as the view moves and the part
-changes. Nothing of the part behind the cut is drawn.
+Вона має тонкий контур, не має літерного позначення та залишається на своїй січній лінії в разі
+переміщення вигляду або зміни деталі. Нічого з того, що лежить позаду січної площини деталі,
+не відображається.
 
-- **In SolidCraft:** `drawing.view.section` with `cut_only: "revolved"`; the Section View panel's Revolved;
-  the drawing's `cut_only_sections` file key.
-- **Don't use:** rotated section, turned section.
-- **Elsewhere:** revolved section, rotated cross-section.
-- **For translators:** not a section of a Revolve feature, and not a view turned on its sheet.
+- **У SolidCraft:** `drawing.view.section` з `cut_only: "revolved"`; пункт Revolved панелі Section View;
+  ключ файлу креслення `cut_only_sections`.
+- **Не використовуйте:** rotated section, turned section.
+- **В інших програмах:** revolved section, rotated cross-section.
+- **Для перекладачів:** не переріз елемента Revolve і не вигляд, повернутий на своєму аркуші.
 
 ### rigid occurrence
 
-An occurrence of a linked subassembly that moves as one body and shows the saved pose.
+Входження пов’язаного підскладання, яке переміщується як одне тіло та відображає збережену позу.
 
-A new occurrence is rigid. The joints of the linked design are not joints of the design that
-uses a rigid occurrence. See *flexible occurrence*.
+Нове входження є жорстким. З’єднання зв’язаного проєкту не є з’єднаннями проєкту, який
+використовує жорстке входження. Див. *flexible occurrence*.
 
-- **In SolidCraft:** `flexible: false` on `component.link_mode` (with `occurrence`); **Make
-  Rigid** in the occurrence's menu.
-- **Don't use:** fixed (`joint.list` gives the occurrences that are held still as `fixed`),
+- **У SolidCraft:** `flexible: false` у `component.link_mode` (з `occurrence`); **Make
+  Rigid** у меню входження.
+- **Не використовуйте:** fixed (`joint.list` позначає нерухомі входження як `fixed`),
   locked.
-- **Elsewhere:** rigid sub-assembly.
-- **For translators:** see *Words with more than one meaning*, "rigid".
+- **В інших програмах:** rigid sub-assembly.
+- **Для перекладачів:** див. «Слова з кількома значеннями», «rigid».
 
 ### rollback marker
 
-The marker in the timeline after which no feature is computed.
+Маркер на стрічці історії, після якого жоден елемент не обчислюється.
 
-Moving the rollback marker back shows the design as it was at that step. Features after the marker
-are kept, not deleted.
+Переміщення маркера відкату назад показує проєкт у тому стані, у якому він був на цьому кроці.
+Елементи після маркера зберігаються, а не видаляються.
 
-- **In SolidCraft:** `timeline.rollback`, `timeline.roll_to`; the `marker` design-file key.
-- **Don't use:** timeline marker, history marker, rollback bar.
-- **Elsewhere:** rollback bar, rollback marker, end-of-part marker.
-- **For translators:** "history" is the undo history, not the timeline. French had three names
-  for this marker while English did.
+- **У SolidCraft:** `timeline.rollback`, `timeline.roll_to`; ключ файлу проєкту `marker`.
+- **Не використовуйте:** timeline marker, history marker, rollback bar.
+- **В інших програмах:** rollback bar, rollback marker, end-of-part marker.
+- **Для перекладачів:** «history» — це історія скасування дій, а не стрічка історії. У французькій
+  мові для цього маркера було три назви, тоді як в англійській — одна.
 
 ### section plane
 
-A plane of a Section Analysis; the view hides what lies beyond any section plane.
+Площина Section Analysis; вигляд приховує все, що розташоване за межами будь-якої січної площини.
 
-One section plane hides its normal's side, and the view keeps what every plane keeps: two square
-to each other keep a quarter, three an eighth. A section has at most six. A saved plane can stay
-fixed in the world or follow a reference on a specific part or occurrence.
+Одна січна площина приховує частину зі сторони своєї нормалі, а вигляд залишає те, що зберігає кожна
+площина: дві перпендикулярні одна до одної залишають чверть, три — одну восьму. Переріз має
+щонайбільше шість площин. Збережена площина може залишатися фіксованою у світових координатах або
+слідувати за прив’язкою на певній деталі чи входженні.
 
-- **In SolidCraft:** `inspect.section` (`plane`, `add`, `replace`, `remove`, `hide`, `show`, `folder`, `clear`); the
-  `section_plane` of a `view.pick` hit on a cut face; the viewport menu's Section View, Edit Section View
-  and Turn Off Section View; the Analysis folder's Section 1, Section 2 rows.
-- **Don't use:** cutting plane, clip plane, section view (for the plane).
-- **Elsewhere:** section plane, cutting plane, clipping plane.
-- **For translators:** a view-only cut that changes no geometry, not a Split Body or a Plane
-  feature.
+- **У SolidCraft:** `inspect.section` (`plane`, `add`, `replace`, `remove`, `hide`, `show`, `folder`, `clear`);
+  `section_plane` попадання `view.pick` на грань перерізу; пункти меню вікна перегляду Section View,
+  Edit Section View та Turn Off Section View; рядки Section 1, Section 2 папки Analysis.
+- **Не використовуйте:** cutting plane, clip plane, section view (для позначення площини).
+- **В інших програмах:** section plane, cutting plane, clipping plane.
+- **Для перекладачів:** переріз лише для відображення, який не змінює геометрію, а не елемент
+  Split Body чи Plane.
 
 ### section stack
 
-A row of parallel planes through a mesh body, each with a sketch of the curves fitted to the
-mesh's section there, and optionally the slabs extruded between them.
+Ряд паралельних площин, що проходять крізь тіло сітки, кожна з яких містить ескіз кривих,
+підігнаних до перерізу сітки в цьому місці, і за потреби пластини, видавлені між ними.
 
-The planes run along one plane's normal at a set spacing; a plane that misses the mesh gets no
-sketch. The sketches and slabs are ordinary features in one timeline folder.
+Площини розташовані вздовж нормалі однієї з площин із заданим інтервалом; площина, яка не перетинає
+сітку, залишається без ескізу. Ескізи та пластини є звичайними елементами в одній папці стрічки історії.
 
-- **In SolidCraft:** `mesh.section_stack` (`body`, `plane`, `from`, `to`, `spacing`,
-  `max_sections`, `extrude`, `name`); the Section Stack button under SURFACE › Convert.
-- **Don't use:** slice stack, X-ray (for the command), section sketch.
-- **Elsewhere:** mesh slicing, cross-section stack.
-- **For translators:** "section" is a cut through a mesh body that makes sketch geometry, not
-  a section plane of Section Analysis, which only changes the view; "slabs" are the solid layers
-  extruded between the planes.
+- **У SolidCraft:** `mesh.section_stack` (`body`, `plane`, `from`, `to`, `spacing`,
+  `max_sections`, `extrude`, `name`); кнопка Section Stack у розділі SURFACE › Convert.
+- **Не використовуйте:** slice stack, X-ray (для цієї команди), section sketch.
+- **В інших програмах:** mesh slicing, cross-section stack.
+- **Для перекладачів:** «section» — це переріз крізь тіло сітки, який створює геометрію ескізу,
+  а не січна площина Section Analysis, яка лише змінює вигляд; «slabs» — це твердотільні шари,
+  видавлені між площинами.
 
 ### sector
 
-One of the equal turns of a Form with circular symmetry: the part between one partner and the
-next around the axis.
+Один з однакових секторів обертання Form із коловою симетрією: частина між одним симетричним
+елементом і наступним навколо осі.
 
-- **In SolidCraft:** `form.prototype.make_circular` `sectors` (2 to 64), keep `sector` with
-  `sector_point`; the symmetry row's **Circular** choice shows the sector count.
-- **Don't use:** segment (a Form's spans), slice, wedge.
-- **Elsewhere:** circular sector, repeat.
-- **For translators:** a geometric sector of a turn, not a business sector.
+- **У SolidCraft:** `form.prototype.make_circular` `sectors` (від 2 до 64), збереження `sector` за
+  допомогою `sector_point`; варіант **Circular** у рядку симетрії показує кількість секторів.
+- **Не використовуйте:** segment (ділянки Form), slice, wedge.
+- **В інших програмах:** circular sector, repeat.
+- **Для перекладачів:** геометричний сектор оберту, а не галузь чи сектор бізнесу.
 
 ### settings profile
 
-A named set of input and interface preferences that can be switched, exported and imported as
-one.
+Іменований набір параметрів вводу та інтерфейсу, який можна перемикати, експортувати та імпортувати як єдине ціле.
 
-A settings profile holds the Interface, Navigation and Sketch preferences, the interface
-language, keyboard shortcuts, the toolbar and the S box favourites. Settings that belong to one
-computer (the 3D mouse, graphics, units) stay out. It is an app setting, not part of a design.
+Профіль налаштувань містить параметри Interface, Navigation та Sketch, мову інтерфейсу, сполучення клавіш, панель інструментів та обране S box. Налаштування, які належать одному комп’ютеру (3D-миша, графіка, одиниці вимірювання), сюди не входять. Це налаштування застосунку, а не частина проєкту.
 
-- **In SolidCraft:** `settings.profile.list`, `settings.profile.save`, `settings.profile.apply`,
+- **У SolidCraft:** `settings.profile.list`, `settings.profile.save`, `settings.profile.apply`,
   `settings.profile.rename`, `settings.profile.delete`, `settings.profile.export`,
-  `settings.profile.import`; the `settings_profiles` key of the stored preferences; the
-  `solidcraft-profile/1` file format.
-- **Don't use:** preset, configuration, workspace (for the set of settings).
-- **Elsewhere:** settings profile, user profile, preferences set.
-- **For translators:** not a sketch profile and not a frame profile (see *Words with more than
-  one meaning*, "Profile"), and not a design configuration.
+  `settings.profile.import`; ключ `settings_profiles` збережених налаштувань; формат файлів `solidcraft-profile/1`.
+- **Не використовуйте:** preset, configuration, workspace (для набору налаштувань).
+- **В інших програмах:** settings profile, user profile, preferences set.
+- **Для перекладачів:** не плутати з ескізним профілем (sketch profile) та профілем каркаса (frame profile) (див. «Слова з кількома значеннями», «Profile»), а також із конфігурацією проєкту.
 
 ### shaft spline
 
-A ring of teeth along a round shaft that fits spaces in a hub, so that the hub turns with the shaft.
+Кільце зубців уздовж круглого вала, яке входить у пази маточини, завдяки чому маточина обертається разом із валом.
 
-A shaft spline is one feature that cuts the teeth into a picked shaft or bore, or makes a new
-splined shaft and hub.
+Шліци вала — це один елемент, який вирізає зубці на вибраному валу чи отворі або створює новий шліцьовий вал і маточину.
 
-- **In SolidCraft:** `shaft_spline.insert` ("Shaft Spline"); the `shaft_spline` feature kind.
-- **Don't use:** gear (for a spline), keyed shaft.
-- **Elsewhere:** spline shaft, splined shaft, spline.
-- **For translators:** not a sketch spline, which is a curve through points, and not a gear that
-  transmits motion between two shafts.
+- **У SolidCraft:** `shaft_spline.insert` ("Shaft Spline"); тип елемента `shaft_spline`.
+- **Не використовуйте:** gear (для шліців), keyed shaft.
+- **В інших програмах:** spline shaft, splined shaft, spline.
+- **Для перекладачів:** не ескізний сплайн (sketch spline), який є кривою через точки, і не зубчасте колесо (gear), що передає рух між двома валами.
 
 ### sketch
 
-A set of points and curves, with their constraints, on one plane, that features use as profiles,
-paths and guides.
+Набір точок і кривих з їхніми обмеженнями на одній площині, які елементи використовують як профілі, траєкторії та напрямні.
 
-- **In SolidCraft:** `sketch.create`, `sketch.finish`, and the other `sketch.*` commands; the
-  `sketches` browser folder.
-- **Don't use:** drawing, profile (for the whole sketch).
-- **Elsewhere:** sketch, 2D sketch.
-- **For translators:** not a drawing (a sheet with views and dimensions).
+- **У SolidCraft:** `sketch.create`, `sketch.finish` та інші команди `sketch.*`; папка `sketches` у Browser.
+- **Не використовуйте:** drawing, profile (для всього ескізу).
+- **В інших програмах:** sketch, 2D sketch.
+- **Для перекладачів:** не кресленик (drawing — аркуш із видами та розмірами).
 
 ### sketch entity
 
-A point or a curve in a sketch.
+Точка або крива в ескізі.
 
-- **In SolidCraft:** the `entities` parameter of the sketch commands (it takes point and curve
-  ids); the sketch's `points` and `curves` design-file keys.
-- **Don't use:** geometry (for sketch content), element, object.
-- **Elsewhere:** sketch entity, sketch geometry, sketch element.
-- **For translators:** "entity" names both points and curves.
+- **У SolidCraft:** параметр `entities` команд ескізу (приймає ID точок і кривих); ключі `points` і `curves` ескізу у файлі проєкту.
+- **Не використовуйте:** geometry (для вмісту ескізу), element, object.
+- **В інших програмах:** sketch entity, sketch geometry, sketch element.
+- **Для перекладачів:** «entity» позначає як точки, так і криві.
 
 ### sketch group
 
-A set of sketch curves that keeps its shape while the set as a whole moves and turns.
+Набір кривих ескізу, який зберігає свою форму під час переміщення та обертання набору як єдиного цілого.
 
-A sketch group has its own construction line, its axis, whose start is the group's origin. With
-scale *free*, one length dimension also sets its size and its proportions stay. The constraints
-wholly inside a group are held: kept, but not solved, while the group is closed. *Edit Group
-Contents* and *Ungroup* let those that still hold drive again. A group is picked whole; *Edit Group
-Contents* opens it to change its curves in place, and *Close Group* keeps the new shape in the same
-group.
+Група ескізу має власну допоміжну лінію — вісь, початком якої є початок координат групи. Якщо масштаб *free*, один лінійний розмір також визначає її розмір, а її пропорції зберігаються. Обмеження, що повністю знаходяться всередині групи, утримуються: зберігаються, але не розв’язуються, поки група закрита. Команди *Edit Group Contents* та *Ungroup* дозволяють тим із них, які ще діють, знову керувати геометрією. Група вибирається цілком; *Edit Group Contents* відкриває її для зміни її кривих на місці, а *Close Group* зберігає нову форму в тій самій групі.
 
-- **In SolidCraft:** `sketch.group.make` ("Make Group"), `sketch.group.properties` ("Group
+- **У SolidCraft:** `sketch.group.make` ("Make Group"), `sketch.group.properties` ("Group
   Properties"), `sketch.group.open` ("Edit Group Contents"), `sketch.group.close` ("Close Group"),
-  `sketch.group.ungroup` ("Ungroup"); the sketch's `groups` design-file key, and each group's
-  `axis`, `scale`, `held` and `open`.
-- **Don't use:** block, rigid set.
-- **Elsewhere:** block, sketch block, group.
-- **For translators:** "group", as for the Browser and timeline *group*, but of sketch
-  curves; not a body, a component or a Rigid Group joint. A sketch group is not a shared
-  definition with instances: copies are independent.
+  `sketch.group.ungroup` ("Ungroup"); ключ `groups` ескізу у файлі проєкту, а також `axis`, `scale`, `held` і `open` кожної групи.
+- **Не використовуйте:** block, rigid set.
+- **В інших програмах:** block, sketch block, group.
+- **Для перекладачів:** «group», як і для *group* у Browser та стрічці історії, але стосується кривих ескізу; це не тіло, не компонент і не з’єднання Rigid Group. Група ескізу не є спільним визначенням з екземплярами: копії є незалежними.
 
 ### small icons
 
-Toolbar commands shown as unlabelled icon cells, up to three rows high, beside a panel's large
-buttons.
+Команди панелі інструментів, що відображаються як клітинки піктограм без підписів висотою до трьох рядків поруч із великими кнопками панелі.
 
-- **In SolidCraft:** Preferences › Layout › Ribbon › Small icons (`ribbon_small_icons`) adds
-  them to the Sketch tab's panels; a command's Show Small and Show Large menu items and the Small
-  column of Customize Toolbar choose them per command, kept as `small` in the toolbar settings
-  (`DESIGN/<tab>/<command>`). The constraint gallery of the Constrain panel is shown this way by
-  default.
-- **Don't use:** compact (that is the docked workspace layout), gallery (except for the constraint
-  gallery), grid on its own.
-- **Elsewhere:** small buttons, small icons.
-- **For translators:** not the Toolbar › Icons only setting, which hides the labels of the large
-  buttons, not Menus › Large icons (`ribbon_icon_grid`), which lays out a panel's drop-down,
-  and not the interface scale.
+- **У SolidCraft:** Preferences › Layout › Ribbon › Small icons (`ribbon_small_icons`) додає їх до панелей вкладки Sketch; пункти меню Show Small і Show Large для команди та стовпчик Small у Customize Toolbar вибирають їх для окремих команд, зберігаючи як `small` у налаштуваннях панелі інструментів (`DESIGN/<tab>/<command>`). Галерея обмежень панелі Constrain за замовчуванням відображається саме так.
+- **Не використовуйте:** compact (це прикріплене компонування робочого простору), gallery (окрім як для галереї обмежень), grid окремо.
+- **В інших програмах:** small buttons, small icons.
+- **Для перекладачів:** не параметр Toolbar › Icons only, який приховує підписи великих кнопок, не Menus › Large icons (`ribbon_icon_grid`), який компонує випадне меню панелі, і не масштаб інтерфейсу.
 
 ### Smooth, Even out
 
-Two Form edits that step points toward the average of their neighbours along the cage edges:
-Smooth takes the whole step, Even out only the part of it that lies along the cage.
+Дві операції редагування у Form, які зміщують точки до середнього значення їхніх сусідів уздовж ребер каркаса: Smooth виконує повний крок, Even out — лише ту його частину, що лежить уздовж каркаса.
 
-- **In SolidCraft:** `form.prototype.smooth` with `mode` (`smooth`, `even_out`), `strength`,
-  `iterations`, `weights` and `points`.
-- **Don't use:** relax; fair (Fair Surface smooths a CAD surface).
-- **Elsewhere:** relax, Laplacian smoothing; tangential smoothing, slide (Even out).
-- **For translators:** Smooth is the action here, not the soft selection falloff of the same
-  name; Even out spreads the points evenly and is not "flatten".
+- **У SolidCraft:** `form.prototype.smooth` із `mode` (`smooth`, `even_out`), `strength`,
+  `iterations`, `weights` і `points`.
+- **Не використовуйте:** relax; fair (Fair Surface згладжує CAD-поверхню).
+- **В інших програмах:** relax, Laplacian smoothing; tangential smoothing, slide (Even out).
+- **Для перекладачів:** тут Smooth — це дія, а не однойменний спад м’якого вибору; Even out рівномірно розподіляє точки, а не «сплющує» (flatten).
 
 ### snap (while drawing)
 
-The place near the cursor that a drawing tool puts the next point on: a sketch point, the crossing
-of two curves, the midpoint of a line, or the nearest place on a curve.
+Місце біля курсора, на яке інструмент креслення поміщає наступну точку: точка ескізу, перетин двох кривих, середина лінії або найближче місце на кривій.
 
-The tool takes one by itself. Next Snap and Previous Snap choose another, which is then *held*: the
-point stays on it while the cursor moves.
+Інструмент вибирає його самостійно. Next Snap і Previous Snap дозволяють вибрати інше, яке потім *утримується*: точка залишається на ньому під час руху курсора.
 
-- **In SolidCraft:** `sketch.snap`, `sketch.snap.next`, `sketch.snap.previous`.
-- **Don't use:** magnet, osnap.
-- **Elsewhere:** object snap, inference, quick snap.
-- **For translators:** not a snap fit, which is a plastic part's catch.
+- **У SolidCraft:** `sketch.snap`, `sketch.snap.next`, `sketch.snap.previous`.
+- **Не використовуйте:** magnet, osnap.
+- **В інших програмах:** object snap, inference, quick snap.
+- **Для перекладачів:** не snap fit (защіпний фіксатор пластикової деталі).
 
 ### standard part
 
-A ready-made component, such as a screw, nut, washer, pin or bearing, that SolidCraft builds from
-a standard size.
+Готовий компонент, такий як гвинт, гайка, шайба, штифт або підшипник, який SolidCraft створює за стандартним розміром.
 
-- **In SolidCraft:** `parts.library` ("Standard Parts"), `parts.insert`, `parts.fastener`,
-  `parts.resize`; the `parts` design-file key.
-- **Don't use:** library part, part (on its own), content.
-- **Elsewhere:** standard part, library part, fastener, catalogue part.
-- **For translators:** see *Words with more than one meaning*, "part".
+- **У SolidCraft:** `parts.library` ("Standard Parts"), `parts.insert`, `parts.fastener`,
+  `parts.resize`; ключ `parts` у файлі проєкту.
+- **Не використовуйте:** library part, part (окремо), content.
+- **В інших програмах:** standard part, library part, fastener, catalogue part.
+- **Для перекладачів:** див. «Слова з кількома значеннями», «part».
 
 ### standard steel size
 
-A named steel section from a published standard, such as the channel `RSC 203x89` or the hollow
-section `SHS 100x100x5`, that a frame member can be made of without typing its dimensions.
+Іменований сталевий профіль з опублікованого стандарту, такий як швелер `RSC 203x89` або замкнутий профіль `SHS 100x100x5`, з якого можна створити елемент каркаса без введення його розмірів.
 
-Its frame profile carries the standard's dimensions; a taper flange channel's flanges slope by its
-flange slope.
+Його профіль каркаса містить розміри зі стандарту; полиці швелера з ухилом полиць нахилені відповідно до його ухилу полиць.
 
-- **In SolidCraft:** `frame.profile.list` (`sizes`), `profile: {"size": …}` in `frame.member`,
-  `frame.profile.properties` and `frame.profile.insert`; a channel's `flange_slope`.
-- **Don't use:** catalogue profile, library profile (for the size).
-- **Elsewhere:** standard section, section size, section designation.
-- **For translators:** a steel section's size by name, not a dimension and not a standard part.
+- **У SolidCraft:** `frame.profile.list` (`sizes`), `profile: {"size": …}` у `frame.member`,
+  `frame.profile.properties` та `frame.profile.insert`; `flange_slope` швелера.
+- **Не використовуйте:** catalogue profile, library profile (для розміру).
+- **В інших програмах:** standard section, section size, section designation.
+- **Для перекладачів:** позначення розміру сталевого профілю за назвою, а не розмір і не standard part.
 
 ### star point
 
-A point of a Form where more or fewer than four patches meet, or more than three on its open
-boundary.
+Точка форми Form, у якій сходяться більше або менше чотирьох фрагментів, або більше трьох на її відкритій межі.
 
-- **In SolidCraft:** Check Form CAD (`form.prototype.validate`) sorts the fitted patches' seams by
-  whether they run beside or end at one (`beside_star_point`, `ending_at_star_point`); Check Form
-  Cage (`form.prototype.cage_check`) lists them (`star_points`, with each one's `valence`). On a
-  T-spline Surface, an inner cage point where 3, or 5 and more, charts meet: `surface.tspline`
-  with `sides` makes one, `surface.tspline.net` lists them (`stars`), and the cage editor's Split
-  Round Star Point and Merge Round Star Point act on the rings round one.
-- **Don't use:** pole, singular point.
-- **Elsewhere:** extraordinary vertex, irregular vertex.
-- **For translators:** not a star shape or a rating star.
+- **У SolidCraft:** Check Form CAD (`form.prototype.validate`) сортує шви підігнаних фрагментів за тим, проходять вони поруч із такою точкою чи закінчуються на ній (`beside_star_point`, `ending_at_star_point`); Check Form Cage (`form.prototype.cage_check`) перелічує їх (`star_points` із `valence` кожної). На поверхні T-spline Surface це внутрішня точка каркаса, де сходяться 3 або 5 і більше карт: `surface.tspline` із `sides` створює таку точку, `surface.tspline.net` перелічує їх (`stars`), а інструменти редактора каркаса Split Round Star Point і Merge Round Star Point діють на кільця навколо неї.
+- **Не використовуйте:** pole, singular point.
+- **В інших програмах:** extraordinary vertex, irregular vertex.
+- **Для перекладачів:** не зіркоподібна форма й не зірка рейтингу.
 
 ### stroke
 
-A freehand curve in a sketch with its own color and diameter.
+Довільна крива в ескізі з власним кольором і діаметром.
 
-- **In SolidCraft:** **Edit Stroke**, the `strokes` command input, and the saved `ink_color` and `ink_diameter` fields.
+- **У SolidCraft:** **Edit Stroke**, вхідні дані команди `strokes`, а також збережені поля `ink_color` та `ink_diameter`.
 
 ### subassembly
 
-A component that holds components.
+Компонент, що містить компоненти.
 
-The bill of materials counts the parts of a subassembly through it. A *linked subassembly* is
-a subassembly whose components come from a linked design.
+Специфікація враховує деталі підскладання через нього. *Linked subassembly* — це підскладання, компоненти якого походять зі зв’язаного проєкту.
 
-- **In SolidCraft:** `assembly.bom` (`levels: "top"` lists a subassembly as one row).
-- **Don't use:** sub-assembly, nested assembly.
-- **Elsewhere:** sub-assembly.
-- **For translators:** one word, without a hyphen.
+- **У SolidCraft:** `assembly.bom` (`levels: "top"` відображає підскладання одним рядком).
+- **Не використовуйте:** sub-assembly, nested assembly.
+- **В інших програмах:** sub-assembly.
+- **Для перекладачів:** одне слово, без дефіса.
 ### surface texture indication
 
-A drawing requirement for the small-scale shape of a manufactured surface, expressed by
-parameters and a production-process symbol.
+Вимога кресленика до мікрогеометрії виготовленої поверхні, виражена параметрами та позначенням технологічного процесу.
 
-- **In SolidCraft:** `solidcraft_geom::surface_texture::Indication`; the record retains its
-  standard, parameter limits, lay, process note and all-round intent.
-- **Don't use:** appearance, render material.
-- **For translators:** describes manufactured geometry and acceptance requirements.
+- **У SolidCraft:** `solidcraft_geom::surface_texture::Indication`; запис зберігає свій стандарт, межі параметрів, напрямок нерівностей, примітку до процесу та вимогу обробки по всьому контуру.
+- **Не використовуйте:** appearance, render material.
+- **Для перекладачів:** описує геометрію виготовленої деталі та вимоги до приймання.
 
 ### T-point
 
-A point of a refined Form that lies on the side of a face, where an edge of a finer neighboring
-face ends.
+Точка уточненої Form, яка лежить на стороні грані, де закінчується ребро дрібнішої сусідньої
+грані.
 
-- **In SolidCraft:** Check Form Cage (`form.prototype.cage_check`) lists them (`t_points`).
-- **Don't use:** hanging node (for the Form's point).
-- **Elsewhere:** T-junction, T-vertex, hanging vertex.
-- **For translators:** the letter T, for the shape the edges make there; not a T-spline.
+- **У SolidCraft:** Check Form Cage (`form.prototype.cage_check`) перелічує їх (`t_points`).
+- **Не використовуйте:** hanging node (для точки Form).
+- **В інших програмах:** T-junction, T-vertex, hanging vertex.
+- **Для перекладачів:** літера T через форму, яку утворюють там ребра; не T-сплайн.
 
 ### tab and slot
 
-A joint between two flat plates that meet at a right angle, made of tongues on one plate's edge
-(tabs) that pass through matching openings in the other plate's face (slots), with a clearance on
-each side of every tab.
+З’єднання між двома плоскими пластинами, які сходяться під прямим кутом, утворене язичками на ребрі однієї пластини
+(tabs), що проходять крізь відповідні отвори на грані іншої пластини (slots), із зазором з
+кожного боку кожного язичка.
 
-The tab plate gets the tabs, the slot plate gets the slots; a plate joint is one place where a tab
-plate's end meets a slot plate's face, and one feature can make several.
+Пластина з язичками отримує язички, пластина з пазами отримує пази; з’єднання пластин — це одне місце, де кінець
+пластини з язичками сходиться з гранню пластини з пазами, і один елемент може створити кілька таких з’єднань.
 
-- **In SolidCraft:** the `solid.tab_slot` command ("Tab and Slot") and its `tab_slot` feature
-  type; its `tab_plates`, `slot_plates`, `count`, `spacing`, `tab_width`, `end_distance`,
-  `clearance` (on each side) and `protrusion` parameters and design-file keys.
-- **Don't use:** slot and tab, tabbed joint, finger joint (a corner joint), mortise and tenon.
-- **Elsewhere:** tab and slot, slot and tab joint, tab-and-slot construction.
-- **For translators:** a tab is a tongue of a plate, not a tab of the window or the ribbon; see
-  *Words with more than one meaning*, "Tab" and "Clearance".
+- **У SolidCraft:** команда `solid.tab_slot` ("Tab and Slot") та її тип елемента
+  `tab_slot`; її параметри й ключі файлу проєкту `tab_plates`, `slot_plates`, `count`, `spacing`, `tab_width`,
+  `end_distance`, `clearance` (з кожного боку) та `protrusion`.
+- **Не використовуйте:** slot and tab, tabbed joint, finger joint (кутове з’єднання), mortise and tenon.
+- **В інших програмах:** tab and slot, slot and tab joint, tab-and-slot construction.
+- **Для перекладачів:** tab — це виступ пластини («язичок»), а не вкладка вікна чи стрічки; див.
+  «Слова з кількома значеннями», "Tab" та "Clearance".
 ### thin-film interference
 
-Interference between coherent optical waves reflected at the interfaces of a thin layer.
+Інтерференція когерентних світлових хвиль, відбитих від меж розділу тонкого шару.
 
-- **In SolidCraft:** Glass `model.thin_film`, with `ior` and `thickness_nm`; this differs from an incoherent ideal Glass sheet.
+- **У SolidCraft:** Glass `model.thin_film`, з `ior` та `thickness_nm`; це відрізняється від некогерентного ідеального листа Glass.
 
 ### timeline
 
-The ordered list of a design's features, which SolidCraft computes from first to last.
+Упорядкований список елементів проєкту, який SolidCraft обчислює від першого до останнього.
 
-- **In SolidCraft:** the `timeline.*` commands; the `features` design-file key, in timeline
-  order.
-- **Don't use:** feature history, history (for the timeline).
-- **Elsewhere:** timeline, history, feature tree.
-- **For translators:** not the undo history.
+- **У SolidCraft:** команди `timeline.*`; ключ `features` файлу проєкту в порядку стрічки
+  історії.
+- **Не використовуйте:** feature history, history (для стрічки історії).
+- **В інших програмах:** timeline, history, feature tree.
+- **Для перекладачів:** не історія скасувань (undo history).
 
 ### tip (of a loft)
 
-How a loft closes at a sketch point that ends it: in a point, its walls straight from the
-profile, or in a dome that reaches the sketch point tangent to the plane through it parallel to
-the profile's sketch plane.
+Те, як лофт замикається в точці ескізу, яка його завершує: у точку зі стінками, що йдуть прямо від
+профілю, або в купол, який доходить до точки ескізу дотично до площини, що проходить крізь неї паралельно до
+площини ескізу профілю.
 
-- **In SolidCraft:** the `tip` key of a point section of `solid.loft` (`{sketch, point, tip}`)
-  and of the design file: `pointed` (the default, and a loft saved without the key) or
-  `tangent`; the Loft dialog's Tip row, shown when a sketch point is among the profiles.
-- **Don't use:** end condition (that is how a loft leaves a profile or a face), cap, apex (for
-  the choice; the apex is the sketch point itself).
-- **Elsewhere:** point end condition, sharp or tangent point, domed end.
-- **For translators:** the end of the solid, not a hint or a piece of advice; "Tangent" is the
-  geometric relation, as in a tangent constraint.
+- **У SolidCraft:** ключ `tip` секції точки команди `solid.loft` (`{sketch, point, tip}`)
+  та файлу проєкту: `pointed` (за замовчуванням і для лофту, збереженого без цього ключа) або
+  `tangent`; рядок Tip діалогового вікна Loft, який відображається, коли серед профілів є точка ескізу.
+- **Не використовуйте:** end condition (це те, як лофт відходить від профілю чи грані), cap, apex (для
+  цього вибору; apex — це сама точка ескізу).
+- **В інших програмах:** point end condition, sharp or tangent point, domed end.
+- **Для перекладачів:** кінець твердого тіла, а не підказка чи порада; "Tangent" — це
+  геометричне співвідношення, як в обмеженні дотичності.
 
 ### triangle edges (of a mesh body)
 
-The sides of a mesh body's triangles, drawn as faint lines on that body to show how it is
-triangulated.
+Сторони трикутників тіла сітки, накреслені слабкими лініями на цьому тілі, щоб показати, як воно
+тріангульоване.
 
-- **In SolidCraft:** `body.triangle_edges {body | bodies, show}`, the mesh body menu's Show
-  Triangle Edges and Hide Triangle Edges, and the design file's `triangle_edge_bodies` (by body
-  name). Off unless set on the body.
-- **Don't use:** wireframe (that is a visual style for every body), mesh lines, facet lines.
-- **Elsewhere:** facet edges, mesh edges, show mesh.
-- **For translators:** not the body's edge lines (its outlines), and not a solid's edges.
+- **У SolidCraft:** `body.triangle_edges {body | bodies, show}`, пункти меню тіла сітки Show
+  Triangle Edges та Hide Triangle Edges, а також `triangle_edge_bodies` файлу проєкту (за назвою
+  тіла). Вимкнено, якщо не налаштовано для тіла.
+- **Не використовуйте:** wireframe (це візуальний стиль для кожного тіла), mesh lines, facet lines.
+- **В інших програмах:** facet edges, mesh edges, show mesh.
+- **Для перекладачів:** це не лінії ребер тіла (його контури) і не ребра твердого тіла.
 
 ### turn (of two rounds)
 
-How two rounds of a fillet continue where they turn round a sharp corner edge between them, such
-as the rounds along a boss's base at its upright edges: in a mitre, or swept round the corner
-edge as a torus, where the rolling ball can pass the edge and the rounds are one radius round a
-straight edge square to them.
+Те, як продовжуються два заокруглення скруглення в місці, де вони повертають навколо гострого кутового ребра між ними,
+наприклад заокруглення вздовж основи бобишки біля її вертикальних ребер: зі скосом (mitre) або протягнуті навколо кутового
+ребра як тор, де рухома куля може пройти ребро, а заокруглення мають однаковий радіус навколо
+прямого ребра, перпендикулярного до них.
 
-- **In SolidCraft:** the `turn` parameter of `solid.fillet` and its design-file key: `auto` (the
-  default for a new fillet, "Auto": mitred, swept only where the mitre is not built), `mitre` (a
-  fillet saved without the key, as older designs are) or `swept` ("Swept": swept where the
-  swept turn is built, mitred elsewhere; what `auto` was before, and what older designs' `auto`
-  fillets open as); the Fillet dialog's Turns row. A fillet at per-edge radii (`radii`) is
-  mitred when it names no turn or `auto`, since a swept turn takes one radius.
-- **Don't use:** corner (that is what fills a corner where three rounded edges meet, `corner`).
-- **Elsewhere:** mitred corner, swept corner, corner sweep.
-- **For translators:** "Mitre" and "Swept" name the two shapes, not a direction of travel;
-  "Auto" names the choice between them, made at each corner.
+- **У SolidCraft:** параметр `turn` команди `solid.fillet` та його ключ файлу проєкту: `auto` (значення
+  за замовчуванням для нового скруглення, "Auto": зі скосом, протягнуте лише там, де скіс не будується), `mitre` (скруглення,
+  збережене без цього ключа, як у старіших проєктах) або `swept` ("Swept": протягнуте там, де
+  будується протягнутий поворот, зі скосом в інших місцях; чим раніше було `auto` і як відкриваються скруглення
+  з `auto` у старіших проєктах); рядок Turns діалогового вікна Fillet. Скруглення з радіусами для кожного ребра (`radii`)
+  виконується зі скосом, якщо не вказано `turn` або вказано `auto`, оскільки для протягнутого повороту потрібен один радіус.
+- **Не використовуйте:** corner (це те, що заповнює кут, де сходяться три скруглені ребра, `corner`).
+- **В інших програмах:** mitred corner, swept corner, corner sweep.
+- **Для перекладачів:** "Mitre" та "Swept" позначають дві форми, а не напрямок руху;
+  "Auto" позначає вибір між ними, який робиться в кожному куті.
 
 ### Unified design
 
-A way of working where one `.sc` file holds everything: its parts, its assemblies and its drawings.
-The default. It mixes freely with a *Linked design*: a `.sc` may link part and assembly files too.
+Спосіб роботи, за якого один файл `.sc` містить усе: свої деталі, свої складання та свої кресленики.
+Використовується за замовчуванням. Він вільно поєднується з *Linked design*: файл `.sc` також може посилатися на файли деталей та складань.
 
-- **In SolidCraft:** a `.sc` design; its drawings are in its own file (`drawings/` in the container).
-- **Don't use:** hybrid design, single-file mode.
-- **Elsewhere:** multi-body part file.
-- **For translators:** one file holds all of the design.
+- **У SolidCraft:** проєкт `.sc`; його кресленики містяться у власному файлі (`drawings/` у контейнері).
+- **Не використовуйте:** hybrid design, single-file mode.
+- **В інших програмах:** multi-body part file.
+- **Для перекладачів:** один файл містить увесь проєкт.
 
 ### value basis
 
-What kind of number a value on a *material card* is: a least, greatest, typical, stated or
-statistical value.
+Яким типом числа є значення на *material card*: найменшим, найбільшим, типовим, заявленим чи
+статистичним значенням.
 
-A value with no basis is reported as unspecified; nothing is assumed. The A and B bases are the
-statistical lower bounds that 99% and 90% of a population meet with 95% confidence.
+Значення без базису позначається як невизначене; нічого не припускається заздалегідь. Базиси A та B — це
+статистичні нижні межі, яким відповідають 99% та 90% сукупності з довірчою ймовірністю 95%.
 
-- **In SolidCraft:** the `basis` key of a card property (`minimum`, `typical`, `nominal`,
-  `characteristic`, `a_basis`, `b_basis`, `maximum`); the report's `unspecified_basis` list.
-- **Don't use:** value type, quality (both mean other things).
-- **Elsewhere:** basis, design allowable basis, value type.
-- **For translators:** the basis of a number; not a base plane or a base feature.
+- **У SolidCraft:** ключ `basis` властивості картки (`minimum`, `typical`, `nominal`,
+  `characteristic`, `a_basis`, `b_basis`, `maximum`); список `unspecified_basis` звіту.
+- **Не використовуйте:** value type, quality (обидва означають інші речі).
+- **В інших програмах:** basis, design allowable basis, value type.
+- **Для перекладачів:** базис числа; не базова площина (base plane) і не базовий елемент (base feature).
 
 ### view angles
 
-The yaw, pitch and roll, in degrees, that give the direction a view looks along and how its
-picture is turned.
+Кути рискання, тангажу та крену (yaw, pitch і roll) у градусах, які задають напрямок погляду та
+поворот зображення.
 
-Yaw is the heading of the line of sight about the up axis (Front view 0°, Left 90°, Right −90°,
-Back 180°); pitch is how far the eye is above the ground plane (Top view 90°, Bottom −90°); a
-positive roll turns the picture clockwise. They are the camera's own angles, which `view.apply`
-and the MCP camera take in radians.
+Рискання (yaw) — це курс лінії погляду навколо осі вгору (вигляд Front 0°, Left 90°, Right −90°,
+Back 180°); тангаж (pitch) — це те, наскільки спостерігач перебуває над площиною землі (вигляд Top 90°, Bottom −90°);
+додатний крен (roll) повертає зображення за годинниковою стрілкою. Це власні кути камери, які `view.apply`
+та камера MCP приймають у радіанах.
 
-- **In SolidCraft:** `view.angle_readout` and the View angles readout under the orientation
-  gizmo; the `yaw`, `pitch` and `roll` of `view.apply`'s `camera`.
-- **Don't use:** camera angles, view rotation.
-- **Elsewhere:** view orientation, azimuth and elevation.
-- **For translators:** the view's pitch is a tilt, not a thread's or a pattern's pitch.
+- **У SolidCraft:** `view.angle_readout` і поле відображення View angles під орієнтаційним
+  гізмо; `yaw`, `pitch` і `roll` для `camera` команди `view.apply`.
+- **Не використовуйте:** camera angles, view rotation.
+- **В інших програмах:** view orientation, azimuth and elevation.
+- **Для перекладачів:** pitch для виду — це нахил, а не крок різьби чи масиву.
 
 ### virtual component
 
-A component with no geometry, listed in bills of materials with its quantity: grease, paint, a
-label, packaging.
+Компонент без геометрії, який вноситься до специфікацій із зазначенням кількості: мастило, фарба,
+етикетка, пакування.
 
-It holds no bodies, sketches or components and can't be the active component.
+Він не містить тіл, ескізів чи компонентів і не може бути активним компонентом.
 
-- **In SolidCraft:** the `virtual` part property; `component.create {virtual: true}`.
-- **Don't use:** phantom (a phantom has no row), reference, empty component.
-- **Elsewhere:** virtual component, virtual part, non-geometric part.
-- **For translators:** not a *bill of materials type*.
+- **У SolidCraft:** властивість деталі `virtual`; `component.create {virtual: true}`.
+- **Не використовуйте:** phantom (фантомний компонент не має рядка), reference, empty component.
+- **В інших програмах:** virtual component, virtual part, non-geometric part.
+- **Для перекладачів:** не *bill of materials type*.
 
 ### web browser
 
-A program that shows web pages, such as the one that runs SolidCraft's web build.
+Програма, яка відображає вебсторінки, наприклад та, в якій запускається вебзбірка SolidCraft.
 
-- **In SolidCraft:** the web build; the `home.in_this_browser` catalogue entry.
-- **Don't use:** browser on its own.
-- **For translators:** not the *browser* panel. Where a language uses one word for both, use the
-  CAD word for the panel.
+- **У SolidCraft:** вебзбірка; пункт каталогу `home.in_this_browser`.
+- **Не використовуйте:** browser окремо.
+- **Для перекладачів:** не панель *browser*. Якщо в мові використовується одне й те саме слово для обох понять, використовуйте
+  САПР-термін для панелі.
 
 ### weld gap
 
-The space left between frame members where they meet, for a weld to fill.
+Простір, залишений між елементами рами в місці їхнього стику, для заповнення зварним швом.
 
-- **In SolidCraft:** the `gap` parameter of `frame.member` and `frame.multi_trim` and of each
-  `corners` entry, and the same design-file keys; the Frame Member dialog's Gap rows.
-- **Don't use:** clearance; gap on its own where it could mean a hem gap.
-- **Elsewhere:** weld gap, root gap, root opening.
-- **For translators:** not a sheet metal hem gap and not a clearance.
+- **У SolidCraft:** параметр `gap` команд `frame.member` і `frame.multi_trim` та кожного
+  запису `corners`, а також однойменні ключі файлу проєкту; рядки Gap діалогового вікна Frame Member.
+- **Не використовуйте:** clearance; gap окремо, якщо це може означати зазор підгину (hem gap).
+- **В інших програмах:** weld gap, root gap, root opening.
+- **Для перекладачів:** не зазор підгину листового металу і не зазор (clearance).
 
 ### weld symbol
 
-A mark identifying the type of weld required at a joint.
+Позначення, що визначає тип зварного шва, необхідного в з’єднанні.
 
-- **In SolidCraft:** `solidcraft_geom::weld::Kind` and the elementary strokes drawn by
+- **У SolidCraft:** `solidcraft_geom::weld::Kind` та елементарні штрихи, що кресляться
   `Weld::draw`.
-- **For translators:** ISO calls this an elementary symbol; it forms part of a *welding symbol*.
+- **Для перекладачів:** за ISO це називається елементарним символом (elementary symbol); він є частиною *welding symbol*.
 
 ### welding symbol
 
-A drawing annotation giving the location and requirements for joining parts by welding.
+Анотація кресленика, яка вказує розташування та вимоги до з’єднання деталей зварюванням.
 
-The arrow side and other side describe joint requirements; the selected convention controls
-their placement. The backend record needs no modelled weld bead. A leader and sheet/view
-placement complete the annotation later.
+Сторона стрілки (arrow side) та протилежна сторона (other side) описують вимоги до з’єднання; вибраний стандарт визначає
+їхнє розміщення. Запис у бекенді не потребує змодельованого зварного шва. Лінія-виноска та
+розміщення на аркуші/вигляді завершують анотацію пізніше.
 
-- **In SolidCraft:** `solidcraft_geom::weld::Weld` backend records; see the
-  [supported subset and limits](../../../weld-symbols.md).
-- **For translators:** the whole annotation, including its reference line and any elementary marks.
+- **У SolidCraft:** бекенд-записи `solidcraft_geom::weld::Weld`; див.
+  [підтримувану підмножину та обмеження](../../../weld-symbols.md).
+- **Для перекладачів:** уся анотація повністю, включно з лінією полиці (reference line) та будь-якими елементарними позначеннями.
 
-## Words with more than one meaning
+<a id="words-with-more-than-one-meaning"></a>
 
-An English word that means two things can be translated correctly for only one of them while both
-share a catalogue entry. Each meaning below gets its own term and, in time, its own entry.
+## Слова з кількома значеннями
 
-| Word | Meaning | Use | Where |
+Англійське слово, що має два значення, можна правильно перекласти лише для одного з них, доки вони
+мають спільний запис у каталозі. Кожне значення нижче отримує власний термін і з часом — власний запис.
+
+| Слово | Значення | Вживання | Де зустрічається |
 |---|---|---|---|
-| Construction | a sketch entity that isn't part of a profile | *construction entity* | sketch drawing commands, `ui.construction` |
-| | the browser folder of construction planes, axes and points | *construction plane, axis, point* | the Construction folder, `construct.*` |
-| Instance | one copy a pattern makes | *pattern instance* | pattern commands |
-| | one placed copy of a component | *occurrence* | "Paste (Instance)" on `occurrence.copy` |
-| History | the undo and redo history | history | Undo, Redo |
-| | the list of features | *timeline* | "Feature history" (`ui.feature_history`), "Roll History Marker", "Remove History" (`body.remove_history`) |
-| Part | a standard part | *standard part* | `parts.*` |
-| | a body, an occurrence or the design | *body*, *occurrence*, *design* | catalogue texts that say "part" |
-| | a design property | *part number* | Design Properties |
-| Profile | a closed region of a sketch that a feature uses | profile | `solid.extrude`, `solid.revolve` |
-| | the cross-section a frame member follows | frame profile | `frame.profile.*` |
-| | a named set of preferences | *settings profile* | `settings.profile.*`, Preferences › General |
-| Grid | the grid drawn in the viewport and sketches | grid | "Grid follows the view" (`grid_follows_view`) |
-| | icon cells beside a panel's large buttons | *small icons* | Preferences › Layout › Ribbon |
-| | another CAD tool's keys on SolidCraft's commands | *keyboard profile* | `keyboard_profile`, Preferences › Shortcuts |
-| Gap | the space a hem leaves | hem gap | the Hem dialog's Gap row |
-| | the clearance between two flanges at a sheet corner | *corner gap* | the Gap row in a Flange corner card or the Corner Join dialog |
-| | an open end in the sketch continuity legend | open end | the sketch continuity legend |
-| | the space left between welded frame members | *weld gap* | the Frame Member dialog's Gap rows, `gap` |
-| Allowance | the flat length a bend takes in a flat pattern | *bend allowance* | Sheet Metal Rules › Unfold › Bend Allowance |
-| | how much wider (or narrower) a hole is drilled than its standard size, so a printed part fits | allowance (hole) | the Hole dialog's Allowance row, `ui.hole_allowance`, `solid.hole`'s `allowance` |
-| Clearance | the Clearance command | clearance check | `inspect.clearance` |
-| | a minimum distance field | clearance | the Interference and plastic rules dialogs; `solid.finger_joint` |
-| | a hole sized for a bolt to pass through | clearance (hole) | the Hole dialog's Hole Tap Type, `ui.hole_clearance` |
-| | the room a Combine cut leaves round its tools | offset (Combine) | the Combine dialog's Offset, `ui.combine_offset` |
-| | the room between a tab and its slot, on each side | clearance (joint) | the Tab and Slot dialog's Clearance row, `ui.tab_slot.clearance` |
-| | the radial room a modelled thread's profile is moved by, so printed parts fit | clearance (thread) | the Thread dialog's Clearance row, `ui.thread_clearance` |
-| Finish | end a mode or a sketch | finish | the green check mark of Assemble and Annotate mode, `Finish` |
-| | how a surface is treated: brushed, powder coated | surface finish | Design Properties, the bill of materials, `ui.design_properties.finish` |
-| Fit | fit the view to the model | fit (view) | the view's Fit action, `ui.fit` |
-| | how much room a clearance hole leaves around the bolt | clearance fit | the Hole dialog's Fit, `ui.clearance_fit` |
-| Flat | a hole's flat bottom | flat bottom | the Hole dialog's tip |
-| | a hem that lies flat on the sheet | flat hem | the Hem dialog's type |
-| Tab | flat material a sheet metal Tab adds to a panel | tab (sheet metal) | `sheet.tab`, `cmd.sheet_tab` |
-| | a page of the ribbon or of a document strip | tab (ribbon, document) | the ribbon tabs, the document tabs |
-| | a tongue on a plate's edge that goes through a slot | tab (joint) | `solid.tab_slot`, `ui.tab_slot.*` |
-| Round | a round relief or corner shape | round (shape) | relief shapes, plastic rests, ruled surface corners |
-| | a fillet | *fillet* | `solid.fillet` |
-| Normal | a sketch entity that isn't a construction entity | normal (line type) | the sketch palette's line type |
-| | the direction perpendicular to a surface | normal (direction) | the ruled surface's Normal mode |
-| | the middle display quality | normal (quality) | `ui.display_quality_normal` |
-| | a component with a row of its own in a bill of materials | normal (bill of materials type) | `bom_type` |
-| Quantity | the number of pattern instances | count | the pattern dialogs' Quantity rows, `ui.quantity` |
-| | what the motion plot shows: value, velocity or acceleration | plotted quantity | the motion study's Quantity row, `motion.plot_quantity` |
-| Reference | an edge a hole, cylinder or cone keeps its distance from | *reference edge* | `references` of `solid.hole`, `solid.cylinder` and `solid.cone`, `ui.reference_1` |
-| | the measured values a material is checked against | reference (material) | `material.editor.reference` |
-| | the distance a light's intensity is given for | reference distance (light) | `render.cpu_light_reference` |
+| Construction | елемент ескізу, який не є частиною профілю | *construction entity* | команди креслення ескізу, `ui.construction` |
+| | папка допоміжних площин, осей і точок у Browser | *construction plane, axis, point* | папка Construction, `construct.*` |
+| Instance | одна копія, створена масивом | *pattern instance* | команди масивів |
+| | одна розміщена копія компонента | *occurrence* | «Paste (Instance)» для `occurrence.copy` |
+| History | історія скасування та повторення | history | Undo, Redo |
+| | список елементів | *timeline* | «Feature history» (`ui.feature_history`), «Roll History Marker», «Remove History» (`body.remove_history`) |
+| Part | стандартна деталь | *standard part* | `parts.*` |
+| | тіло, екземпляр або проєкт | *body*, *occurrence*, *design* | тексти каталогу зі словом «part» |
+| | властивість проєкту | *part number* | Design Properties |
+| Profile | замкнена область ескізу, яку використовує елемент | profile | `solid.extrude`, `solid.revolve` |
+| | поперечний переріз, уздовж якого проходить елемент рами | frame profile | `frame.profile.*` |
+| | іменований набір налаштувань | *settings profile* | `settings.profile.*`, Preferences › General |
+| Grid | сітка, що відображається у вікні перегляду та ескізах | grid | «Grid follows the view» (`grid_follows_view`) |
+| | комірки піктограм поруч із великими кнопками панелі | *small icons* | Preferences › Layout › Ribbon |
+| | клавіші іншої CAD-програми для команд SolidCraft | *keyboard profile* | `keyboard_profile`, Preferences › Shortcuts |
+| Gap | зазор, який залишає відгин | hem gap | рядок Gap у діалоговому вікні Hem |
+| | зазор між двома фланцями в кутку листа | *corner gap* | рядок Gap на картці кута Flange або в діалоговому вікні Corner Join |
+| | розімкнений кінець у легенді неперервності ескізу | open end | легенда неперервності ескізу |
+| | проміжок між зварюваними елементами рами | *weld gap* | рядки Gap у діалоговому вікні Frame Member, `gap` |
+| Allowance | довжина, яку займає згин на розгортці | *bend allowance* | Sheet Metal Rules › Unfold › Bend Allowance |
+| | наскільки ширшим (або вужчим) створюється отвір відносно свого стандартного розміру, щоб надрукована деталь підійшла | allowance (hole) | рядок Allowance у діалоговому вікні Hole, `ui.hole_allowance`, `allowance` у `solid.hole` |
+| Clearance | команда Clearance | clearance check | `inspect.clearance` |
+| | поле мінімальної відстані | clearance | діалогові вікна Interference та правил для пластику; `solid.finger_joint` |
+| | отвір, розмір якого розрахований на проходження болта | clearance (hole) | Hole Tap Type у діалоговому вікні Hole, `ui.hole_clearance` |
+| | простір, який залишає вирізання Combine навколо своїх інструментів | offset (Combine) | Offset у діалоговому вікні Combine, `ui.combine_offset` |
+| | зазор між шипом і пазом з кожного боку | clearance (joint) | рядок Clearance у діалоговому вікні Tab and Slot, `ui.tab_slot.clearance` |
+| | радіальний простір, на який зміщується профіль змодельованої різьби, щоб надруковані деталі підходили | clearance (thread) | рядок Clearance у діалоговому вікні Thread, `ui.thread_clearance` |
+| Finish | завершення режиму або ескізу | finish | зелена позначка режимів Assemble та Annotate, `Finish` |
+| | спосіб обробки поверхні: брашування, порошкове фарбування | surface finish | Design Properties, специфікація, `ui.design_properties.finish` |
+| Fit | підгонка вигляду до моделі | fit (view) | дія вигляду Fit, `ui.fit` |
+| | скільки вільного простору залишає отвір під болт навколо болта | clearance fit | Fit у діалоговому вікні Hole, `ui.clearance_fit` |
+| Flat | плоске дно отвору | flat bottom | підказка в діалоговому вікні Hole |
+| | відгин, що прилягає впритул до листа | flat hem | тип у діалоговому вікні Hem |
+| Tab | плоский матеріал, який додає до панелі Tab у листовому металі | tab (sheet metal) | `sheet.tab`, `cmd.sheet_tab` |
+| | вкладка стрічки або панелі документів | tab (ribbon, document) | вкладки стрічки, вкладки документа |
+| | виступ на краю пластини, що проходить крізь паз | tab (joint) | `solid.tab_slot`, `ui.tab_slot.*` |
+| Round | кругла форма зняття напружень або скруглення кута | round (shape) | форми зняття напружень, упори для пластику, кути лінійчатих поверхонь |
+| | скруглення | *fillet* | `solid.fillet` |
+| Normal | елемент ескізу, який не є допоміжним елементом | normal (line type) | тип лінії на панелі ескізу |
+| | напрямок, перпендикулярний до поверхні | normal (direction) | режим Normal лінійчатої поверхні |
+| | середня якість відображення | normal (quality) | `ui.display_quality_normal` |
+| | компонент із власним рядком у специфікації | normal (bill of materials type) | `bom_type` |
+| Quantity | кількість екземплярів масиву | count | рядки Quantity в діалогових вікнах масивів, `ui.quantity` |
+| | що показує графік руху: значення, швидкість чи прискорення | plotted quantity | рядок Quantity дослідження руху, `motion.plot_quantity` |
+| Reference | ребро, відстань від якого зберігає отвір, циліндр або конус | *reference edge* | `references` у `solid.hole`, `solid.cylinder` та `solid.cone`, `ui.reference_1` |
+| | виміряні значення, з якими звіряється матеріал | reference (material) | `material.editor.reference` |
+| | відстань, для якої задано інтенсивність світла | reference distance (light) | `render.cpu_light_reference` |
 
-Some translations show the clash today: Japanese and Chinese show a hole's flat bottom with the
-word for "unfold" or "plane", Chinese shows "Round" as "fillet", and Chinese and Russian show the
-Normal line type as "normal vector".
+Деякі переклади вже зараз демонструють цей конфлікт: у японській та китайській мовах плоске дно отвору позначено
+словом «розгортка» або «площина», у китайській мові «Round» перекладено як «скруглення», а в китайській та російській мовах
+тип лінії Normal позначено як «вектор нормалі».
 
 ## Weld graphic
 
-A saved record of a weld's manufacturing settings and optional manual symbol.
-It is separate from timeline features and bodies; creating it does not add a
-solid bead or change mass properties.
+Збережений запис технологічних параметрів зварного шва та необов’язкового ручного умовного позначення.
+Він існує окремо від елементів стрічки історії та тіл; його створення не додає
+твердотільного валика шва та не змінює масові характеристики.
 
 ## Mounting plate
 
-A separate, constant-thickness plate attached to a structural member's planar face,
-used as a base plate or bolted end plate. A bolt pattern describes the through holes
-in the plate; creating one does not drill or join the supporting member.
+Окрема пластина постійної товщини, прикріплена до плоскої грані конструкційного елемента,
+яка використовується як опорна пластина або кінцева пластина на болтах. Масив болтів описує наскрізні отвори
+в пластині; її створення не свердлить і не з’єднує опорний елемент.
 
-**rigid** is used for four things:
+**rigid** використовується для чотирьох речей:
 
-- a *rigid joint*, which holds two occurrences together;
-- a *rigid group*, the Rigid Group command, which joins several occurrences with rigid joints;
-- an imported assembly, whose components are held together by rigid joints until Unlock
+- *rigid joint*, яке утримує два екземпляри разом;
+- *rigid group*, команда Rigid Group, яка з’єднує кілька екземплярів за допомогою rigid joints;
+- імпортоване складання, компоненти якого утримуються разом за допомогою rigid joints до виконання Unlock
   Contents;
-- a *rigid occurrence* of a linked subassembly, which has no joints at all and moves as one
-  body because the linked design places its components.
+- *rigid occurrence* зв’язаного підскладання, яке взагалі не має з’єднань і переміщується як одне
+  тіло, оскільки зв’язаний проєкт визначає положення його компонентів.
 
-## Two commands, one label
+<a id="two-commands-one-label"></a>
 
-A label names one command. Today two pairs share one:
+## Дві команди, один підпис
 
-- "Edit Feature": `timeline.redefine` and `timeline.edit`.
-- "Break Link": `component.break_link` (an occurrence's link to another design) and
-  `sketch.break_link` (a projected sketch entity's link to its source).
+Підпис позначає одну команду. Наразі дві пари мають спільний підпис:
 
-Search lists both under the same name, and the label lookup gives both the same translation.
+- «Edit Feature»: `timeline.redefine` та `timeline.edit`.
+- «Break Link»: `component.break_link` (зв’язок екземпляра з іншим проєктом) і
+  `sketch.break_link` (зв’язок спроєктованого елемента ескізу з його джерелом).
 
-## A feature's type
+Search відображає обидві під однією назвою, а пошук за підписом призначає для обох однаковий переклад.
 
-A feature type has one name: its design-file key, such as `sheet_flange`. The label (Flange) is
-its display name. Replies and scripts use the design-file key (`timeline.inspect` reports both
-`type: "sheet_flange"` and `type_name: "EdgeFlangeFeature"`).
+<a id="a-features-type"></a>
 
-## Open questions for the maintainer
+## Тип елемента
 
-- **British or American spelling** in the docs. The labels are settled: `en.json` is American
-  English, and English (UK) (`en-GB.json`, #2501) holds the British spelling. The docs still use
-  both (colour and color, centre and center); ids and keys use American spelling.
+Тип елемента має одну назву: його ключ у файлі проєкту, такий як `sheet_flange`. Підпис (Flange) є
+його відображуваною назвою. Відповіді та скрипти використовують ключ файлу проєкту (`timeline.inspect` повертає і
+`type: "sheet_flange"`, і `type_name: "EdgeFlangeFeature"`).
+
+<a id="open-questions-for-the-maintainer"></a>
+
+## Відкриті питання до супровідника
+
+- **Британський чи американський правопис** у документації. З підписами визначилися: `en.json` містить американську
+  англійську, а English (UK) (`en-GB.json`, #2501) містить британський правопис. У документації все ще вживаються
+  обидва варіанти (colour та color, centre та center); в id та ключах використовується американський правопис.
 
 ## Gusset
 
-A reinforcing plate fitted between two structural support faces. SolidCraft keeps it as a separate fabrication body with its own dimensions and persistent attachments.
+Підсилювальна пластина, встановлена між двома опорними гранями конструкції. SolidCraft зберігає її як окреме виробниче тіло з власними розмірами та постійними прикріпленнями.

@@ -1,261 +1,188 @@
-# Sheet metal
+<a id="sheet-metal"></a>
 
-MODEL → MODIFY offers Convert to Sheet Metal. The SHEET METAL tab is always available (it is highlighted
-and selected when the active body is a sheet), and builds parts from a sheet of constant thickness under a **sheet metal rule**
-(thickness, bend radius, K-factor), set in **Sheet Metal Rules** (`sheet.manage_rules`).
+# Листовий метал
 
-- [**Flange**](../reference/commands.md#command-sheet.flange): a base flange from a sketch profile, a contour flange from an open
-  sketch of lines and circular arcs, or an edge flange from a part edge. A contour flange along an ellipse, a conic or a
-  spline is not supported yet ([#15743](https://github.com/tangency-labs/solidcraft/issues/15743)): the free-form panel it
-  would make has no closed-form flat, so the flange is refused, naming the curve.
-- **Tab** (`sheet.tab`) adds a flat piece of material to a sheet from a closed sketch on one of
-  its flat faces.
-- [**Hem**](../reference/commands.md#command-sheet.hem) returns a sheet edge back toward the sheet; no new sketch is required.
-- **Fold** (`sheet.fold`) bends the sheet along a sketch line, by any angle up to 180°. At 180° the side
-  that moves lies back over the side that stays, parallel to it, twice the bend radius away. A
-  fold of 180° has no mould line, so its `position` is centerline, start or end.
-- **Jog** (`sheet.jog`) steps a flat panel across a line: it bends, runs straight for a short wall
-  and bends back, in one feature.
-- **Unfold / Refold** (`sheet.unfold`, `sheet.refold`) for working on the flat part.
-- **Convert** (`sheet.convert`) turns surfaces into sheet metal: the faces of a solid or of a
-  surface body. Every face becomes a panel, however thin the body (a thin plate's six faces are
-  six panels, parted by rips), with no face fixed; sharp edges are cut open but the ones picked
-  as bends. The sheet is the rule's, as your tooling makes it: the rule's thickness, its bends at
-  the rule's radius and its corners with the rule's reliefs, whatever a vendor's file has. A
-  cylinder modeled between two flat faces is a bend, at the rule's radius, while its inside
-  radius is short of 10^0.7 (about 5) of the rule's thicknesses, and a roll from there; other
-  cylinders and cones are rolls. A roll keeps its own radius. The line between the two is where
-  DIN 6935's correction of the neutral fiber, 0.65 + 0.5·lg(R/T), reaches 1. A bend is
-  developed with the rule's K-factor, your press brake's; a roll is formed, and is developed
-  with its neutral fiber at mid-thickness (K 0.5), where DIN 6935 puts it from that ratio on.
-  A roll's flat pattern has its lines where it
-  starts and ends and halfway between, and the DXF draws them on a `ROLL` layer. The sheet is
-  every face of the body but the ones skipped (`skip`), or the faces picked (`face`, `faces`) and
-  every face a bend joins to them. A surface body has no thickness of its own: its faces are the
-  sheet's surface, with the rule's thickness on the side `direction` says. Panels whose material
-  would overlap (a thin block's two sides, each the rule's thickness in) are refused, naming them.
-  A free-form (B-spline) face is not supported yet
-  ([#15743](https://github.com/tangency-labs/solidcraft/issues/15743)): its flat has no closed
-  form, so it is refused, naming where it is. Skip it to leave it out.
-- **Recognize Sheet Metal** (`sheet.recognize`) takes a body that is sheet metal already (a
-  shelled part, a plate, a part from another system, of one even thickness) as one sheet, read
-  from one of its sides (see **Recognize Sheet Metal** below).
-- **Create Flat Pattern** (`sheet.flat_pattern`) shows the flat part with its bend lines and a
-  bend table, and exports it as DXF or a bend-table CSV through the save picker.
+MODEL → MODIFY містить Convert to Sheet Metal. Вкладка SHEET METAL доступна завжди (вона підсвічується
+та вибирається, коли активне тіло є листовим), і створює деталі з листа сталої товщини за **правилом листового металу**
+(товщина, радіус згину, K-фактор), заданим у **Sheet Metal Rules** (`sheet.manage_rules`).
 
-A **jog** makes two bends of opposite turn along one line, so the far side ends up parallel to
-where it was, `offset` away. `measure` says what the offset is between: `outside` (outer face to
-outer face, the default), `inside` (inner face to inner face) or `faces` (a face to the same
-face). `angle` (default 90 deg) turns both bends, `position` puts the line at the `start`,
-`middle` or `end` of the whole jog, from the line toward the side that moves, and `flip` steps
-the other way. Which side stays is decided once, as the jog is made, the way a fold decides it
-(`stays`: `left` or `right` of the line as drawn, or `fixed`, a point on the sheet on that
-side, else the side with more of the sheet joined to it), and kept: only the side is stored, not
-the point. A `fixed` point off the sheet is refused. The two bends are cut out of the sheet like a fold, so the flat pattern keeps its
-size and the bend table lists one bend up and one down. An offset too small for the two bends is
-refused with the smallest that fits.
+- [**Flange**](../reference/commands.md#command-sheet.flange): базовий фланець з профілю ескізу, контурний фланець з відкритого
+  ескізу з ліній і кругових дуг або фланець від ребра деталі. Контурний фланець уздовж еліпса, коніки або
+  сплайна поки не підтримується ([#15743](https://github.com/tangency-labs/solidcraft/issues/15743)): панель довільної форми, яку він
+  створив би, не має замкненої аналітичної розгортки, тому фланець відхиляється із зазначенням кривої.
+- **Tab** (`sheet.tab`) додає плаский шматок матеріалу до листа із замкненого ескізу на одній з
+  його плоских граней.
+- [**Hem**](../reference/commands.md#command-sheet.hem) загинає ребро листа назад у напрямку до листа; новий ескіз не потрібен.
+- **Fold** (`sheet.fold`) згинає лист уздовж лінії ескізу на будь-який кут до 180°. При 180° сторона,
+  що рухається, лягає назад над стороною, що лишається, паралельно до неї, на відстані подвійного радіуса згину. Згин
+  180° не має лінії формування, тому його `position` — centerline, start або end.
+- **Jog** (`sheet.jog`) зміщує плоску панель через лінію: згинає, проходить прямо як коротка стінка
+  і згинає назад, в одному елементі.
+- **Unfold / Refold** (`sheet.unfold`, `sheet.refold`) для роботи з пласкою деталлю.
+- **Convert** (`sheet.convert`) перетворює поверхні на листовий метал: грані твердого тіла або
+  поверхневого тіла. Кожна грань стає панеллю, хоч би яким тонким було тіло (шість граней тонкої пластини — це
+  шість панелей, розділених розривами), без зафіксованої грані; гострі ребра розрізаються, крім тих, що вибрані
+  як згини. Лист відповідає правилу, як його виготовляє ваша оснастка: товщина правила, його згини з
+  радіусом правила та його кути з розвантаженнями правила, незалежно від того, що містить файл постачальника.
+  Циліндр, змодельований між двома плоскими гранями, є згином з радіусом правила, якщо його внутрішній
+  радіус менший за 10^0.7 (приблизно 5) товщин правила, а далі — вальцювання; інші
+  циліндри та конуси є вальцюваннями. Вальцювання зберігає власний радіус. Межа між ними там, де
+  поправка DIN 6935 для нейтрального волокна, 0.65 + 0.5·lg(R/T), досягає 1. Згин
+  розгортається з K-фактором правила, тобто вашого листозгинального преса; вальцювання формується і розгортається
+  з нейтральним волокном посередині товщини (K 0.5), куди DIN 6935 поміщає його від цього співвідношення й далі.
+  Розгортка вальцювання має лінії там, де воно
+  починається й закінчується, а також посередині між ними, і DXF креслить їх на шарі `ROLL`. Лист — це
+  кожна грань тіла, крім пропущених (`skip`), або вибрані грані (`face`, `faces`) і
+  кожна грань, яку згин приєднує до них. Поверхневе тіло не має власної товщини: його грані є
+  поверхнею листа, а товщина правила додається з боку, який задає `direction`. Панелі, матеріал яких
+  перекривався б (дві сторони тонкого блока, кожна на товщину правила всередину), відхиляються із зазначенням їхніх назв.
+  Грань довільної форми (B-сплайн) поки не підтримується
+  ([#15743](https://github.com/tangency-labs/solidcraft/issues/15743)): її розгортка не має замкненої
+  форми, тому вона відхиляється із зазначенням місця. Пропустіть її, щоб не включати.
+- **Recognize Sheet Metal** (`sheet.recognize`) бере тіло, яке вже є листовим металом (деталь з
+  оболонкою, пластина, деталь з іншої системи, однакової рівномірної товщини), як один лист, зчитаний
+  з одного з його боків (див. **Recognize Sheet Metal** нижче).
+- **Create Flat Pattern** (`sheet.flat_pattern`) показує пласку деталь з її лініями згину та
+  таблицею згинів і експортує її як DXF або CSV таблиці згинів через засіб вибору збереження.
+
+**Jog** створює два згини протилежного напрямку вздовж однієї лінії, тож дальня сторона стає паралельною до
+початкового положення, на відстані `offset`. `measure` визначає, між чим вимірюється зміщення: `outside` (від зовнішньої грані до
+зовнішньої грані, типово), `inside` (від внутрішньої грані до внутрішньої грані) або `faces` (від грані до тієї самої
+грані). `angle` (типово 90 deg) повертає обидва згини, `position` ставить лінію на `start`,
+`middle` або `end` усього jog, від лінії до сторони, що рухається, а `flip` зміщує
+в інший бік. Яка сторона лишається, визначається один раз під час створення jog, так само, як це вирішує fold
+(`stays`: `left` або `right` від лінії, як її накреслено, або `fixed`, точка на листі з того
+боку; інакше сторона, до якої приєднано більшу частину листа), і зберігається: зберігається лише сторона, а не
+точка. Точка `fixed` поза листом відхиляється. Два згини вирізаються з листа як fold, тому розгортка зберігає свій
+розмір, а таблиця згинів показує один згин угору й один униз. Зміщення, замале для двох згинів,
+відхиляється із зазначенням найменшого, що підходить.
 
 ```json
 {"command": "sheet.jog", "params": {"points": [[50, 0, 2], [50, 60, 2]], "fixed": [100, 30, 2], "offset": "20 mm", "measure": "outside"}}
 ```
 
-Bends follow the rule's K-factor, so flat lengths match what a press brake will make. Tests
-check flat lengths against hand-computed bend allowances.
+Згини дотримуються K-фактора правила, тож довжини розгортки відповідають тому, що зробить листозгинальний прес. Тести
+перевіряють довжини розгортки за вручну обчисленими припусками на згин.
 
-### Unfolding from a press brake chart
+<a id="unfolding-from-a-press-brake-chart"></a>
 
-Many shops have a chart that gives the bend deduction or the bend allowance for each thickness
-and bend radius, not a K-factor. A rule can take that value instead: in Sheet Metal Rules, set
-**Unfold** to **Bend Deduction** or **Bend Allowance**, and type the chart's value for a 90° bend
-in the row that replaces K Factor. With a command, `unfold_method` is `k_factor` (the default),
-`deduction` or `allowance`, and `unfold_value` is the 90° value, a length or an expression:
+### Розгортання за таблицею листозгинального преса
+
+Багато майстерень мають таблицю, що задає зменшення на згин або припуск на згин для кожної товщини
+і радіуса згину, а не K-фактор. Правило може приймати це значення натомість: у Sheet Metal Rules встановіть
+**Unfold** на **Bend Deduction** або **Bend Allowance** і введіть значення з таблиці для згину 90°
+у рядку, який замінює K Factor. У команді `unfold_method` — це `k_factor` (типово),
+`deduction` або `allowance`, а `unfold_value` — значення для 90°, довжина або вираз:
 
 ```json
 {"command":"sheet.manage_rules","params":{"name":"Steel 2 mm","thickness":"2 mm",
  "bend_radius":"2 mm","unfold_method":"deduction","unfold_value":"3.5 mm"}}
 ```
 
-The rule works the K-factor out from the 90° value, and every bend of the rule unfolds from that
-K-factor, at any angle. At 90°, the bend allowance is BA = π/2 · (R + K·T), and the bend
-deduction is BD = 2·(R + T) − BA, for bend radius R and thickness T. So K = (2·BA/π − R)/T. The
-example above gives BA = 8 − 3.5 = 4.5 mm and K = 0.4324. `sheet.rules` lists the K-factor each
-rule works out to. A value that would make K less than 0 or more than 1 is refused, and the
-message gives the range the value must be in for that thickness and radius. The chart's value
-is for one thickness and radius, so make one rule for each line of the chart you use.
+Правило обчислює K-фактор із значення для 90°, і кожен згин цього правила розгортається за цим
+K-фактором під будь-яким кутом. При 90° припуск на згин BA = π/2 · (R + K·T), а
+зменшення на згин BD = 2·(R + T) − BA, для радіуса згину R і товщини T. Тож K = (2·BA/π − R)/T.
+Наведений вище приклад дає BA = 8 − 3.5 = 4.5 mm і K = 0.4324. `sheet.rules` показує K-фактор, до якого
+обчислюється кожне правило. Значення, яке дало б K менше 0 або більше 1, відхиляється, а
+повідомлення вказує діапазон, у якому має бути значення для цієї товщини та радіуса. Значення з таблиці
+призначене для однієї товщини й радіуса, тому створіть окреме правило для кожного рядка таблиці, який ви використовуєте.
 
-Changing **Unfold** in the dialog keeps the part as it is. Going to Bend Deduction or Bend
-Allowance fills the 90° row with the value the rule's K-factor gives, for you to type the chart's
-value over. Going between the two converts the value. Going back to K Factor puts the K-factor
-the 90° value works out to in the K Factor row.
+Зміна **Unfold** у діалоговому вікні зберігає деталь як є. Перехід до Bend Deduction або Bend
+Allowance заповнює рядок 90° значенням, яке дає K-фактор правила, щоб ви ввели поверх нього значення з таблиці.
+Перехід між ними конвертує значення. Повернення до K Factor ставить K-фактор,
+який виходить із значення 90°, у рядок K Factor.
 
-### A bend with its own K-factor
+<a id="a-bend-with-its-own-k-factor"></a>
 
-A part's bends are not always made alike: a door flange bent at 45° with another tool, or a part
-converted from a system that applied a bend deduction at each angle. An edge flange can give its
-bends a K-factor of their own, in place of the rule's. From a script or the assistant:
+### Згин із власним K-фактором
+
+Згини деталі не завжди виконуються однаково: фланець дверцят, зігнутий на 45° іншим інструментом, або деталь,
+перетворена із системи, яка застосовувала зменшення на згин для кожного кута. Фланець від ребра може задати своїм
+згинам власний K-фактор замість K-фактора правила. Зі скрипта або асистента:
 
 ```json
 {"command":"sheet.flange","params":{"type":"edge","edges":[[50,0,2]],"height":"20 mm",
  "angle":"30 deg","bend_allowance":"2.5 mm"}}
 ```
 
-`k_factor` takes a K-factor from 0 to 1. `bend_allowance` takes the flat length of the bend at
-its own angle θ, and the bend unfolds by K = (BA/θ − R)/T, θ in radians: here
-(2.5 / 0.5236 − 2) / 2 = 1.387 for a 2 mm sheet with a 2 mm radius. A measured allowance may give
-a K-factor outside 0 to 1, and it is taken as measured. Give one or the other. The folded part
-does not change, only the flat. The bend table lists each bend's allowance and, in the CSV, the
-K-factor each bend unfolds by; the other bends of the part keep the rule's. The Flange dialog has
-no row for these two values yet: it keeps the ones a flange has when you edit it, and both are
-listed under the feature in Parameters.
+`k_factor` приймає K-фактор від 0 до 1. `bend_allowance` приймає довжину розгортки згину під
+його власним кутом θ, і згин розгортається за K = (BA/θ − R)/T, θ у радіанах: тут
+(2.5 / 0.5236 − 2) / 2 = 1.387 для листа 2 mm з радіусом 2 mm. Виміряний припуск може дати
+K-фактор поза діапазоном від 0 до 1, і він береться як виміряний. Задайте одне або інше. Зігнута деталь
+не змінюється, лише розгортка. Таблиця згинів показує припуск кожного згину, а в CSV — K-фактор,
+за яким розгортається кожен згин; інші згини деталі зберігають K-фактор правила. У Flange dialog
+поки немає рядка для цих двох значень: він зберігає ті, які має фланець під час редагування, і обидва
+показані під елементом у Parameters.
 
-Picking a material and gauge from the standard library gives the rule a new thickness, so the
-rule goes back to **K Factor**, with the pick's K-factor. Set **Unfold** again and type the
-chart's value for the new thickness. A rule pack holds K-factors only: a rule that unfolds from
-a 90° value is exported with the K-factor it works out to, so the pack gives the same flat
-pattern. A rule whose thickness, radius or 90° value is a design's parameter has no K-factor
-outside that design: the export leaves it out and names it.
+Вибір матеріалу та калібру зі стандартної бібліотеки дає правилу нову товщину, тому
+правило повертається до **K Factor** з K-фактором вибраного варіанта. Знову задайте **Unfold** і введіть
+значення з таблиці для нової товщини. Пакет правил містить лише K-фактори: правило, що розгортається з
+значення 90°, експортується з K-фактором, до якого воно обчислюється, тож пакет дає ту саму
+розгортку. Правило, товщина, радіус або значення 90° якого є параметром проєкту, не має K-фактора
+поза цим проєктом: експорт пропускає його й називає.
 
-## Step by step
+<a id="step-by-step"></a>
 
-A tray: a plate with a flange up each long side, and its flat pattern.
+## Покроково
 
-**1. Base flange.** Sketch an 80 × 50 mm rectangle on the Top plane and finish the sketch. On the
-**SHEET METAL** tab, click **Flange**, then the profile, then **OK**: a plate at the rule's
-thickness.
+Лоток: пластина з фланцем угору вздовж кожного довгого боку та його розгортка.
 
-<video src="../media/sheet-metal/base.mp4" autoplay loop muted playsinline controls width="100%" aria-label="A base flange from a sketched rectangle: Flange, click the profile, OK"></video>
+**1. Базовий фланець.** Накресліть ескіз прямокутника 80 × 50 mm на площині Top і завершіть ескіз. На
+вкладці **SHEET METAL** клацніть **Flange**, потім профіль, потім **OK**: пластина з товщиною за правилом.
 
-**2. Edge flanges.** Click **Flange** again, then the plate's two long top edges. Type the height
-(20) and press Enter. Each flange bends up at the rule's radius.
+<video src="../media/sheet-metal/base.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Базовий фланець із прямокутника в ескізі: Flange, клацніть профіль, OK"></video>
 
-<video src="../media/sheet-metal/flange.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Edge flanges 20 mm high from the plate's two long top edges"></video>
+**2. Крайові фланці.** Знову клацніть **Flange**, потім два довгі верхні ребра пластини. Введіть висоту
+(20) і натисніть Enter. Кожен фланець згинається вгору з радіусом за правилом.
 
-**3. Flat pattern.** **Flat Pattern** shows the part laid flat, with a dashed line for each bend,
-its flat size and a table of bends to export as DXF or CSV.
+<video src="../media/sheet-metal/flange.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Крайові фланці заввишки 20 mm від двох довгих верхніх ребер пластини"></video>
 
-<video src="../media/sheet-metal/flat.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Create Flat Pattern: the tray laid flat with its two bend lines, flat size and bend table"></video>
+**3. Розгортка.** **Flat Pattern** показує деталь у розкладеному вигляді, з пунктирною лінією для кожного згину,
+її розмір у розгортці та таблицю згинів для експорту як DXF або CSV.
 
-## Rules and tools
+<video src="../media/sheet-metal/flat.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Create Flat Pattern: лоток у розкладеному вигляді з двома лініями згину, розміром у розгортці та таблицею згинів"></video>
 
-**Standard library**, at the top of Sheet Metal Rules, has the stock thicknesses of common
-materials: mild steel and stainless 304 (their sheet gauge charts), aluminium 5052-H32 and
-6061-T6, copper and brass (Brown & Sharpe), each also in the metric thicknesses 0.5 to 6 mm
-(ISO 497's R″10 preferred numbers). Pick a **Material**, choose **Sizes** (gauges or metric; a
-millimetre design shows metric first), then a **Thickness**, and the manager shows a rule of that
-name with that thickness; **OK** adds it to the design. The gauge is
-only a label that names its chart: the rule keeps the thickness. Picking another material clears
-the thickness pick and never changes the thickness by itself.
+<a id="rules-and-tools"></a>
 
-The bend radius stays the rule's own, since it comes from your tooling. Where the material has a
-published minimum inside radius (5052-H32 and 6061-T6), the manager says when the radius is
-under it. The K-factor is estimated from the **Bend method** (air bending, bottoming or coining)
-at the rule's R/T, from the generic K-factor chart, and the manager says it is an estimate: a
-value your shop measured from test bends is better. A rule's **Material** is a label saved with
-it, and can be typed for any rule.
+## Правила та інструменти
 
-**Import pack…** reads a JSON or CSV file of rules, from you or your shop, into your personal
-rules, and **Export pack…** writes them as one. The format is in
-`docs/formats/sheet-rule-packs.md`. Over MCP, `sheet.rule_library` lists the library and
-`sheet.manage_rules {"name": "AL", "material": "Aluminium 5052-H32", "gauge": "14"}` makes a rule of
-one gauge (`"gauge": "1.5 mm"` a metric thickness; with `bend_method` for the K-factor estimate; its reply's `notes` say what was
-estimated).
+**Standard library** у верхній частині Sheet Metal Rules містить стандартні товщини поширених матеріалів: м’якої сталі та нержавіючої сталі 304 (їхні таблиці калібрів листового металу), алюмінію 5052-H32 та 6061-T6, міді та латуні (Brown & Sharpe), кожен з яких також доступний у метричних товщинах від 0.5 до 6 mm (переважні числа R″10 за ISO 497). Виберіть **Material**, виберіть **Sizes** (калібри або метричні; у проєкті з міліметрами спочатку відображаються метричні), потім **Thickness**, і менеджер покаже правило з цією назвою та товщиною; **OK** додає його до проєкту. Калібр — це лише мітка, яка називає його таблицю: правило зберігає товщину. Вибір іншого матеріалу очищає вибір товщини і ніколи не змінює товщину самостійно.
 
-A rule is saved in its design, and a new design starts with only the default steel rule. To use
-the same rules in every design, keep them as **personal rules**, saved in your profile: open
-**Personal rules** at the top of Sheet Metal Rules.
+Радіус згину залишається власним для правила, оскільки він залежить від вашого оснащення. Якщо матеріал має опублікований мінімальний внутрішній радіус (5052-H32 та 6061-T6), менеджер повідомляє, коли радіус менший за нього. K-фактор оцінюється на основі **Bend method** (повітряне згинання, згинання в матриці або карбування) при відношенні R/T правила, із загальної таблиці K-факторів, і менеджер повідомляє, що це оцінка: значення, виміряне у вашій майстерні на тестових згинах, є кращим. **Material** правила — це мітка, збережена разом із ним, і її можна ввести для будь-якого правила.
 
-- **Save new** keeps the rule the manager shows under a name: its thickness, K factor (or its
-  unfold choice and 90° value), bend radius, reliefs, gaps, corner relief shape and angle
-  display. A bare number is saved with the design's unit, so the rule makes the same sheet in a
-  millimetre or an inch design. `Thickness` and other expressions are kept as typed, and are
-  worked out in the design the rule is used in.
-- Picking a personal rule fills the manager with it: the design's own rule of that name, or else
-  a new rule. **OK** adds it to the design (or updates that rule); picking alone changes nothing.
-- The save icon beside the box saves the manager's values over the picked personal rule.
-  **Rename** and **Delete** change the personal rule only, never the rules already in designs.
+**Import pack…** зчитує файл правил у форматі JSON або CSV від вас або вашої майстерні до ваших особистих правил, а **Export pack…** записує їх як один файл. Формат описано в `docs/formats/sheet-rule-packs.md`. Через MCP `sheet.rule_library` виводить список бібліотеки, а `sheet.manage_rules {"name": "AL", "material": "Aluminium 5052-H32", "gauge": "14"}` створює правило одного калібру (`"gauge": "1.5 mm"` для метричної товщини; з `bend_method` для оцінки K-фактора; у `notes` його відповіді вказано, що саме було оцінено).
 
-A design keeps its own copy of each rule it uses, so it builds the same on a computer without
-your personal rules. The profile keeps up to 64 of them.
+Правило зберігається у своєму проєкті, а новий проєкт починається лише з правила для сталі за замовчуванням. Щоб використовувати одні й ті самі правила в кожному проєкті, зберігайте їх як **personal rules**, збережені у вашому профілі: відкрийте **Personal rules** у верхній частині Sheet Metal Rules.
 
-A copy of a sheet metal body is sheet metal too. **Mirror** (`solid.mirror` with `bodies`)
-makes the opposite hand: its own flat pattern, DXF and bend table, the mirror image of the
-original's flat, with the same thickness side, bends and flat lengths, and holes where the
-mirror puts them. A copy from **Move** (`copy: true`) or a body pattern keeps the original's
-flat pattern. Every copy takes further sheet metal features of its own. Mirroring with
-`combine` joins the two halves into one solid, which has no single sheet model yet; mirroring
-or patterning flange features themselves is not supported yet.
+- **Save new** зберігає правило, яке показує менеджер, під певним іменем: його товщину, K-фактор (або його вибір розгортання та значення для 90°), радіус згину, рельєфи, зазори, форму кутового рельєфу та відображення кута. Голе число зберігається з одиницями вимірювання проєкту, тому правило створює однаковий лист у міліметровому або дюймовому проєкті. `Thickness` та інші вирази зберігаються так, як вони були введені, і обчислюються в проєкті, у якому використовується правило.
+- Вибір особистого правила заповнює ним менеджера: власним правилом проєкту з цією назвою або ж новим правилом. **OK** додає його до проєкту (або оновлює це правило); сам по собі вибір нічого не змінює.
+- Піктограма збереження поруч із полем зберігає значення менеджера поверх вибраного особистого правила. **Rename** та **Delete** змінюють лише особисте правило і ніколи не впливають на правила, які вже є в проєктах.
 
-An edge flange's `height` runs along the flange to its far edge. Where it is measured from is
-the feature's `height_from` (Height From in the Flange dialog): `outer` (the default, Outer
-Sharp) starts at the outer virtual sharp, where the lines of the base's and the flange's outer
-faces meet, so (R + T)·tan(θ/2) of it is bend before the flat leg starts (θ the bend angle, R
-the inner radius, T the thickness); `inner` (Inner Sharp) starts at the inner virtual sharp,
-R·tan(θ/2) before the leg; `tangent` is for bends past 90°, where the outer sharp runs far
-out: it starts at the line square to the flange that touches the outside of the bend, R + T
-before the leg. Up to 90° `tangent` is the outer sharp (at 90° the two are the same line, the
-base's outer face, so the leg does not jump as the angle passes 90°). A height shorter than
-what lies before the leg is refused with the smallest one that fits. With a 2 mm sheet and a
-2 mm radius, a 90° flange 20 high has a leg of 16 from the outer sharp or the tangent and 18
-from the inner sharp; at 120° it has a leg of 13.07 from the outer sharp, 16.54 from the inner
-sharp and 16 from the tangent.
+Проєкт зберігає власну копію кожного правила, яке він використовує, тому він будується так само на комп’ютері без ваших особистих правил. Профіль зберігає до 64 з них.
+
+Копія тіла з листового металу також є листовим металом. **Mirror** (`solid.mirror` з `bodies`) створює протилежну деталь: її власну розгортку, DXF та таблицю згинів, дзеркальне відображення розгортки оригіналу, з тим самим боком товщини, згинами та довжинами плоских частин, а також отворами там, де їх розміщує дзеркальне відображення. Копія від **Move** (`copy: true`) або масиву тіл зберігає розгортку оригіналу. Кожна копія приймає власні подальші елементи листового металу. Дзеркальне відображення з `combine` з’єднує дві половини в одне тверде тіло, яке ще не має єдиної моделі листа; дзеркальне відображення або створення масиву самих елементів фланців поки що не підтримується.
+
+`height` фланця ребра проходить вздовж фланця до його дальнього ребра. Те, звідки вона вимірюється, визначається параметром `height_from` елемента (Height From у діалоговому вікні Flange): `outer` (за замовчуванням, Outer Sharp) починається від зовнішньої віртуальної гострої точки, де перетинаються лінії зовнішніх граней основи та фланця, тому (R + T)·tan(θ/2) від неї є згином до початку плоскої полиці (де θ — кут згину, R — внутрішній радіус, T — товщина); `inner` (Inner Sharp) починається від внутрішньої віртуальної гострої точки, за R·tan(θ/2) до полиці; `tangent` призначений для згинів понад 90°, де зовнішня гостра точка виходить далеко назовні: він починається від лінії, перпендикулярної до фланця, яка торкається зовнішньої сторони згину, за R + T до полиці. До 90° `tangent` збігається із зовнішньою гострою точкою (при 90° вони є однією лінією, зовнішньою гранню основи, тому полиця не стрибає, коли кут переходить через 90°). Висота, менша за ту, що лежить перед полицею, відхиляється з найменшою, яка підходить. З листом 2 mm і радіусом 2 mm, фланець під кутом 90° і висотою 20 має полицю 16 від зовнішньої гострої точки або дотичної та 18 від внутрішньої гострої точки; при 120° він має полицю 13.07 від зовнішньої гострої точки, 16.54 від внутрішньої гострої точки та 16 від дотичної.
 
 ```json
 {"command":"sheet.flange","params":{"edges":[[50,0,2]],"height":20,"height_from":"inner"}}
 ```
 
-Where an edge flange's bend starts is its `position` (Bend Position in the Flange dialog): how
-far inside the picked edge the base is cut back. `inside` (the default) puts the outer virtual
-sharp on the edge, (R + T)·tan(θ/2) inside it, so at 90° the flange's outer face is flush with
-the edge's face; `outside` (`sheet.flange` also takes `bend_outside` and saves it as `outside`) starts the bend at the edge, which
-leaves the base whole and the bend wholly outside; `middle` cuts back half of `inside`;
-`material_outside` puts the inner virtual sharp on the edge, R·tan(θ/2) inside it, so at 90°
-the flange's inner face is flush with the edge's face and its material is outside; `tangent`
-is for bends past 90°: it cuts back R + T, so the outside of the bend is tangent to the edge's
-face, touching it a quarter turn into the bend with nothing of the bend past it. At 90° that
-is `inside`. Below 90° the outside of the bend never turns parallel to the edge's face, so
-`tangent` cuts back (R + T)·sin θ instead: the bend's end is on the edge's face and the leg
-leans on out past it.
+Те, де починається згин фланця ребра, визначається його `position` (Bend Position у діалоговому вікні Flange): наскільки всередину від вибраного ребра підрізається основа. `inside` (за замовчуванням) розміщує зовнішню віртуальну гостру точку на ребрі, на (R + T)·tan(θ/2) всередині нього, тому при 90° зовнішня грань фланця розташована врівень із гранню ребра; `outside` (`sheet.flange` також приймає `bend_outside` і зберігає його як `outside`) починає згин на ребрі, що залишає основу цілою, а згин повністю зовні; `middle` підрізає половину від `inside`; `material_outside` розміщує внутрішню віртуальну гостру точку на ребрі, на R·tan(θ/2) всередині нього, тому при 90° внутрішня грань фланця розташована врівень із гранню ребра, а його матеріал знаходиться зовні; `tangent` призначений для згинів понад 90°: він підрізає R + T, тому зовнішня сторона згину є дотичною до грані ребра, торкаючись її на чверть оберту в згині, і жодна частина згину не виходить за неї. При 90° це відповідає `inside`. Нижче 90° зовнішня сторона згину ніколи не стає паралельною до грані ребра, тому `tangent` натомість підрізає (R + T)·sin θ: кінець згину знаходиться на грані ребра, а полиця нахиляється назовні за неї.
 
 ```json
 {"command":"sheet.flange","params":{"edges":[[50,0,2]],"height":20,"angle":"120 deg","position":"tangent"}}
 ```
 
-An edge flange's `offset` (Bend Offset under Advanced in the Flange dialog) moves its bend that
-much further out than its position starts it, and the base grows by the strip between: with
-`outside` and an offset of 3 mm the bend starts 3 mm past the edge, the base is 3 mm longer and
-so is the flat. A negative offset moves the bend in. The offset is a length expression, so a
-parameter can drive it, and the further bends of `then` take the first one's offset.
+`offset` фланця ребра (Bend Offset у розділі Advanced у діалоговому вікні Flange) зміщує його згин настільки далі назовні від місця, де його починає позиція, і основа збільшується на смугу між ними: з `outside` і зміщенням 3 mm згин починається на 3 mm за ребром, основа стає на 3 mm довшою, як і розгортка. Від’ємне зміщення переміщує згин всередину. Зміщення є виразом довжини, тому ним може керувати параметр, а подальші згини `then` приймають зміщення першого.
 
 ```json
 {"command":"sheet.flange","params":{"edges":[[50,0,2]],"height":20,"position":"outside","offset":"3 mm"}}
 ```
 
-An edge flange takes its setback off its own edge only. Where that edge ends at an inside
-corner of the base (the base runs on past it, like the leg of an L), the rest of the base
-stays, and the rule's **bend relief** (`relief_width` and `relief_depth`; Relief Width and
-Relief Depth in Sheet Metal Rules) is cut into it beside the bend's end: a slot the relief
-width wide, from the relief depth before the bend line to the relief width past the flange's
-far edge in the flat pattern. Where the corner isn't square the flange's side leans, and the
-slot follows it. The bend and the flange are then free of the base, folded and
-flat. Where the base runs on past the bend's end by less than the relief width, no slot is
-cut: the base is cut back to the bend's tangent line there instead, so that none of it lies
-against the bend's end. A relief that can't be
-cut (a width under 0.01 mm, or a slot that would cut the base apart) is left out, and the
-flange feature reports a warning saying where.
+Фланець ребра бере свій відступ лише від власного ребра. Там, де це ребро закінчується у внутрішньому куті основи (основа продовжується за нього, як ніжка літери L), решта основи залишається, і **bend relief** правила (`relief_width` та `relief_depth`; Relief Width та Relief Depth у Sheet Metal Rules) вирізається в ній поруч із кінцем згину: паз шириною в relief width, від глибини рельєфу перед лінією згину до ширини рельєфу за дальнім ребром фланця в розгортці. Там, де кут не прямий, сторона фланця нахиляється, і паз слідує за нею. Тоді згин і фланець стають вільними від основи, як у складеному, так і в плоскому стані. Там, де основа продовжується за кінець згину на відстань, меншу за ширину рельєфу, паз не вирізається: натомість основа підрізається до лінії дотичної згину в цьому місці, щоб жодна її частина не прилягала до кінця згину. Рельєф, який неможливо вирізати (ширина менше 0.01 mm або паз, який розрізав би основу на частини), пропускається, і елемент фланця видає попередження із зазначенням місця.
 
-An edge flange can also stand short of its edge's ends, or run past them. `start_setback` and
-`end_setback` (Start Set-back and End Set-back under Advanced in the Flange dialog) stop the
-flange, its bend with it, that far short of each end of its edge. The base keeps its edge
-beyond, and the bend relief above is cut beside each end that stops short where the base runs on
-past it. `start_extension` and `end_extension` carry the flange's flat on past its bend's ends,
-from the bend's tangent line out, and the bend stays as long as its edge: a wall extended by
-R + T reaches past a neighbouring wall's outside. The start is the end you reach first walking
-along the edge with the sheet on your left, seen from the sheet's top face. All four are length
-expressions and apply at each end of an edge that no other edge of the feature meets: where two
-of its edges meet, the corner closes as it would without them, so a set-back on a U of three
-edges stops its two free ends short and leaves its corners alone. They never apply at the
-junctions between an edge's segments, and are left off the further bends of `then`. They are
-zero or more.
+Фланець ребра також може не доходити до кінців свого ребра або виходити за них. `start_setback` та `end_setback` (Start Set-back та End Set-back у розділі Advanced у діалоговому вікні Flange) зупиняють фланець і його згин на такій відстані до кожного кінця його ребра. Основа зберігає своє ребро далі, і вищезгаданий рельєф згину вирізається поруч із кожним кінцем, який зупиняється раніше там, де основа продовжується за нього. `start_extension` та `end_extension` продовжують плоску частину фланця за кінці його згину, від лінії дотичної згину назовні, а згин залишається такої ж довжини, як і його ребро: стінка, подовжена на R + T, виходить за межі зовнішньої сторони сусідньої стінки. Початок — це кінець, якого ви досягаєте першим, ідучи вздовж ребра так, щоб лист був ліворуч, якщо дивитися з верхньої грані листа. Усі чотири є виразами довжини і застосовуються на кожному кінці ребра, з яким не зустрічається жодне інше ребро елемента: там, де зустрічаються два його ребра, кут закривається так само, як і без них, тому відступ на U-подібному профілі з трьох ребер зупиняє два його вільні кінці раніше і не чіпає його кути. Вони ніколи не застосовуються на стиках між сегментами ребра і не враховуються для подальших згинів `then`. Вони дорівнюють нулю або більше.
 
 ```json
 {"command":"sheet.flange","params":{"edges":[[50,0,2]],"height":20,"position":"outside",
@@ -264,92 +191,90 @@ zero or more.
  "start_extension":"4 mm","end_extension":"4 mm"}}
 ```
 
-A flange, a path flange or a hem can be long or steep enough to come down through another wall
-of the sheet once it is folded. It is built as asked, and the feature's warning says where the
-two meet: make it shorter, turn it away, or cut the wall back there.
+Фланець, фланець за траєкторією або підгин може бути достатньо довгим або крутим, щоб пройти крізь іншу стінку листа після його складання. Він будується так, як задано, і попередження елемента вказує, де вони зустрічаються: зробіть його коротшим, відверніть його або підріжте стінку в цьому місці.
 
-Where a cut-out has taken part of an edge away (a corner cut off the plate, a notch in the
-middle of an edge), an edge flange picked on that edge runs along the stretch the cut-outs
-leave nearest the pick, and takes its setback off that stretch only. The base on the other
-side of a notch keeps its edge, and a pick there, in the same feature or a later one, makes
-a flange of its own. Where the base is still left beside the bend's end at such a cut-out, it
-gets the bend relief as above. An edge that cut-outs have taken whole is refused.
+Там, де виріз забрав частину ребра (кут, зрізаний з пластини, виїмка посередині
+ребра), фланець ребра, вибраний на цьому ребрі, проходить уздовж ділянки, яку вирізи
+залишають найближче до точки вибору, і бере свій відступ лише від цієї ділянки. Основа з іншого
+боку виїмки зберігає своє ребро, і вибір там, у тому самому елементі або в пізнішому, створює
+власний фланець. Там, де біля кінця згину при такому вирізі основа ще залишається, вона
+отримує розвантаження згину, як описано вище. Ребро, яке вирізи забрали повністю, відхиляється.
 
-The setback is cut out of the base's outline as it was drawn: where the bend line crosses an
-arc of the outline (a plate with rounded corners, bent inside or in the middle), the arc stays
-an arc and ends there, in the flat pattern and the DXF. A free-form curve (an ellipse, a
-spline) in an outline that a setback cuts is followed by tangent arcs within 0.001 mm.
+Відступ вирізається з контуру основи так, як його було намальовано: там, де лінія згину перетинає
+дугу контуру (пластина із заокругленими кутами, зі згином усередині або посередині), дуга залишається
+дугою і закінчується там, у розгортці та DXF. Крива довільної форми (еліпс,
+сплайн) у контурі, який перетинає відступ, апроксимується дотичними дугами в межах 0.001 mm.
 
-Where two bends of one edge flange feature meet at a corner of the base, the rule's **corner
-relief shape** (`corner_relief_shape`; Corner Relief Shape in Sheet Metal Rules) says what is
-cut there. `notch`, the default, cuts nothing more: the bends end square at the corner, which
-leaves a step in the flat pattern between each bend's end and its flange's closed end. `tear`
-cuts no relief either, and no step: both bends run to the corner where the two bend lines
-meet, and each bend's end is cut straight, in the flat pattern, from that corner to where its
-flange's closed end starts. Folded, the two bends touch at the corner and open to the rule's
-gap where the flanges start; the bend table lists a torn bend between the middles of its two
-ends. A tear whose cuts would cross in the flat pattern, or that would run one bend into the
-other folded (flanges at very different angles), is left out with a warning and the corner
-keeps its notch. `round`
-and `rectangular` cut a relief the size of the rule's **corner relief** across, centred on the corner where
-the two bend lines meet: out of the base a round with half that size as its radius, or a square
-with half that size as its side, and both bends stop where it begins, cut straight across. The
-flange panels keep their ends. The relief is in the folded part, the flat pattern, the bend
-table (the bends are shorter) and the DXF (a round relief is an arc). At a corner that isn't
-square the round follows the angle of the base and the square becomes a kite, its two cuts
-square to the edges. Changing the shape in a rule changes the parts made with that rule. A
-relief that doesn't fit (under 0.01 mm across, leaving nothing of a bend, or reaching as far
-from its corner as another edge of the base is) is left out, and the flange feature reports a
-warning saying where. The reliefs at all the corners are cut together, so a corner's relief
-does not depend on the order the corners are cut in; two of them that would overlap are both
-left out, each with a warning saying which the other is.
+Там, де два згини одного елемента фланця ребра сходяться в куті основи, правило **corner
+relief shape** (`corner_relief_shape`; Corner Relief Shape у Sheet Metal Rules) визначає, що там
+вирізається. `notch`, типове значення, нічого додатково не вирізає: згини закінчуються прямокутно в куті, що
+залишає сходинку в розгортці між кінцем кожного згину й закритим кінцем його фланця. `tear`
+також не вирізає розвантаження і не залишає сходинки: обидва згини доходять до кута, де дві лінії згину
+сходяться, а кінець кожного згину в розгортці відрізається прямою від цього кута до місця, де
+починається закритий кінець його фланця. У зігнутому стані два згини дотикаються в куті й розкриваються до зазору за правилом
+там, де починаються фланці; таблиця згинів показує розірваний згин між серединами двох
+його кінців. Розрив, вирізи якого перетнулися б у розгортці або який завів би один згин в інший
+у зігнутому стані (фланці під дуже різними кутами), пропускається з попередженням, і кут
+зберігає свій виріз. `round`
+і `rectangular` вирізають розвантаження з розміром поперек за **corner relief** правила, центроване в куті, де
+сходяться дві лінії згину: з основи — кругле з половиною цього розміру як радіусом або квадратне
+з половиною цього розміру як стороною, а обидва згини зупиняються там, де воно починається, відрізані прямо впоперек. Панелі
+фланців зберігають свої кінці. Розвантаження є в зігнутій деталі, розгортці, таблиці
+згинів (згини коротші) і DXF (кругле розвантаження є дугою). У куті, який не є
+прямим, кругле розвантаження йде за кутом основи, а квадрат стає дельтоїдом, його два вирізи
+перпендикулярні до ребер. Зміна форми в правилі змінює деталі, створені за цим правилом. Розвантаження, яке
+не вміщується (менше 0.01 mm поперек, не залишає нічого від згину або сягає від свого
+кута так далеко, як інше ребро основи), пропускається, а елемент фланця повідомляє
+попередження із зазначенням місця. Розвантаження в усіх кутах вирізаються разом, тож розвантаження кута
+не залежить від порядку, у якому кути вирізаються; два розвантаження, які перекривалися б, обидва
+пропускаються, кожне з попередженням, де вказано, яке інше розвантаження заважає.
 
 ```json
 {"command":"sheet.manage_rules","params":{"name":"Sheet 2 mm","thickness":"2 mm","k_factor":0.5,
  "bend_radius":"1 mm","corner_relief_shape":"round","corner_relief":"8 mm","active":true}}
 ```
 
-The rule's shape and size are the default. An edge flange feature can choose its own for the
-corners its flanges make: `corner_relief_shape` (`notch`, `round`, `rectangular` or `tear`) and
-`corner_relief` (the size across, a length or an expression) in `sheet.flange`, or Corner Relief
-Shape and Corner Relief in the Flange dialog. In the dialog, Rule as the shape and an empty size
-take the rule's; either one left out follows the rule while the other is the feature's. Where the
-flanges of two features meet at a corner, the corner takes the relief of the later feature in the
-timeline that sets one. A later feature that leaves both parameters out keeps the earlier
-feature's relief at that corner, so two edge flange features of one part can have different
-reliefs under one rule. A base or contour flange takes its corners from the rule only and refuses both
-parameters. The flange gap and the rule's other values stay with the rule for every flange. The
-feature's choice is saved with the design (file format 23).
+Форма й розмір із правила є типовими. Елемент фланця ребра може вибрати власні значення для
+кутів, які утворюють його фланці: `corner_relief_shape` (`notch`, `round`, `rectangular` або `tear`) і
+`corner_relief` (розмір поперек, довжина або вираз) у `sheet.flange`, або Corner Relief
+Shape і Corner Relief у діалоговому вікні Flange. У діалоговому вікні Rule як форма та порожній розмір
+беруть значення з правила; якщо пропущено одне з них, воно йде за правилом, а інше береться з елемента. Там, де
+фланці двох елементів сходяться в куті, кут бере розвантаження пізнішого елемента на
+стрічці історії, який його задає. Пізніший елемент, у якому обидва параметри пропущено, зберігає попереднє
+розвантаження елемента в цьому куті, тож два елементи фланця ребра однієї деталі можуть мати різні
+розвантаження за одним правилом. Основа або контурний фланець бере свої кути лише з правила та відхиляє обидва
+параметри. Зазор фланця та інші значення правила залишаються з правилом для кожного фланця. Вибір
+елемента зберігається з проєктом (формат файла 23).
 
 ```json
 {"command":"sheet.flange","params":{"edges":[[60,0,2],[120,45,2],[60,90,2],[0,45,2]],
  "height":20,"corner_relief_shape":"round","corner_relief":"6 mm"}}
 ```
 
-Where edge flanges meet at a corner of the base, made by one feature or by separate features,
-their panels are closed toward each other at any bend angle (a mitre): each end is cut square
-to the sheet, on a line in the flat chosen so that the edges nearest each other (on the inner
-faces) run parallel, the rule's **gap** apart, either side of the plane halfway between the
-flanges. Flanges at 72° get slanted
-ends in the flat; corners that aren't square close the same way, and at 90° it is the corner
-the rule always gave. A corner that can't be closed (a gap under 0.01 mm, flanges bending
-opposite ways, ends that would overlap in the flat pattern) stays open, and the flange feature
-reports a warning saying where. A flange added by a later feature closes the corner with the
-flange already there in the same way: the earlier flange runs on to meet it. To keep a flange
-off a corner instead, give it a `start_setback` or `end_setback` (see above) at that end: it
-stops that far short of the corner, and the flange already there keeps its end as it was.
+Там, де фланці ребер сходяться в куті основи, створені одним елементом або окремими елементами,
+їхні панелі закриваються назустріч одна одній за будь-якого кута згину (на вус): кожен кінець відрізається перпендикулярно
+до листа, по лінії в розгортці, вибраній так, щоб найближчі одне до одного ребра (на внутрішніх
+гранях) ішли паралельно, на відстані **gap** правила, з обох боків площини посередині між
+фланцями. Фланці під 72° отримують скошені
+кінці в розгортці; кути, які не є прямими, закриваються так само, а при 90° це той кут,
+який правило завжди давало. Кут, який неможливо закрити (зазор менше 0.01 mm, фланці згинаються
+в протилежні боки, кінці перекривалися б у розгортці), залишається відкритим, а елемент фланця
+повідомляє попередження із зазначенням місця. Фланець, доданий пізнішим елементом, закриває кут із
+фланцем, який уже є, так само: попередній фланець продовжується, щоб зустрітися з ним. Щоб натомість відвести фланець
+від кута, задайте йому `start_setback` або `end_setback` (див. вище) на цьому кінці: він
+зупиниться на цю відстань до кута, а фланець, який уже є, збереже свій кінець як був.
 
-The flanges of one edge flange feature can each have an angle and a height of their own. An
-entry of `edges` is a point `[x, y, z]`, which takes the feature's `height` and `angle`, or an
-object `{"point": [x, y, z], "angle": "105 deg", "height": "30 mm"}` whose `angle` and `height`
-(either one, or both) replace them for that edge. They are expressions like the feature's own,
-so parameters work, and each is a feature input of its own (`Edge angle`, `Edge height`) after
-`Height` and `Angle`. The corners between such flanges close like those between equal ones:
-the ends run toward each other the rule's gap apart, either side of the plane halfway between
-the two flanges, and a taller flange's end keeps that line up to its own tip. Flanges at
-different angles made by separate features close their corner the same way. In the Flange
-dialog, picking more than one edge shows a row per edge with an angle and a height box; an
-empty box takes the value above.
+Фланці одного елемента фланця ребра можуть мати власні кут і висоту кожен. Запис
+`edges` — це точка `[x, y, z]`, яка бере `height` і `angle` елемента, або
+об’єкт `{"point": [x, y, z], "angle": "105 deg", "height": "30 mm"}`, чиї `angle` і `height`
+(один із них або обидва) замінюють їх для цього ребра. Це вирази, як і власні вирази елемента,
+тому параметри працюють, і кожен є окремим входом елемента (`Edge angle`, `Edge height`) після
+`Height` і `Angle`. Кути між такими фланцями закриваються як між однаковими:
+кінці йдуть назустріч один одному на відстані зазору правила, з обох боків площини посередині між
+двома фланцями, а кінець вищого фланця зберігає цю лінію до власної вершини. Фланці під
+різними кутами, створені окремими елементами, закривають свій кут так само. У діалоговому вікні Flange
+вибір кількох ребер показує рядок для кожного ребра з полями кута й висоти; порожнє
+поле бере значення вище.
 
 ```json
 {"command":"sheet.flange","params":{"edges":[[60,0,2],{"point":[120,45,2],"angle":"90 deg"},
@@ -357,82 +282,82 @@ empty box takes the value above.
  "height":38.6,"angle":"75 deg"}}
 ```
 
-One edge can also be split into segments: `segments` lists stretches of the picked edge, each
-`{"from": 0, "to": 0.5, "angle": "90 deg", "height": "20 mm", "flip": false}`. `from` and `to`
-are fractions of the stretch the sheet still has there (what cut-outs leave), from the end where
-the outline enters the edge, so the first `from` is 0, the last `to` is 1 and each `to` is the
-next `from`: segments divide the edge, they never leave material out (a set-back is the other
-thing). Consecutive segments that match in angle, height and side make one bend; the others make
-a bend each, with its own setback, leg and side, so the base's outline steps where their angles
-differ and the flange's far edge steps where their heights differ. A segment's `flip` replaces the
-feature's `flip` outright: `false` is the default direction and `true` the other one, whatever the
-feature's `flip` is, so it is not a turn relative to the feature. No relief is cut where two segments meet unless the segment before
-the junction asks for one (`relief`, below), and
-where the two stretches bend to opposite sides the blank is cut along their junction, from the inner
-bend line out to the nearer stretch's far edge, in the flat pattern and the DXF: a blank still joined
-there cannot fold one stretch up and the next down, while same-side stretches stay one piece unless
-that segment asks for a `tear`, which is the junction's own cut.
-Stretches at different angles have different setbacks, so their bend lines are offset: the cut starts
-at the inner of the two, so it covers the strip between the bend lines, over which the folded part
-separates. Its outer end is the nearer far edge: past that only the longer stretch's material
-remains, so there is nothing of the other stretch left to part. Where
-a cut-out took that far edge away, the cut is clipped to the material that is left: it runs from the
-bend line to the nearest boundary the junction line meets (a notch's edge, for one), so the blank is
-parted as far as its remaining material allows. Only the stretch of the junction line from the bend
-line out to the junction's own tip belongs to that junction: past the tip the line runs on through
-material the bend never reaches (another arm of a C-shaped blank, for one), and that material keeps
-no cut. A straight boundary and a circular one are met
-exactly, so a round notch ends the cut on the arc itself and the DXF splits the arc there.
-`then` is refused on a split edge: bend each segment's far edge in its own
-feature. Stretches that meet within 1e-9 (the junction tolerance, `SEGMENT_JOIN_EPS`) are one
-partition: the junction is snapped shut whatever the two stretches' angle, height or side are, so
-no gap survives into trimming or the flat pattern, and only stretches that match make one bend. A
-stretch narrower than that tolerance is no bend of its own: the run before it takes that stretch
-(its angle and height do not build), so the bends still tile the edge with nothing left uncovered
-and no reversed span reaches the flat pattern. That includes stretches at the very start of the
-edge, with no run before them: the bend that follows them takes them and still starts at the edge's
-start, so the first bend covers the edge from 0 and the last ends at 1.
-The whole stretch must lie on one straight line of the outline, with no gap in it: a stretch
-along a curve is refused (its fractions would only follow chords), a stretch across a notch or a
-step is refused too, and a straight edge a cut-out has shortened can still be split because the
-stretch that is left lies along the same straight line. In the Flange dialog, each picked edge has
-its own **Segments** list, **Split Edge** adds one more equal stretch (or splits the last one on an
-edge the design already split), removing a stretch keeps the edge whole (the gap is bridged from
-the stretches beside it, never from the removed row, so a boundary the user did not touch does not
-move, or the whole edge when it was the only one), and editing a feature keeps every
-edge's fractions, angle, height and side, an explicit `flip: false` included. The dialog refuses
-`then` on a split edge by name, rather than dropping the chain. Each segment row also has a
-**Relief** choice (`None`, `Notch`, `Straight`, `Rectangular`, `Obround`, `Tear`) with its own
-**Relief width** and **Relief depth**, which the build cuts at the junction after that stretch;
-**Split Edge** moves a relief to the last part, and removing a row moves its relief to the row that
-takes its end, a row asking for none included, so no stale relief is left behind; the last stretch,
-which has no junction after it, keeps none.
+Одне ребро також можна розділити на сегменти: `segments` перелічує ділянки вибраного ребра, кожна
+`{"from": 0, "to": 0.5, "angle": "90 deg", "height": "20 mm", "flip": false}`. `from` і `to`
+є частками ділянки, яка ще є в листі там (що залишили вирізи), від кінця, де
+контур входить у ребро, тож перше `from` дорівнює 0, останнє `to` дорівнює 1, і кожне `to` є
+наступним `from`: сегменти ділять ребро, вони ніколи не вилучають матеріал (відступ — це інше).
+Послідовні сегменти, що збігаються за кутом, висотою та стороною, утворюють один згин; інші утворюють
+по одному згину, кожен зі своїм відступом, полицею і стороною, тож контур основи має сходинки там, де їхні кути
+відрізняються, а дальнє ребро фланця має сходинки там, де відрізняються їхні висоти. `flip` сегмента повністю замінює
+`flip` елемента: `false` — типовий напрямок, а `true` — інший, незалежно від того, яким є
+`flip` елемента, тож це не поворот відносно елемента. Розвантаження не вирізається там, де сходяться два сегменти, якщо сегмент перед
+стикуванням не просить його (`relief`, нижче), і
+там, де дві ділянки згинаються в протилежні боки, заготовка розрізається вздовж їхнього стику, від внутрішньої
+лінії згину назовні до ближчого дальнього ребра ділянки, у розгортці та DXF: заготовка, що все ще з’єднана
+там, не може скласти одну ділянку вгору, а наступну вниз, тоді як ділянки з одного боку залишаються одним цілим, якщо
+цей сегмент не просить `tear`, який є власним розрізом стику.
+Ділянки під різними кутами мають різні відступи, тому їхні лінії згину зміщені: розріз починається
+від внутрішньої з двох, тож він покриває смугу між лініями згину, по якій зігнута деталь
+розділяється. Його зовнішній кінець — ближче дальнє ребро: далі залишається тільки матеріал довшої ділянки,
+тож там не лишається нічого від іншої ділянки, що треба було б розділяти. Там, де
+виріз забрав це дальнє ребро, розріз обрізається до матеріалу, який залишився: він іде від
+лінії згину до найближчої межі, яку перетинає лінія стику (наприклад, ребро виїмки), тож заготовка
+розділяється настільки, наскільки дозволяє її решта матеріалу. Лише ділянка лінії стику від лінії
+згину назовні до власної вершини стику належить цьому стику: за вершиною лінія йде далі крізь
+матеріал, якого згин ніколи не досягає (наприклад, інша гілка C-подібної заготовки), і цей матеріал
+не отримує розрізу. Пряма межа й кругова межа перетинаються
+точно, тож кругла виїмка закінчує розріз на самій дузі, а DXF розбиває дугу там.
+`then` відхиляється на розділеному ребрі: згинайте дальнє ребро кожного сегмента у власному
+елементі. Ділянки, що сходяться в межах 1e-9 (допуск стику, `SEGMENT_JOIN_EPS`), є одним
+розділом: стик замикається прив’язкою незалежно від кута, висоти чи сторони двох ділянок, тож
+жоден зазор не переходить в обрізання або розгортку, і лише ділянки, що збігаються, утворюють один згин. Ділянка,
+вужча за цей допуск, не є окремим згином: прогін перед нею забирає цю ділянку
+(її кут і висота не створюються), тож згини все одно покривають ребро без нічого непокритого,
+і жоден перевернутий проліт не потрапляє в розгортку. Це стосується й ділянок на самому початку
+ребра, без прогону перед ними: згин, що йде після них, забирає їх і все одно починається на
+початку ребра, тож перший згин покриває ребро від 0, а останній закінчується на 1.
+Уся ділянка має лежати на одній прямій лінії контуру, без розриву в ній: ділянка
+вздовж кривої відхиляється (її частки йшли б лише по хордах), ділянка через виїмку або
+сходинку також відхиляється, а пряме ребро, яке виріз укоротив, усе ще можна розділити, бо
+ділянка, що залишилася, лежить уздовж тієї самої прямої лінії. У діалоговому вікні Flange кожне вибране ребро має
+свій список **Segments**, **Split Edge** додає ще одну рівну ділянку (або ділить останню на
+ребрі, яке проєкт уже розділив), вилучення ділянки зберігає ребро цілим (проміжок перекривається
+від ділянок поруч із ним, ніколи не від вилученого рядка, тож межа, якої користувач не торкався, не
+зсувається, або все ребро, коли вона була єдиною), а редагування елемента зберігає
+частки, кут, висоту й сторону кожного ребра, включно з явним `flip: false`. Діалогове вікно відхиляє
+`then` на розділеному ребрі за назвою, а не відкидає ланцюжок. Кожен рядок сегмента також має
+вибір **Relief** (`None`, `Notch`, `Straight`, `Rectangular`, `Obround`, `Tear`) зі своїми
+**Relief width** і **Relief depth**, які побудова вирізає на стику після цієї ділянки;
+**Split Edge** переносить розвантаження до останньої частини, а вилучення рядка переносить його розвантаження до рядка, який
+забирає його кінець, включно з рядком, що просить не робити розвантаження, тож застаріле розвантаження не залишається; остання ділянка,
+яка не має стику після себе, не зберігає розвантаження.
 
-A segment's `relief` asks for a bend relief at the junction after it,
-`{"shape":"straight","width":"3 mm","depth":"1 mm"}`, where `width` and `depth` are lengths and take
-the rule's `relief_width` and `relief_depth` (`Thickness` and `Thickness × 0.5`) when left out. The
-shape is `straight`, `rectangular`, `obround`, `tear` or `notch`; `round` is refused, because a
-round hole closes on itself and leaves material joining the two stretches out to the far edge, so
-the part still cannot fold (use `obround` with a depth of half its width). The relief belongs to
-the segment whose `to` is the junction, so the last segment of an edge takes none, and a junction
-the merge closes takes none either. The build cuts the notch out of the parent panel (the base,
-or, when the stretches sit on a flange's edge, that flange's panel) and of both stretches' panels:
-`width` across the junction, centred on it, from `depth` before the deeper of the two bend lines out
-to the nearer far edge. The two stretches are then parted there and joined only through the parent
-panel, `depth` back from the bend line, so each bend forms with a free end at the notch's side. A
-depth that would run past the parent panel into its bend zone refuses, because the notch could not
-be cut that deep.
-Half of the width comes out of each stretch's own length, so it must fit the narrower one.
-`straight` and `rectangular` cut the same footprint, a rectangle in the junction's frame; `obround`
-closes the notch's inner end with a half round of half its width (so its depth must be at least
-half its width, and the rule's defaults give exactly a half round on the inner bend line); `tear`
-cuts nothing and is the junction's own zero-width cut, started `depth` deeper into the parent panel
-and cut whatever the two stretches' sides are; `notch` is no relief, the default. A relief that cannot be cut refuses the feature, naming the
-segment (`edges[i].segments[j].relief ...`): nothing is clamped, because an unrelieved junction is
-the part FR-13 exists to remove. The flat pattern and the DXF carry the notch on `OUTLINE` (an
-`obround` as one `ARC`), the junction's zero-width cut is dropped where a notch parts it, and both
-bends of that junction come out shorter by half the notch width in the bend table; no layer,
-entity or bend-table column is added.
+`relief` сегмента задає розвантажувальний виріз згину в стику після нього,
+`{"shape":"straight","width":"3 mm","depth":"1 mm"}`, де `width` і `depth` — це довжини, які беруть
+значення `relief_width` і `relief_depth` з правила (`Thickness` і `Thickness × 0.5`), якщо їх не вказано. Форма
+може бути `straight`, `rectangular`, `obround`, `tear` або `notch`; `round` відхиляється, тому що
+круглий отвір замикається сам на себе й залишає матеріал, що з’єднує дві ділянки аж до дальнього ребра, тож
+деталь усе одно не зможе скластися (використовуйте `obround` із глибиною, що дорівнює половині його ширини). Розвантажувальний виріз належить
+сегменту, у якого `to` є стиком, тому останній сегмент ребра його не має, і стик,
+який закриває злиття, також його не має. Побудова вирізає паз із батьківської панелі (основи
+або, коли ділянки розташовані на ребрі фланця, панелі цього фланця) і з панелей обох ділянок:
+`width` поперек стику, по центру на ньому, від `depth` перед глибшою з двох ліній згину назовні
+до ближчого дальнього ребра. Дві ділянки потім розділяються там і з’єднуються лише через батьківську
+панель, на `depth` назад від лінії згину, тож кожен згин формується з вільним кінцем біля боку паза. Глибина,
+яка заходила б за батьківську панель у її зону згину, відхиляється, тому що паз не можна було б
+вирізати настільки глибоко.
+Половина ширини віднімається від власної довжини кожної ділянки, тож вона має поміститися у вужчій із них.
+`straight` і `rectangular` вирізають однаковий слід — прямокутник у системі координат стику; `obround`
+замикає внутрішній кінець паза півколом із радіусом у половину його ширини (тому його глибина має бути щонайменше
+половиною його ширини, а стандартні значення правила дають рівно півколо на внутрішній лінії згину); `tear`
+нічого не вирізає і є власним розрізом стику нульової ширини, початим на `depth` глибше в батьківську панель
+і вирізаним за будь-якими сторонами двох ділянок; `notch` означає відсутність розвантажувального вирізу, це стандартне значення. Розвантажувальний виріз, який неможливо вирізати, відхиляє елемент, називаючи
+сегмент (`edges[i].segments[j].relief ...`): нічого не затискається, тому що нерозвантажений стик —
+це саме те, для усунення чого існує FR-13. Розгортка і DXF містять паз на `OUTLINE` (`obround`
+як один `ARC`), розріз стику нульової ширини вилучається там, де паз його розділяє, а обидва
+згини цього стику в таблиці згинів стають коротшими на половину ширини паза; жоден шар,
+сутність або стовпець таблиці згинів не додається.
 
 ```json
 {"command":"sheet.flange","params":{"type":"edge","edges":[{"point":[100,0,2],"segments":[
@@ -442,126 +367,126 @@ entity or bend-table column is added.
  "height":"20 mm","angle":"90 deg"}}
 ```
 
-An edge flange can bend more than once: `then` lists further bends, each an `angle` and a
-`height`, and each is a flange on the far edge of the one before it, made in the same command
-and undone with one step. It is the way to make a flap with two or more bends that is part of
-the same sheet (a Contour Flange is always a sheet of its own). The example bends the end edge of
-a wall 45° outward, then 45° again, the second leg 80 mm long. Each bend is a flange feature of
-its own in the timeline, so each can be edited there. In the Flange dialog, an edge flange has
-**Further Bends** under Bend Position: **Add bend** adds a row with an angle and a height, and the
-bin beside a row takes it out.
+Фланець на ребрі може згинатися більше ніж один раз: `then` перелічує подальші згини, кожен з `angle` і
+`height`, і кожен є фланцем на дальньому ребрі попереднього, створеним тією самою командою
+та скасованим одним кроком. Це спосіб створити клапан із двома або більше згинами, який є частиною
+того самого листа (Contour Flange завжди є окремим листом). Приклад згинає кінцеве ребро
+стінки назовні на 45°, потім ще раз на 45°, при цьому друга полиця має довжину 80 mm. Кожен згин є окремим елементом фланця
+у стрічці історії, тож кожен можна редагувати там. У діалоговому вікні Flange фланець на ребрі має
+**Further Bends** у Bend Position: **Add bend** додає рядок із кутом і висотою, а
+кошик біля рядка вилучає його.
 
 ```json
 {"command":"sheet.flange","params":{"edges":[[1,0,20]],"height":40,"angle":"45 deg",
  "then":[{"angle":"45 deg","height":80}]}}
 ```
 
-A further bend turns the way the one before it did. `"flip": true` on a bend turns it the other
-way, which makes an offset (a jog): bend 45° out, then 45° back, and the last leg runs parallel to
-the first. In the dialog each further bend has a **turns** choice, Same way or Other way.
+Подальший згин повертається в той самий бік, що й попередній. `"flip": true` на згині повертає його в інший
+бік, що створює зміщення (зигзаг): згин на 45° назовні, потім 45° назад, і остання полиця йде паралельно
+першій. У діалоговому вікні кожен подальший згин має вибір **turns**: Same way або Other way.
 
-When the shape is easier to draw than to count out, **Path Flange** (`sheet.path_flange`) makes
-the same chain from a sketch. Sketch an open chain of lines on a plane across the edge (square to
-it), starting at the edge, then pick the edge and the lines. Each line becomes a flange as long
-as the line (measured like an edge flange's height: to the outer face from the virtual sharp),
-and each corner a bend. The first line's angle to the sheet sets the first bend, and the path's
-turns set which way each later bend goes, so a jog is just a path that turns back. Changing the
-sketch changes the flap. It is one feature in the timeline and part of the same sheet. Lines
-that run straight on from each other count as one; a line that does not turn from the sheet is
-refused, and so is a line too short for its bend. Arcs are not supported yet. `curves` names the
-lines by their sketch ids: two lines drawn with one `sketch.line` call in an empty sketch are `l1`
-and `l2`.
+Коли форму легше намалювати, ніж відміряти, **Path Flange** (`sheet.path_flange`) створює
+такий самий ланцюг з ескізу. Намалюйте відкритий ланцюг ліній на площині поперек ребра (перпендикулярно до
+нього), починаючи з ребра, потім виберіть ребро й лінії. Кожна лінія стає фланцем такої самої довжини,
+як лінія (вимірюється як висота фланця на ребрі: до зовнішньої грані від віртуального гострого кута),
+а кожен кут — згином. Кут першої лінії до листа задає перший згин, а повороти шляху
+задають, у який бік іде кожен наступний згин, тому зигзаг — це просто шлях, що повертає назад. Зміна
+ескізу змінює клапан. Це один елемент у стрічці історії та частина того самого листа. Лінії,
+які йдуть прямо одна за одною, рахуються як одна; лінія, що не повертає від листа,
+відхиляється, як і лінія, надто коротка для свого згину. Дуги поки що не підтримуються. `curves` називає
+лінії за їхніми ідентифікаторами ескізу: дві лінії, намальовані одним викликом `sketch.line` у порожньому ескізі, — це `l1`
+і `l2`.
 
 ```json
 {"command":"sheet.path_flange","params":{"edge":[1,0,20],"sketch":"Path","curves":["l1","l2"]}}
 ```
 
-**Tab** (`sheet.tab`) adds a flat piece of material to a sheet in its own plane: a mounting ear,
-a tongue that goes through a slot in another part, more room round a hole, or a lug added after
-the walls are folded. Sketch a closed profile on a flat face of the sheet (either side, or in a
-plane level with one) so that it touches or overlaps the face's outline, and pick it in the Tab
-dialog (SHEET METAL → CREATE). The profile's area joins that panel through the sheet's thickness,
-as part of its outline: no second body and no seam, and where the profile overlaps the sheet it
-simply merges. The thickness is always the body's rule's. The tab unfolds with its panel, so the
-flat pattern and its DXF carry it, and later flanges, hems and folds use its edges like any other
-edge of the sheet. A tab on a wall that is already folded works the same way, sketched on that
-wall's face.
+**Tab** (`sheet.tab`) додає плоский шматок матеріалу до листа в його власній площині: монтажне вушко,
+язичок, що проходить крізь паз в іншій деталі, додаткове місце навколо отвору або вушко, додане після
+складання стінок. Намалюйте замкнений профіль на плоскій грані листа (з будь-якого боку або в
+площині на одному рівні з нею), щоб він торкався контуру грані або перекривав його, і виберіть його в діалоговому вікні Tab
+(SHEET METAL → CREATE). Площа профілю з’єднується з цією панеллю через товщину листа
+як частина її контуру: без другого тіла й без шва, а там, де профіль перекриває лист, він
+просто зливається. Товщина завжди береться з правила тіла. Tab розгортається разом зі своєю панеллю, тому
+розгортка та її DXF містять його, а подальші фланці, підгини та згини використовують його ребра, як будь-яке інше
+ребро листа. Tab на вже зігнутій стінці працює так само, якщо ескіз створено на
+грані цієї стінки.
 
-A tab is refused, with a message saying why, when its profile does not meet the face's outline
-(touching it at a corner only does not count), adds nothing to it, reaches into a bend zone, or
-would overlap another panel of the sheet once folded or in the flat pattern, would join more
-than one panel (two faces side by side in one plane, both touched by the profile), and while the
-sheet is unfolded. Flange on a sketch on the sheet's face still makes a new sheet body of its own.
+Tab відхиляється з повідомленням про причину, коли його профіль не стикається з контуром грані
+(дотик лише в куті не рахується), нічого до неї не додає, заходить у зону згину або
+перекривав би іншу панель листа після складання чи на розгортці, з’єднував би більше
+ніж одну панель (дві грані поруч в одній площині, обидві торкаються профілю), а також коли
+лист розгорнутий. Flange на ескізі на грані листа все одно створює окреме нове тіло листа.
 
 ```json
 {"command":"sheet.tab","params":{"sketch":"Ear"}}
 ```
 
-(A 100 x 60 sheet with `Ear` a 40 x 40 rectangle on its top face, 10 mm on the sheet and 30 mm past its long edge:
-one body with a 40 x 30 tab out of that edge, and a flat pattern in one piece.)
+(Лист 100 x 60 з `Ear` — прямокутником 40 x 40 на його верхній грані, 10 mm на листі та 30 mm за його довгим ребром:
+одне тіло з Tab 40 x 30, що виходить із цього ребра, і розгортка одним шматком.)
 
-A flange can also stand on the far edge of another flange: a return, such as a lip turned in
-along the top of a tray's walls. It runs along that edge from end to end, so it follows the
-closed end of the flange it stands on, slanted or not. Two returns whose flanges meet at a
-corner of the base are closed toward each other as well, with the rule's gap, whether one
-feature or separate features made them. They are mitred either side of a plane that runs along
-the mean of the two panels' normals, bisects their bend lines and passes where the lines their
-panels start on cross. Returns that lie in
-one plane (level returns on a tray's walls, whatever the walls' angle) then meet on the corner's
-bisector, like the sides of a picture frame. Each panel ends on a slanted line in the flat.
-Each bend stops square where all of it keeps half the gap from that plane, at the latest at
-the end of the flange it stands on, which can leave a short stretch of that flange's edge bare.
-Returns turned opposite ways pass each other. A return that meets no other at a corner ends
-with the flange it stands on; where the flange beside that one leans in over it, the return is
-cut back until it keeps as clear of that flange as the end of the flange it stands on does.
-Returns that can't be closed stay open with a warning, as on the base.
-A corner relief or a tear changes none of this: it leaves the flanges' closed ends as they
-are, so the returns on them close over a relieved or torn corner as over a whole one.
+Фланець також може стояти на дальньому ребрі іншого фланця: відворот, наприклад загин бортика всередину
+уздовж верхньої частини стінок лотка. Він проходить уздовж цього ребра від кінця до кінця, тому повторює
+замкнений кінець фланця, на якому стоїть, незалежно від того, нахилений він чи ні. Два відвороти, фланці яких сходяться в
+куті основи, також замикаються назустріч один одному із зазором із правила, незалежно від того, створені вони одним
+елементом чи окремими елементами. Вони скошуються з обох боків площини, що проходить уздовж
+середнього напряму нормалей двох панелей, ділить навпіл їхні лінії згину й проходить там, де перетинаються лінії, на яких
+починаються їхні панелі. Відвороти, що лежать в
+одній площині (відвороти на одному рівні на стінках лотка, незалежно від кута стінок), тоді сходяться на бісектрисі
+кута, як боки рамки для картини. Кожна панель на розгортці закінчується похилою лінією.
+Кожен згин зупиняється перпендикулярно там, де він увесь зберігає половину зазору від цієї площини, найпізніше —
+на кінці фланця, на якому стоїть, що може залишити коротку ділянку ребра цього фланця відкритою.
+Відвороти, повернуті в протилежні боки, проходять повз один одного. Відворот, що не зустрічає іншого в куті,
+закінчується разом із фланцем, на якому стоїть; там, де сусідній фланець нахиляється над ним усередину, відворот
+підрізається назад, доки не матиме такий самий зазор до цього фланця, як кінець фланця, на якому він стоїть.
+Відвороти, які неможливо замкнути, залишаються відкритими з попередженням, як і на основі.
+Кутовий розвантажувальний виріз або розрив нічого з цього не змінює: він залишає замкнені кінці фланців такими,
+як вони є, тож відвороти на них замикаються над кутом із розвантажувальним вирізом або розривом так само, як над цілим.
 
 ```json
 {"command":"sheet.flange","params":{"edges":[[60,2,20],[118,45,20],[60,88,20],[2,45,20]],
  "height":12,"angle":"90 deg"}}
 ```
 
-(The four returns of a 120 x 90 tray in 2 mm sheet with 90° walls 20 high: each point is the
-middle of a wall's far edge on its inner face, so the returns turn in over the base.)
+(Чотири відвороти лотка 120 x 90 з листа 2 mm зі стінками 90° висотою 20: кожна точка є
+серединою дальнього ребра стінки на її внутрішній грані, тому відвороти повертаються всередину над основою.)
 
-A flange can stand on a straight side edge of an existing flange as well. Select that edge
-and the adjoining edge of its supporting panel in one feature to close the new flanges across
-the existing bend. The panels are mitred with the rule's gap; `round` and `rectangular` corner
-reliefs cut a rounded or rectangular slot across the existing bend zone in the flat material.
-The slot's width is `corner_relief`, and it survives unfolding, refolding and DXF export.
-`notch` keeps the gap without another cut. A `tear` across an existing bend is not supported
-yet and leaves the notch with a warning. A mitre that would overlap the flat pattern stays
-open with a warning. Side-edge setbacks on curved panels or on only part of an edge left by
-a cut-out are not supported yet. The edge connecting a panel to its existing bend is not a
-free edge. See `examples/regressions/sheet-side-flange-corner.json` for a small reproduction.
+Фланець також може стояти на прямому бічному ребрі наявного фланця. Виберіть це ребро
+та суміжне ребро його опорної панелі в одному елементі, щоб замкнути нові фланці через
+наявний згин. Панелі скошуються із зазором із правила; кутові розвантажувальні вирізи `round` і `rectangular`
+вирізають заокруглений або прямокутний паз через зону наявного згину в плоскому матеріалі.
+Ширина паза дорівнює `corner_relief`, і він зберігається під час розгортання, повторного згинання та експорту DXF.
+`notch` зберігає зазор без додаткового вирізу. `tear` через наявний згин поки що не підтримується
+і залишає паз із попередженням. Скіс, який перекривав би розгортку, залишається
+відкритим із попередженням. Відступи бічного ребра на криволінійних панелях або лише на частині ребра, що залишилася після
+вирізу, поки що не підтримуються. Ребро, яке з’єднує панель із її наявним згином, не є
+вільним ребром. Див. `examples/regressions/sheet-side-flange-corner.json` для невеликого відтворення.
 
-**Picked faces** (Convert's `face` and `faces`; Faces in the dialog): pick a face of the sheet
-and the sharp edges that become bends (`bends`; Bend Edges in the dialog). The faces reached
-from the picked faces across those edges become the sheet. They are surfaces, whatever the body
-is: a solid's faces become the outside of the sheet, with the rule's thickness taken into the
-body, and a shelled body's walls are no different (Convert reads no other side of a face;
-Recognize, below, does). Each sharp edge stays where the faces of its bend would meet, so the
-part keeps its envelope and the flat pattern is the outside lengths less a bend deduction per
-bend, 2·(R + T)·tan(θ/2) − θ·(R + K·T). Bends turn either way, follow one another and take any
-angle (the walls of a tapered tray at 72°). An edge between two faces of the sheet that is no
-bend is cut open, each side half the rule's **gap** from the plane halfway between the two, like
-the corners of a tray. A bend drawn as a chamfer (a flat strip between two faces, the chord of
-the bend's arc, as models without bend radii draw one) is a face of the sheet like any other:
-its two edges are the bends to pick, and a pick in the middle of the strip is refused. A bend
-modeled with its radius (a cylinder between two flat faces tangent to it, as sheet metal parts
-from other systems come, or a filleted edge) is picked anywhere on its cylinder, and converts the
-same way while its inside radius is short of about five thicknesses (see Convert above): the
-sheet is bent there with the rule's radius and K-factor, not the modeled radius, so the flat
-pattern is the one your tooling makes; from five thicknesses on it is a roll. The result is an
-ordinary sheet body: edge flanges, cuts, Unfold, the flat pattern and its exports work on it,
-and it follows the solid when a parameter changes (the edges and the picked faces are found by
-their names). Without bend edges the sheet is the faces picked alone: one face is a plate.
-Either way round walls (holes, slot ends, rounded corners, notches) stay circles and arcs in the
-flat pattern and the DXF, and the holes and slots of every face of the sheet are its cut-outs,
-where the bends put them. Not converted yet: a hole that reaches into the band a bend takes from
-its panel (cut it after converting), and bends that close a ring.
+**Вибрані грані** (`face` і `faces` у Convert; Faces у діалоговому вікні): виберіть грань листа
+і гострі ребра, що стають згинами (`bends`; Bend Edges у діалоговому вікні). Грані, до яких можна дістатися
+від вибраних граней через ці ребра, стають листом. Це поверхні, незалежно від того, яким є тіло:
+грані твердого тіла стають зовнішнім боком листа, а товщина за правилом відкладається всередину
+тіла, і стінки тіла з оболонкою нічим не відрізняються (Convert не читає інший бік грані;
+Recognize, нижче, читає). Кожне гостре ребро залишається там, де мали б зустрітися грані його згину, тому
+деталь зберігає свій габарит, а розгортка має зовнішні довжини мінус bend deduction для кожного
+згину, 2·(R + T)·tan(θ/2) − θ·(R + K·T). Згини можуть повертатися в будь-який бік, іти один за одним і мати будь-який
+кут (стінки конічного лотка під 72°). Ребро між двома гранями листа, яке не є
+згином, розрізається, кожен бік на половину **gap** за правилом від площини посередині між ними, як
+кути лотка. Згин, змодельований як фаска (плоска смуга між двома гранями, хорда
+дуги згину, як його малюють моделі без радіусів згинів), є гранню листа, як і будь-яка інша:
+дві його крайки — це згини, які потрібно вибрати, а вибір посередині смуги відхиляється. Згин,
+змодельований зі своїм радіусом (циліндр між двома плоскими гранями, дотичними до нього, як у деталях із листового металу
+з інших систем, або скруглене ребро), вибирається будь-де на його циліндрі та перетворюється
+так само, якщо його внутрішній радіус менший приблизно за п’ять товщин (див. Convert вище): лист
+згинається там із радіусом і K-factor за правилом, а не зі змодельованим радіусом, тому
+розгортка відповідає тому, що виготовить ваше оснащення; починаючи з п’яти товщин, це roll. Результат — це
+звичайне листове тіло: edge flanges, вирізи, Unfold, розгортка та її експорти працюють із ним,
+і воно слідує за твердим тілом, коли змінюється параметр (ребра й вибрані грані знаходяться за
+їхніми назвами). Без ребер згину листом є лише вибрані грані: одна грань — це пластина.
+У будь-якому разі круглі стінки (отвори, кінці пазів, заокруглені кути, вирізи) залишаються колами й дугами в
+розгортці та DXF, а отвори й пази кожної грані листа є її вирізами
+там, куди їх поміщають згини. Ще не перетворюються: отвір, що заходить у смугу, яку згин забирає з
+своєї панелі (виріжте його після перетворення), і згини, що замикають кільце.
 
 ```json
 {"command":"solid.box","params":{"length":100,"width":60,"height":30,"body_name":"Block"}}
@@ -569,34 +494,34 @@ its panel (cut it after converting), and bends that close a ring.
  "bends":[[50,0,0],[100,30,0],[50,60,0],[0,30,0]]}}
 ```
 
-(A tray: the block's bottom and its four walls, the rule's thickness in from their outside; the
-block's top is no face of the sheet.)
+(Лоток: нижня грань блока та його чотири стінки, товщина за правилом усередину від їхнього зовнішнього боку; верх
+блока не є гранню листа.)
 
-**Recognize Sheet Metal** (`sheet.recognize`) reads a body that is sheet metal already (a shelled
-part, a plate, a part from another system) as one sheet. The side of the face picked (`face`;
-Surface Face in the dialog), else of the body's largest face, is the sheet's surface, and every
-face of that side has its other side one thickness behind it; a body whose walls are of more than
-one thickness is refused, naming them. A bend can be picked on either side, on its edge or on its
-modeled cylinder, and the sharp edges that are not picked are cut open. A modeled cylinder is a
-bend or a roll as in Convert, its inside radius measured in the body's own thickness. Round walls
-that a STEP file writes in pieces (a hole as two half-cylinders) are one circle each. The sheet
-is still the rule's: the rule's thickness, taken into the material from the surface side, and
-the rule's bend radius, whatever the body's (but see `keep_radii` below), and the feature's
-warning says where they differ.
-To keep the body's own sizes, `new_rule` (New Rule in the dialog) first makes a rule of the
-body's thickness and of the inside radius most of its modeled bends have, its K-factor, reliefs
-and gaps the active rule's, and the sheet takes it; `sheet.measure_body` reads those values
-without changing the design.
+**Recognize Sheet Metal** (`sheet.recognize`) читає тіло, яке вже є листовим металом (деталь з оболонкою,
+пластину, деталь з іншої системи), як один лист. Бік вибраної грані (`face`;
+Surface Face у діалоговому вікні), або найбільшої грані тіла, є поверхнею листа, і кожна
+грань цього боку має свій інший бік на одну товщину позаду; тіло, стінки якого мають більш ніж
+одну товщину, відхиляється з їх переліком. Згин можна вибрати з будь-якого боку, на його ребрі або на його
+змодельованому циліндрі, а гострі ребра, які не вибрано, розрізаються. Змодельований циліндр є
+згином або roll, як у Convert, його внутрішній радіус вимірюється у власній товщині тіла. Круглі стінки,
+які STEP-файл записує частинами (отвір як два півциліндри), є одним колом кожна. Лист
+усе одно належить правилу: товщина за правилом, відкладена в матеріал від боку поверхні, і
+радіус згину за правилом, незалежно від радіуса тіла (але див. `keep_radii` нижче), а
+попередження елемента повідомляє, де вони відрізняються.
+Щоб зберегти власні розміри тіла, `new_rule` (New Rule у діалоговому вікні) спочатку створює правило з
+товщиною тіла та внутрішнім радіусом, який має більшість його змодельованих згинів, його K-factor, reliefs
+і gaps — з активного правила, і лист приймає його; `sheet.measure_body` читає ці значення
+без зміни проєкту.
 
-A rule has one bend radius, so by default every bend takes it. Take a part 1.5 mm thick with
-three bends of inside radius 1.5 mm and one of 2.6 mm: `new_rule` makes a rule of R1.5 (of two
-radii that as many bends have, the smaller), all four bends of the sheet and of its flat pattern
-are R1.5, and the warning says where the body differs. With `keep_radii` (Keep Modeled Radii in
-the dialog), each modeled bend keeps its own inside radius instead: the fourth bend stays R2.6 and
-unfolds by R2.6, with the rule's K-factor. A sharp edge picked as a bend has no radius to keep and
-takes the rule's. `sheet.measure_body` lists the radius of each modeled bend in `bend_radii_mm`,
-so a script can check for a mix. It takes no `skip`, so the list can include bends on faces that
-`sheet.recognize` leaves out with `skip`, which `new_rule` does not count.
+Правило має один радіус згину, тому за замовчуванням кожен згин бере його. Візьміть деталь завтовшки 1.5 mm із
+трьома згинами внутрішнього радіуса 1.5 mm і одним радіуса 2.6 mm: `new_rule` створює правило R1.5 (із двох
+радіусів, які має однакова кількість згинів, менший), усі чотири згини листа й його розгортки
+є R1.5, а попередження каже, де тіло відрізняється. З `keep_radii` (Keep Modeled Radii у
+діалоговому вікні) кожен змодельований згин натомість зберігає власний внутрішній радіус: четвертий згин залишається R2.6 і
+розгортається за R2.6, з K-factor правила. Гостре ребро, вибране як згин, не має радіуса для збереження й
+бере радіус правила. `sheet.measure_body` перелічує радіус кожного змодельованого згину в `bend_radii_mm`,
+тому скрипт може перевірити наявність суміші. Він не приймає `skip`, тому список може містити згини на гранях, які
+`sheet.recognize` пропускає з `skip`, і які `new_rule` не враховує.
 
 ```json
 {"command":"solid.box","params":{"length":100,"width":60,"height":30,"body_name":"Tray"}}
@@ -605,119 +530,119 @@ so a script can check for a mix. It takes no `skip`, so the list can include ben
  "bends":[[50,0,0],[100,30,0],[50,60,0],[0,30,0]],"new_rule":"Tray 2 mm"}}
 ```
 
-Recesses with a flat floor and walls square to the face, such as an engraved label or a
-counterbore, are kept as pockets of the sheet: the flat pattern lists each under `pockets` (its
-outline, side and depth), and the DXF draws its outline on the pocket layer of its depth, apart
-from the cut contours, for a laser to mark rather than cut. Recognize keeps a shell's or a
-plate's own, at any depth short of the thickness and from either face; a plate raised in places
-(a boss) is no plate of even thickness and is refused. Convert keeps a recess only where its
-walls and floor are picked to engrave (`engrave`; Engrave Faces in the dialog): it is then a
-pocket of the panel round it, as deep as its floor lies behind that panel's face, and one deeper
-than the sheet is thick is refused. A recess not picked may be a pocket the design means: its
-faces are panels, or, where only the face it is cut into is picked, its opening is a hole of
-that panel. A bend across a pocket is refused as for any pocket, so fold or flange clear of an
-engraving.
+Заглиблення з плоским дном і стінками, перпендикулярними до грані, наприклад вигравірувана мітка або
+зенкерування, зберігаються як кишені листа: розгортка перелічує кожну в `pockets` (її
+контур, бік і глибину), а DXF малює її контур на шарі кишені відповідної глибини, окремо
+від контурів різання, щоб лазер позначив, а не вирізав. Recognize зберігає власні кишені оболонки або
+пластини на будь-якій глибині, меншій за товщину, і з будь-якої грані; пластина, місцями піднята
+(бобишка), не є пластиною рівномірної товщини й відхиляється. Convert зберігає заглиблення лише там, де його
+стінки й дно вибрано для гравіювання (`engrave`; Engrave Faces у діалоговому вікні): тоді це
+кишеня панелі навколо нього, така глибока, наскільки її дно лежить позаду грані цієї панелі, а заглиблення глибше
+за товщину листа відхиляється. Невибране заглиблення може бути кишенею, яку передбачає проєкт: його
+грані є панелями, або, якщо вибрано лише грань, у яку воно врізане, його отвір є отвором
+цієї панелі. Згин через кишеню відхиляється, як і для будь-якої кишені, тому згинайте або створюйте flange поза
+гравіюванням.
 
-The `face` can also be the name `model.faces` lists for it (`"face":"F1:+z"`), which saves
-computing a point on a face with holes or a curved outline: `model.faces` gives every face a
-`point` that lies on it.
+`face` також може бути назвою, яку для неї перелічує `model.faces` (`"face":"F1:+z"`), що позбавляє
+обчислення точки на грані з отворами або кривим контуром: `model.faces` дає кожній грані
+`point`, що лежить на ній.
 
-For a shop drawing or spreadsheet, `sheet.export_bend_table` returns CSV by default; choose
-`format: "json"` for structured data. It includes the sheet rule, thickness, bend angles,
-radii, allowances and flat centre-line coordinates. Each bend has its bend angle (`angle_deg`)
-and its included angle (`included_angle_deg`, below; the CSV's last column, so the columns before
-it keep their places). Lengths use millimetres and
-angles use degrees. A bend is listed where its centre line has material: one that a cut-out has shortened
-gives the length and ends it has left, and one that cut-outs split gives a row for every piece,
-all with the bend's number (the flat pattern and the DXF draw the same pieces as bend lines).
-Supply `path` to save it, or omit `path` to receive the content through the command
-response. `body` defaults to the last sheet body. Exporting does not add a timeline entry or
-consume an undo step.
+Для цехового креслення або електронної таблиці `sheet.export_bend_table` за замовчуванням повертає CSV; виберіть
+`format: "json"` для структурованих даних. Він містить правило листа, товщину, кути згинів,
+радіуси, allowances і координати плоских центральних ліній. Кожен згин має свій кут згину (`angle_deg`)
+і свій включений кут (`included_angle_deg`, нижче; останній стовпець CSV, щоб попередні
+стовпці залишалися на своїх місцях). Довжини використовують міліметри, а
+кути — градуси. Згин перелічується там, де його центральна лінія має матеріал: той, який виріз укоротив,
+дає довжину та кінці, що залишилися, а той, який вирізи розділили, дає рядок для кожної частини,
+усі з номером згину (розгортка й DXF малюють ті самі частини як лінії згину).
+Вкажіть `path`, щоб зберегти його, або пропустіть `path`, щоб отримати вміст через відповідь
+команди. `body` за замовчуванням — останнє листове тіло. Експорт не додає запис у стрічку історії й не
+витрачає крок скасування.
 
 ```json
 {"command":"sheet.export_bend_table","params":{"format":"csv","path":"bracket-bends.csv"}}
 {"command":"sheet.export_dxf","params":{"path":"bracket-flat.dxf"}}
 ```
 
-The DXF is an AutoCAD 2000 (`AC1015`) drawing, made for a laser-cutting shop's
-nesting or CAM software: each kind of line is on a layer of its own, with a colour (AutoCAD's
-index) and, for the bends, a linetype that the file defines.
+DXF — це креслення AutoCAD 2000 (`AC1015`), створене для програмного забезпечення
+nesting або CAM у майстерні лазерного різання: кожен тип ліній розміщено на власному шарі, з кольором (індексом
+AutoCAD) і, для згинів, типом лінії, який визначає файл.
 
-`"units"` is `mm` (the default) or `inches`: in `inches` every coordinate, radius and text height
-is written in inches, the header is `$INSUNITS 1` and `$MEASUREMENT 0` (instead of `$INSUNITS 4`
-and `$MEASUREMENT 1`), the `DASHED` pattern is in half and quarter inches, the bend notes' radii
-are in inches and the pocket layers name their depths in inches (`POCKET_…_Z…_TO_…_IN`). The
-drawing is the same part, only its units are different; the bend table's CSV stays in millimetres.
+`"units"` — це `mm` (за замовчуванням) або `inches`: в `inches` кожна координата, радіус і висота тексту
+записуються в дюймах, заголовок — `$INSUNITS 1` і `$MEASUREMENT 0` (замість `$INSUNITS 4`
+і `$MEASUREMENT 1`), шаблон `DASHED` — у половинах і чвертях дюйма, радіуси в примітках згинів
+— у дюймах, а шари кишень називають свої глибини в дюймах (`POCKET_…_Z…_TO_…_IN`). Це
+креслення тієї самої деталі, лише його одиниці інші; CSV таблиці згинів залишається в міліметрах.
 
 ```json
 {"command":"sheet.export_dxf","params":{"path":"bracket-flat-in.dxf","units":"inches"}}
 ```
 
-`"bend_lines"` (default `true`) and `"markings"` (default `true`) keep or leave out the bend
-centre lines and the letters' contours with the notes of bends and formed beads — for a cutter that
-would cut or etch them. The notes beside hardware holes don't follow `"markings"`: they are written
-only when `"hardware_notes": true` asks for them. **Export DXF…** opens these options before the save picker, from the flat-pattern panel
-or the Sheet Metal ribbon. The choices apply to that export only.
+`"bend_lines"` (за замовчуванням `true`) і `"markings"` (за замовчуванням `true`) залишають або прибирають центральні
+лінії згинів і контури літер із примітками згинів і сформованих beads — для різака, який
+вирізав би або витравлював їх. Примітки біля отворів для hardware не підпорядковуються `"markings"`: вони записуються
+лише коли `"hardware_notes": true` запитує їх. **Export DXF…** відкриває ці параметри перед вибором місця збереження, з панелі розгортки
+або стрічки Sheet Metal. Вибрані параметри застосовуються лише до цього експорту.
 
-| Layer | Colour | Line | Holds |
+| Шар | Колір | Лінія | Містить |
 |---|---|---|---|
-| `OUTLINE` | 7 white or black | continuous | the outer contour of each piece of the sheet |
-| `CUT` | 4 cyan | continuous | what is cut out inside it: holes, slots, and the loose pieces a cut leaves (the middle of a ring) |
-| `TEXT` | 2 yellow | continuous | the letters that text cut through the sheet, with their counters; only with `"text": "cut"`, the default |
-| `ETCH` | 6 magenta | continuous | letters as single contours, to be marked and not cut: `"text": "etch"`, and always text machined to a depth |
-| `BEND_UP`, `BEND_DOWN` | 1 red, 5 blue | `DASHED` | the bend centre lines, by direction |
-| `BEND_NOTES` | 8 grey | continuous | the note beside each bend line and formed bead, only with `"bend_notes": true` and not with `"markings": false` |
-| `POCKET_…` | 3 green | continuous | pockets, a layer for each depth (see below) |
-| `PERFORATION` | 3 green | continuous | the holes of a perforation field |
-| `HARDWARE` | 8 grey | continuous | the note beside each press-in hardware hole, `M3 nut` or `M4 stud 10 mm`, as high as `note_height`; only with `"hardware_notes": true`, and not with `"layers": "single"` |
+| `OUTLINE` | 7 білий або чорний | суцільна | зовнішній контур кожної частини листа |
+| `CUT` | 4 блакитний | суцільна | те, що вирізається всередині нього: отвори, пази та вільні частини, які залишає виріз (середина кільця) |
+| `TEXT` | 2 жовтий | суцільна | літери, які текст вирізає крізь лист, разом із їхніми внутрішніми контурами; лише з `"text": "cut"`, за замовчуванням |
+| `ETCH` | 6 пурпурний | суцільна | літери як окремі контури, для маркування, а не різання: `"text": "etch"`, і завжди текст, оброблений на глибину |
+| `BEND_UP`, `BEND_DOWN` | 1 червоний, 5 синій | `DASHED` | центральні лінії згину, за напрямком |
+| `BEND_NOTES` | 8 сірий | суцільна | примітка біля кожної лінії згину та сформованого буртика, лише з `"bend_notes": true` і не з `"markings": false` |
+| `POCKET_…` | 3 зелений | суцільна | кишені, шар для кожної глибини (див. нижче) |
+| `PERFORATION` | 3 зелений | суцільна | отвори поля перфорації |
+| `HARDWARE` | 8 сірий | суцільна | примітка біля кожного отвору під запресовуваний кріпильний елемент, `M3 nut` або `M4 stud 10 mm`, заввишки як `note_height`; лише з `"hardware_notes": true` і не з `"layers": "single"` |
 
-`OUTLINE`, `CUT`, `BEND_UP` and `BEND_DOWN` are always in the layer table, the others when the
-sheet has something for them. The inner contours (`CUT`, `TEXT`) are written before the outline,
-so a program that follows the file's order cuts inside-out.
+`OUTLINE`, `CUT`, `BEND_UP` і `BEND_DOWN` завжди є в таблиці шарів, інші — коли
+лист має для них відповідні об’єкти. Внутрішні контури (`CUT`, `TEXT`) записуються перед зовнішнім контуром,
+тому програма, що дотримується порядку файлу, ріже зсередини назовні.
 
-A round hole is a `CIRCLE`, a circular arc an `ARC`, a whole ellipse one `ELLIPSE` and an arc of
-an ellipse an elliptical `ELLIPSE`; the pieces of a spline, the outlines of text and the other
-conics are `SPLINE`s of their own degree, so no curve is written as chords. For a machine that
-reads only lines and arcs, pass `"curves": "arcs"` to `sheet.export_dxf`: the free-form curves
-are then tangent arcs and lines within 0.001 mm.
+Круглий отвір — це `CIRCLE`, кругова дуга — `ARC`, цілий еліпс — один `ELLIPSE`, а дуга
+еліпса — еліптичний `ELLIPSE`; частини сплайна, контури тексту та інші
+конічні криві — це `SPLINE` власного ступеня, тому жодна крива не записується хордами. Для верстата, який
+читає лише лінії та дуги, передайте `"curves": "arcs"` до `sheet.export_dxf`: тоді криві довільної форми
+стають дотичними дугами й лініями в межах 0.001 mm.
 
-Letters are told from other cut-outs by where they came from: a cut whose sketch holds text
-(Sketch Text) marks the cut-outs it makes as letters, counters included, while the design is
-built; nothing more is saved in the design file. A letter that another cut-out overlaps, or
-that the sheet's edge clips, has become one shape with it and stays on `CUT`.
+Літери відрізняються від інших вирізів за походженням: виріз, ескіз якого містить текст
+(Sketch Text), позначає створені ним вирізи як літери, включно з внутрішніми просвітами, під час побудови проєкту;
+більше нічого не зберігається у файлі проєкту. Літера, яку перекриває інший виріз або
+яку обрізає край листа, стала з ним однією формою й залишається на `CUT`.
 
 ```json
 {"command":"sheet.export_dxf","params":{"path":"tray-flat.dxf","text":"etch","bend_notes":true}}
 ```
 
-With `"bend_notes": true` each bend line gets a note on `BEND_NOTES`, `B1 UP 90° R1` (the bend's
-number, its direction, its angle and its inner radius; `%%d` is AutoCAD's degree sign). It is 3 mm
-high (`"note_height"` changes that), centred half a height beside the middle of the line,
-parallel to it and readable from below or from the right. A bend that cut-outs split has a note
-for each piece. Notes are off by default, because a program that cuts or marks every layer would
-mark them.
+З `"bend_notes": true` кожна лінія згину отримує примітку на `BEND_NOTES`, `B1 UP 90° R1` (номер
+згину, його напрямок, кут і внутрішній радіус; `%%d` — знак градуса AutoCAD). Вона має висоту 3 mm
+(`"note_height"` змінює це), центрована на половину висоти збоку від середини лінії,
+паралельна їй і читана знизу або справа. Згин, який розділили вирізи, має примітку
+для кожної частини. Примітки вимкнено за замовчуванням, бо програма, що ріже або маркує кожен шар, також
+позначала б їх.
 
-The file for a shop is the sheet and its mounting holes: press-in hardware is not in it, and the
-holes are plain circles. `"hardware_notes": true` adds a note beside each hardware hole on
-`HARDWARE` (`M3 nut`), as high as `note_height`; in the app, the flat pattern window has a Hardware
-notes tickbox for it when the sheet has hardware. Like the bend notes it is off by default.
+Файл для майстерні — це лист і його монтажні отвори: запресовуваного кріплення в ньому немає, а
+отвори є простими колами. `"hardware_notes": true` додає примітку біля кожного отвору під кріплення на
+`HARDWARE` (`M3 nut`), заввишки як `note_height`; у застосунку вікно розгортки має прапорець Hardware
+notes для цього, коли лист має кріплення. Як і примітки згинів, це вимкнено за замовчуванням.
 
-For a program that cuts every line it is given, `"bend_lines": false` leaves the bend lines out
-(`BEND_UP` and `BEND_DOWN` are then empty), and `"layers": "single"` writes every entity on layer
-`0` instead of a layer for each role.
+Для програми, що ріже кожну отриману лінію, `"bend_lines": false` вилучає лінії згину
+(`BEND_UP` і `BEND_DOWN` тоді порожні), а `"layers": "single"` записує кожну сутність на шар
+`0` замість окремого шару для кожної ролі.
 
-A cutter's software often expects its own layer names and colours. A **DXF profile** is a small
-file a shop writes once for its machine: for each role (the outline, the cut-outs, cut text,
-etched text, bends up, bends down, bend notes, pockets, perforation, roll lines) it gives the
-layer's name, its colour and its linetype (continuous, dashed or hidden), or turns the role off
-so that it is not in the file at all.
+ПЗ різака часто очікує власні назви шарів і кольори. **DXF profile** — це невеликий
+файл, який майстерня один раз створює для свого верстата: для кожної ролі (зовнішній контур, вирізи, різаний текст,
+гравірований текст, згини вгору, згини вниз, примітки згинів, кишені, перфорація, лінії вальцювання) він задає
+назву шару, його колір і тип лінії (суцільна, штрихова або прихована) або вимикає роль,
+щоб її взагалі не було у файлі.
 
-In the app, open **Create Flat Pattern** and click **Choose profile…** to pick the file. The panel
-lists each role the profile writes otherwise than the standard layers, or says why the file cannot
-be used, and **Export DXF…** then writes the file with it. **Use standard layers** drops the
-profile again. The ribbon's **Export DXF** button always writes the standard layers.
+У застосунку відкрийте **Create Flat Pattern** і клацніть **Choose profile…**, щоб вибрати файл. Панель
+перелічує кожну роль, яку профіль записує інакше, ніж стандартні шари, або пояснює, чому файл не можна
+використати, а **Export DXF…** тоді записує файл із ним. **Use standard layers** знову скидає
+профіль. Кнопка **Export DXF** на стрічці завжди записує стандартні шари.
 
-From a script, pass it as `"profile"`, either the file's path or the profile itself:
+Зі скрипту передайте його як `"profile"` — або шлях до файлу, або сам профіль:
 
 ```json
 {"command":"sheet.export_dxf","params":{"path":"bracket-flat.dxf","profile":"example-laser.json"}}
@@ -731,23 +656,23 @@ From a script, pass it as `"profile"`, either the file's path or the profile its
     "cut_text":{"on":false}}}}}
 ```
 
-A role the profile does not mention keeps the layer in the table above, and without a profile
-the file is exactly as described there. The entities and their order do not change, only their
-layers; a role is written when both the export's options and the profile allow it, and
-`"layers": "single"` cannot be combined with a profile. A profile that names an unknown role or
-gives a colour, linetype or layer name that cannot be used is refused with a message saying
-which, and no file is written. The file format: `docs/formats/dxf-profiles.md`.
+Роль, яку профіль не згадує, зберігає шар із таблиці вище, а без профілю
+файл є саме таким, як там описано. Сутності та їхній порядок не змінюються, лише їхні
+шари; роль записується, коли це дозволяють і параметри експорту, і профіль, а
+`"layers": "single"` не можна поєднувати з профілем. Профіль, який називає невідому роль або
+задає колір, тип лінії чи назву шару, які не можна використати, відхиляється з повідомленням, що вказує
+що саме, і файл не записується. Формат файлу: `docs/formats/dxf-profiles.md`.
 
-A bend's angle is how far the sheet turns from flat. Many press brakes are set by the
-**included angle** instead: the angle left between the bend's two sides, 180° less the bend
-angle. A 90° bend is 90° either way, but a 58° bend is set as 122°. The rule's `angle_display`
-(Angle Display in Sheet Metal Rules) says which one the DXF's bend notes give: `bend` (Bend,
-the default) or `included` (Included). Under an `included` rule the note of a 58°
-bend reads `B1 UP 122° R1`. The bend table gives both angles whatever the rule says, in columns
-of their own (`angle_deg` and `included_angle_deg`), so neither is taken for the other. The
-setting does not change the flange angle yet: `angle` in `sheet.flange` and in the Flange dialog
-is always the bend angle, so a 122° included angle is a flange at `180 deg - 122 deg`. A design
-keeps the setting in its rule, so templates made from it read their bends the same way.
+Кут згину — це те, наскільки лист повертається від плаского стану. Багато листозгинальних пресів натомість налаштовують за
+**внутрішнім кутом**: кутом, що лишається між двома сторонами згину, тобто 180° мінус кут
+згину. Згин 90° в обох випадках є 90°, але згин 58° задається як 122°. `angle_display`
+правила (Angle Display у Sheet Metal Rules) визначає, який із них подають примітки згинів у DXF: `bend` (Bend,
+за замовчуванням) або `included` (Included). За правила `included` примітка згину 58°
+показує `B1 UP 122° R1`. Таблиця згинів подає обидва кути незалежно від правила, у власних
+стовпцях (`angle_deg` і `included_angle_deg`), тому один не сприймається як інший. Це
+налаштування ще не змінює кут фланця: `angle` у `sheet.flange` і в діалоговому вікні Flange
+завжди є кутом згину, тому внутрішній кут 122° — це фланець з `180 deg - 122 deg`. Проєкт
+зберігає налаштування у своєму правилі, тож шаблони, створені з нього, читають свої згини так само.
 
 ```json
 {"command":"sheet.manage_rules","params":{"name":"Sheet 2 mm","angle_display":"included"}}
@@ -755,125 +680,124 @@ keeps the setting in its rule, so templates made from it read their bends the sa
 {"command":"sheet.export_dxf","params":{"path":"bracket-flat.dxf","bend_notes":true}}
 ```
 
-A design with several sheet bodies exports one file for each with `"per_body": true`: the files
-are `<path>-<body>.dxf` (characters a file name cannot hold become `_`; two bodies that would
-share a name get `_2`, `_3`…), and the reply lists them in `files`. Without a `path` it lists
-their DXF texts instead.
+Проєкт із кількома листовими тілами експортує один файл для кожного з `"per_body": true`: файли
+мають вигляд `<path>-<body>.dxf` (символи, які не може містити ім’я файлу, стають `_`; два тіла, які мали б
+спільну назву, отримують `_2`, `_3`…), а відповідь перелічує їх у `files`. Без `path` вона перелічує
+натомість їхні тексти DXF.
 
-Base-flange profiles keep their interior holes. Through cuts that cross a sheet edge become
-notches in the flat outline; overlapping and repeated cuts remove their combined area once.
-The flat preview, DXF and unfolded solid use the same material boundaries. Lines and circular
-arcs remain exact. An ellipse, a spline or text stays the curve it was drawn as in the flat
-pattern and the unfolded solid; the folded solid follows it with tangent arcs within 0.001 mm,
-and the point lists write it as chords within 0.001 mm (the DXF keeps the curve, see above).
-Flat-pattern JSON lists each cut-out twice, in the same order: as points (`cutouts`), and
-exactly (`cutout_shapes`): a round hole as `{"circle": {"center", "radius"}}`, any other as its
-`line`, `arc` (centre, radius, start and sweep in degrees) and `polyline` segments (one
-`polyline` for each ellipse quarter, spline or glyph curve).
+Профілі базового фланця зберігають свої внутрішні отвори. Наскрізні вирізи, що перетинають край листа, стають
+вирізами в контурі розгортки; перекривні та повторені вирізи вилучають свою об’єднану площу один раз.
+Попередній перегляд розгортки, DXF і розгорнуте тверде тіло використовують ті самі межі матеріалу. Лінії та кругові
+дуги лишаються точними. Еліпс, сплайн або текст лишається кривою, якою був накреслений у розгортці
+та розгорнутому твердому тілі; зігнуте тверде тіло відтворює її дотичними дугами в межах 0.001 mm,
+а списки точок записують її хордами в межах 0.001 mm (DXF зберігає криву, див. вище).
+JSON розгортки перелічує кожен виріз двічі, у тому самому порядку: як точки (`cutouts`) і
+точно (`cutout_shapes`): круглий отвір як `{"circle": {"center", "radius"}}`, будь-який інший — як свої
+сегменти `line`, `arc` (центр, радіус, початок і розмах у градусах) і `polyline` (одна
+`polyline` для кожної чверті еліпса, сплайна або кривої гліфа).
 
-Cuts can leave separate material pieces, including the centre of a ring cut. These pieces
-remain one logical sheet group through Unfold / Refold and export as separate flat outlines.
-A piece a cut parts from its panel that holds none of the panel's joints (a flange cut off along
-its bend, the part of a ring's inside on a flange's edge, a letter's counter) stays where it was,
-folded or flat, and in the DXF. A cut that leaves the sheet in several pieces gives no warning:
-every piece is as much the sheet as any other.
-Large profiles that exceed the geometry processing budget report an error instead of
-exporting a partial outline.
+Вирізи можуть залишати окремі частини матеріалу, зокрема центр кільцевого вирізу. Ці частини
+залишаються однією логічною групою листа через Unfold / Refold і експортуються як окремі контури розгортки.
+Частина, яку виріз відокремлює від її панелі й яка не містить жодного зі з’єднань панелі (фланець, відрізаний уздовж
+свого згину, частина внутрішньої області кільця на краю фланця, внутрішній просвіт літери), залишається там, де була,
+зігнута чи пласка, і в DXF. Виріз, що залишає лист у кількох частинах, не дає попередження:
+кожна частина є листом такою ж мірою, як і будь-яка інша.
+Великі профілі, що перевищують ліміт обробки геометрії, повідомляють про помилку замість
+експорту часткового контуру.
 
-A Box cut, or a Cylinder cut whose axis is the sheet's normal, machines the sheet like the
-extrude of its footprint: through the sheet it is a cut-out (a cylinder a round one), and
-part way it is a pocket. A primitive cut at any other angle, or across a folded bend, is refused.
+Виріз Box або виріз Cylinder, вісь якого є нормаллю листа, обробляє лист як
+видавлювання своєї проєкції: наскрізь через лист це виріз (циліндр — круглий), а
+частково по глибині — кишеня. Виріз примітивом під будь-яким іншим кутом або через зігнутий згин відхиляється.
 
-A cut through the unfolded sheet may run across a bend zone: it takes the material from every
-panel and bend it reaches, and the part keeps it when it is refolded. An edge flange can stand on
-a straight edge such a cut leaves on a flat panel, where the cuts leave that panel in one piece.
-The cut does not take the new flange's material: the flange lies flat where the cut took the
-panel's material. A flange that would lie flat over what the cut took from another panel or bend
-is refused; make it lower. Hem and Path Flange don't take such edges yet.
+Виріз крізь розгорнутий лист може проходити через зону згину: він забирає матеріал з кожної
+панелі та згину, яких досягає, і деталь зберігає його, коли її знову згинають. Edge Flange може стояти на
+прямому ребрі, яке такий виріз залишає на пласкій панелі, де вирізи залишають цю панель одним цілим.
+Виріз не забирає матеріал нового фланця: фланець лежить пласко там, де виріз забрав
+матеріал панелі. Фланець, який лежав би пласко над тим, що виріз забрав з іншої панелі або згину,
+відхиляється; зробіть його нижчим. Hem і Path Flange поки не беруть такі ребра.
 
-Hole machines the sheet the same way from a flat face of any panel, on either side, folded or
-unfolded: square to that panel, a through hole (plain, countersunk or tapped) is a round cut-out
-of the flat pattern and a `CIRCLE` in the DXF, a countersink keeps its conical bevel on the sheet
-through Unfold / Refold, and a counterbore or a blind flat-bottomed hole is a round pocket. A hole
-slanted to its panel, a countersink across a bend and a drill point are refused.
+Hole обробляє лист так само з пласкої грані будь-якої панелі, з будь-якого боку, зігнутої чи
+розгорнутої: перпендикулярно до цієї панелі, наскрізний отвір (простий, зенкований або різьбовий) є круглим вирізом
+розгортки та `CIRCLE` у DXF, зенківка зберігає свою конічну фаску на листі
+через Unfold / Refold, а цековка або глухий отвір із плоским дном є круглою кишенею. Отвір,
+похилий до своєї панелі, зенківка через згин і конічний кінчик свердла відхиляються.
 
-Parallel, untapered extrude cuts also preserve shallow pockets through Unfold / Refold.
-The pocket floor and side walls remain solid geometry; overlapping cuts from opposite sides
-become a through hole wherever they remove the whole thickness. Flat-pattern JSON lists
-`pockets` with their side, depth and bottom/top thickness coordinates in millimetres.
-DXF pocket boundaries use `POCKET_BOTTOM_Z…_TO_…_MM`, `POCKET_TOP_Z…_TO_…_MM`, or
-`POCKET_INTERNAL_Z…_TO_…_MM` layers (named in `_IN` with their depths in inches in an inches
-drawing, `"units": "inches"`). These are machining operations, so do not treat every
-pocket layer as a through-cut contour when importing the drawing into a CAM tool. (Text
-machined to a depth is a marking, on `ETCH`.)
+Паралельні видавлювані вирізи без ухилу також зберігають неглибокі кишені через Unfold / Refold.
+Дно кишені й бічні стінки залишаються геометрією твердого тіла; вирізи з протилежних боків, що перекриваються,
+стають наскрізним отвором там, де вони прибирають усю товщину. JSON розгортки перелічує
+`pockets` з їхнім боком, глибиною та координатами товщини знизу/зверху в міліметрах.
+Межі кишень у DXF використовують шари `POCKET_BOTTOM_Z…_TO_…_MM`, `POCKET_TOP_Z…_TO_…_MM` або
+`POCKET_INTERNAL_Z…_TO_…_MM` (названі в `_IN` з їхніми глибинами в дюймах у кресленні в дюймах,
+`"units": "inches"`). Це операції обробки, тому не сприймайте кожен
+шар кишені як контур наскрізного вирізу під час імпорту креслення в CAM-інструмент. (Текст,
+оброблений на певну глибину, є маркуванням, на `ETCH`.)
 
-Extrude Intersect on a straight base or an unfolded sheet retains the material inside both
-the current tool footprint and its depth interval, including interior holes, detached islands
-and earlier pockets. A shallow intersection records the removed layers above and below the
-retained material as top and bottom pockets. The sheet rule keeps the original stock gauge;
-the remaining solid can be thinner. A completely empty intersection removes the sheet and
-its metadata together. DXF records pocket depth in its layer names; importing that DXF as
-ordinary sketch geometry does not reconstruct the machining depths automatically. Each
-positive retained or removed depth layer must meet the kernel's 0.000001 mm extrusion
-resolution; smaller layers report an error rather than being rounded away. To Object can
-retain a tool that trims to a straight prism, using its actual trimmed footprint. A curved
-tool with varying depth is refused before changing sheet geometry. Pocket profiles can move with planar panels when forming,
-but a pocket crossing a bend zone cannot yet be refolded. A pocket cut into the unfolded sheet across a
-bend's edge is refused where Refold would lose more than 5% of it; where it would lose less, the cut
-gets a warning with the amount. Machining folded bend material,
-tapered sheet cuts and other unsupported 3D sheet Cut/Intersect operations report an error before changing
-the design; they cannot silently restore removed material during a later sheet rebuild.
+Extrude Intersect на прямій основі або розгорнутому листі зберігає матеріал усередині як
+поточного відбитка інструмента, так і його інтервалу глибини, включно з внутрішніми отворами, відокремленими острівцями
+та попередніми кишенями. Неглибокий перетин записує видалені шари над і під
+збереженим матеріалом як верхні й нижні кишені. Правило листа зберігає початкову товщину заготовки;
+решта твердого тіла може бути тоншою. Повністю порожній перетин видаляє лист і
+його метадані разом. DXF записує глибину кишені в назвах своїх шарів; імпорт такого DXF як
+звичайної геометрії ескізу не відновлює глибини обробки автоматично. Кожен
+додатний збережений або видалений шар глибини має відповідати роздільній здатності видавлювання ядра
+0.000001 mm; менші шари повідомляють про помилку, а не заокруглюються до зникнення. To Object може
+зберегти інструмент, що обрізається до прямої призми, використовуючи його фактичний обрізаний відбиток. Криволінійний
+інструмент зі змінною глибиною відхиляється до зміни геометрії листа. Профілі кишень можуть рухатися з площинними панелями під час формування,
+але кишеню, що перетинає зону згину, поки не можна повернути Refold. Виріз кишені в розгорнутому листі через
+ребро згину відхиляється там, де Refold втратив би понад 5% її площі; там, де втрати були б меншими, виріз
+отримує попередження з величиною втрати. Обробка зігнутого матеріалу згину,
+вирізи листа з ухилом та інші непідтримувані 3D-операції Cut/Intersect для листа повідомляють про помилку до зміни
+проєкту; вони не можуть непомітно відновити видалений матеріал під час пізнішої перебудови листа.
 
-A fillet or chamfer on a corner through the thickness (an edge from one face of the sheet to the
-other) is read back onto the sheet like a cut: an arc or a straight cut of the flat's outline,
-kept through Unfold / Refold and in the DXF. A fillet or chamfer on an edge of the sheet's outline
-across the thickness (where a face meets the edge of the sheet) can't be kept in sheet metal yet
-and is refused, and the sheet stays as it was: round the corner through the thickness instead.
+Скруглення або фаска на куті крізь товщину (ребро від однієї грані листа до
+іншої) зчитується назад на лист як виріз: дуга або прямий виріз контуру розгортки,
+що зберігається через Unfold / Refold і в DXF. Скруглення або фаску на ребрі контуру листа
+поперек товщини (де грань стикається з краєм листа) поки не можна зберегти в листовому металі,
+тому вона відхиляється, а лист залишається таким, як був: натомість заокругліть кут крізь товщину.
 
-Other features that change a sheet body's material without the sheet knowing it (an extrude
-joined onto it, a Mirror or Combine joined into it) are not in the flat pattern yet. Such a
-feature warns, and while the body carries its change the flat
-pattern, the DXF and the bend table are refused with an error that names it, rather than writing
-a part that does not match the body. A later sheet metal feature rebuilds the body from its sheet
-features and says that the change is not kept. Moving the body, splitting its faces and cosmetic
-threads leave the flat pattern as it is.
+Інші елементи, що змінюють матеріал тіла листа без відома листа (видавлювання,
+приєднане до нього, Mirror або Combine, приєднані до нього), поки не входять до розгортки. Такий
+елемент попереджає, і доки тіло містить його зміну, розгортка,
+DXF і таблиця згинів відхиляються з помилкою, яка називає цей елемент, замість запису
+деталі, що не відповідає тілу. Пізніший елемент листового металу перебудовує тіло з його листових
+елементів і повідомляє, що зміну не збережено. Переміщення тіла, розділення його граней і косметичні
+різьби залишають розгортку без змін.
 
-A sketch can be drawn on a flat face of the sheet: a face of any panel, on either side. Pick the
-face (or give `sketch.create` the point `plane: {face: [x, y, z]}`) and the sketch attaches to it
-by the face's name, as on any other body (`"attachment": "exact_face"`), and finds the face again
-whenever the sheet is rebuilt: after a parameter change such as the thickness or a flange angle,
-through Unfold / Refold, after the file is reopened and when the body is renamed. Sketch
-coordinates are the flat pattern's, so a point drawn on a flange lies where the flat pattern and
-its DXF have it, and on the bottom face y runs the other way, as seen from below. When the face
-is gone (its flange is suppressed or deleted) the sketch reports a lost attachment instead of
-moving to another face; **Redefine Sketch Plane** attaches it to another face. `fixed: true`
-still freezes the picked plane in space.
+Ескіз можна намалювати на плоскій грані листа: грані будь-якої панелі, з будь-якого боку. Виберіть
+грань (або передайте `sketch.create` точку `plane: {face: [x, y, z]}`), і ескіз прикріпиться до неї
+за назвою грані, як на будь-якому іншому тілі (`"attachment": "exact_face"`), і знову знаходитиме грань
+щоразу, коли лист перебудовується: після зміни параметра, наприклад товщини або кута фланця,
+через Unfold / Refold, після повторного відкриття файлу та коли тіло перейменовано. Координати ескізу
+є координатами розгортки, тому точка, намальована на фланці, лежить там, де її мають розгортка та
+її DXF, а на нижній грані y іде в протилежний бік, як видно знизу. Коли грань
+зникає (її фланець пригнічено або видалено), ескіз повідомляє про втрачене прикріплення замість
+переміщення на іншу грань; **Redefine Sketch Plane** прикріплює його до іншої грані. `fixed: true`
+і далі фіксує вибрану площину в просторі.
 
-A sheet has no face names of its own: it reports what each face of its body was made for, and
-the model names the face from that, as it names every feature's faces. `model.faces` lists the
-name, and a command that takes a face name takes it. A face is `F<feature>:<role>`, the feature
-whose build made it, and where it was made on a face of the sheet as it was, that face's name
-after it:
+Лист не має власних назв граней: він повідомляє, для чого була створена кожна грань його тіла, а
+модель називає грань на основі цього, як вона називає грані кожного елемента. `model.faces` перелічує
+назву, і команда, що приймає назву грані, приймає її. Грань має вигляд `F<feature>:<role>` — елемент,
+чиє створення її зробило, а там, де її було створено на грані листа, яким він був, після цього йде назва цієї грані:
 
-- a panel's faces are `top` (on the sheet's surface) and `bottom`: a base flange's are `F3:top`
-  and `F3:bottom`, an edge flange's are named after the rim it stands on, `F5:top:F3:side:l2`
-  (feature 5's flange on the base flange's rim along its sketch line `l2`), and a contour
-  flange's after the sketch line its panel was drawn along (`F4:top:l1`);
-- a rim is `side:<line>` on a panel a sketch made (`F3:side:l2`), and on a panel a bend made
-  `far` (its far edge), `end0` and `end1` (across the bend's ends) or `past0` and `past1` (an
-  edge's stretch past the bend's end, where a corner runs the panel on): `F5:far:F3:side:l2`;
-- a bend's faces are named after the panel it makes: `F5:bend.inner:F3:side:l2` and
-  `bend.outer`, its ends `bend.end0` and `bend.end1`, and a tab's faces `tab.top` and
-  `tab.bottom`; a fold's bend after the face its line lies on (`F7:bend.inner:F3:top`);
-- a hole's wall is the cut's, after its sketch curve (`F9:side:c1`), and where the wall is in
-  pieces they are numbered `#1`, `#2` in the order they start along the curve.
+- грані панелі — це `top` (на поверхні листа) і `bottom`: у базового фланця це `F3:top`
+  і `F3:bottom`, у крайового фланця вони названі за обідком, на якому він стоїть, `F5:top:F3:side:l2`
+  (фланець елемента 5 на обідку базового фланця вздовж його лінії ескізу `l2`), а в контурного
+  фланця — за лінією ескізу, уздовж якої була намальована його панель (`F4:top:l1`);
+- обідок — це `side:<line>` на панелі, створеній ескізом (`F3:side:l2`), а на панелі, створеній згином,
+  `far` (її дальнє ребро), `end0` і `end1` (поперек кінців згину) або `past0` і `past1` (розтягнення
+  ребра за кінець згину, де кут продовжує панель): `F5:far:F3:side:l2`;
+- грані згину названі за панеллю, яку він створює: `F5:bend.inner:F3:side:l2` і
+  `bend.outer`, його кінці `bend.end0` і `bend.end1`, а грані виступу — `tab.top` і
+  `tab.bottom`; згин Fold — за гранню, на якій лежить його лінія (`F7:bend.inner:F3:top`);
+- стінка отвору належить вирізу, за його кривою ескізу (`F9:side:c1`), а там, де стінка складається з
+  частин, вони нумеруються `#1`, `#2` у порядку початку вздовж кривої.
 
-A face a later feature adds to a panel is that feature's, named after the face it was made from:
-where feature 6's flange meets feature 5's at a corner, the stretch of feature 5's flange edge
-past its bend's end, which feature 6's build made, is `F6:past0:F5:bend.end0:F3:side:l1`. Pieces
-of a face that a cut parts are told apart by the faces around them (`F3:top#[…]`). The names
-never count panels or picks: reordering a feature's picked edges renames nothing, and a name
-stays with its face while the sheet's sizes change and other flanges come and go. A face nothing
-reports a part for is named from its geometry, as a body without history is. A
-`sheet:<body>:<panel>:<side>` name that designs saved before used finds no face: a sketch
-attached by one reports a lost attachment, and Redefine Sketch Plane attaches it again.
+Грань, яку пізніший елемент додає до панелі, належить цьому елементу й названа за гранню, з якої її створено:
+там, де фланець елемента 6 стикається з фланцем елемента 5 у куті, розтягнення ребра фланця елемента 5
+за кінець його згину, яке створила побудова елемента 6, має назву `F6:past0:F5:bend.end0:F3:side:l1`. Частини
+грані, яку розділяє виріз, розрізняються за гранями навколо них (`F3:top#[…]`). Назви
+ніколи не рахують панелі чи вибрані елементи: зміна порядку вибраних ребер елемента нічого не перейменовує, і назва
+залишається зі своєю гранню, доки розміри листа змінюються, а інші фланці з’являються й зникають. Грань, для якої нічого
+не повідомляє частину, називається за її геометрією, як тіло без історії. Назва
+`sheet:<body>:<panel>:<side>`, яку раніше зберігали проєкти, не знаходить жодної грані: ескіз,
+прикріплений такою назвою, повідомляє про втрачене прикріплення, а Redefine Sketch Plane прикріплює його знову.

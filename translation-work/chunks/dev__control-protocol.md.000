@@ -1,8 +1,0 @@
-# Control protocol
-
-The [universal panel foundation](panel-foundation.md) supplies typed layout actions
-and retained runtime guards. The application-layout commands below are registered
-engine commands reached through `engine.execute`, `engine.batch`, `engine.script`
-and MCP's existing `execute`/`batch` tools. They require an injected application
-backend; enabling the internal panel runtime remains an explicit integration step.
-Current product defaults and the production shell are unchanged.

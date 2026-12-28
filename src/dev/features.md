@@ -1,6 +1,10 @@
+<a id="features"></a>
+
 # Можливості
 
 Команди SolidCraft за категоріями, згенеровані за допомогою `cargo xtask features` з реєстру команд (`solidcraft-cli commands`). Заплановані команди позначені у відповідних рядках. Кожна команда виконується однаково з панелі інструментів, зі скрипта, через `solidcraft-cli exec <id> '<json>'`, канал керування та MCP; параметри описані в [довіднику команд](book/src/reference/commands.md) (`cargo xtask book`). Статус і плани: [Дорожня карта](../ROADMAP.md).
+
+<a id="sketch"></a>
 
 ## Ескіз
 
@@ -167,6 +171,8 @@
 | Відв’язати криву від групи обмежень (**Unlink Curve From Constraint Group**) | `sketch.unlink_curve_group` | – |
 | Оновити посилання (**Update References**) | `sketch.update_references` | – |
 
+<a id="solid-modelling"></a>
+
 ## Твердотільне моделювання
 
 | Команда | Id | Панель інструментів |
@@ -214,6 +220,8 @@
 | Трансформувати грань (**Transform Face**) | `solid.transform_face` | ТВЕРДЕ ТІЛО › ЗМІНИТИ |
 | Перетинка (**Web**) | `solid.web` | ТВЕРДЕ ТІЛО › СТВОРИТИ |
 
+<a id="surfaces"></a>
+
 ## Поверхні
 
 | Команда | Id | Панель інструментів |
@@ -242,6 +250,8 @@
 | Обрізати (**Trim**) | `surface.trim` | ПОВЕРХНЯ › ЗМІНИТИ |
 | Розшити (**Unstitch**) | `surface.unstitch` | ПОВЕРХНЯ › ЗМІНИТИ |
 | Скасувати обрізання (**Untrim**) | `surface.untrim` | ПОВЕРХНЯ › ЗМІНИТИ |
+
+<a id="construction-geometry"></a>
 
 ## Допоміжна геометрія
 
@@ -273,6 +283,8 @@
 | Точка через два ребра (**Point Through Two Edges**) | `construct.point.two_edges` | ТВЕРДЕ ТІЛО › ПОБУДОВА |
 | Точка у вершині (**Point At Vertex**) | `construct.point.vertex` | ТВЕРДЕ ТІЛО › ПОБУДОВА |
 
+<a id="sheet-metal"></a>
+
 ## Листовий метал
 
 | Команда | Id | Панель інструментів |
@@ -298,6 +310,8 @@
 | Вушко (**Tab**) | `sheet.tab` | ЛИСТОВИЙ МЕТАЛ › СТВОРИТИ |
 | Розігнути (**Unfold**) | `sheet.unfold` | ЛИСТОВИЙ МЕТАЛ › ЗМІНИТИ |
 
+<a id="plastic-parts"></a>
+
 ## Пластикові деталі
 
 | Команда | Id | Панель інструментів |
@@ -309,6 +323,8 @@
 | Опора (**Rest**) | `plastic.rest` | ПЛАСТИК › СТВОРИТИ |
 | Список правил для пластику (**List Plastic Rules**) | `plastic.rules` | – |
 | Защіпка (**Snap Fit**) | `plastic.snap_fit` | ПЛАСТИК › СТВОРИТИ |
+
+<a id="components"></a>
 
 ## Компоненти
 
@@ -349,6 +365,8 @@
 | Розблокувати вміст (**Unlock Contents**) | `component.unlock` | – |
 | Оновити зв'язки (**Update Links**) | `component.update_links` | – |
 
+<a id="assembly-joints"></a>
+
 ## З'єднання збірки
 
 | Команда | Id | Панель інструментів |
@@ -375,6 +393,8 @@
 | Вирішити з'єднання (**Solve Joints**) | `joint.solve` | – |
 | З'єднання протягуванням (**Sweep Joint**) | `joint.sweep` | – |
 
+<a id="configurations"></a>
+
 ## Конфігурації
 
 | Команда | Id | Панель інструментів |
@@ -388,6 +408,8 @@
 | Правила конфігурації (**Configuration Rules**) | `config.rules` | – |
 | Відобразити таблицю конфігурацій (**Display Configuration Table**) | `config.table` | Тверде тіло › Налаштувати |
 | Оновити конфігурацію з проєкту (**Update Configuration from Design**) | `config.update_from_design` | – |
+
+<a id="timeline"></a>
 
 ## Стрічка історії
 
@@ -419,6 +441,8 @@
 | Крок історії вперед (**Step History Forward**) | `timeline.step_forward` | – |
 | Погасити елемент (**Suppress Feature**) | `timeline.suppress` | – |
 | Видалити папки елементів (**Remove Feature Folders**) | `timeline.ungroup` | – |
+
+<a id="inspect"></a>
 
 ## Перевірка
 
@@ -453,6 +477,8 @@
 | Силует (**Silhouette**) | `inspect.silhouette` | – |
 | Досяжність гнізда (**Socket Reach**) | `inspect.socket_reach` | – |
 | Аналіз «Зебра» (**Zebra Analysis**) | `inspect.zebra` | Ескіз › Перевірка |
+
+<a id="files"></a>
 
 ## Файли
 
@@ -489,6 +515,8 @@
 | Перемістити файл проєкту в кошик (**Move Design File to Trash**) | `file.trash` | – |
 | Перевірити підпис (**Verify Signature**) | `file.verify` | – |
 
+<a id="documents"></a>
+
 ## Документи
 
 | Команда | Id | Панель інструментів |
@@ -498,6 +526,8 @@
 | Відновити проєкт (**Recover Design**) | `doc.recover` | – |
 | Відхилити відновлений проєкт (**Discard Recovered Design**) | `doc.recovery_discard` | – |
 | Проєкти, що підлягають відновленню (**Recoverable Designs**) | `doc.recovery_list` | – |
+
+<a id="edit"></a>
 
 ## Редагування
 

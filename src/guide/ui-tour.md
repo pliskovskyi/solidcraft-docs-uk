@@ -1,104 +1,88 @@
-# A tour of the window
+<a id="a-tour-of-the-window"></a>
 
-The quickest way to learn the window is to build something in it. This page walks you through a
-first part, a plate with a hole and rounded edges, and introduces each part of the window as you
-need it. It takes about five minutes.
+# Огляд вікна
 
-## The window at a glance
+Найшвидший спосіб вивчити вікно — побудувати щось у ньому. Ця сторінка проведе вас через створення першої деталі, пластини з отвором і закругленими ребрами, та ознайомить з кожною частиною вікна в міру потреби. Це займе близько п’яти хвилин.
 
-<img class="dark-ui" src="../media/ui-tour/window.png" alt="The SolidCraft window with the sample plate open, its parts numbered 1 to 8">
-<img class="light-ui" src="../media/ui-tour/window.light.png" alt="The SolidCraft window with the sample plate open, its parts numbered 1 to 8">
+<a id="the-window-at-a-glance"></a>
 
-1. **Title bar**: the File menu, undo and redo, and a tab for each open design.
-2. **Toolbar**: the commands, grouped into tabs such as Model and Sketch.
-3. **Browser**: everything in your design as a tree; the eye on a row shows or hides it.
-4. **Viewport**: the model. Click to select; right-click for a menu.
-5. **Axis view**: which way the model faces; click an axis tip to look along it.
-6. **Navigation bar**: buttons for the view, among them Home and the View menu.
-7. **Timeline** (History): every step of the design, in order.
-8. **Command search**: press **S** and type a command's name.
+## Короткий огляд вікна
 
-## Moving around the view
+<img class="dark-ui" src="../media/ui-tour/window.png" alt="Вікно SolidCraft з відкритою пластиною-зразком, його частини пронумеровані від 1 до 8">
+<img class="light-ui" src="../media/ui-tour/window.light.png" alt="Вікно SolidCraft з відкритою пластиною-зразком, його частини пронумеровані від 1 до 8">
 
-Drag with the right mouse button to orbit (turn the model), drag with the middle button to pan
-(slide it), and turn the wheel to zoom in or out at the pointer. The house above the axis view
-takes you back to the Home view.
+1. **Title bar**: меню File, скасувати та повторити, а також вкладка для кожного відкритого проєкту.
+2. **Панель інструментів**: команди, згруповані у вкладки, такі як **Model** та **Sketch**.
+3. **Browser**: все у вашому проєкті у вигляді дерева; око в рядку показує або приховує його.
+4. **Вікно перегляду**: модель. Клацніть, щоб вибрати; клацніть правою кнопкою миші для виклику меню.
+5. **Axis view**: напрямок, у якому розташована модель; клацніть кінчик осі, щоб подивитися вздовж неї.
+6. **Navigation bar**: кнопки для керування виглядом, серед яких **Home** та меню **View**.
+7. **Стрічка історії** (**History**): кожен крок проєкту по порядку.
+8. **Command search**: натисніть **S** і введіть назву команди.
 
-<video src="../media/ui-tour/navigate.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Orbiting the sample plate with a right drag, panning with a middle drag, zooming with the wheel, then clicking Home"></video>
+<a id="moving-around-the-view"></a>
 
-If you are used to another CAD application, you can switch to mouse buttons that work like it in
-**Preferences › Navigation › Mouse mapping**.
+## Переміщення у вікні перегляду
 
-## Build your first part
+Перетягніть правою кнопкою миші, щоб обертати (повертати модель), перетягніть середньою кнопкою, щоб панорамувати (зсувати її), і покрутіть коліщатко, щоб збільшити або зменшити масштаб у місці вказівника. Будиночок над axis view повертає вас до вигляду Home.
 
-**1. Start a design.** On the start page, click the tile for a new design in millimetres. A new tab
-opens in the **title bar** at the top of the window.
+<video src="../media/ui-tour/navigate.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Обертання пластини-зразка перетягуванням правою кнопкою миші, панорамування перетягуванням середньою кнопкою, масштабування коліщатком, а потім клацання Home"></video>
 
-**2. Start a sketch.** A part starts as a flat drawing. In the **toolbar**, on the **Model** tab,
-click **New Sketch**. The three origin planes light up as the pointer passes over them; click the
-flat one (Top). The view turns to face it, and the toolbar switches to the **Sketch** tab.
+Якщо ви звикли до іншої CAD-програми, ви можете перемкнутися на кнопки миші, які працюють подібно до неї, у **Preferences › Navigation › Mouse mapping**.
 
-**3. Draw the plate.** Click **Rectangle**, then click the origin (where the coloured axes meet)
-for the first corner. Type **60**, press **Tab**, type **40**, and click to place it.
+<a id="build-your-first-part"></a>
 
-**4. Draw the hole.** Click **Circle**, click a centre inside the rectangle, type **12** for the
-diameter and click. Press **Esc** to put the tool away. Each value you typed is now a dimension
-on the sketch.
+## Побудуйте свою першу деталь
 
-<img class="dark-ui" src="../media/ui-tour/walk-draw.png" alt="A sketch with a 60 by 40 mm rectangle and a 12 mm circle inside it, the Sketch tab open in the toolbar">
-<img class="light-ui" src="../media/ui-tour/walk-draw.light.png" alt="A sketch with a 60 by 40 mm rectangle and a 12 mm circle inside it, the Sketch tab open in the toolbar">
+**1. Розпочніть проєкт.** На початковій сторінці клацніть плитку для нового проєкту в міліметрах. Нова вкладка відкриється в **title bar** у верхній частині вікна.
 
-**5. Finish the sketch.** Click **Finish Sketch**, at the right end of the toolbar or in the panel
-on the right. Two things appear: **Sketch1** in the **browser** on the left, and its icon in the
-**timeline** along the bottom. Drag with the right mouse button to look at the sketch from an
-angle.
+**2. Розпочніть ескіз.** Деталь починається як плоский кресленик. На **панелі інструментів**, на вкладці **Model**, натисніть **New Sketch**. Три площини початку координат підсвічуються, коли вказівник проходить над ними; клацніть плоску (Top). Вигляд повернеться обличчям до неї, а панель інструментів перемкнеться на вкладку **Sketch**.
 
-**6. Extrude.** On the **Model** tab, click **Extrude**, then click inside the rectangle, away from
-the circle. The **dialog** for Extrude opens on the right, and the **viewport** shows a preview of
-the result. Type **12** for the distance and press **Enter**. The circle becomes a hole through
-the plate.
+**3. Намалюйте пластину.** Натисніть **Rectangle**, потім клацніть початок координат (де перетинаються кольорові осі) для першого кута. Введіть **60**, натисніть **Tab**, введіть **40** і клацніть, щоб розмістити його.
 
-<img class="dark-ui" src="../media/ui-tour/walk-extrude.png" alt="The Extrude dialog open on the right, with a 12 mm preview of the plate and its hole in the viewport">
-<img class="light-ui" src="../media/ui-tour/walk-extrude.light.png" alt="The Extrude dialog open on the right, with a 12 mm preview of the plate and its hole in the viewport">
+**4. Намалюйте отвір.** Натисніть **Circle**, клацніть центр усередині прямокутника, введіть **12** для діаметра і клацніть. Натисніть **Esc**, щоб відкласти інструмент. Кожне введене вами значення тепер є розміром на ескізі.
 
-**7. Round the edges.** Click **Fillet**, then click the four edges around the top of the plate.
-Each one lights up as you pick it. Type **3** for the radius and press **Enter**.
+<img class="dark-ui" src="../media/ui-tour/walk-draw.png" alt="Ескіз із прямокутником 60 на 40 мм та колом 12 мм усередині нього, відкрита вкладка Sketch на панелі інструментів">
+<img class="light-ui" src="../media/ui-tour/walk-draw.light.png" alt="Ескіз із прямокутником 60 на 40 мм та колом 12 мм усередині нього, відкрита вкладка Sketch на панелі інструментів">
 
-<img class="dark-ui" src="../media/ui-tour/walk-fillet.png" alt="The Fillet dialog with four top edges selected and a 3 mm radius typed">
-<img class="light-ui" src="../media/ui-tour/walk-fillet.light.png" alt="The Fillet dialog with four top edges selected and a 3 mm radius typed">
+**5. Завершіть ескіз.** Натисніть **Finish Sketch** у правому кінці панелі інструментів або на панелі праворуч. З’являться дві речі: **Sketch1** у **browser** ліворуч та його піктограма на **стрічці історії** внизу. Перетягніть правою кнопкою миші, щоб подивитися на ескіз під кутом.
 
-That's the part. The browser now lists **Body1**, and the timeline shows the three steps that made
-it: Sketch1, Extrude1 and Fillet1.
+**6. Видавіть.** На вкладці **Model** натисніть **Extrude**, потім клацніть усередині прямокутника, подалі від кола. **Діалогове вікно** для інструмента Extrude відкривається праворуч, а у **вікні перегляду** відображається попередній перегляд результату. Введіть **12** для відстані та натисніть **Enter**. Коло перетвориться на наскрізний отвір у пластині.
 
-<img class="dark-ui" src="../media/ui-tour/walk-done.png" alt="The finished plate with a hole and rounded top edges; the timeline shows three steps">
-<img class="light-ui" src="../media/ui-tour/walk-done.light.png" alt="The finished plate with a hole and rounded top edges; the timeline shows three steps">
+<img class="dark-ui" src="../media/ui-tour/walk-extrude.png" alt="Діалогове вікно Extrude відкрите праворуч, із попереднім переглядом пластини 12 мм та її отвору у вікні перегляду">
+<img class="light-ui" src="../media/ui-tour/walk-extrude.light.png" alt="Діалогове вікно Extrude відкрите праворуч, із попереднім переглядом пластини 12 мм та її отвору у вікні перегляду">
 
-**8. Change it.** In the timeline, double-click the second icon (Extrude1). Its dialog opens again
-with the values you gave it. Type **20** and click **OK**. The plate gets thicker, and the fillet
-is built again on the new shape. Every step in the timeline stays editable like this.
+**7. Закругліть ребра.** Натисніть **Fillet**, потім клацніть чотири ребра навколо верхньої частини пластини. Кожне з них підсвічується під час вибору. Введіть **3** для радіуса та натисніть **Enter**.
 
-<img class="dark-ui" src="../media/ui-tour/walk-edit.png" alt="Edit Extrude open from the timeline, with the distance changed to 20 mm">
-<img class="light-ui" src="../media/ui-tour/walk-edit.light.png" alt="Edit Extrude open from the timeline, with the distance changed to 20 mm">
+<img class="dark-ui" src="../media/ui-tour/walk-fillet.png" alt="Діалогове вікно Fillet із чотирма вибраними верхніми ребрами та введеним радіусом 3 мм">
+<img class="light-ui" src="../media/ui-tour/walk-fillet.light.png" alt="Діалогове вікно Fillet із чотирма вибраними верхніми ребрами та введеним радіусом 3 мм">
 
-**9. Save.** Choose **File › Save** and give the design a name. Designs are saved as `.sc`
-files.
+Ось і деталь. Тепер у browser відображається **Body1**, а на стрічці історії показано три кроки, які її створили: Sketch1, Extrude1 та Fillet1.
 
-## A few more things worth knowing
+<img class="dark-ui" src="../media/ui-tour/walk-done.png" alt="Готова пластина з отвором і закругленими верхніми ребрами; стрічка історії показує три кроки">
+<img class="light-ui" src="../media/ui-tour/walk-done.light.png" alt="Готова пластина з отвором і закругленими верхніми ребрами; стрічка історії показує три кроки">
 
-- **Undo** is in the title bar, next to the File menu.
-- **Command search**: press **S** anywhere and type part of a command's name, such as "fillet",
-  then press Enter. It is often quicker than finding the button.
-- **To pick something hidden behind something else**, hold the left button still for half a
-  second, or right-click and choose **Select Other…**.
-- **Messages** from commands show for a few seconds at the bottom left of the view. Click there,
-  or choose **Help › Messages…**, to read them all again.
-- **File › Preferences** holds the theme, the units of new designs, the mouse preset and autosave.
-  **Help › Keyboard Shortcuts** lists every key.
+**8. Змініть її.** На стрічці історії двічі клацніть другу піктограму (Extrude1). Її діалогове вікно відкриється знову із заданими вами значеннями. Введіть **20** і натисніть **OK**. Пластина стане товщою, а скруглення буде побудовано знову на новій формі. Кожен крок на стрічці історії залишається придатним для редагування таким чином.
 
-## Next
+<img class="dark-ui" src="../media/ui-tour/walk-edit.png" alt="Редагування Extrude, відкрите зі стрічки історії, зі зміненою відстанню на 20 мм">
+<img class="light-ui" src="../media/ui-tour/walk-edit.light.png" alt="Редагування Extrude, відкрите зі стрічки історії, зі зміненою відстанню на 20 мм">
 
-- [Sketching and constraints](sketching.md): pin the hole's position with dimensions, and the
-  other sketch tools.
-- [Solid features](features.md): Extrude, Shell, Fillet, Hole, Pattern and the rest.
-- [Window and layout reference](window-reference.md): every preference that changes a part of
-  the window, the gestures for each mouse preset, colour themes and settings profiles.
+**9. Збережіть.** Виберіть **File › Save** і дайте проєкту назву. Проєкти зберігаються як файли `.sc`.
+
+<a id="a-few-more-things-worth-knowing"></a>
+
+## Ще кілька речей, які варто знати
+
+- **Undo** знаходиться в title bar, поруч із меню File.
+- **Command search**: натисніть **S** у будь-якому місці та введіть частину назви команди, наприклад "fillet", потім натисніть Enter. Це часто швидше, ніж шукати кнопку.
+- **Щоб вибрати щось, приховане за іншим об’єктом**, утримуйте ліву кнопку нерухомо протягом пів секунди або клацніть правою кнопкою миші та виберіть **Select Other…**.
+- **Messages** від команд відображаються протягом кількох секунд у нижньому лівому куті вікна перегляду. Клацніть там або виберіть **Help › Messages…**, щоб прочитати їх усі знову.
+- У **File › Preferences** містяться налаштування теми, одиниць вимірювання нових проєктів, пресетів миші та автозбереження. У **Help › Keyboard Shortcuts** перелічено всі клавіші.
+
+<a id="next"></a>
+
+## Далі
+
+- [Створення ескізів та обмеження](sketching.md): зафіксуйте положення отвору за допомогою розмірів, а також інші інструменти ескізу.
+- [Елементи твердого тіла](features.md): Extrude, Shell, Fillet, Hole, Pattern та інші.
+- [Довідник з вікна та компонування](window-reference.md): кожне налаштування, яке змінює частину вікна, жести для кожного пресета миші, кольорові теми та профілі налаштувань.
